@@ -1,0 +1,31 @@
+{
+ "written_before": "any selection or confirmation run of scripts/phase7/confirm_merge.py",
+ "question": "Does a spatially aware merge recover real spikes that the v2 global 0.5 ms merge drops, at an acceptable detection-rate cost?",
+ "primary_metric": "chance-corrected recall of injected hybrid spikes, 1 ms, 60 um from the truth contact: (recall - control) / (1 - control)",
+ "reference": "v2",
+ "candidates": ["v2_nms_60um", "v2_nms_100um", "v2_nms_150um", "v2_merge_0.25ms"],
+ "selection": {
+  "windows": "Phase 5 calibration + selection splits (24 windows, sessions A, B, C)",
+  "seed": 11,
+  "injections_per_window": 100,
+  "eligible_if": [
+   "paired window-bootstrap 95% CI of delta primary metric has lower bound > 0",
+   "pooled false detections/s (events matching neither an injected nor a sorter spike) increase <= 30%",
+   "no session with delta primary metric < -0.02"
+  ],
+  "choose": "largest delta primary metric among eligible; ties -> lower false detections/s; none eligible -> keep v2 and stop"
+ },
+ "confirmation": {
+  "windows": "Phase 5 heldout split (20 windows, sessions A, B, C, D)",
+  "seed": 23,
+  "injections_per_window": 100,
+  "single_use": true,
+  "passes_if": [
+   "paired window-bootstrap 95% CI of delta primary metric has lower bound > 0",
+   "pooled false detections/s increase <= 35%",
+   "no session with delta primary metric < -0.02"
+  ],
+  "also_reported_not_gating": "sorter-referenced channel-consistent F1 at 1 ms (paired bootstrap). The sorter cannot credit recovered spikes it did not list, so a small drop there is expected and is not evidence against the change."
+ },
+ "disclosure": "The heldout windows appeared as background in an earlier pooled descriptive run (seed 7, all A-D splits, reports/phase7/hybrid_v2.json). No per-split result was examined and no choice was made from it. Confirmation uses fresh injected spikes (seed 23). A fully fresh check needs new windows or the locked set."
+}

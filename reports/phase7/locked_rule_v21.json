@@ -1,0 +1,21 @@
+{
+ "written_before": "any evaluation of detector-v2.1 on the Phase 6 locked_final windows",
+ "frozen_config": "reports/phase7/detector-v2.1.json (sha256 recorded in the output)",
+ "windows": "Phase 6 locked_final, sessions E, F, G, H, 6 x 2 s windows each (reports/phase6/split_manifest_phase6.json)",
+ "single_use": true,
+ "comparison": "v2.1 vs v2, paired over windows, 2000 bootstrap resamples",
+ "primary": {
+  "metric": "chance-corrected recall of injected hybrid spikes, 1 ms, 60 um",
+  "hybrid": "templates built from each locked insertion's own cached windows exactly as in scripts/phase7/hybrid.py (>= 60 isolated sorter spikes per unit); seed 31; 100 injections per window. A session that yields no unit is reported as unavailable, not as a pass or fail.",
+  "passes_if": [
+   "95% CI of delta has lower bound > 0",
+   "pooled false detections/s (events matching neither an injected nor a sorter spike) increase <= 35%",
+   "no session with delta < -0.02"
+  ]
+ },
+ "secondary_reported": [
+  "sorter-referenced channel-consistent F1 at 0.5 / 1 / 2 ms with chance level (Phase 6 protocol), paired delta, per session",
+  "recall, precision and false detections/s against the sorter"
+ ],
+ "disclosure": "Before this run, sessions E-H were inspected descriptively for v2 only (reports/phase7/headroom_diag.json session_profile, reports/phase7/big_miss.json). Nothing was fitted or chosen on them. Session F's large-spike losses to the global merge (26%) were visible in that description; the merge change was selected and confirmed on A-D only."
+}

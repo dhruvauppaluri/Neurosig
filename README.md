@@ -49,6 +49,22 @@ Run the whole software regression with one command (no FPGA, no downloads requir
 * Thresholds are calibrated offline on the evaluated window; on-chip calibration is untested. The integer model adds a deterministic +0.12 % filter gain from truncation toward zero.
 * No synthesis, timing, area or power results exist for any Phase 5-6 algorithm.
 
+## Phase 7: hybrid ground truth and detector-v2.1 (software only)
+
+Real IBL windows with injected spikes at known times (templates from each insertion's own sorted units) now measure
+how many real-like spikes the detector finds, instead of agreement with a sorter that omits small spikes. On this
+truth the global 0.5 ms merge was dropping real spikes. `detector-v2.1` (v2 with strongest-first suppression within
+0.5 ms and 100 µm) was chosen on development windows, confirmed on held-out windows, and passed one locked evaluation
+on sessions E-H: chance-corrected hybrid recall 0.700 → 0.725 (+0.025 [+0.016, +0.036]), sorter channel-consistent F1
+at 1 ms 0.498 → 0.515, false detections ×1.21. **Float only; no fixed-point model or RTL implements it yet.** See
+[`reports/phase7/phase7-validation.md`](reports/phase7/phase7-validation.md).
+
+```sh
+.venv/bin/python scripts/phase7/hybrid.py                    # hybrid benchmark on A-D
+.venv/bin/python scripts/phase7/freeze_detector_v21.py       # verify the frozen v2.1 file
+.venv/bin/python -m pytest tests/test_phase7_hybrid.py
+```
+
 ## Setup and validation
 
 Run these commands from the repository root:

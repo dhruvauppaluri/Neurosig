@@ -1,0 +1,59 @@
+{
+ "version": "detector-v2.1",
+ "frozen_at": "after the Phase 7 hybrid held-out confirmation, before any locked_final (E-H) evaluation of v2.1",
+ "change_from_v2": "merge: global 0.5 ms 'keep strongest on the whole probe' -> strongest-first suppression within 0.5 ms and 100 um (merge='nms', merge_radius_um=100). Every other stage is identical to v2.",
+ "evidence_sha256": {
+  "reports/phase7/merge_selection_rule.json": "6d9902303942b68463b324d3f8b1d986269a7bade64f7c08f4ef0695a40bc1e7",
+  "reports/phase7/merge_selection.json": "9a33b7f9be778ebd6fa7f19c2a960545ca16e045e0a61856c8a9f8932f010757",
+  "reports/phase7/merge_confirmation.json": "15b2b37e0249552149a30df391bf66566abc6382a7255a4705c7cd74699189bb",
+  "reports/phase7/hybrid_v2.json": "129d6756fc582756830badc8f6ad05c4ff2a3d5da31de6b360cf482fd5490a5c"
+ },
+ "configs": {
+  "v2": {
+   "sample_rate_hz": 30000.0,
+   "highpass_hz": 200.0,
+   "lowpass_hz": 4500.0,
+   "car": "median",
+   "noise": "mad_iter",
+   "threshold_sigma": 4.0,
+   "mad_clip_sigma": 6.0,
+   "mad_iterations": 3,
+   "ema_tau_s": 0.5,
+   "min_threshold_uv": 0.0,
+   "peak_search_ms": 0.5,
+   "refractory_ms": 1.0,
+   "min_width_samples": 0,
+   "max_amplitude_sigma": 0.0,
+   "artifact_channel_fraction": 0.5,
+   "merge": "global",
+   "merge_ms": 0.5,
+   "merge_radius_um": 0.0,
+   "spatial_weight": 0.0,
+   "spatial_radius_um": 40.0,
+   "delay_comp_samples": 0
+  },
+  "v2.1": {
+   "sample_rate_hz": 30000.0,
+   "highpass_hz": 200.0,
+   "lowpass_hz": 4500.0,
+   "car": "median",
+   "noise": "mad_iter",
+   "threshold_sigma": 4.0,
+   "mad_clip_sigma": 6.0,
+   "mad_iterations": 3,
+   "ema_tau_s": 0.5,
+   "min_threshold_uv": 0.0,
+   "peak_search_ms": 0.5,
+   "refractory_ms": 1.0,
+   "min_width_samples": 0,
+   "max_amplitude_sigma": 0.0,
+   "artifact_channel_fraction": 0.5,
+   "merge": "nms",
+   "merge_ms": 0.5,
+   "merge_radius_um": 100.0,
+   "spatial_weight": 0.0,
+   "spatial_radius_um": 40.0,
+   "delay_comp_samples": 0
+  }
+ }
+}

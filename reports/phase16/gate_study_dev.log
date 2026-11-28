@@ -1,0 +1,7 @@
+s3   lr   AUC 0.775  recall@5%FP 0.467  A 0.87 B 0.87 C 0.71 D 0.84 J 0.88 K 0.69 L 0.76 N 0.57 O 0.75 P 0.81
+s3   mlp  AUC 0.846  recall@5%FP 0.567  A 0.89 B 0.91 C 0.76 D 0.86 J 0.90 K 0.86 L 0.82 N 0.74 O 0.79 P 0.93
+s5   lr   AUC 0.799  recall@5%FP 0.516  A 0.89 B 0.89 C 0.73 D 0.87 J 0.89 K 0.71 L 0.78 N 0.60 O 0.77 P 0.84
+s5   mlp  AUC 0.868  recall@5%FP 0.624  A 0.90 B 0.93 C 0.80 D 0.90 J 0.93 K 0.84 L 0.85 N 0.78 O 0.82 P 0.93
+s5l  lr   AUC 0.800  recall@5%FP 0.521  A 0.89 B 0.90 C 0.73 D 0.88 J 0.89 K 0.70 L 0.79 N 0.61 O 0.78 P 0.84
+s5l  mlp  AUC 0.858  recall@5%FP 0.619  A 0.91 B 0.92 C 0.77 D 0.91 J 0.90 K 0.80 L 0.85 N 0.77 O 0.81 P 0.93
+wrote /Users/dhruvauppaluri/Projects/Neurosig/reports/phase16/gate_study_dev.json

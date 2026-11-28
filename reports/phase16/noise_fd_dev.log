@@ -1,0 +1,49 @@
+185 windows; training LOSO gates
+  training data (corrected labels): 14818 pos / 254101 neg
+  training data (corrected labels): 3632 pos / 254101 neg
+  trained (206s)
+  hybrid done (288s)
+{
+ "sigma_ratio_median": 1.0365546882933807,
+ "sigma_ratio_p5_p95": [
+  1.008401603813896,
+  1.1558287932806461
+ ],
+ "v21_noise_fd_per_s": 54.04383561643836,
+ "v21_events_per_s_original": 258.0081081081081
+}
+v2.1           noiseFD    54.0  recall 0.335  hybFD 111.5
+ctl_t3.5       noiseFD   245.5  recall 0.502  hybFD 284.6
+ctl_t3.75      noiseFD   118.7  recall 0.414  hybFD 176.2
+TS_lrA@-2      noiseFD   794.7  recall 0.651  hybFD 698.1
+TS_lrA@-1      noiseFD   605.5  recall 0.628  hybFD 517.5
+TS_lrA@0       noiseFD   233.0  recall 0.567  hybFD 230.5
+TS_lrA@1       noiseFD    74.0  recall 0.464  hybFD 127.4
+TS_lrA@2       noiseFD    54.5  recall 0.367  hybFD 111.8
+TS_lrA@3       noiseFD    53.6  recall 0.337  hybFD 109.6
+TS_lrA@4       noiseFD    53.6  recall 0.331  hybFD 109.3
+TS_lrB@-2      noiseFD   811.2  recall 0.653  hybFD 716.8
+TS_lrB@-1      noiseFD   735.5  recall 0.634  hybFD 636.6
+TS_lrB@0       noiseFD   323.2  recall 0.592  hybFD 291.1
+TS_lrB@1       noiseFD    76.0  recall 0.474  hybFD 128.3
+TS_lrB@2       noiseFD    54.2  recall 0.361  hybFD 111.1
+TS_lrB@3       noiseFD    53.6  recall 0.333  hybFD 109.5
+TS_lrB@4       noiseFD    53.6  recall 0.331  hybFD 109.2
+TS_mlp@-4      noiseFD   553.1  recall 0.651  hybFD 490.2
+TS_mlp@-3      noiseFD   297.7  recall 0.622  hybFD 291.7
+TS_mlp@-2      noiseFD   135.4  recall 0.553  hybFD 175.9
+TS_mlp@-1      noiseFD    73.4  recall 0.466  hybFD 131.6
+TS_mlp@0       noiseFD    57.1  recall 0.402  hybFD 117.1
+TS_mlp@1       noiseFD    54.0  recall 0.360  hybFD 112.3
+TS_mlp@2       noiseFD    53.7  recall 0.337  hybFD 110.7
+TS_mlp@3       noiseFD    53.6  recall 0.332  hybFD 110.0
+TS_mlpB@-4     noiseFD   764.9  recall 0.649  hybFD 672.0
+TS_mlpB@-3     noiseFD   584.3  recall 0.645  hybFD 509.4
+TS_mlpB@-2     noiseFD   284.4  recall 0.602  hybFD 271.0
+TS_mlpB@-1     noiseFD   107.1  recall 0.514  hybFD 147.7
+TS_mlpB@0      noiseFD    62.6  recall 0.432  hybFD 118.6
+TS_mlpB@1      noiseFD    54.7  recall 0.367  hybFD 111.9
+TS_mlpB@2      noiseFD    53.7  recall 0.342  hybFD 110.0
+TS_mlpB@3      noiseFD    53.6  recall 0.333  hybFD 109.5
+TS_w0@1        noiseFD    75.3  recall 0.463  hybFD 127.7
+wrote /Users/dhruvauppaluri/Projects/Neurosig/reports/phase16/noise_fd_dev.json

@@ -1,0 +1,6 @@
+  training data (corrected labels): 3632 pos / 254101 neg
+  LOSO models trained (92s)
+  TS_lrB@1.5     primary 0.408 (v2.2 0.463) delta -0.055 [-0.065, -0.047] FD x0.90; A -0.080 B -0.102 C -0.033 D -0.078 J -0.073 K -0.031 L -0.078 N -0.014 O -0.024 P -0.062 Q -0.056 R -0.117 T -0.035 U -0.009 V -0.062 W -0.047 X1 -0.086 X2 -0.036 X3 -0.041
+  TS_mlpB@-0.5   primary 0.469 (v2.2 0.463) delta +0.006 [-0.004, +0.016] FD x1.00; A +0.040 B -0.037 C -0.015 D -0.044 J -0.059 K +0.028 L -0.039 N +0.014 O +0.048 P +0.076 Q +0.001 R -0.013 T -0.008 U +0.061 V -0.035 W +0.045 X1 +0.030 X2 -0.001 X3 -0.002
+  training data (corrected labels): 3632 pos / 254101 neg
+chosen TS_mlpB@-0.5; goes to locked: False (156s)

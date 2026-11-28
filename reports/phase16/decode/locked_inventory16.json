@@ -1,0 +1,44 @@
+{
+ "742951821": {
+  "status": "ok",
+  "session": "742951821",
+  "n_vis_good_units": 727,
+  "areas": [
+   "VIS",
+   "VISal",
+   "VISl",
+   "VISp",
+   "VISpm",
+   "VISrl"
+  ],
+  "trough_peak_dist_median_um": 0.0,
+  "trough_on_peak_frac": 0.7441540577716643,
+  "trials": {
+   "dg": 630,
+   "sg": 6000,
+   "ns": 5950
+  },
+  "group": "phase16_locked",
+  "fetch_seconds": 161
+ },
+ "761418226": {
+  "status": "ok",
+  "session": "761418226",
+  "n_vis_good_units": 772,
+  "areas": [
+   "VISal",
+   "VISp",
+   "VISpm",
+   "VISrl"
+  ],
+  "trough_peak_dist_median_um": 0.0,
+  "trough_on_peak_frac": 0.7694300518134715,
+  "trials": {
+   "dg": 630,
+   "sg": 6000,
+   "ns": 5950
+  },
+  "group": "phase16_locked",
+  "fetch_seconds": 155
+ }
+}

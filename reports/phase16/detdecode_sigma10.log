@@ -1,0 +1,337 @@
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+719161530 DG_orientation8 {'sorted': 0.719, 'sorted_v21': 0.639, 'sorted_v22': 0.641, 'chan': 0.617, 'chan_v21': 0.548, 'chan_v22': 0.521}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+721123822 DG_orientation8 {'sorted': 0.732, 'sorted_v21': 0.726, 'sorted_v22': 0.684, 'chan': 0.649, 'chan_v21': 0.528, 'chan_v22': 0.617}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+715093703 DG_orientation8 {'sorted': 0.724, 'sorted_v21': 0.647, 'sorted_v22': 0.691, 'chan': 0.694, 'chan_v21': 0.575, 'chan_v22': 0.609}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+719161530 SG_sf5 {'sorted': 0.936, 'sorted_v21': 0.882, 'sorted_v22': 0.892, 'chan': 0.913, 'chan_v21': 0.792, 'chan_v22': 0.815}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+715093703 SG_sf5 {'sorted': 0.916, 'sorted_v21': 0.894, 'sorted_v22': 0.893, 'chan': 0.902, 'chan_v21': 0.821, 'chan_v22': 0.818}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+721123822 SG_sf5 {'sorted': 0.905, 'sorted_v21': 0.869, 'sorted_v22': 0.879, 'chan': 0.896, 'chan_v21': 0.779, 'chan_v22': 0.788}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+719161530 NS_image118 {'sorted': 0.763, 'sorted_v21': 0.594, 'sorted_v22': 0.635, 'chan': 0.688, 'chan_v21': 0.345, 'chan_v22': 0.399}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+732592105 DG_orientation8 {'sorted': 0.708, 'sorted_v21': 0.697, 'sorted_v22': 0.701, 'chan': 0.709, 'chan_v21': 0.612, 'chan_v22': 0.654}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+715093703 NS_image118 {'sorted': 0.809, 'sorted_v21': 0.751, 'sorted_v22': 0.769, 'chan': 0.768, 'chan_v21': 0.569, 'chan_v22': 0.595}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+739448407 DG_orientation8 {'sorted': 0.645, 'sorted_v21': 0.617, 'sorted_v22': 0.61, 'chan': 0.643, 'chan_v21': 0.577, 'chan_v22': 0.535}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+721123822 NS_image118 {'sorted': 0.714, 'sorted_v21': 0.623, 'sorted_v22': 0.642, 'chan': 0.684, 'chan_v21': 0.439, 'chan_v22': 0.465}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+732592105 SG_sf5 {'sorted': 0.905, 'sorted_v21': 0.887, 'sorted_v22': 0.89, 'chan': 0.872, 'chan_v21': 0.798, 'chan_v22': 0.801}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+743475441 DG_orientation8 {'sorted': 0.637, 'sorted_v21': 0.575, 'sorted_v22': 0.58, 'chan': 0.585, 'chan_v21': 0.485, 'chan_v22': 0.44}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+739448407 SG_sf5 {'sorted': 0.821, 'sorted_v21': 0.785, 'sorted_v22': 0.794, 'chan': 0.778, 'chan_v21': 0.672, 'chan_v22': 0.673}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+743475441 SG_sf5 {'sorted': 0.743, 'sorted_v21': 0.67, 'sorted_v22': 0.666, 'chan': 0.714, 'chan_v21': 0.6, 'chan_v22': 0.602}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+743475441 NS_image118 {'sorted': 0.515, 'sorted_v21': 0.326, 'sorted_v22': 0.378, 'chan': 0.435, 'chan_v21': 0.163, 'chan_v22': 0.184}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+739448407 NS_image118 {'sorted': 0.838, 'sorted_v21': 0.793, 'sorted_v22': 0.803, 'chan': 0.778, 'chan_v21': 0.632, 'chan_v22': 0.657}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+756029989 DG_orientation8 {'sorted': 0.722, 'sorted_v21': 0.632, 'sorted_v22': 0.678, 'chan': 0.685, 'chan_v21': 0.608, 'chan_v22': 0.605}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+750749662 DG_orientation8 {'sorted': 0.685, 'sorted_v21': 0.662, 'sorted_v22': 0.637, 'chan': 0.67, 'chan_v21': 0.575, 'chan_v22': 0.553}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+732592105 NS_image118 {'sorted': 0.773, 'sorted_v21': 0.726, 'sorted_v22': 0.733, 'chan': 0.723, 'chan_v21': 0.595, 'chan_v22': 0.597}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+756029989 SG_sf5 {'sorted': 0.942, 'sorted_v21': 0.912, 'sorted_v22': 0.916, 'chan': 0.911, 'chan_v21': 0.828, 'chan_v22': 0.836}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+750749662 SG_sf5 {'sorted': 0.902, 'sorted_v21': 0.865, 'sorted_v22': 0.873, 'chan': 0.877, 'chan_v21': 0.771, 'chan_v22': 0.786}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+756029989 NS_image118 {'sorted': 0.879, 'sorted_v21': 0.837, 'sorted_v22': 0.858, 'chan': 0.856, 'chan_v21': 0.658, 'chan_v22': 0.691}
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+/Users/dhruvauppaluri/Projects/Neurosig/data/ibl-venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+750749662 NS_image118 {'sorted': 0.569, 'sorted_v21': 0.468, 'sorted_v22': 0.494, 'chan': 0.504, 'chan_v21': 0.304, 'chan_v22': 0.323}
+
+DG_orientation8 (chance 0.125): sorted 0.696  sorted_v21 0.649  sorted_v22 0.653  chan 0.657  chan_v21 0.564  chan_v22 0.567
+   v22_vs_v21_sorted            +0.003 [-0.016, +0.023] 5/8
+   v22_vs_v21_chan              +0.003 [-0.025, +0.033] 3/8
+   sorting_value_oracle         +0.040 [+0.018, +0.065] 7/8
+   sorting_value_v22            +0.086 [+0.069, +0.106] 8/8
+   detection_loss_sorted_v22    -0.044 [-0.057, -0.031] 0/8
+   detection_loss_chan_v22      -0.090 [-0.111, -0.067] 0/8
+
+SG_sf5 (chance 0.200): sorted 0.884  sorted_v21 0.846  sorted_v22 0.850  chan 0.858  chan_v21 0.758  chan_v22 0.765
+   v22_vs_v21_sorted            +0.005 [+0.001, +0.008] 6/8
+   v22_vs_v21_chan              +0.007 [+0.002, +0.013] 7/8
+   sorting_value_oracle         +0.026 [+0.019, +0.032] 8/8
+   sorting_value_v22            +0.086 [+0.076, +0.097] 8/8
+   detection_loss_sorted_v22    -0.033 [-0.047, -0.023] 0/8
+   detection_loss_chan_v22      -0.093 [-0.103, -0.084] 0/8
+
+NS_image118 (chance 0.008): sorted 0.732  sorted_v21 0.640  sorted_v22 0.664  chan 0.680  chan_v21 0.463  chan_v22 0.489
+   v22_vs_v21_sorted            +0.024 [+0.015, +0.034] 8/8
+   v22_vs_v21_chan              +0.026 [+0.017, +0.036] 8/8
+   sorting_value_oracle         +0.053 [+0.040, +0.066] 8/8
+   sorting_value_v22            +0.175 [+0.158, +0.197] 8/8
+   detection_loss_sorted_v22    -0.068 [-0.098, -0.043] 0/8
+   detection_loss_chan_v22      -0.191 [-0.231, -0.156] 0/8
+wrote /Users/dhruvauppaluri/Projects/Neurosig/reports/phase16/detdecode/detdecode_sigma10.json

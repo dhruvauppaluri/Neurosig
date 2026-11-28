@@ -1,0 +1,221 @@
+{
+ "phase": 16,
+ "part": "B",
+ "written": "2026-11-27",
+ "status": "written before any Phase 16 decoding run",
+ "environment": {
+  "venv": "data/dl-venv",
+  "requirements": "requirements-dl.txt",
+  "env": {
+   "PYTORCH_ENABLE_MPS_FALLBACK": "1"
+  },
+  "inputs": "float32 spike counts in trial-relative bins (Allen cache: 5 ms bins, 0-250 ms after onset, data/phase14/allen_<sess>.npz); no float64 on MPS"
+ },
+ "tasks": {
+  "SG_sf5": "static-grating spatial frequency (5 classes; easy)",
+  "DG_orientation8": "drifting-grating orientation (8; medium)",
+  "NS_image118": "natural-scene identity (118; hard)",
+  "labels": "scripts/phase14/run_vis14.labels (blank presentations excluded)"
+ },
+ "metric": "balanced accuracy; chance = 1/n_classes",
+ "mice": {
+  "dev": [
+   "715093703",
+   "719161530",
+   "721123822",
+   "732592105",
+   "739448407",
+   "756029989",
+   "743475441",
+   "760345702",
+   "773418906",
+   "762602078",
+   "758798717",
+   "760693773",
+   "757970808",
+   "763673393",
+   "798911424",
+   "750749662",
+   "757216464",
+   "797828357",
+   "744228101",
+   "762120172",
+   "754312389",
+   "799864342",
+   "791319847",
+   "751348571"
+  ],
+  "dev_note": "the 24 Phase 15 training mice (Phase 13-14 dev+select, Phase 14 final, Phase 15 train expansion)",
+  "secondary_reused": [
+   "755434585",
+   "737581020",
+   "746083955",
+   "759883607",
+   "754829445",
+   "750332458"
+  ],
+  "secondary_note": "Phase 15 final mice; already used once in Phase 15, so REUSED: reported as a secondary set, not as held-out evidence",
+  "locked": [
+   "742951821",
+   "761418226"
+  ],
+  "locked_note": "7th/8th Phase 15 final candidates, never opened by any phase; fetched with scripts/phase14/fetch_allen14.process via edge/phase16/fetch_locked.py; used exactly once; 2 mice is thin, conclusions lean on paired per-mouse effects"
+ },
+ "B1_within": {
+  "script": "scripts/phase16/within16.py",
+  "folds": "edge/phase16/shared.repeat_folds: 5 outer folds; within each class the r-th repeat goes to fold floor(5r/R) (repeat-grouped, time-ordered, class-balanced)",
+  "nested_tuning": "inner validation = last 25% of each class's repeats inside the training folds (shared.inner_split); best hyperparameter by inner balanced accuracy, then refit on all training folds (nets: with the inner-selected epoch count)",
+  "preprocessing": "per-unit standardization with training-fold statistics only",
+  "models": {
+   "lr_counts": "L2 softmax regression on unit counts 0-250 ms; lam in {1e-4,1e-3,1e-2,1e-1,1}",
+   "lr_bins": "L2 softmax regression on unit x 25 ms bins (10 per unit); lam in {1e-4,1e-3,1e-2,1e-1,1}",
+   "lda": "shrinkage LDA (lsqr, Ledoit-Wolf) on unit counts; no tuning",
+   "mlp": "25 ms bins, 1 hidden layer 256, dropout; AdamW wd in {1e-3,1e-1}",
+   "tcn": "10 ms bins, 1x1 read-in to 64 + 3 causal dilated conv (1,2,4); wd in {1e-3,1e-1}",
+   "gru": "10 ms bins, read-in 64 + GRU 128; wd in {1e-3,1e-1}",
+   "tfm": "10 ms bins, read-in 128 + 2-layer transformer (4 heads, ff 256); wd in {1e-3,1e-1}",
+   "net_training": "AdamW lr 1e-3, batch 128, max 30 epochs, early stopping patience 4 on inner balanced accuracy, seed 0"
+  },
+  "mice_run": {
+   "all 7 models": "all 32 mice (dev 24 + secondary 6 + locked 2)",
+   "nets_dev_subset": [
+    "715093703",
+    "719161530",
+    "721123822",
+    "732592105",
+    "739448407",
+    "756029989",
+    "743475441",
+    "760345702",
+    "773418906",
+    "762602078",
+    "758798717",
+    "760693773",
+    "757970808",
+    "763673393",
+    "798911424",
+    "750749662",
+    "757216464",
+    "797828357",
+    "744228101",
+    "762120172",
+    "754312389",
+    "799864342",
+    "791319847",
+    "751348571"
+   ],
+   "note": "amendment 1: the compute-limited 4-mouse dev subset was replaced by all 24 dev mice before any run"
+  },
+  "ceiling": "per task, the B1 model with the highest mean balanced accuracy over the 24 dev mice; its per-mouse value is that mouse's ceiling",
+  "comparison": "per task, each model vs lr_bins: per-mouse delta, mice-level bootstrap CI, sign count, Wilcoxon (edge/phase13/decode.across_sessions)"
+ },
+ "B2_calibration": {
+  "script": "scripts/phase16/calib16.py",
+  "split_in_new_mouse": "calibration pool = first half of each class's repeats (time order); test = second half, fixed across k, seeds and methods (shared.calib_split)",
+  "k": [
+   0,
+   1,
+   2,
+   5,
+   10,
+   20
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "sampling": "shared.sample_k(y, pool, k, seed): k pool trials per class",
+  "unit_normalization": "per-unit z-score over all of the new mouse's block trials (label-free, transductive, the same convention as D-P15 sess_norm z)",
+  "methods": {
+   "per_mouse_lr": "L2 softmax regression on unit counts fitted only on the k labelled trials; k >= 1; lam per (task,k) from {1e-3,1e-2,1e-1,1} chosen on dev",
+   "dp15_refit": "frozen D-P15 features (area x fclust, 25 ms, unit_norm none, sess_norm z, fclust centres from training mice) and logistic objective (sklearn C=0.1 equivalent); k=0 = zero-shot D-P15 trained on the training mice; k>=1 = refit on training mice + the k new-mouse trials with sample weight w in {1,10,100} chosen per (task,k) on dev, warm-started from k=0",
+   "shared_gru": "edge/phase16/shared.SharedModel: per-mouse linear read-in e_m(u) = G[group(u)] + D_m[u] (64-d, group = area x layer x waveform type, 37), LayerNorm, shared 2-layer GRU 384 (~1.45M backbone params) + task head, 10 ms bins; pretrained per task on the training mice (AdamW 1e-3 OneCycle, 15 epochs, batch 256, lam_D 1e-3, at most 3000 random trials per mouse, seed 0); new mouse: ONLY D_new,b_new fitted (L-BFGS, frozen backbone, head and G) on the k trials with penalty lam*mean(D^2), lam per (task,k) from {0.1,1,10} chosen on dev; k=0 = group prior only (zero-shot)",
+   "shared_tfm": "4-layer pre-norm transformer encoder, width 192, 4 heads, ff 384 (~1.23M backbone params), same read-in, pretraining and adaptation protocol as shared_gru; run on dev with exact LOMO; replaces GRU for secondary/locked only if its dev mean over tasks and k>=1 exceeds GRU by >= 0.02",
+   "poyo_torch_brain": "stretch only; not run unless time remains"
+  },
+  "dev_protocol": {
+   "per_mouse_lr": "each dev mouse alone (no other mouse used)",
+   "dp15_refit": "exact leave-one-mouse-out over the 24 dev mice (23 training mice)",
+   "shared": "exact leave-one-mouse-out over the 24 dev mice (23 training mice per fold), one backbone pretrain per (held-out mouse, task, backbone)"
+  },
+  "selection": "on dev only: lam/w per (task,k) by mean dev balanced accuracy over mice and seeds; frozen to reports/phase16/decode/frozen_b2.json before secondary or locked data are decoded",
+  "evaluation_runs": "secondary (reused 6) then locked (2): train on all 24 dev mice, test each mouse once with the frozen choices",
+  "metrics": [
+   "balanced accuracy vs k (mean over 5 seeds per mouse)",
+   "trials per class to reach 90% of the mouse's B1 ceiling (log-k linear interpolation on the mean curve; '>20' if never)",
+   "paired per-mouse differences (shared - per_mouse_lr, shared - dp15_refit) per k: per-mouse mean over seeds, mice bootstrap 95% CI, sign count, Wilcoxon",
+   "CPU single-trial latency (median of 200 batch-1 calls, torch threads 1)",
+   "parameter counts (backbone, per-mouse read-in, head)",
+   "INT8 accuracy drop of the best model: torch dynamic quantization (qnnpack) of Linear+GRU, same test trials, k=20 seed 0"
+  ],
+  "shared_config": {
+   "gru": {
+    "hidden": 384,
+    "layers": 2,
+    "lam_D": 0.001,
+    "epochs": 15,
+    "batch": 256,
+    "lr": 0.001,
+    "wd": 0.01,
+    "max_trials": 3000
+   },
+   "tfm": {
+    "hidden": 192,
+    "layers": 4,
+    "lam_D": 0.001,
+    "epochs": 15,
+    "batch": 256,
+    "lr": 0.001,
+    "wd": 0.01,
+    "max_trials": 3000
+   },
+   "adaptation": "L-BFGS 50 iterations on D_new,b_new only"
+  }
+ },
+ "locked_use": {
+  "rule": "each of b1_locked and b2_locked runs exactly once; the script refuses if its marker below is already set and writes the marker BEFORE decoding",
+  "b1_locked": {
+   "set_on": "2026-11-27 23:14:19",
+   "rule_sha256_16": "182f96d2ca32c13f"
+  },
+  "b2_locked": {
+   "set_on": "2026-11-28 03:17:22",
+   "frozen_sha256_16": "c8c88eeba8889281"
+  },
+  "b1_secondary": {
+   "set_on": "2026-11-27 23:14:18",
+   "rule_sha256_16": "5b576c11d39d9881"
+  },
+  "b2_secondary": {
+   "set_on": "2026-11-28 03:17:21",
+   "frozen_sha256_16": "c8c88eeba8889281"
+  }
+ },
+ "honesty": "negative results are reported; dev numbers are labeled dev; the secondary set is labeled reused; no hyperparameter is changed after secondary or locked numbers are seen",
+ "compute": {
+  "cluster": "UCSC Hummingbird, Slurm partition 128x24 (24-core CPU nodes); torch 2.15.0+cpu, numpy 2.5.5, scipy 1.18.1, scikit-learn 1.9.1, Python 3.13.11 (venv in /scratch)",
+  "local": "data/dl-venv (torch 2.15.0, MPS) for tests and smoke runs",
+  "checkpoints": "B1: one file per (mouse, task, model, fold); B2 pretraining: full state every epoch, resumed automatically; B2 results: rewritten after every k. Resume continues the same single run; it is not a re-run",
+  "sync": "results pulled from the cluster to reports/phase16/decode/ during and after runs",
+  "gpu": "shared-model dev lines 8-144 (all but the first 7 SG_sf5 GRU folds) run on Tesla P100-PCIE-16GB (partition 96x24gpu4) with torch 2.14.1+cu126 (newest wheel with sm_60); the first 7 GRU folds ran on CPU with torch 2.15.0+cpu"
+ },
+ "amendments": [
+  {
+   "n": 1,
+   "date": "2026-11-27",
+   "before_any_decoding": true,
+   "change": "cluster compute became available: B1 nets on all 24 dev mice (was a 4-mouse subset); B2 shared dev protocol exact LOMO (was 4-fold leave-6-mice-out); shared pretraining cap 3000 trials per mouse (was 2000); transformer backbone is a full dev comparison (was optional); checkpointing and compute sections added",
+   "unchanged": "tasks, mice and splits, metrics, k grid, seeds, hyperparameter grids, selection rule, single-use rule"
+  },
+  {
+   "n": 2,
+   "date": "2026-11-27",
+   "before_any_decoding": false,
+   "change": "compute only: shared-model jobs moved to P100 GPUs after a per-user 92-CPU limit made the CPU-only schedule ~15 h; no method, grid, split or selection change",
+   "decided_with_knowledge_of": "7 dev SG_sf5 GRU curves (dev data only)"
+  }
+ ]
+}

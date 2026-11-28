@@ -1,0 +1,7 @@
+185 dev windows over 19 sessions
+  training data: 14818 pos / 254101 neg
+  LOSO models trained (52s)
+  chosen theta -0.5: primary 0.433 vs v2.2 0.463 (v2.1 0.335); delta -0.030 [-0.041, -0.019] FD x0.96 of v2.2
+  per session: A -0.024 B -0.037 C -0.020 D -0.035 J -0.093 K -0.017 L -0.021 N +0.014 O -0.036 P +0.033 Q -0.021 R -0.113 T -0.003 U +0.022 V -0.048 W -0.021 X1 -0.067 X2 -0.026 X3 -0.048
+  training data: 14818 pos / 254101 neg
+wrote dev_v23.json, v23_gate.json (122s)

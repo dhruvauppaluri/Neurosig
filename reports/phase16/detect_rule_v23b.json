@@ -1,0 +1,12 @@
+{
+ "written_before": "any v2.3b training run; after v2.3 (detect_rule_v23.json) failed on dev and before any locked v2.3 run, manifest or download",
+ "v23_dev_outcome": "reports/phase16/dev_v23.json: at false detections <= 1.00 x v2.2 the MLP gate was -0.030 [-0.041, -0.019] below v2.2 (15/19 sessions lower); its whole recall-vs-FD curve lies on v2.2's (theta -1: 0.466 at x1.03 vs 0.463). Per its rule, v2.3 does not go to a locked run.",
+ "diagnosis": "79% of the gate's training positives are 3-4 sigma candidates matched to injected spikes >= 5 sigma, mostly on a neighbouring contact (echoes of a large spike whose own contact is >= 4 sigma and kept anyway; NMS removes the echo). Only ~17% are injected 2.5-5 sigma spikes, the target. Both the v2.2 logistic and the v2.3 MLP mostly learned to recognise echoes; the gate study's AUC gain (gate_study_dev.json) was largely on echoes. Checked on 16 dev windows with the training seed (inline analysis, numbers in the report).",
+ "change": "labels only: positive = sub-4 sigma candidate matched (1 ms, 60 um) to an injected spike of amplitude < 5 sigma; candidates matched to an injected spike >= 5 sigma are dropped from training (neither positive nor negative); negatives unchanged",
+ "candidates": {
+  "TS_lrB": "v2.2 logistic (3 contacts x 32, L2 C 0.05, balanced) retrained with the corrected labels",
+  "TS_mlpB": "v2.3 MLP (5 contacts x 32, 64 hidden) retrained with the corrected labels"
+ },
+ "dev": "same 19 sessions, training seed 505, eval seed 606, LOSO, theta grids (logistic -2..6 step 0.5, MLP -4..6 step 0.5); per candidate the theta with the highest pooled primary among false detections <= 1.00 x v2.2; the candidate with the larger dev primary is chosen; it goes to the locked run only if its dev delta vs v2.2 has a 95% CI lower bound > 0",
+ "locked": "unchanged from detect_rule_v23.json (new insertions, manifest split_manifest_v23.json drawn after this rule, single use, pass rules vs v2.2), now for the chosen v2.3b candidate"
+}

@@ -1,0 +1,24 @@
+{
+ "written_before": "any detector-limited decoding run",
+ "question": "Does detector quality (v2.1 vs v2.2) or spike sorting change visual decoding, compared with per-channel threshold-crossing counts (the usual BCI feature)?",
+ "kind": "semi-synthetic: real Allen Visual Coding Neuropixels sorted units (5 ms binned counts, data/phase14/allen_<id>.npz), degraded by the detectors' measured hybrid recall-vs-amplitude curves and false-detection rates (reports/phase16/locked_detect.json). Not raw-voltage decoding.",
+ "mice": ["715093703", "719161530", "721123822", "732592105", "739448407", "743475441", "750749662", "756029989"],
+ "mice_note": "first 8 Phase 14 'used_ok' mice; none of the Part B locked mice or Phase 15 final mice",
+ "tasks": ["DG_orientation8", "SG_sf5", "NS_image118"],
+ "unit_amplitude": "trough of the unit's mean peak-contact waveform after the v2 200-4500 Hz causal filter, divided by noise sigma 7.3 uV (median of IBL sessions A-H); per-spike amplitude = unit amplitude x lognormal(0, 0.2). Sensitivity: sigma 5.5 and 10 uV.",
+ "detection": "each spike kept with probability r(a) from the locked hybrid by-bin chance-corrected recall (bins 2.5-3, 3-4, 4-5, 5-7, 7-12 sigma; < 2.5 -> 0; > 12 -> the 7-12 value); recall per unit = mean of r over the lognormal, applied as binomial thinning of each 5 ms bin",
+ "false_events": "Poisson per unit-bearing channel at (locked hybrid FD/s) / 32 per s: v2.1 98.6/32, v2.2 114.4/32 (pessimistic: includes real spikes the sorter omitted)",
+ "representations": {
+  "sorted": "per-unit counts (oracle sorting, every spike)",
+  "sorted_v21": "per-unit counts after v2.1 detection loss",
+  "sorted_v22": "per-unit counts after v2.2 detection loss",
+  "chan": "per-channel counts (units pooled by peak channel), every spike, no false events",
+  "chan_v21": "per-channel counts after v2.1 loss + v2.1 false events",
+  "chan_v22": "per-channel counts after v2.2 loss + v2.2 false events"
+ },
+ "features": "counts in 5 x 50 ms bins over 0-250 ms",
+ "decoder": "edge/phase13/decode.py oof_classify 'lr' (blocked 5-fold, inner-CV C), identical folds for every representation",
+ "metric": "balanced accuracy; per-mouse paired difference; across mice mean difference, sign count",
+ "seed": 20261128,
+ "limits_stated_in_advance": "Allen 'good' units are already large and well isolated, and the real multi-unit activity a threshold-crossing decoder would also pick up is absent from these files, so 'chan' is a lower bound on threshold-crossing information and the v2.2 gain on small spikes is mostly invisible here."
+}

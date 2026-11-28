@@ -1,0 +1,35 @@
+{
+ "note": "Where does detector-v2.2 still lose 3-5 sigma injected spikes? Descriptive, dev sessions only, eval seed.",
+ "bins": {
+  "3-4": {
+   "detected": 0.47491638795986624,
+   "wrong_place": 0.13823857302118173,
+   "suppressed": 0.0033444816053511705,
+   "gated_out": 0.26421404682274247,
+   "no_candidate": 0.11928651059085842,
+   "no_candidate_seen_sigma_median": 2.3203196094303222,
+   "no_candidate_seen_below_3": 1.0,
+   "n": 897
+  },
+  "4-5": {
+   "detected": 0.7250821467688937,
+   "wrong_place": 0.07995618838992333,
+   "suppressed": 0.001095290251916758,
+   "gated_out": 0.13472070098576122,
+   "no_candidate": 0.05914567360350493,
+   "no_candidate_seen_sigma_median": 2.1523057266352117,
+   "no_candidate_seen_below_3": 1.0,
+   "n": 913
+  },
+  "5-7": {
+   "detected": 0.8826879271070615,
+   "wrong_place": 0.057517084282460135,
+   "suppressed": 0.0,
+   "gated_out": 0.04612756264236902,
+   "no_candidate": 0.01366742596810934,
+   "no_candidate_seen_sigma_median": 2.1625498376064716,
+   "no_candidate_seen_below_3": 1.0,
+   "n": 1756
+  }
+ }
+}

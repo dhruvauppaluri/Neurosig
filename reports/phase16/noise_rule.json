@@ -1,0 +1,10 @@
+{
+ "written_before": "any noise-surrogate run",
+ "purpose": "separate noise-driven false detections from real spikes the sorter omitted, so detector gates can be compared on false alarms that are certainly false",
+ "surrogate": "multivariate phase randomisation of each raw 2 s window (Prichard & Theiler 1994): rfft over time, multiply every frequency bin by one random phase shared by all 32 contacts (DC and Nyquist kept real), inverse rfft. This keeps every contact's power spectrum and every cross-spectrum (so common-mode noise and CAR behaviour are kept) and destroys the temporal alignment that makes a spike. Seed per window: [909, t0 ms, pid].",
+ "known_bias": "spike power stays in the spectrum, so the surrogate is slightly noisier than true background (conservative: more false detections); heavy-tailed artefacts become Gaussian (optimistic). Both are reported via the validation below.",
+ "validation": "per window: filtered+CAR sigma of surrogate vs original, and v2.1 events/s on surrogate vs on the original; on a spike-free synthetic recording the surrogate must give the same false-detection rate as the original within sampling error (unit test)",
+ "measure": "noise false detections/s = all events a detector reports on the surrogate",
+ "comparison": "descriptive, dev only (the 19 Phase 16 v2.3 dev sessions, 185 windows): hybrid chance-corrected 3-5 sigma recall (eval seed 606, as dev_v23b) against noise false detections/s, for v2.1 at 3.5 / 3.75 / 4.0 / 4.5 sigma and every gate (LOSO-trained: v2.2 recipe 'TS_lrA', v2.3 'TS_mlp', v2.3b 'TS_lrB' and 'TS_mlpB') over their theta grids; the frozen v2.2 point is also shown",
+ "consequence": "nothing is frozen from this run; if a gate is clearly better at matched noise false detections, it is pre-registered in a new rule and tested once on the reserved v2.3 locked set (split_manifest_v23.json), with noise false detections as the budget"
+}

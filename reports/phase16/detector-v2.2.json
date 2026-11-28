@@ -1,0 +1,54 @@
+{
+ "version": "detector-v2.2",
+ "frozen_at": "after the Phase 16 single-use locked run (T, V, W, X1-X3) passed",
+ "change_from_v2.1": "candidates at 3 sigma instead of 4. Candidates >= 4 sigma are kept as before; 3-4 sigma candidates are kept only when an L2 logistic score of the 3-contact (event + 2 nearest) sigma-normalised snippet [-12, +20) samples exceeds 1.0. The NMS merge (0.5 ms, 100 um) and every other stage are unchanged. No whitening, no matched filter.",
+ "config": {
+  "base": {
+   "sample_rate_hz": 30000.0,
+   "highpass_hz": 200.0,
+   "lowpass_hz": 4500.0,
+   "car": "median",
+   "noise": "mad_iter",
+   "threshold_sigma": 4.0,
+   "mad_clip_sigma": 6.0,
+   "mad_iterations": 3,
+   "ema_tau_s": 0.5,
+   "min_threshold_uv": 0.0,
+   "peak_search_ms": 0.5,
+   "refractory_ms": 1.0,
+   "min_width_samples": 0,
+   "max_amplitude_sigma": 0.0,
+   "artifact_channel_fraction": 0.5,
+   "merge": "nms",
+   "merge_ms": 0.5,
+   "merge_radius_um": 100.0,
+   "spatial_weight": 0.0,
+   "spatial_radius_um": 40.0,
+   "delay_comp_samples": 0
+  },
+  "whiten": false,
+  "whiten_eps_rel": 0.01,
+  "whiten_clip_sigma": 4.0,
+  "mf": false,
+  "mf_neighbor_weight": 0.0,
+  "realign_samples": 6,
+  "two_stage": true,
+  "low_sigma": 3.0,
+  "keep_sigma": 4.0,
+  "clf_threshold": 1.0
+ },
+ "classifier": {
+  "source": "reports/phase16/ts_models.json models.TS_w0",
+  "n_features": 96,
+  "trained_on": "hybrid-injected spikes in dev sessions A-D, J, K, L, N, O, P (seed 202)"
+ },
+ "hardware_note": "per sub-threshold candidate: 96 MAC + compare; weights 96 x Q-format coefficients; no per-sample cost beyond v2.1 except the lower comparison threshold",
+ "evidence_sha256": {
+  "reports/phase16/detect_rule.json": "4a822f971a78018867fcc6cb809d1f78ad3a3ab564334e21601a48bd5668601e",
+  "reports/phase16/dev_detect.json": "c1b9ababa3adba980bac855afa2ed764e447464a927042dfd6975e09e637a1fd",
+  "reports/phase16/select_detect.json": "60c2eb6d89a6979936cc059171e1af5209668c2a6fd6e490de91d29a2a9bfef6",
+  "reports/phase16/locked_detect.json": "d6e66945a0dda3f184c215b984ffbfbd6017929742160a791eb1bcf52c4bd866",
+  "reports/phase16/ts_models.json": "b41557bf4b697122c55499cac884eaf6fe3c14f1a0c786b841f012c86c8ea128",
+  "reports/phase16/mf_kernel.json": "8b2277cdfcd861b781ddaf3e2c7306ac4b5281a57c105c08d3b8e5c5ec48b838"
+ }
+}

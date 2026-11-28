@@ -1,0 +1,36 @@
+{
+ "written_before": "any v2.3 training or evaluation run, and before any voltage of the new locked insertions is downloaded",
+ "purpose": "detector-v2.3: replace v2.2's 96-weight logistic gate with a 5-contact MLP gate (one change only)",
+ "motivation": "reports/phase16/miss_taxonomy_dev.json (gate rejects 26% of 3-4 sigma injected spikes) and reports/phase16/gate_study_dev.json (dev LOSO AUC 0.775 -> 0.868, recall at 5% negatives 0.467 -> 0.624)",
+ "reference": "detector-v2.2 (reports/phase16/detector-v2.2.json); v2.1 also reported",
+ "candidate": {
+  "front_end": "identical to v2.2: v2.1 filter/CAR/sigma, candidates at 3 sigma, candidates >= 4 sigma always kept, NMS 0.5 ms / 100 um",
+  "gate_features": "event contact + its 4 nearest contacts, sigma-normalised, samples [-12, +20) -> 160 values",
+  "gate_model": "MLP, one hidden layer of 64 ReLU units, sklearn MLPClassifier(alpha 1e-3, early_stopping, max_iter 300, random_state 0) on standardised features; negatives subsampled to 8 x positives (seed 0); exported to JSON and run in numpy",
+  "labels": "as v2.2: positive = 3-4 sigma candidate matched to an injected spike (1 ms, 60 um); negative = candidate within neither 1.5 ms / 100 um of an injected nor of a sorter spike",
+  "decision": "keep a 3-4 sigma candidate when the MLP logit exceeds theta"
+ },
+ "dev": {
+  "sessions": ["A", "B", "C", "D", "J", "K", "L", "N", "O", "P", "Q", "R", "U", "T", "V", "W", "X1", "X2", "X3"],
+  "note": "every insertion with >= 3 hybrid templates used so far (Phase 16 dev + select + locked). They are development data for v2.3; none is used for its locked test.",
+  "training_seed": 505,
+  "eval_seed": 606,
+  "protocol": "leave-one-session-out: for each held-out dev session the MLP is trained on the other 18; hybrid evaluation (100 injections per window) of v2.1, v2.2 and v2.3 at every theta in -4..6 step 0.5",
+  "theta_choice": "the theta with the highest pooled dev primary metric among those with pooled false detections <= 1.00 x v2.2 on the same windows (same budget as v2.2: the gain must come from a better gate, not more false detections)",
+  "final_model": "trained once on all 19 dev sessions (seed 505) after theta is fixed"
+ },
+ "locked": {
+  "sessions": "new IBL insertions never used in any phase (candidates in reports/phase11/insertion_search.json, reports/phase14/insertion_search14.json, reports/phase15/insertion_search15.json, reports/phase16/insertion_search16.json with >= 32 VIS contacts and raw AP, not in any split manifest), in pid order, up to 8, skipping degenerate probe-sync files; 12 windows of 2 s each after t = 300 s (seed 20261128), written to reports/phase16/split_manifest_v23.json before download; a session enters only with >= 3 hybrid templates",
+  "seed": 707,
+  "single_use": true,
+  "marker": "reports/phase16/locked_v23.json",
+  "primary": "chance-corrected recall of injected 3-5 sigma spikes (1 ms, 60 um), v2.3 - v2.2, 2000 window-cluster bootstrap resamples",
+  "passes_if": [
+   "primary delta 95% CI lower bound > 0",
+   "pooled false detections <= 1.10 x v2.2",
+   "no session with sorter channel-consistent F1 @1 ms delta (v2.3 - v2.2) < -0.01"
+  ],
+  "secondary": ["v2.3 - v2.1 on the same metrics", "sorter F1 at 0.2 / 0.5 / 1 / 2 ms", "recall by amplitude bin"]
+ },
+ "quantization": "after the locked run, descriptive only: per-tensor symmetric int8 weights and int8 inputs (scale fixed from dev feature range); report decision agreement with the float gate on dev and locked candidates; does not gate the pass"
+}

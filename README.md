@@ -65,6 +65,36 @@ at 1 ms 0.498 → 0.515, false detections ×1.21. **Float only; no fixed-point m
 .venv/bin/python -m pytest tests/test_phase7_hybrid.py
 ```
 
+## Phase 16 Part A: detector-v2.2, low-SNR recall (software only)
+
+Fresh insertions were used, with at least 3 hybrid templates each:
+- dev: A-D, J, K, L, N, O, P
+- select: Q, R, U
+- one locked run: T, V, W, X1-X3
+
+The rule was written before any run. Three candidates were compared at a false-detection budget of x1.20 v2.1:
+- **ZCA spatial whitening:** hurts (-0.07).
+- **Temporal matched filter:** +0.13 on dev, but lost large spikes on select.
+- **Two-stage detector:** candidates at 3 sigma, kept if >= 4 sigma or if a 96-weight logistic gate on the 3-contact
+  snippet accepts them. The gate was trained only on dev hybrid injections.
+
+The two-stage detector, `detector-v2.2`, passed the locked run:
+
+| Measure | v2.1 | v2.2 | Delta |
+|---|---|---|---|
+| Hybrid recall at 3-5 sigma | 0.294 | 0.410 | +0.116 [+0.096, +0.135], every session positive |
+| False detections | | | x1.16 |
+| Sorter F1 @1 ms | 0.450 | 0.474 | every session +0.018 to +0.027 |
+
+The gate costs 96 MACs per sub-threshold candidate, not per sample. **Float only; no fixed-point model or RTL.** See
+[`reports/phase16/detect-results.md`](reports/phase16/detect-results.md).
+
+```sh
+.venv/bin/python scripts/phase16/hybrid16.py dev             # dev grid (select / locked are single-use stages)
+.venv/bin/python scripts/phase16/freeze_detector_v22.py      # verify the frozen v2.2 file
+.venv/bin/python -m pytest tests/test_phase16_detect.py
+```
+
 ## Setup and validation
 
 Run these commands from the repository root:

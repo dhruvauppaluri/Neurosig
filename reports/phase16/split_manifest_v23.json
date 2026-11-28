@@ -1,0 +1,743 @@
+{
+ "seed": 20261128,
+ "window_s": 2.0,
+ "skipped_for_availability": [
+  {
+   "pid": "341ef9bb-25f9-4eeb-8f1d-bdd054b22ba8",
+   "reason": "HTTPError: [Errno 426] /sessions/89f0d6ff-69f4-45bc-b89e-72868abb042a: 'The shared public a"
+  }
+ ],
+ "rule": "detector-v2.3 locked set, reserved before any download; single use",
+ "sessions": {
+  "Y1": {
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "eid": "b196a2ad-511b-4e90-ac99-b5a29ad25c22",
+   "lab": "cortexlab",
+   "probe_duration_s": 5139.980994957983,
+   "vis_contacts": 90
+  },
+  "Y2": {
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "eid": "111c1762-7908-47e0-9f40-2f2ee55b6505",
+   "lab": "churchlandlab_ucla",
+   "probe_duration_s": 4600.012215453334,
+   "vis_contacts": 42
+  },
+  "Y3": {
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "eid": "bda2faf5-9563-4940-a80f-ce444259e47b",
+   "lab": "churchlandlab_ucla",
+   "probe_duration_s": 3960.0105159120003,
+   "vis_contacts": 132
+  },
+  "Y4": {
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "eid": "02fbb6da-3034-47d6-a61b-7d06c796a830",
+   "lab": "danlab",
+   "probe_duration_s": 4060.0,
+   "vis_contacts": 80
+  },
+  "Y5": {
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "eid": "61e11a11-ab65-48fb-ae08-3cb80662e5d6",
+   "lab": "angelakilab",
+   "probe_duration_s": 5860.0,
+   "vis_contacts": 84
+  },
+  "Y6": {
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "eid": "e349a2e7-50a3-47ca-bc45-20d1899854ec",
+   "lab": "zadorlab",
+   "probe_duration_s": 5600.0,
+   "vis_contacts": 66
+  },
+  "Y7": {
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "eid": "0c828385-6dd6-4842-a702-c5075f5f5e81",
+   "lab": "churchlandlab_ucla",
+   "probe_duration_s": 4560.0121092320005,
+   "vis_contacts": 48
+  },
+  "Y8": {
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "eid": "0802ced5-33a3-405e-8336-b65ebc5cb07c",
+   "lab": "mainenlab",
+   "probe_duration_s": 3900.0,
+   "vis_contacts": 64
+  }
+ },
+ "windows": [
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 373.943,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 1622.604,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 2116.453,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 2249.667,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 3148.502,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 3180.81,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 3988.061,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 4453.024,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 4583.52,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 4648.369,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 4764.491,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y1",
+   "pid": "22212d26-a167-45fb-9963-35ecd003e8a2",
+   "t0_s": 4921.682,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 322.334,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 427.04,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 567.691,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 722.099,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 797.551,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 1107.185,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 1340.544,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 2344.908,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 2701.416,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 2957.607,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 3199.3,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y2",
+   "pid": "27bac116-ea57-4512-ad35-714a62d259cd",
+   "t0_s": 3800.837,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 319.834,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 444.418,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 501.608,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 664.433,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 809.069,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 859.862,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 1024.851,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 1142.584,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 1707.224,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 1887.82,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 1948.354,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y3",
+   "pid": "29418b18-4db6-436f-a85e-b0f1d38d2e62",
+   "t0_s": 3079.255,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 563.442,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 1380.401,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 1563.6,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 1754.094,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 2043.562,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 2181.3,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 2234.916,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 2524.395,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 2603.746,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 3384.987,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 3551.389,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y4",
+   "pid": "2aea57ac-d3d0-4a09-b6fa-0aa9d58d1e11",
+   "t0_s": 3793.097,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 506.42,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 724.236,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 1168.058,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 1203.339,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 1396.674,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 1527.739,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 1689.786,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 2231.549,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 2774.408,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 3087.981,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 4144.135,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y5",
+   "pid": "31f3e083-a324-4b88-b0a4-7788ec37b191",
+   "t0_s": 5229.269,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 1456.585,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 2478.181,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 2592.55,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 2776.523,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 2903.164,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 3245.219,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 3554.421,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 4109.361,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 4332.376,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 4451.792,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 4868.347,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y6",
+   "pid": "3bd1f88b-4e0c-43a6-9483-3305e82f2fae",
+   "t0_s": 5309.814,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 495.307,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 677.498,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 1289.357,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 1513.997,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 1707.956,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 2410.015,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 2584.553,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 2885.577,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 3255.473,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 3324.725,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 3612.691,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y7",
+   "pid": "3d3d5a5e-df26-43ee-80b6-2d72d85668a5",
+   "t0_s": 4220.089,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 302.081,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 360.162,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 436.725,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 672.807,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 1280.104,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 1321.061,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 1513.071,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 1863.415,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 2289.589,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 2764.074,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 3129.92,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  },
+  {
+   "session": "Y8",
+   "pid": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+   "t0_s": 3495.952,
+   "duration_s": 2.0,
+   "split": "locked_v23"
+  }
+ ]
+}

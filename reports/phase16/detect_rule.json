@@ -1,0 +1,48 @@
+{
+ "written_before": "any Phase 16 detector run on any session",
+ "purpose": "detector-v2.2: raise low-SNR (3-5 sigma) recall of injected hybrid spikes at a fixed false-detection budget relative to detector-v2.1",
+ "reference_detector": "reports/phase7/detector-v2.1.json (v2 200-4500 Hz, median CAR, 4 sigma, NMS 0.5 ms / 100 um)",
+ "hybrid_protocol": "scripts/phase7/hybrid.py unchanged: per-insertion templates from that insertion's own cached windows (>= 60 isolated sorter spikes, median, rank-3 SVD), injection amplitude 2.5-12 sigma uniform on the filtered v2 signal, 1 ms matching, contact radius 60 um primary, chance control on the untouched window",
+ "template_minimum": "a session enters any hybrid measurement only with >= 3 template units (Phase 7 limit: session E rested on 1 unit)",
+ "sessions": {
+  "dev": ["A", "B", "C", "D", "J", "K", "L", "N", "O", "P"],
+  "select": ["Q", "R", "U"],
+  "locked": ["T", "V", "W", "X1", "X2", "X3"],
+  "excluded_for_templates": {"I": 2, "M": 0, "S": 1, "X4": 0},
+  "note": "Plan draft said select Q-S / locked T-W+X1-X3. S has 1 template and so cannot be in a hybrid split; U (5 templates) moved from locked to select so that select has 3 sessions. Template counts were computed before this rule with scripts/phase7/hybrid.py build_library and no detector was run. No session in select or locked has ever been used to choose a detector (they were Phase 10-15 localization/identity/decoding finals)."
+ },
+ "windows": "every 2 s window of each session in its manifest (A-D: reports/phase5/split_manifest.json all splits; others: reports/phase1{0,1,2,4,5}/split_manifest_phase*.json)",
+ "seeds": {"dev_eval": 101, "dev_classifier_training": 202, "select_eval": 303, "locked_eval": 404},
+ "injections_per_window": 100,
+ "primary": {
+  "metric": "chance-corrected recall of injected spikes with filtered trough 3-5 sigma (bins 3-4 and 4-5 pooled), 1 ms, 60 um",
+  "operating_point": "pooled false detections/s on the hybrid windows (events matching neither an injected nor a sorter spike within 60 um, 1 ms) <= 1.20 x detector-v2.1 on the same windows",
+  "ci": "2000 window-cluster bootstrap resamples of the paired delta vs v2.1"
+ },
+ "secondary_reported": [
+  "overall chance-corrected recall (all amplitudes) and per-bin recall",
+  "sorter channel-consistent F1 at 0.2 / 0.5 / 1 / 2 ms (60 um) with shifted-reference chance (0.041, 0.073 s), paired delta vs v2.1, per session",
+  "recall vs false-detection curves per SNR bin for every candidate family",
+  "hardware cost of each stage in multiply-accumulates per sample per channel"
+ ],
+ "candidate_families": {
+  "lower_threshold_control": "v2.1 with threshold 3.5 / 3.75 sigma (the trivial way to buy recall with false detections; every family must beat this at matched budget to count)",
+  "whiten": "zero-phase-component (ZCA) spatial whitening of the 32 CAR'd contacts, covariance from samples where all contacts are within 4 sigma, eigenvalue floor eps_rel x mean eigenvalue (eps_rel 0.01, 0.1); then the v2.1 threshold/merge at 3.5 / 4 / 4.5 sigma",
+  "matched_filter": "per-contact temporal matched filter (unit-norm kernel = mean peak-contact filtered trough waveform of dev-session templates, 0.8 ms) plus neighbour weight a (0, 0.5) of the 2 nearest contacts' filter outputs; with and without whitening; threshold 3.5 / 4 / 4.5 / 5 sigma of the score; event time re-aligned to the signal trough within 0.2 ms",
+  "two_stage": "v2.1-style candidates at 3 sigma (with and without whitening); candidates >= 4 sigma always kept; 3-4 sigma candidates kept if an L2 logistic score on the 3-contact sigma-normalised snippet [-12, +20) exceeds a threshold. Classifier labels come from hybrid injections (positive = matched injected spike; negative = candidate within neither 1.5 ms/100 um of an injected nor of a sorter spike), never from the evaluated session (leave-one-session-out on dev; all dev sessions for select/locked; seed dev_classifier_training). The score threshold is the one free parameter, set on dev to meet the operating point."
+ },
+ "selection": {
+  "dev": "per family, the configuration with the highest pooled dev primary metric among those meeting the operating point",
+  "select": "family winners and the lower-threshold control evaluated on select; eligible if primary delta CI lower bound > 0, FD ratio <= 1.20 and no session primary delta < -0.02; choose the eligible candidate with the largest primary delta (ties: lower FD ratio). If none is eligible, no locked run is made and v2.1 stays."
+ },
+ "locked": {
+  "single_use": true,
+  "marker": "reports/phase16/locked_detect.json existing means the run has happened; the driver refuses a second run",
+  "passes_if": [
+   "primary delta 95% CI lower bound > 0",
+   "pooled FD ratio <= 1.25",
+   "no session with sorter channel-consistent F1 @1 ms delta < -0.01"
+  ]
+ },
+ "disclosure": "Before this rule, template counts per session (build_library) and sorter-spike counts per window were inspected; nothing else about Q, R, U, T, V, W, X1-X3 was looked at for detection."
+}

@@ -1,0 +1,410 @@
+{
+ "rtl.sample_rate_hz": {
+  "value": 32000,
+  "source": "reports/rtl-pipeline-validation.json"
+ },
+ "rtl.adc_samples": {
+  "value": 1024000,
+  "source": "reports/rtl-pipeline-validation.json"
+ },
+ "rtl.n_events": {
+  "value": 9,
+  "source": "reports/rtl-pipeline-validation.json",
+  "showcase_text": "9 spikes"
+ },
+ "rtl.max_abs_timing_error_ms": {
+  "value": 0.03125,
+  "source": "reports/rtl-pipeline-validation.json",
+  "showcase_text": "0.03125 ms"
+ },
+ "rtl.f1_vs_mearec": {
+  "value": 1.0,
+  "source": "reports/rtl-pipeline-validation.json"
+ },
+ "rtl.channels": {
+  "value": 32,
+  "source": "reports/rtl-pipeline-validation.json",
+  "showcase_text": "32 channels"
+ },
+ "c5g.board_matches_all_nine": {
+  "value": true,
+  "source": "reports/c5g-fpga-validation.md"
+ },
+ "c5g.slack_ns.build1": {
+  "value": -332.118,
+  "source": "reports/c5g-fpga-validation.md"
+ },
+ "c5g.slack_ns.build2": {
+  "value": -118.091,
+  "source": "reports/c5g-fpga-validation.md"
+ },
+ "c5g.slack_ns.build3": {
+  "value": -9.561,
+  "source": "reports/c5g-fpga-validation.md"
+ },
+ "c5g.slack_ns.build4": {
+  "value": -11.306,
+  "source": "reports/c5g-fpga-validation.md"
+ },
+ "c5g.slack_ns.build5": {
+  "value": 3.906,
+  "source": "reports/c5g-fpga-validation.md"
+ },
+ "c5g.slack_ns.build6": {
+  "value": 5.05,
+  "source": "reports/c5g-fpga-validation.md"
+ },
+ "c5g.fmax_first_mhz": {
+  "value": 2.84,
+  "source": "reports/c5g-fpga-validation.md",
+  "showcase_text": "2.84 MHz"
+ },
+ "c5g.final_slack_ns": {
+  "value": 5.05,
+  "source": "reports/c5g-fpga-validation.md",
+  "showcase_text": "+5.050 ns"
+ },
+ "c5g.final_alms": {
+  "value": 15097,
+  "source": "reports/c5g-fpga-validation.md",
+  "showcase_text": "15,097"
+ },
+ "c5g.final_alm_pct": {
+  "value": 52,
+  "source": "reports/c5g-fpga-validation.md",
+  "showcase_text": "52%"
+ },
+ "c5g.feed_clocks_per_sample": {
+  "value": 5.991211,
+  "source": "reports/c5g-fpga-validation.md",
+  "showcase_text": "5.991211"
+ },
+ "c5g.host_run_s": {
+  "value": 809.964,
+  "source": "reports/c5g-fpga-validation.md",
+  "showcase_text": "809.964 s"
+ },
+ "p6.locked.windows": {
+  "value": 24,
+  "source": "reports/phase6/generalization.json",
+  "showcase_text": "24 windows"
+ },
+ "p6.locked.v2.chance_f1": {
+  "value": 0.170564,
+  "source": "reports/phase6/generalization.json",
+  "showcase_text": "0.17"
+ },
+ "p6.locked.baseline.f1": {
+  "value": 0.487185,
+  "source": "reports/phase6/generalization.json",
+  "showcase_text": "0.487"
+ },
+ "p6.locked.v2.f1": {
+  "value": 0.497816,
+  "source": "reports/phase6/generalization.json",
+  "showcase_text": "0.498"
+ },
+ "p6.locked.meancar_minus_v2.recall": {
+  "value": -0.049273,
+  "source": "reports/phase6/generalization.json",
+  "showcase_text": "-4.9 percentage points"
+ },
+ "p6.locked.meancar_minus_v2.f1": {
+  "value": -0.010836,
+  "source": "reports/phase6/generalization.json",
+  "showcase_text": "-0.011"
+ },
+ "p6.locked.v2_minus_baseline.f1": {
+  "value": 0.010631,
+  "source": "reports/phase6/generalization.json",
+  "showcase_text": "+0.011"
+ },
+ "p6.locked.fixed.f1": {
+  "value": 0.497565,
+  "source": "reports/phase6/float_vs_fixed_locked_v2.json",
+  "showcase_text": "0.4976"
+ },
+ "p6.locked.fixed_minus_float.f1": {
+  "value": -0.000252,
+  "source": "reports/phase6/float_vs_fixed_locked_v2.json",
+  "showcase_text": "-0.0003"
+ },
+ "p6.locked.exact_over_float": {
+  "value": 0.983658,
+  "source": "reports/phase6/float_vs_fixed_locked_v2.json",
+  "showcase_text": "98.4%"
+ },
+ "p6.locked.jaccard": {
+  "value": 0.96809,
+  "source": "reports/phase6/float_vs_fixed_locked_v2.json",
+  "showcase_text": "96.8%"
+ },
+ "p6.all47.windows": {
+  "value": 47,
+  "source": "reports/phase6/float_vs_fixed_v2.json",
+  "showcase_text": "47 windows"
+ },
+ "p6.all47.jaccard": {
+  "value": 0.969478,
+  "source": "reports/phase6/float_vs_fixed_v2.json",
+  "showcase_text": "96.9%"
+ },
+ "p6.all47.exact_over_float": {
+  "value": 0.98376,
+  "source": "reports/phase6/float_vs_fixed_v2.json"
+ },
+ "p10.IL.P9.amplitude.spread_um": {
+  "value": 24.931966,
+  "source": "reports/phase10/final_locked10.json",
+  "showcase_text": "24.9 µm"
+ },
+ "p10.IL.P9.amplitude.null_um": {
+  "value": 72.591311,
+  "source": "reports/phase10/final_locked10.json",
+  "showcase_text": "72.6 µm"
+ },
+ "p10.IL.P9.template.spread_um": {
+  "value": 22.562393,
+  "source": "reports/phase10/final_locked10.json",
+  "showcase_text": "22.6 µm"
+ },
+ "p10.IL.P9.template.null_um": {
+  "value": 78.885879,
+  "source": "reports/phase10/final_locked10.json",
+  "showcase_text": "78.9 µm"
+ },
+ "p10.IL.P9.beamform.spread_um": {
+  "value": 20.615042,
+  "source": "reports/phase10/final_locked10.json",
+  "showcase_text": "20.6 µm"
+ },
+ "p10.IL.P9.beamform.null_um": {
+  "value": 79.923804,
+  "source": "reports/phase10/final_locked10.json",
+  "showcase_text": "79.9 µm"
+ },
+ "p10.IL.P9.weighted_scan.spread_um": {
+  "value": 20.032513,
+  "source": "reports/phase10/final_locked10.json",
+  "showcase_text": "20.0 µm"
+ },
+ "p10.IL.P9.weighted_scan.null_um": {
+  "value": 77.689568,
+  "source": "reports/phase10/final_locked10.json",
+  "showcase_text": "77.7 µm"
+ },
+ "p10.IL.units": {
+  "value": 101,
+  "source": "reports/phase10/final_locked10.json",
+  "showcase_text": "101 units"
+ },
+ "p10.IL.legacy_raw.weighted.spread_um": {
+  "value": 6.205659,
+  "source": "reports/phase10/final_locked10.json",
+  "showcase_text": "6.2"
+ },
+ "p10.IL.legacy_raw.weighted.null_um": {
+  "value": 6.790783,
+  "source": "reports/phase10/final_locked10.json",
+  "showcase_text": "6.8"
+ },
+ "p9.dev.raw.amplitude.spread_um": {
+  "value": 7.382243,
+  "source": "reports/phase9/dev_comparison.json",
+  "showcase_text": "7.4 µm"
+ },
+ "p9.dev.raw.amplitude.null_um": {
+  "value": 6.599808,
+  "source": "reports/phase9/dev_comparison.json",
+  "showcase_text": "6.6 µm"
+ },
+ "p9.dev.raw.template.spread_um": {
+  "value": 9.600491,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.raw.template.null_um": {
+  "value": 22.678724,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.raw.beamform.spread_um": {
+  "value": 8.615493,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.raw.beamform.null_um": {
+  "value": 13.151844,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.raw.weighted_scan.spread_um": {
+  "value": 6.487926,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.raw.weighted_scan.null_um": {
+  "value": 11.179901,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.bsub.amplitude.spread_um": {
+  "value": 27.967346,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.bsub.amplitude.null_um": {
+  "value": 68.481359,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.bsub.template.spread_um": {
+  "value": 24.833665,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.bsub.template.null_um": {
+  "value": 91.761811,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.bsub.beamform.spread_um": {
+  "value": 22.712302,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.bsub.beamform.null_um": {
+  "value": 84.732949,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.bsub.weighted_scan.spread_um": {
+  "value": 23.831611,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.bsub.weighted_scan.null_um": {
+  "value": 80.35408,
+  "source": "reports/phase9/dev_comparison.json"
+ },
+ "p9.dev.bsub.null_over_real.min": {
+  "value": 2.448618,
+  "source": "reports/phase9/dev_comparison.json",
+  "showcase_text": "2.4"
+ },
+ "p9.dev.bsub.null_over_real.max": {
+  "value": 3.730707,
+  "source": "reports/phase9/dev_comparison.json",
+  "showcase_text": "3.7"
+ },
+ "p9.dev.units": {
+  "value": 89,
+  "source": "reports/phase9/dev_comparison.json",
+  "showcase_text": "89 units"
+ },
+ "p12.final.N1_um": {
+  "value": 17.808444,
+  "source": "reports/phase12/exp12_2_final_matched.json",
+  "showcase_text": "17.8 µm"
+ },
+ "p12.final.N5_rel": {
+  "value": -0.610729,
+  "source": "reports/phase12/exp12_2_final_matched.json",
+  "showcase_text": "61%"
+ },
+ "p12.final.N50_rel": {
+  "value": -0.896223,
+  "source": "reports/phase12/exp12_2_final_matched.json",
+  "showcase_text": "90%"
+ },
+ "locv3.synthetic.amplitude.median_um": {
+  "value": 16.638324,
+  "source": "reports/localization-benchmark-v3.json",
+  "showcase_text": "16.6"
+ },
+ "locv3.synthetic.template.median_um": {
+  "value": 18.689496,
+  "source": "reports/localization-benchmark-v3.json",
+  "showcase_text": "18.7"
+ },
+ "locv3.synthetic.beamform.median_um": {
+  "value": 16.447888,
+  "source": "reports/localization-benchmark-v3.json",
+  "showcase_text": "16.4"
+ },
+ "locv3.synthetic.weighted_scan.median_um": {
+  "value": 16.829014,
+  "source": "reports/localization-benchmark-v3.json",
+  "showcase_text": "16.8"
+ },
+ "locv3.synthetic.robust_scan.median_um": {
+  "value": 16.281233,
+  "source": "reports/localization-benchmark-v3.json",
+  "showcase_text": "16.3"
+ },
+ "p6.vector_files": {
+  "value": 116,
+  "source": "reports/phase6/phase6-validation.md",
+  "showcase_text": "116"
+ },
+ "p6.oracle_tests": {
+  "value": 103,
+  "source": "reports/phase6/phase6-validation.md",
+  "showcase_text": "103"
+ },
+ "p6.subthreshold_fraction_pct": {
+  "value": 20,
+  "source": "reports/phase6/phase6-validation.md",
+  "showcase_text": "~20%"
+ },
+ "p6.clock_offset_ms": {
+  "value": 31,
+  "source": "reports/phase6/phase6-validation.md",
+  "showcase_text": "31 ms"
+ },
+ "p9.trough_offset_ms": {
+  "value": 1.5,
+  "source": "reports/phase9/phase9-validation.md",
+  "showcase_text": "1.5 ms"
+ },
+ "p9.spread_target_result_pct": {
+  "value": -9.5,
+  "source": "reports/phase9/phase9-validation.md",
+  "showcase_text": "-9.5%"
+ },
+ "p10.spread_target_result_pct": {
+  "value": -4.3,
+  "source": "reports/phase10/phase10-validation.md",
+  "showcase_text": "-4.3%"
+ },
+ "p11.good_units_spread_um": {
+  "value": "4-11",
+  "source": "reports/phase11/phase11-validation.md",
+  "showcase_text": "4-11 µm"
+ },
+ "p6.limit_cycle_uv": {
+  "value": 0.595,
+  "source": "docs/phase6-rtl-contract.md",
+  "showcase_text": "0.595 µV"
+ },
+ "fpm.limit_cycle_codes": {
+  "value": 127,
+  "source": "scripts/fixed_point_model.py",
+  "showcase_text": "127-code"
+ },
+ "formal.decoder": {
+  "value": "pass",
+  "source": "reports/formal-verification.json"
+ },
+ "formal.biquad_controller": {
+  "value": "pass",
+  "source": "reports/formal-verification.json"
+ },
+ "p12.weighted_scan_bias_um": {
+  "value": "45-58",
+  "source": "reports/phase12/phase12-validation.md",
+  "showcase_text": "45-58 µm"
+ },
+ "decoder.fixed_test_accuracy": {
+  "value": 0.90411,
+  "source": "reports/neuropixels-decoder.json",
+  "showcase_text": "90.4%"
+ },
+ "decoder.majority": {
+  "value": 0.69863,
+  "source": "reports/neuropixels-decoder.json",
+  "showcase_text": "69.9%"
+ },
+ "decoder.rtl_vectors": {
+  "value": 240,
+  "source": "reports/neuropixels-decoder.json",
+  "showcase_text": "240"
+ }
+}

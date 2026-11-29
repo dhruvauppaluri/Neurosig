@@ -26,7 +26,8 @@ GROUPS = {
     "edge_package": ["edge/tests"],
 }
 REALDATA = ["tests/test_phase6_realdata.py"]
-COMMANDS = {"vector_manifest_check": [PY, "scripts/phase6/generate_rtl_vectors.py", "--check"]}
+COMMANDS = {"vector_manifest_check": [PY, "scripts/phase6/generate_rtl_vectors.py", "--check"],
+            "showcase_numbers_check": [PY, "scripts/make_figures.py", "--check"]}
 
 
 def run_pytest(name, paths):

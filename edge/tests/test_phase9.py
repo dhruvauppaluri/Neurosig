@@ -14,6 +14,18 @@ from edge.phase9.improved import (ConditionedLocalizer, RobustScanV2, condition,
                                   noise_aware_overlap)
 from edge.phase9.synth_real import make_events, reference_array, xy_error
 from edge.types import ElectrodeArray, ElectrodeSite, Snippet
+from scripts.phase5.data import window_path
+
+
+def _have_reference_window() -> bool:
+    """The real-like generator borrows its geometry from the first Phase 9 dev window (git-ignored IBL cache)."""
+    w = H.manifest_windows("dev")[0]
+    return window_path(w["pid"], w["t0_s"], w["duration_s"]).exists()
+
+
+HAVE_REF_WINDOW = _have_reference_window()
+NEEDS_REF_WINDOW = unittest.skipUnless(
+    HAVE_REF_WINDOW, "missing dataset: cached Phase 9 dev window (data/phase5/windows/*.npz) for the real geometry")
 
 
 def line_array(n=16, pitch=20.0):
@@ -79,6 +91,7 @@ class OverlapRule(unittest.TestCase):
 
 
 class NuisanceFitter(unittest.TestCase):
+    @NEEDS_REF_WINDOW
     def test_common_mode_does_not_create_second_source(self):
         arr = reference_array()
         _, ev = make_events("dev", n_per_noise=8, contaminated_fraction=0.0)
@@ -123,6 +136,7 @@ class HarnessAndConfig(unittest.TestCase):
         self.assertEqual(ss.voltages_uv.shape[1], sa.n_channels)
         self.assertTrue(np.allclose(ss.electrode_xyz_um, sa.xyz_um()))
 
+    @NEEDS_REF_WINDOW
     def test_p9_config_is_frozen_and_engines_conform(self):
         self.assertEqual(P9_PARAMS["lam_line_um"], 20.0)
         self.assertEqual(P9_HASH, "5ed8a69b97eb")
@@ -133,6 +147,7 @@ class HarnessAndConfig(unittest.TestCase):
             est = e.estimate(ev[0].snippet)
             self.assertIn("available", est.to_dict()); self.assertIsInstance(e, ConditionedLocalizer)
 
+    @NEEDS_REF_WINDOW
     def test_real_like_synth_is_deterministic_and_pooled(self):
         _, a = make_events("dev", n_per_noise=3); _, b = make_events("dev", n_per_noise=3); _, c = make_events("select", n_per_noise=3)
         self.assertTrue(np.array_equal(a[0].snippet.voltages_uv, b[0].snippet.voltages_uv))

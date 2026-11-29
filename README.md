@@ -1,5 +1,7 @@
 # Neurosig
 
+**New here? Start with the [showcase](SHOWCASE.md)**: a guided tour of the results, with charts and a source link for every number.
+
 **C5G FPGA deployment:** See [fpga/README.md](fpga/README.md) for the
 Cyclone V GX JTAG playback project, build steps, and validation contract.
 Current simulation and physical status is in

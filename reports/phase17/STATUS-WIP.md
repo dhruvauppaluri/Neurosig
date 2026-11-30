@@ -1,6 +1,6 @@
 # Phase 17: work-in-progress status and design notes
 
-Snapshot taken 2026-11-28, about 2 h into training. **This is WIP.** No dev or locked evaluation has run yet, and no result here is a finding.
+Snapshot first taken 2026-11-28; updated 2026-11-30. **Still WIP:** training is done, the dev eval is done and frozen, and the locked eval is running. See `dev-results.md`.
 
 ## Where things stand
 
@@ -10,9 +10,9 @@ Snapshot taken 2026-11-28, about 2 h into training. **This is WIP.** No dev or l
 | Fetch 167 FC and VBN sessions (`scripts/phase17/fetch17.py`) | done, 0 failures |
 | Prep 199 sessions into the cache (`edge/phase17/prep17.py`) | done, 22 GB on the cluster (git-ignored) |
 | Smoke run and eval code test on pretrain-only sessions | done, 3 eval bugs fixed |
-| 23 h training: `main`, `bo_only`, `sup_only` (jobs 1030496–8) | **running** on Hummingbird |
-| Dev eval (20 sessions), then freeze and mark | pending |
-| Locked eval (38 sessions), run once | pending |
+| 23 h training: `main`, `bo_only`, `sup_only` (jobs 1030496–8) | done 2026-11-29: all three completed their full step counts |
+| Dev eval (20 sessions), then freeze and mark | done 2026-11-30 (`dev-results.md`, `frozen17.json`) |
+| Locked eval (38 sessions), run once | **running** (job 1037717) |
 | `scale-results.md` | pending |
 
 Sets (disjoint by mouse):

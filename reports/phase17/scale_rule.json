@@ -174,7 +174,12 @@
   "assignment": "FC: walk fc_order, the first 6 eligible sessions are LOCKED, the next 4 eligible are DEV, the rest PRETRAIN. VBN: walk vbn_order (mice with 2 sessions, none with abnormal_activity), the first 16 eligible mice are LOCKED, the next 8 eligible are DEV, the rest PRETRAIN; vbn_pretrain_only mice (1 session or abnormal) are PRETRAIN, minus abnormal_activity sessions. Eligible = >= 20 good units in VIS areas in each session used, checked on the units table only.",
   "good_unit": "quality == good AND isi_violations < 0.5 AND amplitude_cutoff < 0.1 AND presence_ratio > 0.9 (FC, VBN); BO1.1 keeps its Phase 14 cache"
  },
- "locked_use": {},
+ "locked_use": {
+  "eval": {
+   "set_on": "2026-11-30 06:43:45",
+   "frozen_sha256_16": "6132876dbe8c0625"
+  }
+ },
  "amendments": [
   {
    "n": 1,

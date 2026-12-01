@@ -1,6 +1,6 @@
 # Phase 17: work-in-progress status and design notes
 
-Snapshot first taken 2026-11-28; updated 2026-11-30. **Still WIP:** training is done, the dev eval is done and frozen, and the locked eval is running. See `dev-results.md`.
+Snapshot first taken 2026-11-28; updated 2026-11-30. **Phase 17 is complete.** Final results are in `scale-results.md`; dev numbers are in `dev-results.md`.
 
 ## Where things stand
 
@@ -12,8 +12,8 @@ Snapshot first taken 2026-11-28; updated 2026-11-30. **Still WIP:** training is 
 | Smoke run and eval code test on pretrain-only sessions | done, 3 eval bugs fixed |
 | 23 h training: `main`, `bo_only`, `sup_only` (jobs 1030496–8) | done 2026-11-29: all three completed their full step counts |
 | Dev eval (20 sessions), then freeze and mark | done 2026-11-30 (`dev-results.md`, `frozen17.json`) |
-| Locked eval (38 sessions), run once | **running** (job 1037717) |
-| `scale-results.md` | pending |
+| Locked eval (38 sessions), run once | done 2026-11-30 (job 1037717) |
+| `scale-results.md` | done |
 
 Sets (disjoint by mouse):
 

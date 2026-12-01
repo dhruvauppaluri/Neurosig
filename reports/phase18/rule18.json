@@ -1,0 +1,156 @@
+{
+ "phase": 18,
+ "name": "Train properly, test fairly: held-out Gabor positions, seeds, data scaling",
+ "written": "2026-11-30 22:13:27",
+ "status": "written before any Phase 18 training or evaluation",
+ "plan": "reports/phase18/plan.md",
+ "split": {
+  "script": "scripts/phase18/split18.py",
+  "seed": 20271201,
+  "sets_sha256_16": "35669f32c730fde5",
+  "locked": "6 FC + 16 two-session VBN mice drawn from the Phase 17 PRETRAIN pool (never evaluated; no Phase 18 model trains on them)",
+  "dev": "Phase 17 dev mice (sanity check only; no selection)",
+  "pretrain": "Phase 17 pretrain minus new locked, plus Phase 17 locked mice",
+  "scale": "nested seeded mouse subsets of Phase 18 pretrain: 50% and 25%"
+ },
+ "heldout_gabor": {
+  "rule": "9x9 grid index (i + 2j) mod 3 == 0 -> 27 positions",
+  "positions": [
+   "-10.0_-10.0",
+   "-10.0_-40.0",
+   "-10.0_20.0",
+   "-20.0_-20.0",
+   "-20.0_10.0",
+   "-20.0_40.0",
+   "-30.0_-30.0",
+   "-30.0_0.0",
+   "-30.0_30.0",
+   "-40.0_-10.0",
+   "-40.0_-40.0",
+   "-40.0_20.0",
+   "0.0_-30.0",
+   "0.0_0.0",
+   "0.0_30.0",
+   "10.0_-20.0",
+   "10.0_10.0",
+   "10.0_40.0",
+   "20.0_-10.0",
+   "20.0_-40.0",
+   "20.0_20.0",
+   "30.0_-30.0",
+   "30.0_0.0",
+   "30.0_30.0",
+   "40.0_-20.0",
+   "40.0_10.0",
+   "40.0_40.0"
+  ],
+  "handling": "trials at held-out positions are removed from the training store at load: no supervised, meta, SSL or monitor use"
+ },
+ "training": {
+  "script": "scripts/phase18/train18.py",
+  "arch": "unchanged from Phase 17 (d 64, width 384, 8 layers, 6 heads, ff 1536)",
+  "objectives": "sup 0.5 / masked-unit SSL 0.25 / simulated-new-mouse meta 0.25 (Phase 17 main)",
+  "steps": 140000,
+  "warmup": 1000,
+  "schedule": "cosine to 5% of peak, fixed step count (not speed-derived)",
+  "changes_vs_phase17": [
+   "fixed step count 140k (Phase 17 main stopped at 84k)",
+   "EMA of weights, decay 0.999; EMA weights are evaluated",
+   "label smoothing 0.1 on supervised and meta losses",
+   "bf16 autocast where the GPU supports it (not on P100)"
+  ],
+  "runs": {
+   "main_s0": "100% pretrain, seed 0 (headline)",
+   "main_s1": "100% pretrain, seed 1",
+   "scale50": "50% of pretrain mice, seed 0, same 140k steps",
+   "scale25": "25% of pretrain mice, seed 0, same 140k steps"
+  },
+  "priority": [
+   "main_s0",
+   "main_s1",
+   "scale50",
+   "scale25"
+  ],
+  "inclusion": "a run enters the locked evaluation only if it completed all 140k steps before 2026-12-03 06:00 PST; otherwise it is reported as not run"
+ },
+ "eval": {
+  "script": "scripts/phase18/eval18.py",
+  "split_in_session": "Phase 17 calib_split (time-ordered halves); k in {0,1,2,5,10,20}; seeds 0-4",
+  "tasks": {
+   "primary": "vbn_img (G or H as recorded) / fc_dg4",
+   "gabor_seen54": "54 trained positions",
+   "gabor_new27": "27 held-out positions",
+   "flash": "control"
+  },
+  "methods": {
+   "pmlr": "from scratch; lam = Phase 17 frozen pmlr choice per family and k (gabor tasks use the vbn_gabor / fc_gabor choice)",
+   "<run>:readin": "fit D,b, pretrained head (seen classes only: primary, gabor_seen54, flash); lam 0.1",
+   "<run>:readin_head": "fit D,b + fresh head; all tasks incl. gabor_new27; lam 0.1, head L2 1e-2",
+   "<run>:seen_then_new": "gabor_new27 only: fit D,b on ALL the session's seen-position gabor trials through the pretrained gabor head (lam 0.1), then fresh head on k new-position trials per class with D,b frozen",
+   "ens:<method>": "main_s0 + main_s1 averaged probabilities (only if main_s1 is included)"
+  },
+  "regularisation": "fixed before training (no dev selection): model methods lam 0.1 = Phase 17's most frequent dev choice; pmlr = Phase 17 frozen pmlr choices",
+  "pmlr_lam": {
+   "vbn_img": {
+    "1": 0.001,
+    "2": 0.001,
+    "5": 0.001,
+    "10": 0.001,
+    "20": 0.001
+   },
+   "vbn_gabor": {
+    "1": 0.01,
+    "2": 1.0,
+    "5": 1.0,
+    "10": 1.0,
+    "20": 1.0
+   },
+   "vbn_flash": {
+    "1": 0.001,
+    "2": 0.001,
+    "5": 0.01,
+    "10": 0.001,
+    "20": 0.001
+   },
+   "fc_dg4": {
+    "1": 0.001,
+    "2": 0.001,
+    "5": 0.1,
+    "10": 0.01,
+    "20": 0.01
+   },
+   "fc_gabor": {
+    "1": 0.001,
+    "2": 0.001,
+    "5": 1.0,
+    "10": 1.0,
+    "20": 1.0
+   },
+   "fc_flash": {
+    "1": 0.001,
+    "2": 0.001,
+    "5": 0.001,
+    "10": 0.001,
+    "20": 0.001
+   }
+  },
+  "metrics": [
+   "balanced accuracy vs k",
+   "Gabor: mean position error in degrees (Euclidean, grid units 10 deg)",
+   "k to 90% of ceiling",
+   "paired per-mouse bootstrap CI + Wilcoxon",
+   "deploy: INT8 drop, 1-thread latency, params (main_s0, locked, k=20, seed 0)"
+  ],
+  "unit_of_analysis": "mouse (VBN: mean over its two sessions)",
+  "hypotheses": {
+   "H5_generalisation": "main_s0:readin_head and main_s0:seen_then_new vs pmlr on gabor_new27, per k",
+   "H6_seed": "|main_s0 - main_s1| per mouse vs (main_s0 - pmlr) on gabor_seen54 and gabor_new27",
+   "H7_scaling": "scale25 < scale50 < main_s0 on gabor_seen54 / gabor_new27 / primary (readin_head and readin)",
+   "H8_calibration": "main_s0:seen_then_new vs main_s0:readin_head on gabor_new27",
+   "H1_replication": "main_s0:readin vs pmlr on primary tasks and gabor_seen54 (Phase 17 H1 on a fresh locked set)"
+  },
+  "dev": "run on dev mice as a sanity check and reported; it selects nothing"
+ },
+ "locked_use": {},
+ "amendments": []
+}

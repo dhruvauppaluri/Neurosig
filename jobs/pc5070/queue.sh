@@ -4,7 +4,8 @@ cd "$(dirname "$0")/../.."; mkdir -p logs
 exec >> logs/queue.log 2>&1
 echo "=== queue start $(date)"
 bash jobs/pc5070/pip.sh > logs/pip.log 2>&1 || { echo "pip failed"; exit 1; }
-for i in $(seq 1 120); do                      # wait for the raw inputs (copied from the Mac)
+for i in $(seq 1 240); do                      # wait for the raw inputs (Drive zip in Windows Downloads, or rsync from the Mac)
+  [ -f data/phase17/inputs_complete ] || { [ -f /mnt/c/Users/dhruv/Downloads/neurosig18_inputs.zip ] && bash jobs/pc5070/unzip_inputs.sh; }
   [ "$(ls data/phase17/s_*.npz 2>/dev/null | wc -l)" -ge 167 ] && [ "$(ls data/phase14/*.npz 2>/dev/null | wc -l)" -ge 32 ] && [ -f data/phase17/inputs_complete ] && break
   sleep 60
 done

@@ -71,7 +71,7 @@
    "scale50",
    "scale25"
   ],
-  "inclusion": "a run enters the locked evaluation only if it completed all 140k steps before 2026-12-03 06:00 PST; otherwise it is reported as not run"
+  "inclusion": "a run enters the locked evaluation only if it completed all 140k steps before 2026-12-03 18:00 PST; otherwise it is reported as not run"
  },
  "eval": {
   "script": "scripts/phase18/eval18.py",
@@ -152,5 +152,16 @@
   "dev": "run on dev mice as a sanity check and reported; it selects nothing"
  },
  "locked_use": {},
- "amendments": []
+ "amendments": [
+  {
+   "n": 1,
+   "written": "2026-12-02 14:20:56",
+   "change": "inclusion cutoff moved from 2026-12-03 06:00 PST to 2026-12-03 18:00 PST",
+   "old": "a run enters the locked evaluation only if it completed all 140k steps before 2026-12-03 06:00 PST; otherwise it is reported as not run",
+   "new": "a run enters the locked evaluation only if it completed all 140k steps before 2026-12-03 18:00 PST; otherwise it is reported as not run",
+   "reason": "compute time only: measured speed on the RTX 5070 Ti laptop (about 4.0 steps/s) puts main_s1 at about 07:45 and scale50 at about 17:30 on 2026-12-03",
+   "known_at_the_time": "main_s0 was already training (about step 28k of 140k); its training losses had been seen. No Phase 18 dev or locked session had been evaluated with a real Phase 18 checkpoint (only a 10-step smoke checkpoint on two pretrain sessions).",
+   "unchanged": "split, held-out positions, step count, runs and priority, evaluation, hypotheses"
+  }
+ ]
 }

@@ -191,7 +191,11 @@ These are not on `main` yet and are reported here as pointers.
 - **Phase 16 (branch `phase16-detect-decode`, commit `013685f`):**
   - *Detector v2.2:* adds a learned gate for 3–4σ candidates. On a fresh locked set, injected-spike recall at 3–5σ rises from 0.294 to 0.410, and every session is positive. It is float only, with no integer model or RTL yet ([detect-results.md](https://github.com/dhruvauppaluri/Neurosig/blob/013685f/reports/phase16/detect-results.md)).
   - *Learned decoders:* also on that branch ([decode-results.md](https://github.com/dhruvauppaluri/Neurosig/blob/013685f/reports/phase16/decode-results.md)).
-- **Phase 17:** a scaled cross-mouse decoder is training now. No results yet.
+- **Phase 17 (same branch, commit `ccec65d`):** a transformer pretrained on 105 mice, then calibrated on new ones. Software only.
+  - *Result:* on 81-way stimulus position in 16 locked Visual Behavior mice, with 1 calibration trial per position, balanced accuracy is 0.400 pretrained against 0.158 from scratch (chance about 0.012). Pretrained is better in all 16 mice.
+  - *Limits:* it does not help on easy tasks. On 8 natural images with 1 trial, the from-scratch decoder is ahead (0.847 against 0.809). The test mice are new, but their stimuli also appeared in pretraining.
+  - *Read more:* [model overview](https://github.com/dhruvauppaluri/Neurosig/blob/ccec65d/MODEL.md), [locked results](https://github.com/dhruvauppaluri/Neurosig/blob/ccec65d/reports/phase17/scale-results.md).
+- **Phase 18:** tests stimulus positions left out of pretraining. Training now, no evaluation results yet.
 
 ## Reproduce
 

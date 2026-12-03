@@ -1,5 +1,7 @@
 # Neurosig
 
+**Transformer decoder:** [MODEL.md](MODEL.md) explains the cross-mouse decoder, its locked results and its limits.
+
 **C5G FPGA deployment:** See [fpga/README.md](fpga/README.md) for the
 Cyclone V GX JTAG playback project, build steps, and validation contract.
 Current simulation and physical status is in

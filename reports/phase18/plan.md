@@ -6,7 +6,7 @@
 - Image set H is **not** held out; the held-out Gabor positions are the generalisation test.
 - The Gabor sampling floor is dropped. Square-root sampling already gives Gabor 38–63% of batches, and FC Gabor's monitor score of 0.31 is simply its ceiling (0.30).
 - Regularisation is **fixed before training**, with no dev selection: model methods use λ = 0.1, Phase 17's most frequent choice (dev scores were flat across λ); pmlr uses Phase 17's frozen choices, which carry over because pmlr does not depend on the model. Dev becomes a sanity check only.
-- **Compute:** an RTX 5070 Ti (the user's PC, over SSH into WSL2) is the main training GPU. Hummingbird's P100, free from 2026-12-02 06:55, is the backup. A run enters the locked evaluation only if it completes all 140k steps by 2026-12-03 18:00 PST (amendment 1 in the rule; it was 06:00).
+- **Compute:** an RTX 5070 Ti (the user's PC, over SSH into WSL2) is the main training GPU. Hummingbird's P100, free from 2026-12-02 06:55, is the backup. A run enters the locked evaluation only if it completes all 140k steps by 2026-12-03 19:30 PST (amendments 1 and 3 in the rule; it was 06:00, then 18:00).
 
 ## What Friday needs
 

@@ -181,8 +181,8 @@ def main(run, steps=None, smoke=False):
     total = steps or (600 if smoke else CFG["steps"])
     step, elapsed = 0, 0.0
     if ck.exists():
-        o = torch.load(ck, map_location=dev, weights_only=False)
-        model.load_state_dict(o["model_raw"]); opt.load_state_dict(o["opt"]); ema = o["ema"]
+        o = torch.load(ck, map_location="cpu", weights_only=False)   # CPU: set_rng_state and AdamW step counters need CPU tensors
+        model.load_state_dict(o["model_raw"]); opt.load_state_dict(o["opt"]); ema = {k: v.to(dev) for k, v in o["ema"].items()}
         step, elapsed = o["step"], o["elapsed"]; rng = o["rng"]; torch.set_rng_state(o["torch_rng"])
         print("resumed", step, total, flush=True)
     n_par = sum(p.numel() for p in model.shared_params())

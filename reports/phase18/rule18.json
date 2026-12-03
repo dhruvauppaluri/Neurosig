@@ -71,7 +71,7 @@
    "scale50",
    "scale25"
   ],
-  "inclusion": "a run enters the locked evaluation only if it completed all 140k steps before 2026-12-03 18:00 PST; otherwise it is reported as not run"
+  "inclusion": "a run enters the locked evaluation only if it completed all 140k steps before 2026-12-03 19:30 PST; otherwise it is reported as not run"
  },
  "eval": {
   "script": "scripts/phase18/eval18.py",
@@ -174,6 +174,16 @@
    "known_at_the_time": "written after seeing one of 20 dev sessions (1087723305, main_s0): gabor_new27 at k=1 pmlr 0.402, readin_head 0.285, seen_then_new 0.679. The controls had not been run on any session. No Phase 18 locked session had been evaluated with a real Phase 18 checkpoint.",
    "settings": "fixed here without tuning; will not change after their dev results are seen",
    "unchanged": "split, held-out positions, training, runs and priority, cutoff, all existing methods and hypotheses"
+  },
+  {
+   "n": 3,
+   "written": "2026-12-03 11:57:02",
+   "change": "inclusion cutoff moved from 2026-12-03 18:00 PST to 2026-12-03 19:30 PST",
+   "old": "a run enters the locked evaluation only if it completed all 140k steps before 2026-12-03 18:00 PST; otherwise it is reported as not run",
+   "new": "a run enters the locked evaluation only if it completed all 140k steps before 2026-12-03 19:30 PST; otherwise it is reported as not run",
+   "reason": "compute time only: Windows Update restarted the training laptop at 2026-12-03 07:00 and main_s1 lost about 35 minutes (it resumed from its 06:58 checkpoint at 07:35; the first resume attempt failed on a checkpoint-loading bug, fixed). At the time of the request the estimate for scale50 was about 18:03. By the time this was written, scale50 was measured at 4.7 steps/s and estimated to finish about 16:50; the later cutoff is kept as a margin against another forced restart.",
+   "known_at_the_time": "main_s0, main_s1 and scale25 had completed 140k steps; scale50 was at about step 58k. Training losses and EMA monitor accuracies on pretraining sessions had been seen. One of 20 dev sessions (1087723305, main_s0) had been evaluated; 19 more dev sessions with main_s0 were running on Hummingbird, results not yet seen. No Phase 18 locked session had been evaluated.",
+   "unchanged": "split, held-out positions, step count, runs and priority, evaluation (incl. amendment 2), hypotheses"
   }
  ]
 }

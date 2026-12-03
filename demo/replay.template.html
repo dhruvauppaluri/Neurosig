@@ -1,0 +1,176 @@
+<title>Neurosig Decoder Replay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+/* VOICE work
+   IDEA a newspaper graphics desk page that replays one recording, trial by trial
+   PICTURE the recorded spikes beside two 9x9 maps of the screen: pretrained guess, from-scratch guess
+   COLOUR pale pink ground, ink, teal = pretrained, claret = from scratch
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT laptop: finding, three panels, controls and trial strip; phone: finding, two maps, spikes, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f7e9e4);--soft:light-dark(#5c4a45,#c9b3ab);--panel:light-dark(#fff4f0,#2a201c);--rule:light-dark(#d9b4aa,#59443c);--pre:light-dark(#0d7680,#4fc3cc);--scr:light-dark(#990f3d,#ff7fa6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{max-width:1320px;margin-inline:auto;padding-block:22px;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;font-weight:800;margin:0 0 8px}
+h3{font-size:16px;font-weight:800;margin:0}
+p{margin:0 0 10px;max-width:70ch}
+.soft{color:var(--soft)}
+.pre{color:var(--pre)}
+.scr{color:var(--scr)}
+.note{font-size:14px;color:var(--soft);margin:0}
+.panels{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:12px}
+.fig{position:relative;height:clamp(250px,40vh,380px);margin-block:6px}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px "Libre Franklin",system-ui,sans-serif;fill:var(--soft)}
+.read{font-weight:600;min-height:1.5em;margin:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:14px}
+button{font:600 16px "Libre Franklin",system-ui,sans-serif;min-height:44px;padding:0 16px;color:var(--ink);background:var(--panel);border:1px solid var(--ink);border-radius:2px;cursor:pointer}
+button:hover{background:var(--rule)}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pre);outline-offset:2px}
+#play{background:var(--ink);color:var(--bg)}
+.slide{display:flex;align-items:center;gap:12px;flex:1 1 320px}
+.slide label{font-weight:600}
+input[type=range]{flex:1;height:44px;accent-color:var(--ink)}
+#kout{font-size:28px;font-weight:800;min-width:1.6em;text-align:right}
+.strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-top:14px}
+.cells{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:2px}
+.cell{height:22px;min-height:0;padding:0;border:1px solid currentColor;border-radius:0;background:none}
+.cell.hit{background:currentColor}
+.cell.now{outline:3px solid var(--ink);outline-offset:1px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.tall{height:340px}
+ol,ul{margin:0;padding-left:1.2em}
+li{margin-bottom:8px}
+.rule{border-top:2px solid var(--ink)}
+@media(max-width:860px){
+.panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.panel.ras{order:3;grid-column:1/-1}
+.panel{padding:8px}
+.fig{height:min(44vw,320px)}
+.ras .fig{height:220px}
+.two{grid-template-columns:minmax(0,1fr)}
+.two .fig{height:300px}
+.strip{grid-template-columns:minmax(0,1fr) auto}
+.strip .cells{grid-column:1/-1}
+.strip .lab{grid-column:1}
+.cells{grid-template-columns:repeat(20,minmax(0,1fr))}
+}
+</style>
+<div class="band">
+<h1 id="title"></h1>
+<p class="soft" id="sub" style="max-width:none"></p>
+<div class="panels">
+<section class="panel ras"><h3>What the probe recorded</h3><div class="fig"><canvas id="ras" role="img" aria-label="Spike counts per neuron over the 250 millisecond window"></canvas></div><p class="note" id="rasn"></p></section>
+<section class="panel"><h3 class="pre">Pretrained on other mice</h3><div class="fig"><svg id="gm" role="img" aria-label="Pretrained decoder probability for each screen position"></svg></div><p class="read" id="rm" aria-live="polite"></p></section>
+<section class="panel"><h3 class="scr">Trained from scratch</h3><div class="fig"><svg id="gp" role="img" aria-label="From-scratch decoder probability for each screen position"></svg></div><p class="read" id="rp" aria-live="polite"></p></section>
+</div>
+<div class="bar">
+<button id="play" type="button">Play trial</button>
+<button id="prev" type="button">Previous</button>
+<button id="next" type="button">Next</button>
+<div class="slide"><label for="k">Calibration trials per position</label><input id="k" type="range" min="0" max="4" step="1" value="0"><output id="kout" for="k"></output></div>
+</div>
+<div class="strip" id="strip"></div>
+<p class="note" style="margin-top:10px;max-width:none">Open square: the true position. Filled square: the decoder's top guess. Stronger colour means more probability, on the same scale in both maps. Keys: left and right change trial, up and down change calibration, space plays.</p>
+</div>
+<div class="band"><div class="rule" style="padding-top:20px"></div>
+<div class="two">
+<section><h2 id="h2"></h2><div class="fig tall"><svg id="curve" role="img" aria-label="Accuracy against calibration trials for the locked test mice"></svg></div><p class="note" id="curven"></p></section>
+<section><h2>How a new mouse gets decoded</h2>
+<ol><li>The transformer trains once, on recordings from 105 other mice, then stays frozen.</li><li>The new mouse sees each position a few times. Only a small set of numbers describing its own neurons is fitted.</li><li>The frozen model reads each new 250 ms window and scores all 81 positions.</li></ol>
+<h2 style="margin-top:22px">What this does not show</h2>
+<ul><li>The mouse is new, but the 81 positions also appeared in pretraining.</li><li>On easy tasks, such as 8 natural images, the from-scratch decoder ties the pretrained one or slightly beats it.</li><li>This is mouse visual cortex with already sorted spikes. The decoder is software only and does not run on the FPGA.</li></ul></section>
+</div>
+<p class="note" id="prov" style="margin-top:20px;max-width:none"></p>
+</div>
+<script>
+{
+const D=/*DATA*/null, L=/*LOCKED*/null;
+const $=i=>document.getElementById(i), pct=v=>Math.round(v*100)+'%';
+const pos=D.classes.map(c=>c.split('_').map(Number)), N=D.trials.length;
+const xs=[...new Set(pos.map(p=>p[0]))].sort((a,b)=>a-b), ys=[...new Set(pos.map(p=>p[1]))].sort((a,b)=>b-a);
+let t=0, ki=0, clock=25, timer=0;
+const K=()=>D.ks[ki], P=n=>D.trials[t].p[n][K()];
+const top=a=>a.reduce((b,v,i)=>v>a[b]?i:b,0);
+const hit=(i,n)=>top(D.trials[i].p[n][K()])===D.trials[i].y;
+const css=v=>{const e=document.createElement('i');e.style.color='var('+v+')';document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+
+function raster(){
+  const c=$('ras'),W=c.clientWidth,H=c.clientHeight,r=devicePixelRatio||1;c.width=W*r;c.height=H*r;
+  const g=c.getContext('2d');g.scale(r,r);
+  const l=8,b=24,w=(W-l-8)/25,h=(H-b-4)/D.n_units;
+  g.fillStyle=css('--ink');
+  for(const [u,k,n] of D.trials[t].spk){if(k>=clock)continue;g.globalAlpha=Math.min(1,.5+.2*n);g.fillRect(l+k*w+.5,4+u*h,w-1,Math.max(1.4,h))}
+  g.globalAlpha=1;g.fillStyle=css('--soft');g.font='14px "Libre Franklin",system-ui,sans-serif';
+  g.textAlign='left';g.fillText('0 ms',l,H-6);g.textAlign='right';g.fillText('250 ms',W-8,H-6);
+  if(clock<25){g.fillStyle=css('--scr');g.fillRect(l+clock*w,0,2,H-b)}
+}
+function map(id,n,col){
+  const s=$(id),W=s.clientWidth,H=s.clientHeight,lm=W<240?4:34,bm=W<240?4:24;
+  const c=Math.floor(Math.min((W-lm-4)/xs.length,(H-bm-4)/ys.length)),x0=lm+(W-lm-c*xs.length)/2,y0=2;
+  const done=clock>=25,p=P(n),b=top(p),y=D.trials[t].y;let o='';
+  pos.forEach((q,i)=>{const x=x0+xs.indexOf(q[0])*c,yy=y0+ys.indexOf(q[1])*c;
+    o+=`<rect x="${x+1}" y="${yy+1}" width="${c-2}" height="${c-2}" fill="var(${col})" fill-opacity="${done?(.05+.75*Math.sqrt(p[i])).toFixed(3):.05}"/>`;
+    if(done&&i===b)o+=`<rect x="${x+c*.3}" y="${yy+c*.3}" width="${c*.4}" height="${c*.4}" fill="var(--ink)"/>`;
+    if(i===y)o+=`<rect x="${x+1.5}" y="${yy+1.5}" width="${c-3}" height="${c-3}" fill="none" stroke="var(--ink)" stroke-width="3"/>`});
+  if(lm>10){[0,4,8].forEach(i=>{if(xs[i]===undefined)return;
+    o+=`<text x="${x0+(i+.5)*c}" y="${y0+c*ys.length+18}" text-anchor="middle">${xs[i]}°</text><text x="${x0-6}" y="${y0+(i+.5)*c+5}" text-anchor="end">${ys[i]}°</text>`})}
+  s.innerHTML=o;
+  const d=Math.hypot(pos[b][0]-pos[y][0],pos[b][1]-pos[y][1]);
+  $(id==='gm'?'rm':'rp').textContent=!done?'Reading the window':b===y?'Correct position':'Missed by '+Math.round(d)+'°';
+}
+function strip(){
+  $('strip').innerHTML=[['main','pre','Pretrained'],['pmlr','scr','From scratch']].map(([n,c,l])=>{
+    const h=D.trials.filter((_,i)=>hit(i,n)).length;
+    return `<span class="lab ${c}"><b>${l}</b></span><div class="cells ${c}">${D.trials.map((_,i)=>`<button type="button" class="cell ${c} ${hit(i,n)?'hit':''} ${i===t?'now':''}" data-i="${i}" aria-label="${l}, trial ${i+1}, ${hit(i,n)?'correct':'missed'}"></button>`).join('')}</div><b>${h} of ${N}</b>`}).join('');
+}
+function curve(){
+  const s=$('curve'),W=s.clientWidth,H=s.clientHeight,m={l:44,r:W<520?14:120,t:14,b:46},ks=L.ks;
+  const X=i=>m.l+(W-m.l-m.r)*i/(ks.length-1),Y=v=>H-m.b-(H-m.t-m.b)*v/.6;let o='';
+  [0,.2,.4,.6].forEach(v=>o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(v)+5}" text-anchor="end">${pct(v)}</text>`);
+  o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(L.ceiling)}" y2="${Y(L.ceiling)}" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
+  ks.forEach((k,i)=>o+=`<text x="${X(i)}" y="${H-24}" text-anchor="middle" ${i===ki?'style="font-weight:800;fill:var(--ink)"':''}>${k}</text>`);
+  o+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">Calibration trials per position</text>`;
+  [['main','--pre','Pretrained'],['pmlr','--scr','From scratch']].forEach(([n,c,l])=>{
+    o+=`<polyline fill="none" stroke="var(${c})" stroke-width="4" points="${L[n].map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;
+    L[n].forEach((v,i)=>o+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===ki?8:4}" fill="var(${c})"/>`);
+    o+=`<text x="${X(ki)}" y="${Y(L[n][ki])+(n==='main'?30:-16)}" text-anchor="${ki===0?'start':ki===4?'end':'middle'}" style="font-weight:800;fill:var(${c})">${pct(L[n][ki])}</text>`;
+    if(m.r>50)o+=`<text x="${W-m.r+12}" y="${Y(L[n][4])+(n==='main'?14:10)}" style="font-weight:600;fill:var(${c})">${l}</text>`});
+  if(m.r>50)o+=`<text x="${W-m.r+12}" y="${Y(L.ceiling)-2}">Ceiling</text>`;
+  s.innerHTML=o;
+}
+function draw(){
+  $('kout').textContent=K();$('k').setAttribute('aria-valuetext',K()+' trials per position');
+  $('sub').textContent=`Trial ${t+1} of ${N}. Real recordings from a mouse left out of pretraining. With ${K()} calibration trial${K()>1?'s':''} per position, balanced accuracy over all ${D.n_test} of its test trials is ${pct(D.acc.main[K()])} pretrained and ${pct(D.acc.pmlr[K()])} from scratch. Guessing gets about 1%.`;
+  raster();map('gm','main','--pre');map('gp','pmlr','--scr');strip();curve();
+}
+const stop=()=>{clearInterval(timer);timer=0;clock=25;$('play').textContent='Play trial'};
+function play(){
+  if(timer){stop();return draw()}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return draw();
+  clock=0;$('play').textContent='Skip';
+  map('gm','main','--pre');map('gp','pmlr','--scr');raster();
+  timer=setInterval(()=>{clock++;if(clock>=25){stop();draw()}else raster()},90);
+}
+const go=d=>{stop();t=(t+d+N)%N;draw()}, setK=v=>{stop();ki=Math.max(0,Math.min(4,v));$('k').value=ki;draw()};
+$('title').textContent='Which of 81 screen positions did the mouse just see? Decoded from 250 ms of spikes';
+$('rasn').textContent=`${D.n_units} neurons, one row each, counted in 10 ms steps. Slowed about 9 times in playback.`;
+$('h2').textContent=`On ${L.n_mice} locked test mice, pretraining lifts one-trial accuracy from ${pct(L.pmlr[0])} to ${pct(L.main[0])}`;
+$('curven').textContent=`Mean balanced accuracy over ${L.n_mice} mice, evaluated once with settings fixed beforehand. Pretrained beat from scratch in ${L.n_pos.every(v=>v===L.n_mice)?`all ${L.n_mice} mice at every calibration size`:L.n_pos.join(', ')+` of ${L.n_mice} mice at the five calibration sizes`}. The dashed ceiling (${pct(L.ceiling)}) is the best standard decoder trained on each mouse's own full session.`;
+$('prov').textContent=`Predictions were computed beforehand; nothing runs live. Replay: Phase 17 main model, Allen Visual Behavior Neuropixels session ${D.session}, dev set, so settings were tuned on it and 11 other mice. The session and its ${N} trials were drawn at random with seed ${D.seed}, misses included, with one calibration draw (seed 0). Locked chart: reports/phase17/eval17_summary.json.`;
+$('play').onclick=play;$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('k').oninput=e=>setK(+e.target.value);
+$('strip').onclick=e=>{const b=e.target.closest('[data-i]');if(b){stop();t=+b.dataset.i;draw()}};
+addEventListener('keydown',e=>{const a={ArrowLeft:()=>go(-1),ArrowRight:()=>go(1),ArrowUp:()=>setK(ki+1),ArrowDown:()=>setK(ki-1),' ':play}[e.key];
+  if(!a||(e.key===' '&&e.target.closest('button')))return;e.preventDefault();a()});
+const ro=new ResizeObserver(()=>{if(!timer)draw()});ro.observe($('ras'));ro.observe($('gm'));ro.observe($('curve'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+draw();
+}
+</script>

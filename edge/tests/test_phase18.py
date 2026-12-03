@@ -52,3 +52,20 @@ def test_store_drops_heldout_gabor(tmp_path, monkeypatch):
     for _ in range(20):
         _, yb = T.batch_trials(st, "vbn_gabor", 64, rng2, "cpu")
         assert not np.isin(yb.numpy(), held).any()
+
+
+def test_scratch_controls():
+    pytest.importorskip("sklearn"); pytest.importorskip("torch")
+    from scripts.phase18 import eval18 as E
+    from edge.phase16 import shared as S
+    rng = np.random.default_rng(0); U = 30
+    L = rng.normal(size=(U, U)); mean = rng.normal(size=(20, U)) * 2
+    draw = lambda y: mean[y] + rng.normal(size=(len(y), U)) @ L.T * 0.3
+    ys = np.repeat(np.arange(12) * 3, 40); fit = E.scratch_fit(draw(ys // 3), ys)        # non-contiguous seen labels
+    y = np.repeat(np.arange(8), 2); yt = np.repeat(np.arange(8), 30)
+    for how in ("seen_lda", "seen_cov"):
+        P = E.scratch_probs(fit, how, draw(y + 12), y, draw(yt + 12), 8)
+        assert P.shape == (240, 8) and np.allclose(P.sum(1), 1, atol=1e-5)
+        assert S.bacc(yt, P.argmax(1)) > 0.5                                             # chance 0.125
+    assert set(E.CONTROLS) <= set(E.methods_for("gabor_new27", ["main_s0"]))
+    assert not set(E.CONTROLS) & set(E.methods_for("gabor_seen54", ["main_s0"]))

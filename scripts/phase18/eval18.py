@@ -8,6 +8,7 @@ held-out positions), flash (control).
 Methods:  pmlr | <run>:readin (seen classes, pretrained head) | <run>:readin_head (fresh head) |
           <run>:seen_then_new (gabor_new27: D,b fitted on all seen-position Gabor trials through the pretrained head, then a fresh
           head on k new-position trials with D,b frozen) | ens:<how> (main_s0 + main_s1 probabilities averaged)
+          scratch:seen_lda, scratch:seen_cov (gabor_new27, amendment 2): no pretraining, but the same seen-position trials as seen_then_new
 Gabor tasks also report mean position error in degrees.
 """
 from __future__ import annotations
@@ -27,6 +28,7 @@ RULE_P = ROOT / "reports/phase18/rule18.json"; SETS = ROOT / "reports/phase18/se
 OUT = Path(os.environ.get("NS18_EVAL_OUT", ROOT / "reports/phase18/eval"))
 CK = Path(os.environ.get("NS18_CKPT", ROOT / "data/phase18/ckpt"))
 KS = (0, 1, 2, 5, 10, 20); SEEDS = (0, 1, 2, 3, 4)
+CONTROLS = ("scratch:seen_lda", "scratch:seen_cov")
 LAM = 0.1; HEAD_LAM = 1e-2; ITERS = 30
 TEST = os.environ.get("NS18_EVAL_TEST")            # code test: alias runs to this checkpoint tag, allow pretrain sessions
 if TEST:
@@ -45,7 +47,7 @@ def methods_for(task, runs):
     if task == "flash":
         return ["pmlr"] + (["main_s0:readin"] if "main_s0" in runs else [])
     if task == "gabor_new27":
-        m = ["pmlr"] + [f"{r}:{h}" for r in full for h in ("readin_head", "seen_then_new")] + [f"{r}:readin_head" for r in scale]
+        m = ["pmlr", *CONTROLS] + [f"{r}:{h}" for r in full for h in ("readin_head", "seen_then_new")] + [f"{r}:readin_head" for r in scale]
         return m + (["ens:readin_head", "ens:seen_then_new"] if ens else [])
     m = ["pmlr"] + [f"{r}:{h}" for r in full for h in ("readin", "readin_head")] + [f"{r}:readin" for r in scale]
     return m + (["ens:readin", "ens:readin_head"] if ens else [])
@@ -112,6 +114,11 @@ def probs(ctx, meth, task, Z, y, cls, ix, test, fam, rule, k):
         lam = rule["eval"]["pmlr_lam"][fam][str(k)]
         _, _, P = S.softmax_lr(Z[ix].sum(2), y[ix], len(cls), float(lam), Xte=Z[test].sum(2)); return P
     run, how = meth.split(":")
+    if run == "scratch":
+        if "scratch" not in ctx.cache:
+            Xs, ys = ctx.tasks["gabor_seen54"][:2]
+            ctx.cache["scratch"] = scratch_fit(E17.zs(Xs, ctx.u).sum(2), ys)
+        return scratch_probs(ctx.cache["scratch"], how, Z[ix].sum(2), y[ix], Z[test].sum(2), len(cls))
     if run == "ens":
         ab = []
         for r in ("main_s0", "main_s1"):
@@ -145,6 +152,29 @@ def probs(ctx, meth, task, Z, y, cls, ix, test, fam, rule, k):
         raise ValueError(meth)
     ctx.cache[(run, how, task, k, ix.tobytes())] = P
     return P
+
+
+def scratch_fit(As, ys):
+    """From-scratch control (amendment 2), fitted on seen-position trials only: A [N, units] window counts.
+    Returns the shrinkage-LDA projection and the Ledoit-Wolf within-class precision."""
+    from sklearn.covariance import LedoitWolf
+    from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+    As = As.astype(np.float64); yy, _ = E17.remap(ys)
+    lda = LinearDiscriminantAnalysis(solver="eigen", shrinkage="auto").fit(As, yy)
+    mu = np.stack([As[yy == c].mean(0) for c in range(yy.max() + 1)])
+    return {"lda": lda, "prec": LedoitWolf(assume_centered=True).fit(As - mu[yy]).precision_}
+
+
+def scratch_probs(fit, how, A, y, Ate, n_classes):
+    """seen_lda: fresh softmax head (L2 HEAD_LAM) on the seen-position discriminant features.
+    seen_cov: LDA with the seen-position covariance and class means from the k new-position trials."""
+    A, Ate = A.astype(np.float64), Ate.astype(np.float64)
+    if how == "seen_lda":
+        _, _, P = S.softmax_lr(fit["lda"].transform(A), y, n_classes, HEAD_LAM, Xte=fit["lda"].transform(Ate)); return P
+    if how != "seen_cov":
+        raise ValueError(how)
+    mu = np.stack([A[y == c].mean(0) for c in range(n_classes)]); W = fit["prec"] @ mu.T
+    return S.softmax_np(Ate @ W - 0.5 * (mu * W.T).sum(1))
 
 
 def fresh_head_only(m, s, X, y, Xte, n_classes):
@@ -193,7 +223,7 @@ def run_session(s):
             Rm = R.setdefault(meth, {})
             for k in KS:
                 how = meth.split(":")[-1]
-                if str(k) in Rm or (k == 0 and how in ("pmlr", "readin_head", "seen_then_new")):
+                if str(k) in Rm or (k == 0 and how in ("pmlr", "readin_head", "seen_then_new", "seen_lda", "seen_cov")):
                     continue
                 if k == 0 and meth.startswith("ens:"):
                     continue
@@ -277,6 +307,7 @@ def summarize():
                                for k in KS if any(meth in c and k in c[meth] for c in curves.values())} for meth in meths}
                 want = [(a, "pmlr") for a in meths if a != "pmlr"]
                 want += [("main_s0:seen_then_new", "main_s0:readin_head")]
+                want += [(f"{r}:seen_then_new", c) for r in ("main_s0", "main_s1", "ens") for c in CONTROLS]
                 want += [(f"main_s0:{h}", f"main_s1:{h}") for h in ("readin", "readin_head", "seen_then_new")]
                 want += [(f"ens:{h}", f"main_s0:{h}") for h in ("readin", "readin_head", "seen_then_new")]
                 want += [(f"{a}:{h}", f"{b}:{h}") for h in ("readin", "readin_head") for a, b in (("main_s0", "scale50"), ("scale50", "scale25"))]

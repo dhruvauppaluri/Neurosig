@@ -87,7 +87,9 @@
    "<run>:readin": "fit D,b, pretrained head (seen classes only: primary, gabor_seen54, flash); lam 0.1",
    "<run>:readin_head": "fit D,b + fresh head; all tasks incl. gabor_new27; lam 0.1, head L2 1e-2",
    "<run>:seen_then_new": "gabor_new27 only: fit D,b on ALL the session's seen-position gabor trials through the pretrained gabor head (lam 0.1), then fresh head on k new-position trials per class with D,b frozen",
-   "ens:<method>": "main_s0 + main_s1 averaged probabilities (only if main_s1 is included)"
+   "ens:<method>": "main_s0 + main_s1 averaged probabilities (only if main_s1 is included)",
+   "scratch:seen_lda": "amendment 2; gabor_new27 only, no pretraining: shrinkage LDA (eigen, auto) on unit counts of ALL the session's seen-position gabor trials, then a fresh softmax head (L2 1e-2) on its discriminant features from k new-position trials per class",
+   "scratch:seen_cov": "amendment 2; gabor_new27 only, no pretraining: LDA with Ledoit-Wolf within-class covariance from ALL the session's seen-position gabor trials and class means from k new-position trials per class"
   },
   "regularisation": "fixed before training (no dev selection): model methods lam 0.1 = Phase 17's most frequent dev choice; pmlr = Phase 17 frozen pmlr choices",
   "pmlr_lam": {
@@ -147,7 +149,8 @@
    "H6_seed": "|main_s0 - main_s1| per mouse vs (main_s0 - pmlr) on gabor_seen54 and gabor_new27",
    "H7_scaling": "scale25 < scale50 < main_s0 on gabor_seen54 / gabor_new27 / primary (readin_head and readin)",
    "H8_calibration": "main_s0:seen_then_new vs main_s0:readin_head on gabor_new27",
-   "H1_replication": "main_s0:readin vs pmlr on primary tasks and gabor_seen54 (Phase 17 H1 on a fresh locked set)"
+   "H1_replication": "main_s0:readin vs pmlr on primary tasks and gabor_seen54 (Phase 17 H1 on a fresh locked set)",
+   "H9_control": "amendment 2: <run>:seen_then_new vs scratch:seen_lda and vs scratch:seen_cov on gabor_new27, per k; both controls are always reported"
   },
   "dev": "run on dev mice as a sanity check and reported; it selects nothing"
  },
@@ -162,6 +165,15 @@
    "reason": "compute time only: measured speed on the RTX 5070 Ti laptop (about 4.0 steps/s) puts main_s1 at about 07:45 and scale50 at about 17:30 on 2026-12-03",
    "known_at_the_time": "main_s0 was already training (about step 28k of 140k); its training losses had been seen. No Phase 18 dev or locked session had been evaluated with a real Phase 18 checkpoint (only a 10-step smoke checkpoint on two pretrain sessions).",
    "unchanged": "split, held-out positions, step count, runs and priority, evaluation, hypotheses"
+  },
+  {
+   "n": 2,
+   "written": "2026-12-02 22:31:12",
+   "change": "two from-scratch controls added on gabor_new27 (scratch:seen_lda, scratch:seen_cov) and hypothesis H9_control",
+   "reason": "seen_then_new uses all the session's seen-position gabor trials, which pmlr does not get, so seen_then_new vs pmlr mixes pretraining with extra calibration data",
+   "known_at_the_time": "written after seeing one of 20 dev sessions (1087723305, main_s0): gabor_new27 at k=1 pmlr 0.402, readin_head 0.285, seen_then_new 0.679. The controls had not been run on any session. No Phase 18 locked session had been evaluated with a real Phase 18 checkpoint.",
+   "settings": "fixed here without tuning; will not change after their dev results are seen",
+   "unchanged": "split, held-out positions, training, runs and priority, cutoff, all existing methods and hypotheses"
   }
  ]
 }

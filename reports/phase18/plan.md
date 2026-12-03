@@ -112,3 +112,7 @@ What Hummingbird has:
 - **The `gabor_new27` result may be negative.** That is a real finding: it would mean the cross-mouse gain comes from transferring a learned decoder, not general visual structure. It would be reported as such.
 - **The changes are not tested individually** (EMA, label smoothing, sampling). They are bundled into a single training change, with Phase 17 `main` as the reference on dev only. If dev shows the bundle hurts, the Phase 17 recipe is used for the locked runs; that decision is made on dev, before the freeze.
 - **Evaluation is costly on CPU.** The Phase 17 dev grid took 4–6 h per session. On CPU, Phase 18 reuses the Phase 17 dev-chosen regularisation for unchanged methods and searches only the new ones.
+
+## Amendment 2 (2026-12-02, after one dev session)
+
+`seen_then_new` gets the mouse's trials at all 54 seen positions; `pmlr` does not. Two from-scratch controls now get the same trials: `scratch:seen_lda` and `scratch:seen_cov` (definitions in the rule). Their settings were fixed before they were run on any session, and both are always reported. The existing methods and hypotheses did not change.

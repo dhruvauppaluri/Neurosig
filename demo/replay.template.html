@@ -45,6 +45,15 @@ input[type=range]{flex:1;height:44px;accent-color:var(--ink)}
 .cell.now{outline:3px solid var(--ink);outline-offset:1px}
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
 .tall{height:340px}
+.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.two .side{height:170px}
+.row{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:10px;align-items:center;margin-bottom:8px}
+.track{height:24px;background:var(--panel);border:1px solid var(--rule)}
+.track i{display:block;height:100%;background:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
 ol,ul{margin:0;padding-left:1.2em}
 li{margin-bottom:8px}
 .rule{border-top:2px solid var(--ink)}
@@ -54,8 +63,8 @@ li{margin-bottom:8px}
 .panel{padding:8px}
 .fig{height:min(44vw,320px)}
 .ras .fig{height:220px}
-.two{grid-template-columns:minmax(0,1fr)}
-.two .fig{height:300px}
+.two,.even{grid-template-columns:minmax(0,1fr)}
+.two .fig.tall{height:300px}
 .strip{grid-template-columns:minmax(0,1fr) auto}
 .strip .cells{grid-column:1/-1}
 .strip .lab{grid-column:1}
@@ -87,11 +96,17 @@ li{margin-bottom:8px}
 <h2 style="margin-top:22px">What this does not show</h2>
 <ul><li>The mouse is new, but the 81 positions also appeared in pretraining.</li><li>On easy tasks, such as 8 natural images, the from-scratch decoder ties the pretrained one or slightly beats it.</li><li>This is mouse visual cortex with already sorted spikes. The decoder is software only and does not run on the FPGA.</li></ul></section>
 </div>
+<div class="rule" style="margin-top:26px;padding-top:20px"></div>
+<p><b>Two more readouts, from simpler decoders.</b> These are not the transformer. Each is a logistic regression on spike counts, trained and tested within one recording session.</p>
+<div class="two even">
+<section><h2 id="ih"></h2><div id="img"></div><p class="note" id="imgn" style="margin-top:10px"></p></section>
+<section><h2 id="sh"></h2><div class="fig side"><svg id="side" role="img" aria-label="Left or right side accuracy for each recording session"></svg></div><div class="scroll"><table><thead><tr><th>Sessions</th><th>Mean</th><th>Still trials</th><th>Shuffled labels</th><th>Mouse's choice</th></tr></thead><tbody id="sidet"></tbody></table></div><p class="note" id="siden" style="margin-top:10px"></p></section>
+</div>
 <p class="note" id="prov" style="margin-top:20px;max-width:none"></p>
 </div>
 <script>
 {
-const D=/*DATA*/null, L=/*LOCKED*/null;
+const D=/*DATA*/null, L=/*LOCKED*/null, S=/*P13*/null;
 const $=i=>document.getElementById(i), pct=v=>Math.round(v*100)+'%';
 const pos=D.classes.map(c=>c.split('_').map(Number)), N=D.trials.length;
 const xs=[...new Set(pos.map(p=>p[0]))].sort((a,b)=>a-b), ys=[...new Set(pos.map(p=>p[1]))].sort((a,b)=>b-a);
@@ -145,10 +160,19 @@ function curve(){
   if(m.r>50)o+=`<text x="${W-m.r+12}" y="${Y(L.ceiling)-2}">Ceiling</text>`;
   s.innerHTML=o;
 }
+const SP={dev:'Tuning',select:'Selection',final:'Final'}, fin=S.side.find(d=>d.split==='final');
+function side(){
+  const s=$('side'),W=s.clientWidth,H=s.clientHeight,l=84,rr=14,b=26,X=v=>l+(W-l-rr)*(v-.35)/.5,rh=(H-b)/3;let o='';
+  [.4,.5,.6,.7,.8].forEach(v=>o+=`<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H-b}" stroke="var(${v===.5?'--ink':'--rule'})" ${v===.5?'stroke-dasharray="5 4"':''}/><text x="${X(v)}" y="${H-6}" text-anchor="middle">${pct(v)}</text>`);
+  S.side.forEach((d,i)=>{const y=rh*(i+.5);o+=`<text x="0" y="${y+5}">${SP[d.split]}</text>`;
+    d.sessions.forEach(v=>o+=`<circle cx="${X(v)}" cy="${y}" r="6" fill="var(--ink)" fill-opacity=".45"/>`);
+    o+=`<line x1="${X(d.mean)}" x2="${X(d.mean)}" y1="${y-15}" y2="${y+15}" stroke="var(--ink)" stroke-width="4"/>`});
+  s.innerHTML=o;
+}
 function draw(){
   $('kout').textContent=K();$('k').setAttribute('aria-valuetext',K()+' trials per position');
   $('sub').textContent=`Trial ${t+1} of ${N}. Real recordings from a mouse left out of pretraining. With ${K()} calibration trial${K()>1?'s':''} per position, balanced accuracy over all ${D.n_test} of its test trials is ${pct(D.acc.main[K()])} pretrained and ${pct(D.acc.pmlr[K()])} from scratch. Guessing gets about 1%.`;
-  raster();map('gm','main','--pre');map('gp','pmlr','--scr');strip();curve();
+  raster();map('gm','main','--pre');map('gp','pmlr','--scr');strip();curve();side();
 }
 const stop=()=>{clearInterval(timer);timer=0;clock=25;$('play').textContent='Play trial'};
 function play(){
@@ -163,12 +187,19 @@ $('title').textContent='Which of 81 screen positions did the mouse just see? Dec
 $('rasn').textContent=`${D.n_units} neurons, one row each, counted in 10 ms steps. Slowed about 9 times in playback.`;
 $('h2').textContent=`On ${L.n_mice} locked test mice, pretraining lifts one-trial accuracy from ${pct(L.pmlr[0])} to ${pct(L.main[0])}`;
 $('curven').textContent=`Mean balanced accuracy over ${L.n_mice} mice, evaluated once with settings fixed beforehand. Pretrained beat from scratch in ${L.n_pos.every(v=>v===L.n_mice)?`all ${L.n_mice} mice at every calibration size`:L.n_pos.join(', ')+` of ${L.n_mice} mice at the five calibration sizes`}. The dashed ceiling (${pct(L.ceiling)}) is the best standard decoder trained on each mouse's own full session.`;
-$('prov').textContent=`Predictions were computed beforehand; nothing runs live. Replay: Phase 17 main model, Allen Visual Behavior Neuropixels session ${D.session}, dev set, so settings were tuned on it and 11 other mice. The session and its ${N} trials were drawn at random with seed ${D.seed}, misses included, with one calibration draw (seed 0). Locked chart: reports/phase17/eval17_summary.json.`;
+$('prov').textContent=`Predictions were computed beforehand; nothing runs live. Replay: Phase 17 main model, Allen Visual Behavior Neuropixels session ${D.session}, dev set, so settings were tuned on it and 11 other mice. The session and its ${N} trials were drawn at random with seed ${D.seed}, misses included, with one calibration draw (seed 0). Locked chart: reports/phase17/eval17_summary.json. Image and side results: Phase 13, reports/phase13/phase13-validation.md (Allen Visual Coding, 5 mice; International Brain Laboratory, 18 sessions).`;
+const im=S.images.map(d=>d.acc), n3=fin.sessions.filter(v=>v>.6).length;
+$('ih').textContent=`Which of 118 natural images: right ${Math.round(Math.min(...im)*100)} to ${pct(Math.max(...im))} of the time`;
+$('img').innerHTML=S.images.map((d,i)=>`<div class="row"><span>Mouse ${i+1}, ${SP[d.split].toLowerCase()}</span><div class="track"><i style="width:${d.acc*100}%"></i></div><b>${pct(d.acc)}</b></div>`).join('');
+$('imgn').textContent='Five mice, one session each, spike counts over 250 ms. Guessing gets under 1%. Each decoder learned from about 40 showings of every image in that same mouse. This picks the image from a known set; it does not reconstruct it. A decoder carried over to a new mouse without calibration gets only about 5% (Phase 15).';
+$('sh').textContent=`Left or right side: ${pct(fin.mean)} on the final sessions, carried by ${n3} of ${fin.sessions.length}`;
+$('sidet').innerHTML=S.side.map(d=>`<tr><td>${SP[d.split]} (${d.sessions.length})</td><td><b>${pct(d.mean)}</b></td><td>${pct(d.still)}</td><td>${pct(d.shuf)}</td><td>${pct(d.choice)}</td></tr>`).join('');
+$('siden').textContent='One dot per recording session, bar at the group mean, dashed line at 50% chance. The final sessions were never used for tuning. Still trials have no wheel movement around the stimulus. In the final sessions the mouse\'s choice can be decoded almost as well as the side, so part of this signal may be choice rather than vision.';
 $('play').onclick=play;$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('k').oninput=e=>setK(+e.target.value);
 $('strip').onclick=e=>{const b=e.target.closest('[data-i]');if(b){stop();t=+b.dataset.i;draw()}};
 addEventListener('keydown',e=>{const a={ArrowLeft:()=>go(-1),ArrowRight:()=>go(1),ArrowUp:()=>setK(ki+1),ArrowDown:()=>setK(ki-1),' ':play}[e.key];
   if(!a||(e.key===' '&&e.target.closest('button')))return;e.preventDefault();a()});
-const ro=new ResizeObserver(()=>{if(!timer)draw()});ro.observe($('ras'));ro.observe($('gm'));ro.observe($('curve'));
+const ro=new ResizeObserver(()=>{if(!timer)draw()});ro.observe($('ras'));ro.observe($('gm'));ro.observe($('curve'));ro.observe($('side'));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 draw();

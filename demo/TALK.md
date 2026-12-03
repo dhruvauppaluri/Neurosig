@@ -22,6 +22,12 @@ This mouse is a little better than average for the pretrained decoder: 42% at 1 
 - Source: `reports/phase17/scale-results.md`.
 - Phase 18 (unseen positions, second seed, data scaling): add only if its locked evaluation is finished. Until then, say "running now".
 
+## Optional: two simpler readouts (1 min), bottom of the page
+These are not the transformer. Each is a logistic regression trained within one recording session. Source: `reports/phase13/phase13-validation.md`.
+- **Natural images:** "Across 5 mice I can tell which of 118 natural images was shown 71 to 84% of the time; guessing is under 1%. It picks the image from a known set, it does not reconstruct it." It needs about 40 showings of each image in that mouse, and carried over to a new mouse without calibration it drops to about 5% (Phase 15).
+- **Which side:** "Left or right, I get 58 to 64% on average, against 50% chance. On the 6 final sessions, never used for tuning, it is 64%, but 3 of the 6 carry it and the others are near chance. On still trials it is 56 to 60%. Part of it may be the mouse's choice, which I can decode at 61% in those final sessions."
+- Do not say 72 to 84% for images: one mouse is at 71%. Do not say 58 to 64% is the range across mice: single sessions run from 41 to 79%.
+
 ## 4. The hardware (2 min)
 - One **simulated** recording (MEArec), 32 channels, 1 second: Python, Verilator and the Cyclone V board report the same 9 spikes, each within one sample of the true time. Say "simulated" out loud.
 - The better detector, the localization and this decoder are software only.

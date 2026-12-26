@@ -1,0 +1,14 @@
+{
+  "version": "slice1-placeholder-v1",
+  "status": "placeholder",
+  "label": "placeholder",
+  "source": "hand-set placeholder values for pipeline bring-up",
+  "warning": "PLACEHOLDER prior: not calibrated on real IBL, Steinmetz, or other recordings.",
+  "regions": {},
+  "split_manifest": {
+    "status": "placeholder",
+    "calibration": [],
+    "validation": [],
+    "locked_test": []
+  }
+}

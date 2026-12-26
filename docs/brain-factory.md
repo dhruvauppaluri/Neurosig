@@ -1,0 +1,78 @@
+# NeuroSig Brain Factory (slice 1)
+
+The Brain Factory generates seeded synthetic Neuropixels-style sessions with exact ground truth. It is a hierarchical generative simulator of population activity and the recording process. It is not a whole-brain model, not a human-brain model, and not a trained raw-voltage network.
+
+**Calibration status: placeholder.** The priors in `edge/simfactory/priors.py` are hand-set so this slice can run. They are not fit to IBL, Steinmetz, Allen, or any other real recording.
+
+## What this slice includes
+
+- Typed configuration and a generated-session contract
+- Seed hierarchy: animal, probe, neurons, latent state, spikes, noise, artifacts
+- Region-conditioned placeholder priors and a calibration-table interface
+- Global and region AR(1) latent factors plus an explicit behavior trajectory
+- Point-process spikes with refractory recovery and a short burst-history gain
+- Waveform rendering through `edge.forward.predicted_amplitude_patterns`, with both `offset_reciprocal` and `line_source`
+- Parameterized triphasic templates (width, asymmetry, repolarization, amplitude)
+- Correlated noise, drift, channel gain/offset, dead/noisy channels, common-mode artifacts, optional ADC quantization
+- Chunked generation
+- Ground-truth arrays and a provenance manifest
+- CLI demo, unit tests, and one end-to-end test
+
+## What this slice does not include
+
+- Calibration on real IBL or Steinmetz data
+- Latent-dynamics model comparison
+- Continuous limb kinematics
+- Stress-test campaigns
+- Dashboard
+- Sparse neuron-to-neuron coupling (interface reserved; omitted here)
+- RTL, FPGA, formal, localization, or decoding rewrites
+
+## Model sketch
+
+1. A master seed spawns independent child seeds.
+2. Placeholder region priors draw a virtual population near a stylized probe.
+3. Global and region AR(1) factors evolve through the session. Behavior variables (stimulus side/contrast, choice, wheel position/velocity, licks, pupil) are explicit placeholder trajectories, not real trials.
+4. Each neuron fires from a conditional intensity that depends on baseline rate, latent drive, stimulus/movement tuning, refractory recovery, and burst history.
+5. Spikes are rendered in chunks. Spatial gains come from the existing forward-model amplitude functions. Peak-channel amplitude is scaled to the neuron amplitude so the two decay models can be swapped.
+6. Noise, drift, defects, artifacts, and optional ADC are applied after the spikes.
+
+Same seed reproduces ground truth and the trace checksum. Changing only the noise seed changes the trace and leaves neuron positions and spike identities/times unchanged.
+
+## Honesty rules
+
+- Placeholder priors must be labeled placeholders.
+- Synthetic localization error is error against simulator ground truth only.
+- Real-data localization without position ground truth is consistency, not accuracy.
+- Baseline subtraction and a spike-free null control are required when localization is scored.
+- Do not mix `scripts.real_detector.detect_real` numbers with the MEArec/RTL detector.
+
+## Run
+
+```sh
+.venv/bin/python -m edge.simfactory --seed 1 --duration 0.5 --channels 32 --out /tmp/neurosig-bf-session --smoke
+```
+
+384-channel chunked path:
+
+```sh
+.venv/bin/python -m edge.simfactory --seed 1 --duration 0.2 --channels 384 --chunk-samples 2048 --out /tmp/neurosig-bf-384
+```
+
+Tests:
+
+```sh
+.venv/bin/python -m unittest edge.tests.test_simfactory
+```
+
+## Assumptions that still need real-data calibration
+
+Every region firing-rate, refractory, burst, amplitude, waveform-class, noise, drift, defect, artifact, and behavior parameter in the placeholder table. Also: region composition, co-recorded correlation structure, waveform/footprint match to Neuropixels, and the mapping from latent factors to firing rates.
+
+## Limitations
+
+- Quasi-static gains, not biophysics.
+- Cartoon probe geometry, not a fabricated device and not Allen CCF registration.
+- Unobserved region pairs are bridged only through shared latent factors.
+- Background units are weaker and farther from the probe; they remain in the ground-truth spike table and are flagged `is_background`.
+- Detector and localizer smoke tests score the factory against its own ground truth.

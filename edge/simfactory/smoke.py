@@ -16,7 +16,7 @@ from edge.localize import AmplitudeLocalizer
 from edge.localize.common import fold_linear_probe_ambiguity
 from edge.simfactory.session import GeneratedSession
 from edge.snippets import extract_snippet
-from edge.types import Snippet
+from edge.types import Snippet, snippet_sample_counts
 from scripts.detect_spikes import match_events
 from scripts.real_detector import detect_real, frozen_real_detector
 
@@ -128,6 +128,90 @@ def _median(values: list[float]) -> float | None:
     return float(np.median(np.asarray(values, dtype=np.float64)))
 
 
+NULL_MIN_GAP_MS = 3.0
+
+
+def snippet_window_contains_spike(
+    spike_samples: np.ndarray,
+    t_sample: int,
+    *,
+    sample_rate_hz: float,
+) -> bool:
+    """True when a ground-truth spike falls in ``[t - 1.0 ms, t + 1.5 ms)``."""
+    n_pre, n_post = snippet_sample_counts(sample_rate_hz)
+    start = int(t_sample) - int(n_pre)
+    stop = int(t_sample) + int(n_post)
+    samples = np.asarray(spike_samples)
+    return bool(np.any((samples >= start) & (samples < stop)))
+
+
+def choose_spike_free_null_samples(
+    session: GeneratedSession,
+    spike_samples: list[int],
+    *,
+    null_shift_ms: float = 20.0,
+) -> list[int]:
+    """Pick null times whose snippet window contains no ground-truth spike.
+
+    A +``null_shift_ms`` shift is kept only when that window is spike-free and
+    inside the recording. Otherwise the nearest replacement at least 3 ms from
+    every ground-truth spike is used, with the full snippet window in bounds.
+    """
+    fs = float(session.sample_rate_hz)
+    n_samples = int(session.trace_uv.shape[0])
+    n_pre, n_post = snippet_sample_counts(fs)
+    shift = int(round(null_shift_ms * fs / 1000.0))
+    min_gap = int(round(NULL_MIN_GAP_MS * fs / 1000.0))
+    truth = np.asarray(session.spikes.samples, dtype=np.int64)
+    used: set[int] = set()
+
+    def in_recording(t_sample: int) -> bool:
+        return 0 <= t_sample < n_samples
+
+    def full_window_in_bounds(t_sample: int) -> bool:
+        return t_sample - n_pre >= 0 and t_sample + n_post <= n_samples
+
+    def far_from_every_spike(t_sample: int) -> bool:
+        if truth.size == 0:
+            return True
+        return int(np.min(np.abs(truth - t_sample))) >= min_gap
+
+    def preferred_ok(t_sample: int) -> bool:
+        return (
+            t_sample not in used
+            and in_recording(t_sample)
+            and not snippet_window_contains_spike(truth, t_sample, sample_rate_hz=fs)
+        )
+
+    def replacement_ok(t_sample: int) -> bool:
+        return (
+            t_sample not in used
+            and full_window_in_bounds(t_sample)
+            and far_from_every_spike(t_sample)
+            and not snippet_window_contains_spike(truth, t_sample, sample_rate_hz=fs)
+        )
+
+    chosen: list[int] = []
+    for sample in spike_samples:
+        preferred = int(sample) + shift
+        pick: int | None = preferred if preferred_ok(preferred) else None
+        if pick is None:
+            origin = preferred if in_recording(preferred) else min(max(preferred, 0), n_samples - 1)
+            for delta in range(0, n_samples):
+                candidates = (origin,) if delta == 0 else (origin + delta, origin - delta)
+                for cand in candidates:
+                    if replacement_ok(int(cand)):
+                        pick = int(cand)
+                        break
+                if pick is not None:
+                    break
+        if pick is None:
+            continue
+        used.add(pick)
+        chosen.append(pick)
+    return chosen
+
+
 def run_localizer_smoke(
     session: GeneratedSession,
     *,
@@ -150,8 +234,9 @@ def run_localizer_smoke(
 
     spike_samples = [int(samples[idx]) for idx in isolated]
     truths = [_truth_xyz_at_spike(session, idx) for idx in isolated]
-    shift = int(round(null_shift_ms * session.sample_rate_hz / 1000.0))
-    null_samples = [sample + shift for sample in spike_samples]
+    null_samples = choose_spike_free_null_samples(
+        session, spike_samples, null_shift_ms=null_shift_ms
+    )
 
     raw_rows = _localize_times(session, spike_samples, truths, baseline=False)
     bsub_rows = _localize_times(session, spike_samples, truths, baseline=True)
@@ -175,8 +260,10 @@ def run_localizer_smoke(
         "method": "amplitude",
         "note": (
             "Localization error is against simulator ground truth only. "
-            "Null events are the same times shifted +20 ms and have no spike. "
-            "Baseline subtraction is applied on the reported path."
+            "Null times keep a +20 ms shift only when the snippet window "
+            "(1.0 ms before to 1.5 ms after) contains no ground-truth spike; "
+            "otherwise a replacement time at least 3 ms from every ground-truth "
+            "spike is used. Baseline subtraction is applied on the reported path."
         ),
         "n_isolated_events": len(isolated),
         "baseline_subtraction": True,

@@ -61,7 +61,7 @@ Method: existing `amplitude` localizer. Error is against simulator ground truth 
 - Isolated events: 13
 - Raw median error: 23.68 µm
 - Baseline-subtracted median error: 25.11 µm
-- Spike-free null (+20 ms), baseline-subtracted: 12 events, spread 103.34 µm
+- Spike-free null, baseline-subtracted: 13 events, spread 154.84 µm. A +20 ms shift is kept only when the snippet window (1.0 ms before to 1.5 ms after) contains no ground-truth spike; otherwise a replacement time at least 3 ms from every ground-truth spike is used.
 
 On this short fixture, baseline subtraction did not reduce median error relative to the raw path. The null spread is larger than the spike-event error.
 

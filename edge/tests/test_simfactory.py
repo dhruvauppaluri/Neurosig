@@ -18,8 +18,10 @@ from edge.simfactory.priors import (
     placeholder_priors,
 )
 from edge.simfactory.seeds import derive_seeds
+from edge.simfactory.smoke import run_localizer_smoke
 from edge.simfactory.waveforms import parameterized_template
 from edge.forward import triphasic_template
+from edge.types import snippet_sample_counts
 
 
 def _short_config(**overrides) -> FactoryConfig:
@@ -179,6 +181,48 @@ class EndToEndTests(unittest.TestCase):
             save_session(session, folder)
             self.assertTrue((Path(folder) / "manifest.json").exists())
             self.assertTrue((Path(folder) / "neurons.json").exists())
+
+
+def _null_windows_with_spikes(session, smoke: dict) -> list[tuple[int, list[int]]]:
+    n_pre, n_post = snippet_sample_counts(session.sample_rate_hz)
+    spikes = np.asarray(session.spikes.samples)
+    contaminated = []
+    for row in smoke["null_events_baseline_subtracted"]:
+        t_sample = int(row["t_sample"])
+        start = t_sample - n_pre
+        stop = t_sample + n_post
+        hits = spikes[(spikes >= start) & (spikes < stop)]
+        if hits.size:
+            contaminated.append((t_sample, [int(v) for v in hits.tolist()]))
+    return contaminated
+
+
+class NullControlTests(unittest.TestCase):
+    def _assert_reported_null_windows_are_spike_free(self, session) -> None:
+        smoke = run_localizer_smoke(session)
+        self.assertGreater(len(smoke["null_events_baseline_subtracted"]), 0)
+        contaminated = _null_windows_with_spikes(session, smoke)
+        self.assertEqual(
+            contaminated,
+            [],
+            msg=f"null windows contain ground-truth spikes: {contaminated}",
+        )
+
+    def test_demo_seed1_null_windows_contain_no_ground_truth_spike(self) -> None:
+        session = generate_session(FactoryConfig(duration_s=0.5, n_channels=32), 1)
+        self._assert_reported_null_windows_are_spike_free(session)
+
+    def test_acceptance_seed11_null_windows_contain_no_ground_truth_spike(self) -> None:
+        session = generate_session(
+            FactoryConfig(duration_s=0.5, n_channels=32, n_neurons=8), 11
+        )
+        self._assert_reported_null_windows_are_spike_free(session)
+
+    def test_fixture_seed11_null_windows_contain_no_ground_truth_spike(self) -> None:
+        session = generate_session(
+            FactoryConfig(duration_s=0.4, n_channels=32, n_neurons=8), 11
+        )
+        self._assert_reported_null_windows_are_spike_free(session)
 
 
 if __name__ == "__main__":

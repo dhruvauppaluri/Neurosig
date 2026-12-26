@@ -45,6 +45,7 @@ Same seed reproduces ground truth and the trace checksum. Changing only the nois
 - Synthetic localization error is error against simulator ground truth only.
 - Real-data localization without position ground truth is consistency, not accuracy.
 - Baseline subtraction and a spike-free null control are required when localization is scored.
+- Localizer smoke null times keep a +20 ms shift only when the snippet window (1.0 ms before to 1.5 ms after) contains no ground-truth spike. A shifted window that contains a spike is rejected, and a replacement time at least 3 ms from every ground-truth spike is used instead.
 - Do not mix `scripts.real_detector.detect_real` numbers with the MEArec/RTL detector.
 
 ## Run

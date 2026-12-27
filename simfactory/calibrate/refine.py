@@ -41,12 +41,12 @@ WORK_PATH = EXTRACT_DIR / "ibl_v1_work.json"
 RAW_IBL = splits.REPO / "data" / "simfactory" / "raw" / "ibl"
 SEEDS = list(range(101, 113))            # development seeds; realism.py uses others
 NOISE_SEEDS = list(range(201, 213))
-ITERATIONS = 6
+ITERATIONS = 8
 DAMPING = 0.7
 LICK_DEDUP_S = 0.05                      # tongue detections closer than this are one lick
 LICK_BOUT_GAP_S = 0.5
 BOUNDS = {"burst_gain_mean": (0.0, 6.0), "refractory_ms": (0.5, 4.0), "loading": (0.02, 1.5), "gain_sd": (0.02, 3.0),
-          "tau_s": (0.2, 60.0)}
+          "tau_s": (0.2, 60.0), "region_loading_mean_ratio": (0.0, 3.0)}
 
 
 def robust_mean_sd(values: np.ndarray) -> tuple[float, float]:
@@ -218,6 +218,9 @@ def adjust(payload: dict[str, Any], target: dict[str, float], got: dict[str, flo
     scale("choice_gain_sd", "glm_choice_spread", 1.0)
     dynamics["private_loading_sd"] = _update_ratio(dynamics["private_loading_sd"], target["fano1s_median"] - 0.9,
                                                    got["fano1s_median"] - 0.9, BOUNDS["loading"], 0.5)
+    dynamics["region_loading_mean_ratio"] = _update_ratio(
+        dynamics["region_loading_mean_ratio"], target["loading_region_median"], got["loading_region_median"],
+        BOUNDS["region_loading_mean_ratio"], 0.5)
     for key, statistic in (("global_tau_s", "tau_global_s_median"), ("region_tau_s", "tau_region_s_median")):
         dynamics[key] = _update_ratio(dynamics[key], target[statistic], got[statistic], BOUNDS["tau_s"])
     session["ln_drift_um_mean"] += DAMPING * (target["ln_drift_um_mean"] - got["ln_drift_um_mean"])
@@ -261,7 +264,7 @@ def main() -> None:
     window, session, tau, n_units = real_arrays("calibration")
     table_file = np.load(EXTRACT_DIR / "table_units_calibration.npz", allow_pickle=True)
     fixes = apply_unit_fixes(payload, window, {k: table_file[k] for k in table_file.files})
-    payload["dynamics"]["private_loading_sd"] = 0.3
+    payload["dynamics"].update({"private_loading_sd": 0.3, "region_loading_mean_ratio": 0.5})
     target = summary(window, session, tau)
     history: list[dict[str, Any]] = []
     best: tuple[float, dict[str, Any]] | None = None
@@ -282,7 +285,7 @@ def main() -> None:
 
     matched = "matched by simulation to the calibration windows (refine.py), using the same estimator on both sides"
     for key in ("burst_gain_mean", "refractory_ms", "global_loading_sd", "region_loading_sd", "movement_gain_sd",
-                "stim_gain_sd", "choice_gain_sd", "private_loading_sd", "global_tau_s", "region_tau_s",
+                "stim_gain_sd", "choice_gain_sd", "private_loading_sd", "region_loading_mean_ratio", "global_tau_s", "region_tau_s",
                 "ln_drift_um_mean"):
         _note(payload, key, "inferred", matched)
     for key in ("ln_noise_uv_mean", "ln_noise_uv_sd"):

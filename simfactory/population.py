@@ -125,13 +125,13 @@ def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str
     shared = config.dynamics.shared_gain
     move = config.behavior.movement_gain
     stim_sd = priors.region_value(region, "stim_gain_sd")
+    region_sd = priors.region_value(region, "region_loading_sd")
     stim = rng("stim_gain").normal(0.0, stim_sd, n)
     stim_ipsi = STIM_IPSI_RATIO * stim + rng("stim_ipsi_gain").normal(0.0, STIM_IPSI_RATIO * stim_sd, n)
     return {
         "global_loading": rng("global_loading").normal(0.0, priors.region_value(region, "global_loading_sd"), n)
         * shared,
-        "region_loading": rng("region_loading").normal(0.0, priors.region_value(region, "region_loading_sd"), n)
-        * shared,
+        "region_loading": region_sd * rng("region_loading").normal(priors.region_loading_mean_ratio, 1.0, n) * shared,
         "osc_loading": rng("osc_loading").normal(0.0, priors.dynamics("osc_loading_sd"), n) * shared,
         "private_loading": np.abs(rng("private_loading").normal(0.0, priors.private_loading_sd, n)),
         "stim_gain": stim,

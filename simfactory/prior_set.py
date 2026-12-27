@@ -108,6 +108,11 @@ class PriorSet:
         return float(self.payload["dynamics"][key])
 
     @property
+    def region_loading_mean_ratio(self) -> float:
+        """Mean of region loadings in units of their SD. Above 0, units of a region tend to co-fluctuate."""
+        return float(self.payload["dynamics"].get("region_loading_mean_ratio", 0.0))
+
+    @property
     def private_loading_sd(self) -> float:
         """Half-normal scale of neuron-private slow rate fluctuations; 0 when the priors do not describe them."""
         return float(self.payload["dynamics"].get("private_loading_sd", 0.0))

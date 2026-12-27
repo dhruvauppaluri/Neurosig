@@ -52,8 +52,9 @@ class RefineTests(unittest.TestCase):
 
     def test_adjust_moves_parameters_toward_the_target(self) -> None:
         payload = json.loads(json.dumps(load_priors("placeholder").payload))
-        payload["dynamics"]["private_loading_sd"] = 0.3
+        payload["dynamics"].update({"private_loading_sd": 0.3, "region_loading_mean_ratio": 0.5})
         target = {k: 1.0 for k in ("burst_frac_median", "refr_ms_median", "pc1_var_fraction_median", "pair_corr_mean",
+                                   "loading_region_median",
                                    "glm_move_spread", "glm_stim_spread", "glm_choice_spread", "fano1s_median",
                                    "tau_global_s_median", "tau_region_s_median", "ln_drift_um_mean")}
         before = json.loads(json.dumps(payload))
@@ -61,7 +62,8 @@ class RefineTests(unittest.TestCase):
                       | {"fano1s_median": 1.5})
         for section, key in (("global", "burst_gain_mean"), ("global", "global_loading_sd"),
                              ("global", "movement_gain_sd"), ("session", "refractory_ms"),
-                             ("dynamics", "private_loading_sd"), ("dynamics", "global_tau_s"),
+                             ("dynamics", "private_loading_sd"), ("dynamics", "region_loading_mean_ratio"),
+                             ("dynamics", "global_tau_s"),
                              ("session", "ln_drift_um_mean")):
             self.assertGreater(payload[section][key], before[section][key], key)
 

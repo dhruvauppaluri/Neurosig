@@ -546,8 +546,11 @@ class FactoryDashboardEngine:
                 stress["dead_channel_fraction"] = self.controls.dead_channel_fraction
             extra["stress"] = stress
         noise_uv = self.controls.noise_uv
-        if noise_uv is None and self.controls.snr_scale != 1.0:
-            noise_uv = 7.5 / self.controls.snr_scale
+        if self.controls.snr_scale != 1.0:
+            # Apply SNR even when the page also sends noise_uv. The placeholder
+            # recording prior is 7.5 µV when noise_uv is omitted.
+            base_noise = 7.5 if noise_uv is None else float(noise_uv)
+            noise_uv = base_noise / self.controls.snr_scale
         priors_path = None
         if self.controls.calibration_choice == "fitted":
             priors_path = str(FITTED_PRIORS)
@@ -759,7 +762,7 @@ class FactoryDashboardEngine:
                 "ground_truth_checksum": session.ground_truth_checksum(),
                 "trace_checksum": session.trace_checksum(),
             }
-            for neuron in session.neurons:
+            for neuron in session.neurons[:NEURON_BUDGET]:
                 neurons.append(
                     {
                         "neuron_id": int(neuron.neuron_id),

@@ -15,7 +15,7 @@ import select
 import threading
 import time
 from typing import Any
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from viz.sim.factory_engine import ENGINE, DISPLAY_HZ
 from viz.sim.factory_schema import make_message
@@ -80,11 +80,11 @@ class FactoryHandler(BaseHTTPRequestHandler):
                 self._send_json(200, ENGINE.inspect_neuron(neuron_id))
                 return
             if path.startswith("/api/factory/v1/event/"):
-                event_id = path.split("/api/factory/v1/event/", 1)[1]
+                event_id = unquote(path.split("/api/factory/v1/event/", 1)[1])
                 self._send_json(200, ENGINE.inspect_event(event_id))
                 return
             if path.startswith("/api/factory/v1/snippet/"):
-                event_id = path.split("/api/factory/v1/snippet/", 1)[1]
+                event_id = unquote(path.split("/api/factory/v1/snippet/", 1)[1])
                 payload = ENGINE.get_snippet(event_id)
                 if payload is None:
                     self._send_json(404, {"error": "snippet not found"})

@@ -18,3 +18,18 @@ test("factory dashboard page labels simplified mouse anatomy", () => {
   assert.match(html, /Reaching-latent \(unavailable\)/);
   assert.doesNotMatch(html, /brain\.glb/);
 });
+
+test("factory dashboard page does not repeat an id", () => {
+  const html = readFileSync(new URL("../factory/index.html", import.meta.url), "utf8");
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+  const repeated = ids.filter((id, index) => ids.indexOf(id) !== index);
+  assert.deepEqual(repeated, []);
+  assert.equal(ids.includes("behavior"), true);
+  assert.equal(ids.includes("behavior-trace"), true);
+});
+
+test("factory dashboard documents neuron and event render budgets", () => {
+  const html = readFileSync(new URL("../factory/index.html", import.meta.url), "utf8");
+  assert.match(html, /NEURON_BUDGET 256/);
+  assert.match(html, /EVENT_BUDGET 4000/);
+});

@@ -123,6 +123,9 @@ class FactoryEngineTests(unittest.TestCase):
             self.assertFalse(region["registered"])
             self.assertIn("simplified", region["label"])
         self.assertEqual(snap["calibration_status"], "placeholder")
+        self.assertEqual(snap["neuron_budget"], 256)
+        self.assertEqual(snap["event_budget"], 4000)
+        self.assertLessEqual(len(snap["neurons"]), snap["neuron_budget"])
 
     def test_stream_batch_is_bounded_and_versioned(self) -> None:
         self.engine.control(
@@ -246,6 +249,48 @@ class FactoryScoringTests(unittest.TestCase):
         self.assertTrue(baseline["metrics"]["localization_baseline_subtraction"])
         self.assertIsNotNone(baseline["metrics"]["localization_null_spread_um"])
         self.assertEqual(baseline["metrics"]["metric_reference"], "simulator_ground_truth")
+
+    def test_page_like_snr_with_noise_uv_changes_trace(self) -> None:
+        try:
+            import scipy  # noqa: F401
+            from scripts.real_detector import detect_real  # noqa: F401
+        except ImportError as exc:
+            self.fail(f"scoring check could not run: {exc}")
+        engine = FactoryDashboardEngine()
+        baseline = engine.control(
+            {
+                "generate": True,
+                "seed": 11,
+                "duration_s": 0.5,
+                "snr_scale": 1.0,
+                "noise_uv": 7.5,
+                "live_generation": False,
+            }
+        )
+        noisy = engine.control(
+            {
+                "generate": True,
+                "seed": 11,
+                "duration_s": 0.5,
+                "snr_scale": 0.25,
+                "noise_uv": 7.5,
+                "live_generation": False,
+            }
+        )
+        self.assertNotEqual(
+            baseline["checksums"]["trace_checksum"],
+            noisy["checksums"]["trace_checksum"],
+        )
+        self.assertEqual(
+            baseline["checksums"]["ground_truth_checksum"],
+            noisy["checksums"]["ground_truth_checksum"],
+        )
+        changed = (
+            baseline["metrics"]["f1"] != noisy["metrics"]["f1"]
+            or baseline["metrics"]["localization_median_um"]
+            != noisy["metrics"]["localization_median_um"]
+        )
+        self.assertTrue(changed, "SNR from a page-like payload should affect detector or localizer metrics")
 
     def test_event_inspector_matches_backend_truth(self) -> None:
         try:

@@ -110,6 +110,8 @@ python -m viz.sim.factory_server
 
 Open http://127.0.0.1:8766/. Coordinates are probe micrometers. Anatomy is a simplified mouse surface with region envelopes, not registered Allen meshes, and not the stylized human-looking `brain.glb`. Reaching-latent mode is unavailable because the mouse generator does not produce that trace. Synthetic-versus-real validation is not implemented, and the locked real test split is not loaded.
 
+The dashboard documents and enforces `NEURON_BUDGET = 256` and `EVENT_BUDGET = 4000`. Rendering draws at most 256 neurons and 4000 raster or timeline events.
+
 ## Assumptions that still need real-data calibration
 
 Any field whose `quantity_status` is still `placeholder`, including channel covariance, gain/offset, artifact rates, excitatory fraction, pose, and factory wheel-gain mapping. Latent-factor mapping to firing rates is unchanged from slice 1.

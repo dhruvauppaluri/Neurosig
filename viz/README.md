@@ -61,6 +61,8 @@ python -m viz.sim.factory_server
 
 Open http://127.0.0.1:8766/
 
+Rendering stays within the documented budgets `NEURON_BUDGET = 256` and `EVENT_BUDGET = 4000`. The dashboard draws at most 256 neurons and 4000 timeline events. Flash batches stay capped at 240.
+
 Factory schema: [`schema/factory_dashboard.v1.json`](schema/factory_dashboard.v1.json). Existing `neural_event.v1` is unchanged.
 
 If the React app is built, `/?view=factory` opens the factory panel and `/factory/` opens the same dashboard.

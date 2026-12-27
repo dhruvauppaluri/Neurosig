@@ -4,7 +4,9 @@
 
 const REGION_COLORS = { VISp: [0.30, 0.79, 0.94], CA1: [0.97, 0.15, 0.52], MOs: [1.0, 0.82, 0.40], TH: [0.50, 0.89, 0.86] };
 const MAX_FLASH = 240;
-const MAX_TIMELINE = 2500;
+const NEURON_BUDGET = 256;
+const EVENT_BUDGET = 4000;
+const MAX_TIMELINE = EVENT_BUDGET;
 
 const state = {
   session: null,
@@ -67,6 +69,10 @@ function applySession(session) {
     session.honesty && session.honesty.flash,
     session.honesty && session.honesty.glow,
   ].filter(Boolean).join(" ");
+  const neuronBudget = session.neuron_budget || NEURON_BUDGET;
+  const eventBudget = session.event_budget || EVENT_BUDGET;
+  $("budget-note").textContent =
+    `Render budget: NEURON_BUDGET ${neuronBudget} neurons and EVENT_BUDGET ${eventBudget} events. Drawing stops at those caps.`;
   const mode = session.controls && session.controls.behavior_mode;
   const info = session.behavior_modes && session.behavior_modes[mode];
   $("behavior-note").textContent = info ? info.reason : "";
@@ -118,7 +124,9 @@ function connect() {
       const born = performance.now() / 1000;
       for (const item of flashes) state.flashes.push({ event: item, born });
       if (state.flashes.length > MAX_FLASH) state.flashes = state.flashes.slice(-MAX_FLASH);
-      for (const item of flashes) state.timeline.push(item);
+      for (const item of flashes) {
+        if (eventVisible(item)) state.timeline.push(item);
+      }
       if (state.timeline.length > MAX_TIMELINE) state.timeline = state.timeline.slice(-MAX_TIMELINE);
       drawTimelines();
     }
@@ -126,15 +134,52 @@ function connect() {
   socket.onclose = () => setTimeout(connect, 800);
 }
 
+function neuronBudget() {
+  return (state.session && state.session.neuron_budget) || NEURON_BUDGET;
+}
+
+function eventBudget() {
+  return (state.session && state.session.event_budget) || EVENT_BUDGET;
+}
+
+function renderedNeurons() {
+  return ((state.session && state.session.neurons) || []).slice(0, neuronBudget());
+}
+
+function eventVisible(event) {
+  if (!event) return false;
+  if (state.view === "truth") return event.kind !== "detected_spike";
+  if (state.view === "detector") return event.kind !== "ground_truth_spike";
+  return true;
+}
+
+function visibleTimeline() {
+  return state.timeline.filter(eventVisible).slice(-eventBudget());
+}
+
 function drawTimelines() {
   const duration = Math.max(state.duration, 0.001);
   drawRaster($("raster"), duration);
   drawSeries($("rates"), regionRateSeries(), duration, "population rate by region, 50 ms window");
   drawSeries($("latent"), latentSeries(), duration, "latent global/region factors");
-  drawSeries($("behavior"), behaviorSeries(), duration, "available behavior traces");
+  drawSeries($("behavior-trace"), behaviorSeries(), duration, "available behavior traces");
   drawEvents($("events"), duration);
   drawPreview();
   drawHeatmap();
+}
+
+async function rebuildTimeline() {
+  if (!state.session) return;
+  const duration = Math.max(state.duration, 0.001);
+  const windowPayload = await api(`/api/factory/v1/window?t0=0&t1=${duration}`);
+  const events = []
+    .concat(windowPayload.truth_events || [])
+    .concat(windowPayload.detector_events || [])
+    .filter(eventVisible)
+    .slice(0, eventBudget());
+  state.timeline = events;
+  if (windowPayload.frames) state.frames = windowPayload.frames;
+  drawTimelines();
 }
 
 function regionRateSeries() {
@@ -176,7 +221,7 @@ function drawRaster(canvas, duration) {
   ctx.fillStyle = "#071018"; ctx.fillRect(0, 0, w, h);
   ctx.fillStyle = "#8aa8b8"; ctx.fillText("raster by region · truth spikes and detector events", 6, 12);
   const regions = ["VISp", "CA1", "MOs", "TH"];
-  state.timeline.forEach((event) => {
+  visibleTimeline().forEach((event) => {
     const x = (event.t_s / duration) * w;
     const row = Math.max(0, regions.indexOf(event.region_id));
     const y = 18 + row * 12;
@@ -214,7 +259,7 @@ function drawEvents(canvas, duration) {
   const w = canvas.width, h = canvas.height;
   ctx.fillStyle = "#071018"; ctx.fillRect(0, 0, w, h);
   ctx.fillStyle = "#8aa8b8"; ctx.fillText("detector events aligned with ground-truth spikes", 6, 12);
-  state.timeline.forEach((event) => {
+  visibleTimeline().forEach((event) => {
     const x = (event.t_s / duration) * w;
     ctx.fillStyle = event.kind === "detected_spike" ? "#80ffdb" : "#4cc9f0";
     ctx.fillRect(x, event.kind === "detected_spike" ? 16 : 24, 2, 8);
@@ -422,7 +467,7 @@ function startRenderer() {
         add(umToScene(site.xyz_um), site.dead ? [0.3, 0.3, 0.3] : [0.95, 0.3, 0.45], 7);
       });
       if (state.view !== "detector") {
-        (session.neurons || []).forEach((neuron) => {
+        renderedNeurons().forEach((neuron) => {
           if (state.isolate && neuron.region !== state.isolate) return;
           const selected = state.selectedNeuron === neuron.neuron_id;
           add(umToScene(neuron.xyz_um), selected ? [1, 1, 1] : colorFor(neuron.region), selected ? 11 : 6);
@@ -482,7 +527,7 @@ function pick(canvas, event) {
   const y = event.clientY - rect.top;
   let best = null;
   let bestD = 18;
-  (session.neurons || []).forEach((neuron) => {
+  renderedNeurons().forEach((neuron) => {
     const p = project(canvas, umToScene(neuron.xyz_um));
     const d = Math.hypot(p[0] - x, p[1] - y);
     if (d < bestD) { bestD = d; best = neuron; }
@@ -501,7 +546,7 @@ function pick(canvas, event) {
     });
     return;
   }
-  const hit = [...state.timeline].reverse().find((item) => Math.abs(item.t_s - state.t) < 0.05);
+  const hit = [...visibleTimeline()].reverse().find((item) => Math.abs(item.t_s - state.t) < 0.05);
   if (hit) inspectEvent(hit.event_id);
 }
 
@@ -520,6 +565,8 @@ function inspectEvent(eventId) {
       `error ${fmt(loc.error_um)} µm<br>` +
       `baseline subtraction ${String(loc.baseline_subtraction)} · null spread ${fmt(loc.null_control && loc.null_control.null_baseline_subtracted_spread_um)} µm<br>` +
       `${loc.note || ""}`;
+  }).catch((err) => {
+    $("inspect").textContent = err.message;
   });
 }
 
@@ -578,7 +625,7 @@ function bind() {
     state.timeline = [];
     state.flashes = [];
     state.rateHistory = { t: [], VISp: [], CA1: [], MOs: [], TH: [] };
-    control(gatherGeneratePayload()).catch((err) => { $("behavior-note").textContent = err.message; });
+    control(gatherGeneratePayload()).then(() => rebuildTimeline()).catch((err) => { $("behavior-note").textContent = err.message; });
   };
   $("play").onclick = () => control({ play: true });
   $("pause").onclick = () => control({ pause: true });
@@ -586,7 +633,9 @@ function bind() {
   $("speed").onchange = () => control({ speed: Number($("speed").value) });
   $("scrub").oninput = () => {
     const t = (Number($("scrub").value) / 1000) * state.duration;
-    control({ seek_s: t });
+    control({ seek_s: t }).then(() => rebuildTimeline()).catch((err) => {
+      $("behavior-note").textContent = err.message;
+    });
   };
   $("channel").onchange = () => control({ selected_channel: Number($("channel").value) });
   $("isolate").onchange = () => {
@@ -604,7 +653,9 @@ function bind() {
     button.onclick = () => {
       state.view = button.getAttribute("data-view");
       document.querySelectorAll("[data-view]").forEach((item) => item.classList.toggle("active", item === button));
-      control({ view: state.view });
+      control({ view: state.view }).then(() => rebuildTimeline()).catch((err) => {
+        $("behavior-note").textContent = err.message;
+      });
     };
   });
   document.querySelectorAll("[data-cam]").forEach((button) => {
@@ -619,7 +670,7 @@ function bind() {
     const rect = event.currentTarget.getBoundingClientRect();
     const ratio = (event.clientX - rect.left) / rect.width;
     const t = ratio * state.duration;
-    const hit = state.timeline.find((item) => Math.abs(item.t_s - t) < 0.02);
+    const hit = visibleTimeline().find((item) => Math.abs(item.t_s - t) < 0.02);
     if (hit) inspectEvent(hit.event_id);
     else control({ seek_s: t });
   };
@@ -628,6 +679,9 @@ function bind() {
 bind();
 startRenderer();
 connect();
-api("/api/factory/v1/session").then(applySession).catch((err) => {
+api("/api/factory/v1/session").then((session) => {
+  applySession(session);
+  return rebuildTimeline();
+}).catch((err) => {
   $("metrics").textContent = err.message;
 });

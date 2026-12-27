@@ -58,6 +58,8 @@ export interface Status {
   session_id: string;
   state: SessionState;
   message: string;
+  /** Matches are final up to here; it trails processed_until_s until the session is ready. */
+  final_until_s: number;
   processed_until_s: number;
   duration_s: number;
   error: string | null;

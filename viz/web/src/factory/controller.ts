@@ -58,6 +58,7 @@ export class FactoryController {
   private readonly seekThrottle: Throttle;
   private pendingSeek: number | null = null;
   private lastHeatmapCenter: number | null = null;
+  private metricsBusy = false;
   private rasterSerial = 0;
   private lastRasterWall = -Infinity;
   private lastRasterWindow: TimeWindow | null = null;
@@ -186,6 +187,8 @@ export class FactoryController {
       if ((status.state === "processing" || status.state === "ready") && this.stream === null) {
         this.openStream(id, token);
       }
+      // Truth is complete once processing starts, so the scene and timelines do not wait for the trace.
+      if (status.state === "processing" && this.store.getState().manifest === null) await this.loadTruth(id, token);
       if (status.state === "ready") {
         await this.onReady(id, token);
         return;
@@ -198,15 +201,19 @@ export class FactoryController {
     }
   }
 
+  private async loadTruth(id: string, token: number): Promise<void> {
+    const [manifest, timeline] = await Promise.all([api.getManifest(id), api.getTimeline(id)]);
+    if (token !== this.genToken || this.disposed) return;
+    // Default behaviour lanes: the first three series the session actually has.
+    this.store.patch({ manifest, timeline, visibleBehavior: Object.keys(timeline.behavior).slice(0, 3) }, true);
+    this.rasterThrottle.trigger();
+  }
+
   private async onReady(id: string, token: number): Promise<void> {
     try {
-      const [manifest, timeline] = await Promise.all([api.getManifest(id), api.getTimeline(id)]);
+      if (this.store.getState().manifest === null) await this.loadTruth(id, token);
       if (token !== this.genToken) return;
-      // Default behaviour lanes: the first three series the session actually has.
-      this.store.patch(
-        { manifest, timeline, generating: false, visibleBehavior: Object.keys(timeline.behavior).slice(0, 3) },
-        true,
-      );
+      this.store.patch({ generating: false }, true);
       void this.pollMetrics(id, token);
       this.rasterThrottle.trigger();
       this.recentThrottle.trigger();
@@ -227,6 +234,8 @@ export class FactoryController {
     // The backend answers 409 until some time is processed; do not ask before then.
     const status = this.store.getState().status?.state;
     if (status !== "processing" && status !== "ready") return;
+    if (this.metricsBusy) return;
+    this.metricsBusy = true;
     const started = this.clock();
     try {
       const playhead = this.store.log.playhead;
@@ -235,6 +244,8 @@ export class FactoryController {
       this.store.patch({ metrics, restLatencyMs: this.clock() - started }, false);
     } catch {
       // Metrics are over processed time only; a 409/400 before any data is expected and not an error.
+    } finally {
+      this.metricsBusy = false;
     }
   }
 
@@ -404,10 +415,13 @@ export class FactoryController {
     const window = windowFor(state.manifest.duration_s, state.windowLengthS, this.store.log.playhead);
     this.lastRasterWindow = window;
     this.lastRasterProcessed = this.store.log.processedUntil;
+    // While the trace is processed, ask only for the part whose matches are final; the rest follows as it completes.
+    const t1 = Math.min(window.t1, state.status?.final_until_s ?? 0);
+    if (t1 <= window.t0) return;
     try {
-      const raster = await api.getRaster(id, window.t0, window.t1, RASTER_MAX_SPIKES);
+      const raster = await api.getRaster(id, window.t0, t1, RASTER_MAX_SPIKES);
       if (serial !== this.rasterSerial) return;
-      this.store.patch({ raster }, true);
+      this.store.patch({ raster, apiError: null }, true);
     } catch (error) {
       if (serial !== this.rasterSerial) return;
       this.store.patch({ apiError: errorText(error) }, true);

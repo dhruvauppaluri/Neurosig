@@ -42,12 +42,13 @@
 
     "Status": {
       "type": "object",
-      "required": ["session_id", "state", "message", "processed_until_s", "duration_s", "error"],
+      "required": ["session_id", "state", "message", "processed_until_s", "final_until_s", "duration_s", "error"],
       "properties": {
         "session_id": { "type": "string" },
         "state": { "type": "string", "enum": ["sampling", "processing", "ready", "failed"] },
         "message": { "type": "string" },
         "processed_until_s": { "type": "number", "minimum": 0 },
+        "final_until_s": { "type": "number", "minimum": 0 },
         "duration_s": { "type": "number", "exclusiveMinimum": 0 },
         "error": { "type": ["string", "null"] }
       }

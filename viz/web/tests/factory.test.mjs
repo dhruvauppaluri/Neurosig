@@ -303,6 +303,7 @@ import {
   regionBands,
   regionDepthOrder,
   isRecent,
+  tickHistogram,
 } from "../src/factory/lanes.ts";
 import { FactoryStore, NOTIFY_INTERVAL_MS } from "../src/factory/store.ts";
 
@@ -464,4 +465,13 @@ test("shank map: zoom stays inside the shank and picking takes the nearest targe
   const targets = [{ x: 0, y: 0, kind: "neuron", id: 1 }, { x: 5, y: 0, kind: "detection", id: 2 }];
   assert.equal(pickTarget(targets, 4, 0).id, 2);
   assert.equal(pickTarget(targets, 50, 50), null);
+});
+
+test("crowded tick lanes become a histogram that keeps every event", () => {
+  const window = { t0: 0, t1: 10 };
+  assert.equal(tickHistogram([1, 2, 3], window, 300), null);
+  const times = Array.from({ length: 500 }, (_, i) => i / 50);
+  const counts = tickHistogram([...times, 12], window, 300);
+  assert.equal(counts.length, 100);
+  assert.equal(counts.reduce((a, b) => a + b, 0), 500);
 });

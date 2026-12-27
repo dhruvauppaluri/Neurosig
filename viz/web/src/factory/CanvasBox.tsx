@@ -74,6 +74,8 @@ export function LiveCanvas({
   const lastKey = useRef<string>("");
   const sizeRef = useRef(size);
   sizeRef.current = size;
+  const heightRef = useRef(height);
+  heightRef.current = height;
   const paintRef = useRef(paint);
   paintRef.current = paint;
   const keyRef = useRef(keyOf);
@@ -83,12 +85,13 @@ export function LiveCanvas({
     const canvas = canvasRef.current;
     const current = sizeRef.current;
     if (!canvas || current.width <= 0) return;
-    const key = `${current.width}x${height}|${keyRef.current()}`;
+    const drawHeight = heightRef.current;
+    const key = `${current.width}x${drawHeight}|${keyRef.current()}`;
     if (key === lastKey.current) return;
-    const ctx = prepareCanvas(canvas, current.width, height);
+    const ctx = prepareCanvas(canvas, current.width, drawHeight);
     if (!ctx) return;
     lastKey.current = key;
-    paintRef.current({ ctx, width: current.width, height });
+    paintRef.current({ ctx, width: current.width, height: drawHeight });
   });
 
   return (

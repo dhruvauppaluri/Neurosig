@@ -37,7 +37,6 @@ CHUNK_S = 1.0
 MARGIN_S = 0.1
 LOC_CAP_PER_CHUNK = 150
 NULL_SHIFT_S = 0.020
-NULL_GUARD_S = 0.002
 SAFE_LAG_S = 0.002          # matches of a sample are final only once later chunks cannot change them
 MAX_SPIKES_PER_FRAME = 400
 MAX_FRAME_EVENTS = 400
@@ -253,7 +252,8 @@ class FactorySession:
 
     def status(self) -> dict[str, Any]:
         with self._lock:
-            return {"session_id": self.session_id, "state": self.state, "message": self.message,
+            final = self.duration_s if self.state == "ready" else max(0.0, self.processed_until_s - SAFE_LAG_S)
+            return {"session_id": self.session_id, "final_until_s": final, "state": self.state, "message": self.message,
                     "processed_until_s": self.processed_until_s, "duration_s": self.duration_s,
                     "error": self.error}
 
@@ -393,11 +393,14 @@ class FactorySession:
         """As _trace_uv; the caller must already hold ``_render_lock`` (Recorder caches blocks)."""
         return observed_trace(self.session, start, stop, self.recorder)
 
-    def _spike_free(self, samples: np.ndarray) -> np.ndarray:
-        guard = int(round(NULL_GUARD_S * self.fs))
+    def _spike_free(self, samples: np.ndarray, channels: np.ndarray) -> np.ndarray:
+        """No true spike near the channel at that time: the screen evaluate.evaluate_localization uses."""
+        guard = int(round(evaluate.NULL_DROP_MS * self.fs / 1000.0))
         lo = np.searchsorted(self._spike_sample, samples - guard, side="left")
         hi = np.searchsorted(self._spike_sample, samples + guard, side="right")
-        return hi == lo
+        sites = self.site_xyz[channels]
+        return np.array([not np.any(np.linalg.norm(self._spike_xyz[a:b] - site, axis=1) <= evaluate.NULL_DROP_UM)
+                         for a, b, site in zip(lo, hi, sites)], dtype=bool)
 
     def _truth_xyz(self, a: int, b: int) -> np.ndarray:
         """Probe-frame position of spikes [a, b) at their spike times, including drift (report.py)."""
@@ -455,7 +458,7 @@ class FactorySession:
                                                         baseline=False)
             null_local = d_loc[pos] + int(round(NULL_SHIFT_S * fs))
             usable = null_local < trace.shape[0]
-            free = usable & self._spike_free(null_local + w0)
+            free = usable & self._spike_free(null_local + w0, ch[pos])
             npos = pos[free]
             if npos.size:
                 null[npos] = evaluate.localize_events(trace, null_local[free], ch[npos], self.site_xyz, fs, method)

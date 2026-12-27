@@ -1,6 +1,7 @@
 // Canvas drawing for the timeline lanes, the snippet and the heatmap. Each function takes already-fetched data.
 import { timeToX, type TimeWindow } from "./timeAxis.ts";
 import { PALETTE, mixHex } from "./palette.ts";
+import { tickHistogram } from "./lanes.ts";
 
 export function drawBackground(ctx: CanvasRenderingContext2D, width: number, height: number): void {
   ctx.fillStyle = PALETTE.bg;
@@ -177,6 +178,16 @@ export function drawTickRow(
 ): void {
   drawBackground(ctx, width, height);
   ctx.fillStyle = color;
+  const counts = tickHistogram(times, window, width);
+  if (counts) {
+    const peak = Math.max(...counts);
+    const binW = width / counts.length;
+    counts.forEach((count, bin) => {
+      const barH = (count / peak) * (height - 1);
+      ctx.fillRect(bin * binW, height - barH, binW, barH);
+    });
+    return;
+  }
   for (const t of times) {
     if (t < window.t0 || t > window.t1) continue;
     ctx.fillRect(timeToX(t, window, width), 2, 1.2, height - 4);

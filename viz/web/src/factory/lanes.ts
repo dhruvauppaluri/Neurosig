@@ -81,3 +81,24 @@ export function nearestWithin(xs: readonly number[], x: number, tolerancePx: num
   if (lo > 0 && Math.abs((xs[lo - 1] ?? 0) - x) < Math.abs((xs[lo] ?? 0) - x)) best = lo - 1;
   return Math.abs((xs[best] ?? 0) - x) <= tolerancePx ? best : -1;
 }
+
+export const TICK_BIN_PX = 3;
+
+/**
+ * Event counts per TICK_BIN_PX of lane, or null while single ticks are still readable (fewer than one event per
+ * two bins on average). A crowded lane drawn as ticks is a solid bar that says nothing.
+ */
+export function tickHistogram(times: readonly number[], window: { t0: number; t1: number }, width: number): number[] | null {
+  const bins = Math.max(1, Math.floor(width / TICK_BIN_PX));
+  const span = window.t1 - window.t0;
+  if (span <= 0) return null;
+  const counts = new Array<number>(bins).fill(0);
+  let total = 0;
+  for (const t of times) {
+    if (t < window.t0 || t > window.t1) continue;
+    const bin = Math.min(bins - 1, Math.floor(((t - window.t0) / span) * bins));
+    counts[bin] = (counts[bin] ?? 0) + 1;
+    total += 1;
+  }
+  return total > bins / 2 ? counts : null;
+}

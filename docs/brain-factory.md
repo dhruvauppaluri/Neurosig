@@ -65,6 +65,42 @@ python -m simfactory.calibrate.realism     # compare with validation mice
 loading, and a Kilosort amplitude is not a trough on the peak site. It runs the same estimator on simulated sessions
 and moves the parameter until both agree on calibration mice.
 
+## What it shows so far
+
+All numbers are for `ibl_v1` v1.2. Reports are in `reports/simfactory/`.
+
+![Compare mode, 384 channels, seed 7](../reports/simfactory/dashboard-384-compare.png)
+
+* **Realism** (`realism.md`, 6 validation mice). Within the spread between mice: slow Fano factor, short intervals,
+  regional correlation, task coefficients, trough-to-peak, footprint length, noise correlation at 100 um. Outside it:
+  median rate (3.3 against 2.3 Hz), interval irregularity (too regular), spike amplitude (125 against 98 uV), trough
+  width. Version 1.2 was fitted on calibration mice only, but after v1.1 had been compared with these validation mice.
+  The locked mice are the only untouched check.
+* **Dynamics** (`dynamics.md`). On validation insertions two shared latent factors predict held-out neurons better than
+  the task alone in 6 of 6; region factors do not help. The generator still uses region factors, and
+  `dynamics_priors.json` is a recommendation that nothing reads yet. SLDS and LFADS were not evaluated.
+* **Movement** (`kinematics.md`). The synthetic wheel task decodes above its shift null, more strongly than real IBL
+  sessions. Reach and paw modes are at or below the null and should not be used to test decoders.
+* **Detection and localization** (`acceptance.md`). F1 0.64 to 0.83 over 8 sessions. The amplitude localizer has 9 to
+  14 um median axial error against 69 to 108 um for the spike-free null, but reporting the loudest site does better in
+  7 of 8 sessions. Baseline subtraction changes almost nothing here.
+* **Stress** (`stress.md`, 440 runs). Signal to noise is what breaks detection. The probe-wide 0.5 ms merge is the
+  largest avoidable loss when the probe is busy.
+* **Drift.** F1 on 10 s, 32-channel dashboard sessions with seeds 7, 8, 9, 10, 15, 16:
+
+  | drift RMS | F1 per seed |
+  |---|---|
+  | from priors | 0.643, 0.899, 0.828, 0.785, 0.740, 0.604 |
+  | 60 um | 0.552, 0.804, 0.818, 0.780, 0.762, 0.632 |
+
+## Dashboard cost
+
+At 384 channels, rendering plus detection takes about 4.3 s per simulated second in one process with the machine to
+itself, and longer with a browser rendering in software on the same cores (10 s took 60 to 85 s). At 32 channels 10 s
+takes about 12 s in total. The brain, neurons, raster and metrics fill in as chunks finish. Sessions are limited to
+60 s and three are kept. Traces are rendered on demand in 1 s blocks and never sent whole; the browser gets events and
+binned data. Smoothness was only checked with software rendering, not on a GPU.
+
 ## Limits
 
 * Positions perpendicular to the shank are assumed (half-normal, SD 30 um). A planar probe cannot measure them, and the

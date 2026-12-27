@@ -21,7 +21,7 @@ import { layerVisibility } from "./visibility.ts";
 import type { FrameLog } from "./frameLog.ts";
 
 const RASTER_HEIGHT = 72;
-const TICK_ROW_HEIGHT = 12;
+const TICK_ROW_HEIGHT = 16;
 const RATE_HEIGHT = 36;
 const LATENT_HEIGHT = 24;
 const BEHAVIOR_HEIGHT = 16;

@@ -21,7 +21,7 @@ A viewer position is a display transform; errors are computed in `probe_um` only
 | `GET /sessions/{id}` | | `Status` |
 | `GET /sessions/{id}/manifest` | | `Manifest` (409 until ground truth is ready) |
 | `GET /sessions/{id}/timeline` | `bins` (<=2000) | `Timeline` for the whole session |
-| `GET /sessions/{id}/raster` | `t0,t1,max_spikes` | `{t0,t1,spikes:{t:[],n:[]},detections:{k:[],t:[],ch:[],cls:[]},missed:{s:[],n:[],t:[]},total_spikes,shown_spikes,detections_total,missed_total}` (subsampling is stated by the two counts) |
+| `GET /sessions/{id}/raster` | `t0,t1,max_spikes` | `{t0,t1,spikes:{t:[],n:[]},detections:{k:[],t:[],ch:[],cls:[],n:[],est_um:[]},missed:{s:[],n:[],t:[]},total_spikes,shown_spikes,detections_total,missed_total}` (subsampling is stated by the two counts; `n` is the matched neuron or -1, `est_um` is probe-frame [x,y,z] or null; 409 when `t1` is past `final_until_s`) |
 | `GET /sessions/{id}/neurons/{n}` | `t` | `NeuronDetail` |
 | `GET /sessions/{id}/events/{k}` | | `EventDetail` (k = detection index) |
 | `GET /sessions/{id}/missed/{s}` | | `EventDetail` with `cls:"fn"` (s = spike index) |
@@ -33,7 +33,7 @@ Controls = { seed:int, duration_s:number, priors:string, probe:string, trajector
   density_scale, rate_scale, amplitude_scale, noise_scale, hash_scale, shared_gain, movement_gain: number,
   drift_um:number|null, drift_speed_um_per_s:number, dead_fraction:number|null,
   behavior_mode:string, decay_model:string|null, detector:string, localizer:string }   // all optional, defaults from /options; decay_model null = the model of the priors
-Status = { session_id, state:"sampling"|"processing"|"ready"|"failed", message, processed_until_s, duration_s, error:string|null }
+Status = { session_id, state:"sampling"|"processing"|"ready"|"failed", message, processed_until_s, final_until_s, duration_s, error:string|null }
 Manifest = { schema_version:1, session_id, seed, duration_s, sample_rate_hz, controls:Controls,
   factory_version, truth_sha256, priors:{name,status,version,digest,evidence:{group:label}},
   probe:{ kind, trajectory, provenance, sites:[{ch,xyz_um:[3],pos_mm:[3],region,status:"good"|"dead"|"noisy"}],
@@ -88,5 +88,10 @@ Rules
 * At most 4 unacknowledged frames. When the client is slower, the server advances the clock and merges intervals;
   it never queues without bound. `late_frames` is counted by the client as gaps in wall time, not in `seq`.
 * `seek` changes only the playhead. Ground truth, detections and metrics never depend on playback.
+* The manifest and timelines are ready when processing starts, so the scene does not wait for the trace. The
+  raster is requested only up to `final_until_s`, where every match is final.
+* **Truth** shows generated neurons, spikes and behaviour. **Detector sees** shows detections, estimates, the
+  trace and behaviour, without outcomes, neurons or latent state (atlas region bands stay, since they come from the
+  probe placement; the header always scores against truth). **Compare** shows both, with matched, false and missed events.
 * Playback cannot pass `processed_until_s`; it waits and says so (`reason:"waiting for processing"`).
 * Reconnecting starts a new clock at the time the client asks for with `seek`.

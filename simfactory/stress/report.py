@@ -340,51 +340,79 @@ def overlap_table(conditions: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 # -------------------------------------------------------------------------------------- recommendations
-def recommendation(subsystem: str, factor: str, merge: dict[str, Any] | None) -> str:
-    """Smallest change addressing the breaking point. Every entry is a hypothesis unless noted as tested."""
+def recommendation(subsystem: str, factor: str, direction: str) -> str:
+    """Smallest change addressing a breaking point, or why the break is not a failure."""
+    below = direction == "below baseline"
     if subsystem == "detector:real_v2":
-        if factor in ("density", "rate", "combination"):
-            tested = ""
-            if merge:
-                tested = (f" Tested as an experiment on the same runs: NMS suppression within 0.5 ms and 100 um "
-                          f"(frozen detector unchanged): median SNR>=7 recall {merge.get('nms_recall_median')} "
-                          f"vs {merge.get('recall_median')} with the global merge.")
-            return ("Hypothesis: replace the channel-global 0.5 ms anchored merge with a spatially gated merge "
-                    "(suppress only within 0.5 ms and 100 um). This is a software change; no hardware." + tested)
-        if factor == "snr":
-            return ("Hypothesis (untested): a matched-filter template score before thresholding; hardware: lower "
-                    "noise SD at the front end, since SNR is amplitude over noise.")
-        if factor in ("hash", "noise", "noisy", "noise_shared"):
-            return ("Hypothesis (untested): spatial whitening or a noise-adaptive threshold per channel; hardware: "
-                    "lower-noise or shielded recording path.")
-        if factor == "drift":
-            return "Hypothesis (untested): depth-tracked detection window (follow the drift estimate); no hardware."
-        if factor == "common_noise":
-            return ("Hypothesis (untested): real_v2 subtracts a median common reference, so shared noise should be "
-                    "largely removed; a residual breaking point means the CAR does not cover this noise. "
-                    "Hardware: a reference channel or differential front end.")
-        if factor in ("dead", "drift_speed"):
-            return ("Hypothesis (untested): dead-site masking with neighbour redundancy; hardware: denser or "
-                    "redundant sites.")
+        if factor in ("density", "rate") and below:
+            return ("not a detector failure. The false-positive rate per channel stays the same while there are fewer "
+                    "true spikes, so precision and F1 fall. Recall does not. Report false positives per second for "
+                    "sparse populations.")
+        if factor in ("density", "rate"):
+            return ("replace the probe-wide 0.5 ms merge with one that only merges within 100 um. Software only; tested "
+                    "in the merge section.")
+        if factor in ("snr", "noise"):
+            return ("a matched-filter score before the threshold; in hardware, lower front-end noise. The threshold is "
+                    "relative to noise, so false positives stay constant and recall is what falls.")
+        if factor in ("noisy", "noise_shared", "hash", "common_noise"):
+            return "spatial whitening or a per-channel noise estimate that masks bad sites."
         if factor in ("adc_lsb", "adc_bits"):
-            return ("Hypothesis: an LSB below about half the channel noise SD (about 5 uV at 10 uV noise) and "
-                    "enough bits for the spike range; hardware: ADC resolution or front-end gain.")
-        return "Hypothesis (untested): no change identified from this factor alone."
+            return ("keep at least 10 bits at a 2.34 uV step. At fixed step, fewer bits mean a smaller range: common-mode "
+                    "noise, offsets and large spikes clip.")
+        return "mask the affected sites and track depth; no single change identified."
     if subsystem.startswith("localizer"):
-        if factor == "drift" or factor == "drift_speed":
-            return "Hypothesis (untested): estimate probe motion from reference units and correct the depth."
-        if factor in ("density", "rate", "combination"):
-            return ("Hypothesis (untested): overlap-aware localization (edge/localize/overlap.py exists but was not "
-                    "tested here).")
-        if factor in ("decay", "composition"):
-            return "Hypothesis (untested): fit the decay family per recording instead of one fixed model."
-        if factor in ("adc_lsb", "adc_bits"):
-            return "Hypothesis: finer LSB for the trough shoulders; hardware: ADC resolution."
-        return "Hypothesis (untested): more sites per block or averaging across events; hardware: denser sites."
-    if subsystem.startswith("decoder"):
-        return ("Hypothesis (untested): more reliable spike identities (sorting precision) or more movement-tuned "
-                "units; the degraded-train rows quantify the precision and recall needed.")
-    return "Hypothesis (untested)."
+        if factor in ("snr", "noise"):
+            return "average several events of one unit before localizing, or require a higher detection score."
+        if factor in ("noisy", "dead"):
+            return "drop or down-weight noisy sites before fitting; the bad sites are easy to identify from their noise SD."
+        return "fit the changed factor per recording instead of assuming the frozen value."
+    if factor == "movement" and below:
+        return "not a failure. With movement tuning removed there is nothing to decode; this is the negative control."
+    if factor == "shared_gain":
+        return "remove slow shared fluctuations (for example the first principal component over seconds) before the ridge."
+    return "more movement-tuned units or longer sessions."
+
+
+def _median(conditions: dict[str, Any], factor: str, label: str, metric: str) -> float:
+    row = next(r for r in conditions[factor] if r["label"] == label)
+    return float((row["metrics"][metric] or {}).get("median", float("nan")))
+
+
+def reading(out: dict[str, Any]) -> list[str]:
+    """Plain-language summary; every number is taken from the tables below it."""
+    get = lambda *key: _median(out["conditions"], *key)  # noqa: E731
+    axial = "amplitude_baseline_on_axial_um"
+    loaded = "high density + high rate (overlap)"
+    merge = out["merge"]["by_condition"][f"combination:{loaded}"]
+    pooled = out["merge"]["pooled_share_missed_in_merge_window"]
+    values = {r["label"]: r["metrics"]["f1"]["values"] for r in out["conditions"]["drift"]}
+    diffs = [b - a for a, b in zip(values["priors baseline"], values["60"])]
+    drift = (min(diffs), max(diffs))
+    return [
+        "## Reading", "",
+        f"* **Signal to noise decides detection.** Halving spike amplitude takes F1 from {get('snr', '1 baseline', 'f1'):.2f} "
+        f"to {get('snr', '0.5', 'f1'):.2f}; doubling it gives {get('snr', '2', 'f1'):.2f}.",
+        f"* **The probe-wide 0.5 ms merge is the detector's main avoidable loss.** {100 * pooled:.0f}% of missed spikes "
+        "with SNR of 7 or more had another detection inside the merge window. With four times the density and four times "
+        f"the rate, merging only within 100 um raises recall at SNR 7 from {merge['recall_snr_ge_7']['median']:.2f} to "
+        f"{merge['nms_recall_snr_ge_7']['median']:.2f} and F1 from {merge['f1']['median']:.2f} to "
+        f"{merge['nms_f1']['median']:.2f}. At normal load the gain is about 0.02. This is an experiment, the frozen "
+        "detector is unchanged, and real recordings have to confirm it.",
+        f"* **Noisy sites hurt localization more than dead ones.** Median axial error is "
+        f"{get('noisy', 'priors baseline', axial):.0f} um at baseline, {get('noisy', '0.2', axial):.0f} um with 20% noisy "
+        f"sites and {get('dead', '0.2', axial):.0f} um with 20% dead sites.",
+        f"* **A 6-bit range breaks detection** (F1 {get('adc_bits', '6', 'f1'):.2f}); 12 bits gain nothing over 10. A "
+        f"coarser step up to 16 uV barely matters (F1 {get('adc_lsb', '16', 'f1'):.2f}).",
+        f"* **Drift is session-dependent.** Changing the drift RMS from the prior value to 60 um moves F1 by "
+        f"{drift[0]:+.2f} to {drift[1]:+.2f} depending on the seed. Four seeds are too few to call that nothing; "
+        "docs/brain-factory.md lists six more, two of which lose 0.09. Tracking units through drift is not tested.",
+        "* **No measurable effect in these short sessions:** common-mode noise up to 40 uV (the common reference removes "
+        "it), gain spread, offsets.",
+        "* **Unresolved background units have no effect here, and that is weak evidence.** Their number, rate and 15 uV "
+        "amplitude are placeholders, and with the short measured footprints they stay below the noise.",
+        "* **Choice and stimulus side are not decodable** from 32 channels in 120 s: accuracy stays near the shuffle. "
+        "Movement speed is, until shared fluctuations are four times larger or movement gain is large enough for a few "
+        "extreme counts to break the linear fit.", ""]
 
 
 # ------------------------------------------------------------------------------------------- figure
@@ -482,6 +510,7 @@ def write_markdown(out: dict[str, Any], path: Path) -> None:
         "adc_bits 8, dead 0.05, noisy 0.05, hash 0.5, rate 0.5, shared_gain 0.5 and 2. No factor was dropped. "
         f"**Runtime:** {meta['runtime']}.",
         "",
+        *reading(out),
         "## What the simulator does not contain",
         "",
     ] + [f"- {item}" for item in SIMULATOR_LIMITS] + [
@@ -496,24 +525,19 @@ def write_markdown(out: dict[str, Any], path: Path) -> None:
         "|---|---|---|---|---|",
     ]
     for row in out["breaking_points"]:
-        level = row["first_breaking_level"] or "none within the tested range"
-        lines.append(f"| {row['subsystem']} | {row['factor']} | {level} | {row['direction']} | "
-                     f"{row['seeds_meeting']}/{row['n_seeds']} |")
-    lines += ["", "### Recommendations for the first breaking point of each subsystem", ""]
-    merge_info = out["merge"]["by_condition"]
+        if row["first_breaking_level"]:
+            lines.append(f"| {row['subsystem']} | {row['factor']} | {row['first_breaking_level']} | {row['direction']} | "
+                         f"{row['seeds_meeting']}/{row['n_seeds']} |")
+    lines += ["", "Tested without reaching a breaking point:", ""]
     for subsystem in sorted({r["subsystem"] for r in out["breaking_points"]}):
-        firsts = [r for r in out["breaking_points"] if r["subsystem"] == subsystem and r["first_breaking_level"]]
-        if not firsts:
-            lines.append(f"- **{subsystem}**: no breaking point in the tested range; no change proposed.")
-            continue
-        first = min(firsts, key=lambda r: (r["factor"] not in ("density", "rate", "combination"), r["factor"]))
-        cond = merge_info.get(f"{first['factor']}:{first['first_breaking_level']}", {})
-        merge_ctx = None
-        if cond:
-            merge_ctx = {"nms_recall_median": (cond["nms_recall_snr_ge_7"] or {}).get("median"),
-                         "recall_median": (cond["recall_snr_ge_7"] or {}).get("median")}
-        text = recommendation(subsystem, first["factor"], merge_ctx)
-        lines.append(f"- **{subsystem}** (first breaking: {first['factor']} = {first['first_breaking_level']}): {text}")
+        held = [r["factor"] for r in out["breaking_points"] if r["subsystem"] == subsystem and not r["first_breaking_level"]]
+        lines.append(f"- {subsystem}: {', '.join(held) or 'none'}")
+    lines += ["", "### Smallest change that addresses each breaking point", "",
+              "Hypotheses unless the line says tested.", ""]
+    for row in out["breaking_points"]:
+        if row["first_breaking_level"]:
+            lines.append(f"- **{row['subsystem']}**, {row['factor']} = {row['first_breaking_level']}: "
+                         f"{recommendation(row['subsystem'], row['factor'], row['direction'])}")
     lines += ["", "## Per-condition results (median [min-max] over 4 seeds)", ""]
     for factor, rows in out["conditions"].items():
         lines += [f"### {factor}", "", "| level | F1 | precision | recall | recall SNR>=5 | recall SNR>=7 | "
@@ -540,6 +564,7 @@ def write_markdown(out: dict[str, Any], path: Path) -> None:
               " Experiment (not the frozen detector): NMS suppression within 0.5 ms and 100 um.", "",
               "| condition | misses share in window | recall SNR>=7 frozen | recall SNR>=7 NMS | F1 frozen | F1 NMS |",
               "|---|---|---|---|---|---|"]
+    merge_info = out["merge"]["by_condition"]
     for key in sorted(merge_info):
         c = merge_info[key]
         lines.append(f"| {key} | {_fmt(c['share_missed_in_merge_window'], 2)} | "
@@ -565,9 +590,10 @@ def write_markdown(out: dict[str, Any], path: Path) -> None:
                      f"{_fmt(row.get('true_side_shuffle'))} |")
     lines += ["", "## Failure examples (3 per subsystem)", ""]
     for fail in out["failures"]:
+        cause = fail["cause"] if fail["neuron"] is not None else "not localised to an event; this is a session score"
         lines.append(f"- **{fail['subsystem']}**, seed {fail['seed']}, {fail['factor']} = {fail['label']} "
                      f"{fail['updates']}, time {fail['time_s']}, neuron {fail['neuron']}: {fail['error']}. "
-                     f"Cause: {fail['cause']}. Facts: `{json.dumps(fail['facts'], sort_keys=True)}`. "
+                     f"Cause: {cause}. Facts: `{json.dumps(fail['facts'], sort_keys=True)}`. "
                      f"Repro: `{fail['repro']}`")
     lines += ["", "## Files", "", "- `reports/simfactory/stress.json` (all numbers)",
               "- `reports/simfactory/fig_stress.png`", f"- cache: `{meta['cache_dir']}`", ""]

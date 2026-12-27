@@ -368,6 +368,7 @@ function handleRest(req, res, url) {
       state: stateOf(session),
       message: stateOf(session) === "sampling" ? "Sampling the probe" : "Processing",
       processed_until_s: processedUntil(session),
+      final_until_s: processedUntil(session),
       duration_s: session.duration,
       error: null,
     });

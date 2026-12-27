@@ -168,6 +168,7 @@ class FactoryApiTests(unittest.TestCase):
         status = wait_ready(self.client, session_id)
         self.assertEqual(status["state"], "ready")
         self.assertAlmostEqual(status["processed_until_s"], 2.0)
+        self.assertAlmostEqual(status["final_until_s"], 2.0)
         self.assertEqual(validate(status, {"$ref": "#/$defs/Status"}), [])
 
     def test_manifest_validates_and_positions_are_viewer_millimetres(self) -> None:

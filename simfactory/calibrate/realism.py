@@ -115,29 +115,31 @@ def held_out(split: str) -> dict[str, Any]:
                       if (RAW_IBL / pid / "alf__licks.times.npy").exists()]}
 
 
-def build(real: dict[str, Any] | None = None, label: str = "validation") -> dict[str, Any]:
-    cal, val = held_out("calibration"), real or held_out("validation")
+def build(real: dict[str, Any] | None = None, label: str = "validation", calibration: dict[str, Any] | None = None,
+          prior_sets: tuple[str, ...] = PRIOR_SETS, seeds: list[int] = SEEDS) -> dict[str, Any]:
+    """``calibration`` is the other-mice side (default: the 12 calibration mice of ibl_v1 and ibl_v2)."""
+    cal, val = calibration or held_out("calibration"), real or held_out("validation")
     n_units = val["n_units"]
-    spikes = {p: simulate_statistics(p, SEEDS, n_units) for p in PRIOR_SETS}
-    shapes = {p: simulated_shapes(p) for p in PRIOR_SETS}
+    spikes = {p: simulate_statistics(p, seeds, n_units) for p in prior_sets}
+    shapes = {p: simulated_shapes(p) for p in prior_sets}
     noise_real = {name: _noise_arrays(side["noise"]) for name, side in (("cal", cal), ("val", val))}
-    noise_sim = {p: _noise_arrays(simulated_noise(p, NOISE_SEEDS)) for p in PRIOR_SETS}
+    noise_sim = {p: _noise_arrays(simulated_noise(p, NOISE_SEEDS)) for p in prior_sets}
     unit_rows = {}
     for key, (title, log) in {**SPIKE_STATS, **SHAPE_STATS}.items():
-        sims = {p: (spikes[p]["units"][key] if key in SPIKE_STATS else shapes[p][key]) for p in PRIOR_SETS}
+        sims = {p: (spikes[p]["units"][key] if key in SPIKE_STATS else shapes[p][key]) for p in prior_sets}
         unit_rows[key] = {"label": title, "log10": log, **_triple(sims, cal["units"][key], val["units"][key], log),
                           "percentiles_10_50_90": {name: np.nanpercentile(v, (10, 50, 90)).tolist() for name, v in
                                                    {**sims, "calibration_mice": cal["units"][key],
                                                     "held_out_mice": val["units"][key]}.items()}}
-    session_rows = {key: {"label": title, **_medians({p: spikes[p]["session"][key] for p in PRIOR_SETS},
+    session_rows = {key: {"label": title, **_medians({p: spikes[p]["session"][key] for p in prior_sets},
                                                      cal["session"][key], val["session"][key])}
                     for key, title in SESSION_STATS.items()}
-    noise_rows = {key: {"label": key, **_medians({p: noise_sim[p][key] for p in PRIOR_SETS},
+    noise_rows = {key: {"label": key, **_medians({p: noise_sim[p][key] for p in prior_sets},
                                                  noise_real["cal"][key], noise_real["val"][key])}
                   for key in noise_real["val"]}
     return {"version": "realism-2", "command": "python -m simfactory.calibrate.realism", "split": label,
-            "seeds": {"spikes": SEEDS, "shapes": SHAPE_SEEDS, "noise": NOISE_SEEDS},
-            "priors": {p: {"digest": load_priors(p).digest, "status": load_priors(p).status} for p in PRIOR_SETS},
+            "seeds": {"spikes": list(seeds), "shapes": SHAPE_SEEDS, "noise": NOISE_SEEDS},
+            "priors": {p: {"digest": load_priors(p).digest, "status": load_priors(p).status} for p in prior_sets},
             "n_held_out_insertions": len(n_units), "n_held_out_units": int(len(val["units"]["rate_hz"])),
             "unit_statistics": unit_rows, "session_statistics": session_rows,
             "noise_statistics": noise_rows, "lick_rate_hz": {"calibration": cal["licks"], label: val["licks"]}}
@@ -155,7 +157,8 @@ VALIDATION_NOTE = (
 
 def markdown(report: dict[str, Any], title: str = "Synthetic sessions against validation mice",
              note: tuple[str, ...] = VALIDATION_NOTE) -> str:
-    latest = PRIOR_SETS[-1]
+    prior_sets = tuple(report["priors"])
+    latest = prior_sets[-1]
     lines = [
         f"# {title}", "",
         f"Command: `{report['command']}`. {report['n_held_out_units']} good units from "
@@ -165,32 +168,32 @@ def markdown(report: dict[str, Any], title: str = "Synthetic sessions against va
         "and is what a perfect model would reach. Rates and other positive quantities are compared on a log10 scale,",
         f"and their medians are shown back-transformed. The verdict is for `{latest}`.", "",
         "## Per-unit statistics", "",
-        "| statistic | held-out median | " + " | ".join(f"{p} median" for p in PRIOR_SETS) + " | "
-        + " | ".join(f"{p} distance" for p in PRIOR_SETS) + " | other-mice floor | verdict |",
-        "|---" * (4 + 2 * len(PRIOR_SETS)) + "|"]
+        "| statistic | held-out median | " + " | ".join(f"{p} median" for p in prior_sets) + " | "
+        + " | ".join(f"{p} distance" for p in prior_sets) + " | other-mice floor | verdict |",
+        "|---" * (4 + 2 * len(prior_sets)) + "|"]
     for row in report["unit_statistics"].values():
         back = (lambda v: 10 ** v) if row["log10"] else (lambda v: v)
-        d = {k: row[k].get("wasserstein_over_real_iqr", float("nan")) for k in (*PRIOR_SETS, "calibration_mice")}
+        d = {k: row[k].get("wasserstein_over_real_iqr", float("nan")) for k in (*prior_sets, "calibration_mice")}
         cells = [row["label"], _num(back(row[latest].get("median_real", np.nan))),
-                 *(_num(back(row[p].get("median_synth", np.nan))) for p in PRIOR_SETS),
-                 *(_num(d[p]) for p in PRIOR_SETS), _num(d["calibration_mice"]),
+                 *(_num(back(row[p].get("median_synth", np.nan))) for p in prior_sets),
+                 *(_num(d[p]) for p in prior_sets), _num(d["calibration_mice"]),
                  verdict(d[latest], d["calibration_mice"])]
         lines.append("| " + " | ".join(cells) + " |")
     lines += ["", "## Spread over units", "", "10th / 50th / 90th percentile.", "",
-              "| statistic | held-out mice | calibration mice | " + " | ".join(PRIOR_SETS) + " |",
-              "|---" * (3 + len(PRIOR_SETS)) + "|"]
+              "| statistic | held-out mice | calibration mice | " + " | ".join(prior_sets) + " |",
+              "|---" * (3 + len(prior_sets)) + "|"]
     for row in report["unit_statistics"].values():
         spread = row["percentiles_10_50_90"]
         lines.append(f"| {row['label']} | " + " | ".join(" / ".join(_num(v) for v in spread[k]) for k in (
-            "held_out_mice", "calibration_mice", *PRIOR_SETS)) + " |")
+            "held_out_mice", "calibration_mice", *prior_sets)) + " |")
     for heading, section in (("Per-session statistics", "session_statistics"), ("Raw AP noise", "noise_statistics")):
         lines += ["", f"## {heading}", "", "Median [min, max] over sessions.", "",
-                  "| statistic | held-out mice | calibration mice | " + " | ".join(PRIOR_SETS) + " |",
-                  "|---" * (3 + len(PRIOR_SETS)) + "|"]
+                  "| statistic | held-out mice | calibration mice | " + " | ".join(prior_sets) + " |",
+                  "|---" * (3 + len(prior_sets)) + "|"]
         for row in report[section].values():
             cell = lambda r: f"{_num(r['median'])} [{_num(r['min'])}, {_num(r['max'])}]"  # noqa: E731
             lines.append(f"| {row['label']} | " + " | ".join(cell(row[k]) for k in (
-                "held_out_mice", "calibration_mice", *PRIOR_SETS)) + " |")
+                "held_out_mice", "calibration_mice", *prior_sets)) + " |")
     return "\n".join(lines) + "\n"
 
 

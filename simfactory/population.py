@@ -63,6 +63,12 @@ def recorded_span_um(placement: ProbePlacement) -> tuple[float, float]:
     return float(y.min()) - SPAN_MARGIN_UM, float(y.max()) + SPAN_MARGIN_UM
 
 
+def session_log10_rate_shift(priors: PriorSet, seeds: SeedTree) -> float:
+    """Firing level of this animal relative to the average one. Zero, without a draw, for priors that do not have it."""
+    sd = priors.history_spread("log10_rate_session_sd", 0.0)
+    return sd * float(seeds.rng("neurons", "session_rate").standard_normal()) if sd > 0.0 else 0.0
+
+
 def session_density_factor(priors: PriorSet, seeds: SeedTree) -> float:
     sd = priors.session("ln_density_scale_sd")
     return float(np.exp(seeds.rng("animal", "density").normal(0.0, sd)))
@@ -102,7 +108,7 @@ def burst_gain_ceiling(rate_hz: np.ndarray, tau_ms: np.ndarray, limit: float) ->
 
 
 def _firing_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
-                    region: str, narrow: np.ndarray) -> dict[str, np.ndarray]:
+                    region: str, narrow: np.ndarray, session_shift: float = 0.0) -> dict[str, np.ndarray]:
     n = narrow.size
     narrow_fraction = priors.region_value(region, "narrow_fraction")
     shift = np.where(narrow, np.log10(NARROW_RATE_FACTOR), _broad_log10_shift(narrow_fraction))
@@ -117,7 +123,7 @@ def _firing_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str]
     refractory = priors.session("refractory_ms") * np.exp(
         rng("refractory_ms").normal(0.0, priors.history_spread("refractory_ln_sd", REFRACTORY_LN_SD), n))
     out = {
-        "base_rate_hz": np.clip(10.0 ** (log10_rate + shift), *RATE_CLIP_HZ),
+        "base_rate_hz": np.clip(10.0 ** (log10_rate + shift + session_shift), *RATE_CLIP_HZ),
         "refractory_ms": np.clip(refractory, *REFRACTORY_CLIP_MS),
         "burst_gain": _gamma_gain(rng("burst_gain"), priors.region_value(region, "burst_gain_mean"), narrow,
                                   priors.history_spread("burst_gamma_shape", GAIN_GAMMA_SHAPE)),
@@ -261,7 +267,7 @@ def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, inde
         "narrow": narrow,
         "xyz": np.column_stack([x, y, z]),
     }
-    block.update(_firing_columns(config, priors, rng, region, narrow))
+    block.update(_firing_columns(config, priors, rng, region, narrow, session_log10_rate_shift(priors, seeds)))
     block.update(_shape_columns(priors, rng, narrow))
     block.update(_library_columns(config, priors, rng, region, narrow))
     block.update(_loading_columns(config, priors, rng, region, n))

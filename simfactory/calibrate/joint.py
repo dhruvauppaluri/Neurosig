@@ -72,9 +72,11 @@ def real_session(args: tuple[dict[str, Any], dict[str, np.ndarray]]) -> dict[str
     return reduce_session(units, row["session"], covariance.covariance_sums(trains, y, units["region"].astype(str), DURATION_S))
 
 
-def real_sessions(units_path: Any, rows: list[dict[str, Any]], workers: int = 4) -> list[dict[str, Any]]:
-    data = np.load(units_path, allow_pickle=True)
-    units = {k: data[k] for k in data.files}
+def real_sessions(units: Any, rows: list[dict[str, Any]], workers: int = 4) -> list[dict[str, Any]]:
+    """``units``: path of a window_units_*.npz file, or its arrays."""
+    if not isinstance(units, dict):
+        data = np.load(units, allow_pickle=True)
+        units = {k: data[k] for k in data.files}
     jobs = [({**r, "window_start_s": r.get("window_start_s", 600.0)}, {k: v[units["pid"] == r["pid"]] for k, v in units.items()})
             for r in rows]
     with ProcessPoolExecutor(workers) as pool:

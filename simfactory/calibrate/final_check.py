@@ -25,6 +25,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+from pathlib import Path
 import subprocess
 import time
 from typing import Any
@@ -125,7 +126,7 @@ def load_real(split: str, count: int) -> tuple[dict[str, Any], list[dict[str, An
 
 
 def answers(report: dict[str, Any]) -> dict[str, Any]:
-    old, new = realism.PRIOR_SETS[-2:]
+    old, new = "ibl_v1", "ibl_v2"
     d = {p: {k: row[p]["wasserstein_over_real_iqr"] for k, row in report["unit_statistics"].items()}
          for p in (old, new, "calibration_mice")}
     verdicts = {p: [realism.verdict(d[p][k], d["calibration_mice"][k]) for k in d[p]] for p in (old, new)}
@@ -134,22 +135,23 @@ def answers(report: dict[str, Any]) -> dict[str, Any]:
             "verdict_counts": {p: {name: v.count(name) for name in sorted(set(v))} for p, v in verdicts.items()}}
 
 
-def open_once(commit: str, resume: str | None) -> dict[str, Any]:
+def open_once(commit: str, resume: str | None, path: Path | None = None) -> dict[str, Any]:
     """Create or continue the result file before any locked data is requested, and return its content."""
+    path = path or OUT_JSON
     attempt = {"commit": commit, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "resume_reason": resume}
     if resume is None:
         try:
-            with OUT_JSON.open("x") as handle:
+            with path.open("x") as handle:
                 state = {"status": "opened", "attempts": [attempt]}
                 handle.write(json.dumps(state, indent=1) + "\n")
             return state
         except FileExistsError:
-            raise SystemExit(f"{OUT_JSON.name} exists: the locked mice have been used") from None
-    state = json.loads(OUT_JSON.read_text())
+            raise SystemExit(f"{path.name} exists: these mice have been used") from None
+    state = json.loads(path.read_text())
     if state.get("status") not in ("opened", "crashed"):
         raise SystemExit("the final check has already produced its result; it cannot be run again")
     state["attempts"].append(attempt)
-    OUT_JSON.write_text(json.dumps(state, indent=1) + "\n")
+    path.write_text(json.dumps(state, indent=1) + "\n")
     return state
 
 

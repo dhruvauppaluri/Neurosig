@@ -4,7 +4,8 @@ In real units wide troughs go with late peaks and slow repolarisation, and large
 footprints. Drawing each parameter on its own loses that. The library holds one row per calibration unit. Shape values
 are the template parameters whose measured features equal those of the unit, found by iteration with the estimator of
 extract.py. Amplitude and footprint length are stored as z scores within waveform class, so that regional amplitude
-levels still come from the region tables.
+levels still come from the region tables. Units without a footprint fit are weaker than the rest, so they are kept and
+their length score is drawn at random; leaving them out would bias amplitude and shape.
 """
 
 from __future__ import annotations
@@ -69,9 +70,11 @@ def build(window: dict[str, np.ndarray], seed: int = 20) -> dict[str, Any]:
     narrow = np.asarray(window["peak_to_trough_ms"], float) < extract.NARROW_PTT_MS
     amplitude = normal_scores(np.asarray(window["amp_uv"], float), window["pid"].astype(str))
     decay = normal_scores(np.asarray(window["L_exp_um"], float), narrow)
+    unfitted = ~np.isfinite(decay)
+    decay[unfitted] = np.random.default_rng([seed, 1]).standard_normal(int(unfitted.sum()))
     propagation = np.clip(np.nan_to_num(np.asarray(window["prop_ms_per_mm"], float), nan=0.8), 0.0, 5.0)
     values = {k: np.asarray(window[k], float) for k in SHAPE_KEYS}
-    usable = np.isfinite(amplitude) & np.isfinite(decay) & np.all([np.isfinite(v) for v in values.values()], axis=0) \
+    usable = np.isfinite(amplitude) & np.all([np.isfinite(v) for v in values.values()], axis=0) \
         & np.all([values[k] > 0 for k in SHAPE_KEYS[:-1]], axis=0)
     order = np.random.default_rng(seed).permutation(np.flatnonzero(usable))
     rows, tried = [], 0
@@ -86,4 +89,4 @@ def build(window: dict[str, np.ndarray], seed: int = 20) -> dict[str, Any]:
             break
     return {"columns": list(UNIT_LIBRARY_COLUMNS), "rows": rows, "evidence": "measured",
             "detail": {"source": "calibration units, simfactory/calibrate/unit_library.py", "seed": seed, "tried": tried,
-                       "kept": len(rows), "usable": int(usable.sum()), "units": int(narrow.size), "tolerance": TOLERANCE}}
+                       "kept": len(rows), "usable": int(usable.sum()), "units": int(narrow.size), "random_length": int(unfitted.sum()), "tolerance": TOLERANCE}}

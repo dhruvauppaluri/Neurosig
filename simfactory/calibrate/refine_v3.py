@@ -25,6 +25,7 @@ import time
 from typing import Any
 
 import numpy as np
+from scipy.special import ndtri
 
 from simfactory.calibrate import extended, extract, footprint_study, joint, refine as v1, splits, unit_library
 from simfactory.calibrate.match_footprint import match_all
@@ -42,8 +43,7 @@ UNITS_PATH = extended.EXTRACT_DIR / "window_units_calibration.npz"
 SHAPES_PATH = extended.EXTRACT_DIR / "ibl_v3_shapes.json"
 STATE_PATH = extended.EXTRACT_DIR / "ibl_v3_fit_state.json"
 FOOTPRINT_UNITS = 2500                   # templates used for the footprint statistics, drawn at random
-FIT_SEEDS = list(range(5001, 5013))
-CHECK_SEEDS = list(range(5101, 5117))
+SEED_RANGES = {"fit": (5001, 5201, 12), "check": (6001, 6201, 16)}     # candidates (from, to) and number used
 MAX_UNITS = 250
 ITERATIONS = 4
 RIDGE = (0.03, 0.1, 0.3, 1.0, 3.0, 10.0)
@@ -248,6 +248,35 @@ def shapes() -> None:
     print("wrote", SHAPES_PATH)
 
 
+def balanced_seeds(first: int, last: int, n: int) -> list[int]:
+    """Seeds whose firing levels (one normal draw per animal) sit at the n quantile midpoints of the normal law.
+
+    Otherwise the mean level of a dozen simulated animals would be off by chance and the fit would follow it. The rule
+    looks at nothing but the random numbers.
+    """
+    seeds = np.arange(first, last)
+    draw = np.array([SeedTree(int(s), {}).rng("neurons", "session_rate").standard_normal() for s in seeds])
+    out: list[int] = []
+    for z in ndtri((np.arange(n) + 0.5) / n):
+        free = np.flatnonzero(~np.isin(seeds, out))
+        out.append(int(seeds[free[np.argmin(np.abs(draw[free] - z))]]))
+    return out
+
+
+def between_mice_rate_sd(window: dict[str, np.ndarray]) -> float:
+    """SD over mice of the mean log10 rate after removing region means, less the part explained by sampling units."""
+    rate, pid = np.log10(np.maximum(window["rate_hz"], 0.01)), window["pid"].astype(str)
+    region, mice = window["region"].astype(str), sorted(set(window["pid"].tolist()))
+    rest = rate - rate.mean()
+    for name in set(region):
+        inside = region == name
+        if inside.sum() >= 8:
+            rest[inside] = rate[inside] - rate[inside].mean()
+    groups = [rest[pid == p] for p in mice]
+    return float(np.sqrt(max(np.var([g.mean() for g in groups], ddof=1)
+                             - np.mean([g.var(ddof=1) / g.size for g in groups]), 0.0)))
+
+
 def unit_counts(rows: list[dict[str, Any]], n: int) -> list[int]:
     counts = np.array([r["n_good_units"] for r in rows], float)
     order = np.random.default_rng(3).permutation(n)                 # do not tie the count to the seed order
@@ -256,12 +285,14 @@ def unit_counts(rows: list[dict[str, Any]], n: int) -> list[int]:
 
 def fit(iterations: int = ITERATIONS) -> None:
     started = time.time()
-    _, rows, _ = real_side()
+    window, rows, _ = real_side()
     real = joint.real_sessions(UNITS_PATH, rows)
     target, se = joint.moments(real), joint.bootstrap_se(real)
     tol = joint.tolerance(target, se)
     known = np.isfinite(target)
     base = json.loads(SHAPES_PATH.read_text())["payload"] if SHAPES_PATH.exists() else copy.deepcopy(load_priors(BASE).payload)
+    base["session"]["log10_rate_session_sd"] = round(between_mice_rate_sd(window), 4)
+    fit_seeds, check_seeds = (balanced_seeds(*SEED_RANGES[k]) for k in ("fit", "check"))
     x = start_values(base)
     history: list[dict[str, Any]] = []
     if STATE_PATH.exists():
@@ -269,11 +300,11 @@ def fit(iterations: int = ITERATIONS) -> None:
         if state["names"] == list(NAMES):
             x, history = np.array(state["x"]), state["history"]
             print("resuming after", len(history), "steps", flush=True)
-    units, w = unit_counts(rows, len(FIT_SEEDS)), moment_weights(known)
+    units, w = unit_counts(rows, len(fit_seeds)), moment_weights(known)
     lo, hi = limits()
     with ProcessPoolExecutor(4) as pool:
         run = lambda points: [joint.moments(s) for s in joint.simulate_all(  # noqa: E731
-            [install(base, p) for p in points], FIT_SEEDS, units, pool)]
+            [install(base, p) for p in points], fit_seeds, units, pool)]
         for _ in range(iterations):
             sign = np.where(x + 1.0 > hi, -1.0, 1.0)
             points = [x, *(np.clip(x + sign[k] * np.eye(x.size)[k], lo, hi) for k in range(x.size))]
@@ -292,12 +323,12 @@ def fit(iterations: int = ITERATIONS) -> None:
             if best == 0:
                 break
         body = install(base, x)
-        check = joint.moments(joint.simulate_all([body], CHECK_SEEDS, unit_counts(rows, len(CHECK_SEEDS)), pool)[0])
+        check = joint.moments(joint.simulate_all([body], check_seeds, unit_counts(rows, len(check_seeds)), pool)[0])
     half = np.random.default_rng(4).permutation(len(real))
     floor = [loss(joint.moments([real[i] for i in h]), target, tol) for h in (half[::2], half[1::2])]
     REPORT_PATH.write_text(json.dumps({
         "version": "refine-v3-1", "command": "python -m simfactory.calibrate.refine_v3 fit", "split": "calibration",
-        "n_mice": len(rows), "fit_seeds": FIT_SEEDS, "check_seeds": CHECK_SEEDS, "history": history,
+        "n_mice": len(rows), "fit_seeds": fit_seeds, "check_seeds": check_seeds, "history": history,
         "parameters": values_of(x), "at_limit": [n for n, v, a, b in zip(NAMES, x, lo, hi) if min(v - a, b - v) < 1e-6],
         "loss_fresh_seeds": loss(check, target, tol), "loss_half_of_the_real_mice": floor,
         "moments": {n: [float(t), float(e), float(g)] for n, t, e, g in zip(joint.names(), target, tol, check)},
@@ -313,12 +344,14 @@ def write(body: dict[str, Any]) -> None:
         v1._note(body, key if where in ("session", "global", "all") else f"{where}.{key}", "inferred", fitted)
     v1._note(body, "unit_library", "measured", "template parameters that reproduce the features of real calibration units")
     v1._note(body, "ln_drift_um_mean", "inferred", "drift RMS of 75 calibration mice, same estimator on both sides")
+    v1._note(body, "log10_rate_session_sd", "measured", "SD over calibration mice of the mean log10 rate after removing "
+             "region means, less unit sampling error")
     for key in ("shared.loading_sd", "shared.loading_mean_ratio", "shared.region_fraction", "shared.tau_s"):
         v1._note(body, key, "inferred", "value of ibl_v2; unused in latent mode task_local")
     body["name"], body["version"] = "ibl_v3", "ibl-v3.0"
     body["provenance"]["refine_v3"] = {
         "script": "simfactory/calibrate/refine_v3.py", "report": "reports/simfactory/refine_v3.json", "base": BASE,
-        "base_digest": load_priors(BASE).digest, "fit_seeds": FIT_SEEDS,
+        "base_digest": load_priors(BASE).digest,
         "extract_sha256": hashlib.sha256(extended.REPORT_PATH.read_bytes()).hexdigest(),
         "manifest_sha256": splits.manifest_sha256()}
     validate_priors(body)

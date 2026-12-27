@@ -141,6 +141,10 @@ def _firing_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str]
     if limit > 0.0:
         out["burst_gain"] = np.minimum(out["burst_gain"], burst_gain_ceiling(
             out["base_rate_hz"] * config.population.rate_scale, out["burst_tau_ms"], limit))
+    ceiling = priors.history_spread("adapt_suppression_max", 0.0)
+    if ceiling > 0.0:        # gain * rate * tau is the mean suppression; beyond this limit a fast unit cannot reach its rate
+        out["adapt_gain"] = np.minimum(out["adapt_gain"], ceiling / (
+            out["base_rate_hz"] * config.population.rate_scale * out["adapt_tau_ms"] / 1000.0))
     return out
 
 

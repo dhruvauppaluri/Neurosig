@@ -35,6 +35,7 @@ STACK = 16                                # parameter vectors stepped together; 
 RATE_EDGES_HZ = (0.5, 2.0, 8.0, 100.0)
 QUANTILES = (10, 25, 50, 75, 90)
 HISTORY = ("lv", "ln_cv", "burst_frac", "ln_fano100", "ln_fano1s", "ln_refr")
+BY_RATE = (*HISTORY, "ln_move")
 OVERALL = ("log10_rate", "loading_global", "loading_region", "glm_move", "glm_stim", "glm_choice")
 SESSION = ("pc1_var_fraction", "pair_corr_mean", "ln_tau_global_s")
 SIGNED_BINS_S = (0.1, 1.0, 3.0)
@@ -43,14 +44,41 @@ AUTO_LAGS = tuple(k for k, lag in enumerate(covariance.LAG_BINS) if lag * covari
 
 # ---------------------------------------------------------------- per session
 
+def bin_centres(duration_s: float) -> np.ndarray:
+    return (np.arange(int(round(duration_s / extract.BIN_S))) + 0.5) * extract.BIN_S
+
+
+def movement_log_ratio(trains: list[np.ndarray], speed: np.ndarray | None, duration_s: float) -> np.ndarray:
+    """Log ratio of each unit's rate in the tenth of the bins with the fastest wheel to the rate in the slower half."""
+    if speed is None or np.quantile(speed, 0.9) <= 0.0:
+        return np.full(len(trains), np.nan)
+    fast, still = speed > np.quantile(speed, 0.9), speed <= np.quantile(speed, 0.5)
+    out = []
+    for t in trains:
+        x = np.histogram(t, speed.size, (0.0, duration_s))[0]
+        mean = max(x.mean(), 1e-9)
+        out.append(math.log(x[fast].mean() / mean + 0.05) - math.log(x[still].mean() / mean + 0.05))
+    return np.array(out)
+
+
+def wheel_speed(folder: Any, start_s: float) -> np.ndarray | None:
+    try:
+        position, t = (np.load(folder / f"alf___ibl_wheel.{k}.npy") for k in ("position", "timestamps"))
+    except FileNotFoundError:
+        return None
+    edges = start_s + np.append(bin_centres(DURATION_S) - 0.5 * extract.BIN_S, DURATION_S)
+    return np.abs(np.diff(np.interp(edges, t, position))) / extract.BIN_S
+
+
 def reduce_session(units: dict[str, np.ndarray], scalars: dict[str, Any], trains: list[np.ndarray], y_um: np.ndarray,
-                   regions: np.ndarray, duration_s: float) -> dict[str, Any]:
+                   regions: np.ndarray, duration_s: float, speed: np.ndarray | None) -> dict[str, Any]:
     """What the moment vector needs from one session."""
     ln = lambda x, lo: np.log(np.maximum(np.asarray(x, float), lo))  # noqa: E731
     table = {"rate_hz": units["rate_hz"], "log10_rate": ln(units["rate_hz"], 0.01) / math.log(10.0), "lv": units["lv"],
              "ln_cv": ln(units["isi_cv"], 1e-3), "burst_frac": units["burst_frac"],
              "ln_fano100": ln(units["fano100"], 0.05), "ln_fano1s": ln(units["fano1s"], 0.05),
-             "ln_refr": ln(units["refr_ms"], 0.1), **{k: units[k] for k in OVERALL[1:]}}
+             "ln_refr": ln(units["refr_ms"], 0.1), **{k: units[k] for k in OVERALL[1:]},
+             "ln_move": movement_log_ratio(trains, speed, duration_s)}
     return {"units": {k: np.asarray(v, float) for k, v in table.items()}, "cov": covariance.covariance_sums(trains, y_um, regions, duration_s),
             "signed": np.stack([covariance.signed_sharing(trains, y_um, duration_s, b) for b in SIGNED_BINS_S]),
             "session": {"pc1_var_fraction": float(scalars["pc1_var_fraction"]),
@@ -72,7 +100,8 @@ def real_session(args: tuple[dict[str, Any], dict[str, np.ndarray]]) -> dict[str
     inside = (t >= 0.0) & (t < DURATION_S)
     t, c = t[inside], c[inside]
     trains = [np.sort(t[c == k]) for k in units["cluster_id"]]
-    return reduce_session(units, row["session"], trains, y, units["region"].astype(str), DURATION_S)
+    return reduce_session(units, row["session"], trains, y, units["region"].astype(str), DURATION_S,
+                          wheel_speed(folder, start))
 
 
 def real_sessions(units: Any, rows: list[dict[str, Any]], workers: int = 4) -> list[dict[str, Any]]:
@@ -130,7 +159,9 @@ def simulate(bodies: list[dict[str, Any]], seed: int, n_units: int, duration_s: 
     for k, (neurons, behavior) in enumerate(made):
         own, regions = trains[k * size: (k + 1) * size], np.array(neurons.region, dtype=object)
         units, scalars = train_statistics(own, regions, neurons, behavior, duration_s)
-        out.append(reduce_session(units, scalars, own, neurons.xyz_um[:, 1], regions.astype(str), duration_s))
+        out.append(reduce_session(units, scalars, own, neurons.xyz_um[:, 1], regions.astype(str), duration_s,
+                                  np.interp(bin_centres(duration_s), behavior.series.t_s,
+                                            np.abs(behavior.series.values["wheel_velocity_rad_s"]))))
     return out
 
 
@@ -154,7 +185,7 @@ def simulate_all(bodies: list[dict[str, Any]], seeds: list[int], n_units: list[i
 # ---------------------------------------------------------------- moment vector
 
 def names() -> list[str]:
-    out = [f"{f}|{lo:g}Hz|q{q}" for lo in RATE_EDGES_HZ[:-1] for f in HISTORY for q in QUANTILES]
+    out = [f"{f}|{lo:g}Hz|q{q}" for lo in RATE_EDGES_HZ[:-1] for f in BY_RATE for q in QUANTILES]
     out += [f"{f}|all|q{q}" for f in (*OVERALL, *HISTORY) for q in QUANTILES]
     out += [f"cov|{d:g}um|{lag}" for d in covariance.DISTANCE_EDGES_UM[:-1] for lag in covariance.LAG_BINS]
     out += [f"auto|{lo:g}Hz|{covariance.LAG_BINS[k]}" for lo in RATE_EDGES_HZ[:-1] for k in AUTO_LAGS]
@@ -166,7 +197,7 @@ def moments(sessions: list[dict[str, Any]]) -> np.ndarray:
     pool = {k: np.concatenate([s["units"][k] for s in sessions]) for k in sessions[0]["units"]}
     rate = pool["rate_hz"]
     pick = lambda x: np.nanpercentile(x, QUANTILES) if np.isfinite(x).sum() >= 5 else np.full(len(QUANTILES), np.nan)  # noqa: E731
-    out = [pick(pool[f][(rate >= lo) & (rate < hi)]) for lo, hi in zip(RATE_EDGES_HZ, RATE_EDGES_HZ[1:]) for f in HISTORY]
+    out = [pick(pool[f][(rate >= lo) & (rate < hi)]) for lo, hi in zip(RATE_EDGES_HZ, RATE_EDGES_HZ[1:]) for f in BY_RATE]
     out += [pick(pool[f]) for f in (*OVERALL, *HISTORY)]
     weight = np.sum([s["cov"]["weight"].sum(axis=0) for s in sessions], axis=0)
     with np.errstate(invalid="ignore", divide="ignore"):

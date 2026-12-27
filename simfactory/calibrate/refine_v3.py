@@ -54,7 +54,7 @@ HUBER = 2.0
 WEIGHT = {"cov": 1.5, "signed": 1.5}                    # weight of a family of moments, 1 if not listed
 
 # name: (where, key, index, start or None for the value in the base, step, lower, upper, scale)
-#   where "all" multiplies (or for a linear scale shifts) the key in the global, division and region tables.
+#   where "all" multiplies (or for the scale "linear" shifts) the key in the global, division and region tables.
 PARAMETERS: dict[str, tuple[str, str, int | None, float | None, float, float, float, str]] = {
     "refractory_ms": ("session", "refractory_ms", None, None, 0.15, 1.0, 4.0, "log"),
     "refractory_ln_sd": ("session", "refractory_ln_sd", None, None, 0.3, 0.05, 1.0, "log"),
@@ -65,6 +65,7 @@ PARAMETERS: dict[str, tuple[str, str, int | None, float | None, float, float, fl
     "adapt_tau_ln_sd": ("session", "adapt_tau_ln_sd", None, None, 0.3, 0.05, 2.0, "log"),
     "adapt_gamma_shape": ("session", "adapt_gamma_shape", None, None, 0.3, 0.1, 5.0, "log"),
     "adapt_gain_mean": ("global", "adapt_gain_mean", None, None, 0.2, 0.05, 10.0, "log"),
+    "adapt_suppression_max": ("session", "adapt_suppression_max", None, 1.5, 0.3, 0.2, 20.0, "log"),
     "private_scale": ("private", "scale", None, 0.8, 0.2, 0.05, 2.5, "log"),
     "private_ln_sd": ("private", "ln_sd", None, 0.7, 0.2, 0.05, 1.5, "log"),
     "private_fast_fraction": ("private", "fast_fraction", None, 0.8, 0.4, 0.02, 0.98, "logit"),
@@ -86,7 +87,7 @@ PARAMETERS: dict[str, tuple[str, str, int | None, float | None, float, float, fl
     "rate_shift": ("all", "log10_rate_mean", None, 0.0, 0.05, -1.0, 1.0, "linear"),
     "rate_sd": ("all", "log10_rate_sd", None, 1.0, 0.1, 0.3, 3.0, "log"),
     "rate_lower_ratio": ("session", "log10_rate_lower_ratio", None, None, 0.15, 0.5, 8.0, "log"),
-    "move_mean": ("all", "movement_gain_mean", None, 1.0, 0.4, 0.05, 20.0, "log"),
+    "move_mean": ("all", "movement_gain_mean", None, 1.0, 1.0, -20.0, 40.0, "factor"),
     "move_sd": ("all", "movement_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
     "stim_sd": ("all", "stim_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
     "choice_sd": ("all", "choice_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),

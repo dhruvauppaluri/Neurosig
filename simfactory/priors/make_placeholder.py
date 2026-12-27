@@ -30,9 +30,9 @@ def _trajectory(name: str, tip: tuple[float, float, float], up: tuple[float, flo
 PAYLOAD = {
     "name": "placeholder", "status": "placeholder", "version": "placeholder-1",
     "provenance": {"note": "Hand-chosen round numbers. Not calibrated on any recording."},
-    "evidence": {k: "placeholder" for k in ("rates", "amplitudes", "waveform_shapes", "footprints", "density", "history",
-                                            "loadings", "tuning", "noise", "channel_quality", "drift", "background",
-                                            "latent_dynamics", "behavior", "trajectories")},
+    "evidence": dict.fromkeys(("rates", "amplitudes", "waveform_shapes", "footprints", "density", "history", "loadings",
+                               "tuning", "noise", "channel_quality", "drift", "background", "latent_dynamics",
+                               "behavior", "trajectories"), "placeholder"),
     "regions": {"VISp": _region("Isocortex", 3.0, 0.2), "VISa": _region("Isocortex", 3.0, 0.2),
                 "MOs": _region("Isocortex", 3.0, 0.2), "CA1": _region("HPF", 2.0, 0.15), "DG": _region("HPF", 1.5, 0.2),
                 "LP": _region("TH", 5.0, 0.1), "PO": _region("TH", 5.0, 0.1), "CP": _region("CNU", 2.0, 0.25),
@@ -64,7 +64,8 @@ PAYLOAD = {
     "trajectories": [
         _trajectory("placeholder_visual", (7800.0, 3900.0, 3400.0), (0.2, -1.0, -0.15),
                     [("LP", 1100.0), ("DG", 700.0), ("CA1", 900.0), ("VISp", 1300.0)]),
-        _trajectory("placeholder_motor", (4600.0, 5000.0, 3900.0), (0.0, -1.0, -0.1), [("CP", 2300.0), ("MOs", 1700.0)]),
+        _trajectory("placeholder_motor", (4600.0, 5000.0, 3900.0), (0.0, -1.0, -0.1),
+                    [("CP", 2300.0), ("MOs", 1700.0)]),
         _trajectory("placeholder_midbrain", (9000.0, 4700.0, 4700.0), (0.1, -1.0, -0.1),
                     [("MRN", 1500.0), ("SCm", 1200.0), ("VISa", 1300.0)])],
 }

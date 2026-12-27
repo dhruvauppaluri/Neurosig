@@ -13,7 +13,7 @@ from typing import Any
 
 import numpy as np
 
-from simfactory.contracts import VirtualSession
+from simfactory.contracts import CHANNEL_DEAD, VirtualSession
 from simfactory.evaluate import (
     PEAK_CHANNEL_METHOD,
     Detections,
@@ -25,6 +25,7 @@ from simfactory.evaluate import (
     match_detections,
 )
 from simfactory.recording import Recorder, drift_at
+from simfactory.waveforms import decay_gain, reference_gain
 
 
 def closest_channel(xyz_um: np.ndarray, site_xyz_um: np.ndarray) -> np.ndarray:
@@ -53,9 +54,18 @@ def spike_channels(session: VirtualSession, positions_um: np.ndarray) -> np.ndar
 
 
 def neuron_snr(session: VirtualSession) -> np.ndarray:
-    """Trough magnitude on the closest site over that site's noise SD. Background units are not in the noise SD."""
-    site = closest_channel(session.neurons.xyz_um, session.placement.array.xyz_um())
-    return session.neurons["amplitude_uv"] / session.channels.noise_uv[site]
+    """Largest trough magnitude over noise SD across live sites, at zero drift.
+
+    Dead sites are skipped: their noise is near zero, which would make a neuron next to one look easy when it is
+    in fact hard to see. The noise SD excludes background units, so the effective SNR is lower than this.
+    """
+    neurons, sites = session.neurons, session.placement.array.xyz_um()
+    model = session.config.recording.decay_model
+    gain = decay_gain(neurons.xyz_um, sites, neurons["decay_um"], model)
+    reference = reference_gain(neurons.xyz_um, sites, neurons["decay_um"], model)
+    amplitude = neurons["amplitude_uv"][:, None] * gain / reference[:, None]
+    live = session.channels.status != CHANNEL_DEAD
+    return np.max(amplitude[:, live] / session.channels.noise_uv[None, live], axis=1)
 
 
 def observed_trace(session: VirtualSession, start: int = 0, stop: int | None = None,
@@ -72,8 +82,8 @@ def run_detection(session: VirtualSession, trace_uv: np.ndarray, detector: str,
                   positions_um: np.ndarray) -> tuple[Detections, Matching, dict[str, Any]]:
     sites = session.placement.array.xyz_um()
     found = detect(trace_uv, sites, session.sample_rate_hz, detector)
-    matching = match_detections(found, session.spikes.sample, positions_um, spike_channels(session, positions_um), sites,
-                                session.sample_rate_hz, n_samples=session.n_samples)
+    matching = match_detections(found, session.spikes.sample, positions_um, spike_channels(session, positions_um),
+                                sites, session.sample_rate_hz, n_samples=session.n_samples)
     snr = neuron_snr(session)[session.spikes.neuron_id] * session.spikes.amplitude_scale
     return found, matching, {"note": found.note, **detection_metrics(matching, snr)}
 
@@ -123,7 +133,8 @@ def quick_evaluation(session: VirtualSession) -> dict[str, Any]:
     peak = full["localization"]["methods"][PEAK_CHANNEL_METHOD]
     return jsonable({
         "reference": full["reference"],
-        "detector_real_v2": {k: found[k] for k in ("precision", "recall", "f1")} | {"f1_chance": found["chance"]["f1_mean"]},
+        "detector_real_v2": {"precision": found["precision"], "recall": found["recall"], "f1": found["f1"],
+                             "f1_chance": found["chance"]["f1_mean"]},
         "localizer_amplitude_um": {
             "median_error_baseline_subtracted": amplitude["baseline_on"]["real"]["median_error_um"],
             "median_error_spike_free_null": amplitude["baseline_on"]["null"]["median_error_um"],

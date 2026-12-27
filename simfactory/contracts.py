@@ -94,7 +94,7 @@ class NeuronTable:
         if set(self.columns) != set(NEURON_COLUMNS):
             missing = set(NEURON_COLUMNS) - set(self.columns)
             extra = set(self.columns) - set(NEURON_COLUMNS)
-            raise ValueError(f"neuron columns differ from the contract: missing {sorted(missing)}, extra {sorted(extra)}")
+            raise ValueError(f"neuron columns differ from the contract: missing {missing}, extra {extra}")
         if not (len(self.region) == len(self.cell_class) == n and self.xyz_um.shape == self.ccf_um.shape == (n, 3)):
             raise ValueError("neuron table lengths differ")
         for name, values in self.columns.items():

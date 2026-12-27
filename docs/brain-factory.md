@@ -20,7 +20,6 @@ The Brain Factory generates seeded synthetic Neuropixels-style sessions with exa
 
 ## What this slice does not include
 
-- Latent-dynamics model comparison
 - Continuous limb kinematics
 - Stress-test campaigns
 - Dashboard
@@ -72,6 +71,16 @@ Tests:
 ```
 
 The pipeline splits by mouse, fits priors from the calibration split only, and compares synthetic sessions with validation sessions. Locked test insertions are listed in the manifest and are not loaded. See `.neurosig-bf-2/builder-report.md` for measured versus placeholder quantities.
+
+## Latent dynamics
+
+Follow-up 2 compares interpretable spike-dynamics models on validation sessions:
+
+```sh
+/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/.venv/bin/python -m edge.simfactory.dynamics --out .neurosig-bf-3
+```
+
+The default generator remains the slice-1 global and region AR(1) path. Other models can be selected with `FactoryConfig.extra["dynamics_model"]`. See `.neurosig-bf-3/builder-report.md`.
 
 ## Assumptions that still need real-data calibration
 

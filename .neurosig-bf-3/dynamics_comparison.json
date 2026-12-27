@@ -1,0 +1,2757 @@
+{
+  "dynamics_version": "bf3-latent-dynamics-v1",
+  "cache_root": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration",
+  "window_s": 180.0,
+  "bin_s": 0.05,
+  "train_frac": 0.7,
+  "locked_test_loaded": false,
+  "n_calibration_sessions_loaded": 24,
+  "n_validation_sessions_loaded": 9,
+  "calibration_failures": [
+    {
+      "insertion_id": "6e61f777-90b9-4656-af30-9ed54d426c5a",
+      "split": "calibration",
+      "error": "no kept units in the analysis window"
+    }
+  ],
+  "validation_failures": [],
+  "fit": {
+    "bin_s": 0.05,
+    "independent_tau_s": 0.05,
+    "independent_mod_scale": 0.30863398919892093,
+    "global_phi": 0.5757375132602252,
+    "region_phi": 0.2979293807189829,
+    "glm_beta_median": [
+      -2.0745713810598065,
+      0.0,
+      -0.0046095406927375605,
+      0.07436335239374879,
+      0.0
+    ],
+    "glm_scales": {
+      "stim": 0.26410927530919676,
+      "choice": 0.3076794729800454,
+      "wheel": 335.97588724294343,
+      "lick": 1.6845015578607687
+    },
+    "gpfa_dim": 6,
+    "gpfa_phi": [
+      0.5757375132602252,
+      0.5757375132602252,
+      0.5757375132602252,
+      0.5757375132602252,
+      0.5757375132602252,
+      0.5757375132602252
+    ],
+    "n_sessions": 24,
+    "n_units": 11097,
+    "notes": [
+      "Hyperparameters were estimated on the calibration split only.",
+      "Per-neuron intercepts on validation sessions are inferred from the validation train window; that is evaluation, not factory fitting."
+    ]
+  },
+  "validation_sessions": [
+    {
+      "source": "ibl",
+      "subject_id": "ibl:DY_009",
+      "insertion_id": "07abb39b-063b-4ef8-b3ab-963c6a1b5cc5",
+      "session_id": "30e5937e-e86a-47e6-93ae-d2ae3877ff8e",
+      "n_units": 110,
+      "n_bins": 3600,
+      "train_bins": 2520,
+      "duration_s": 180.0,
+      "window_t0_s": 0.0006656427265003426,
+      "behavior_available": {
+        "stim": true,
+        "choice": true,
+        "wheel": true,
+        "lick": true
+      },
+      "null_homogeneous": {
+        "loglik": -49676.89355824256,
+        "loglik_per_bin": -0.41815566968217643,
+        "loglik_per_spike": -0.7329029308839138,
+        "n_spikes": 67781.0,
+        "n_obs": 118800.0
+      },
+      "real_heldout_pairwise_corr_median": 0.027765261404561203,
+      "real_heldout_participation_ratio": 8.825104086693393,
+      "real_isi": {
+        "n_units": 110,
+        "median_cv": 1.7457189134992124,
+        "median_isi_s": 0.06520804401400326,
+        "median_burst_fraction": 0.03553136874444175
+      },
+      "real_wheel_decode": {
+        "r2": 0.19136536012745364,
+        "n_train": 2520,
+        "n_test": 1080,
+        "reason": null
+      },
+      "models": {
+        "independent_inhomogeneous_poisson": {
+          "heldout_loglik_per_spike": -1.0309207917133445,
+          "heldout_loglik_per_bin": -0.5881889072653385,
+          "bits_per_spike_vs_homogeneous": -0.429948889914957,
+          "n_heldout_spikes": 67781.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.00038965205286272444,
+            "wasserstein_hz": 0.012441120120240567,
+            "real_median_hz": 4.361111111111111,
+            "model_median_hz": 4.371769606296479
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.08593648569204285,
+            "wasserstein_hz": 1.2252314814814818,
+            "real_median_hz": 15.36111111111111,
+            "model_median_hz": 16.369444444444444
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0535447366848554,
+            "median_isi_s": 0.041242841093952265,
+            "median_burst_fraction": 0.16021716902440583
+          },
+          "generated_pairwise_corr_median": 0.00011975146954849176,
+          "generated_participation_ratio": 18.572045330807477,
+          "generated_wheel_decode": {
+            "r2": -0.043649299943321784,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.276663055003155
+        },
+        "shared_global_ar1": {
+          "heldout_loglik_per_spike": -0.7311676231196138,
+          "heldout_loglik_per_bin": -0.4171655948036241,
+          "bits_per_spike_vs_homogeneous": 0.0025035199059717872,
+          "n_heldout_spikes": 67781.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.34515007035906686,
+            "wasserstein_hz": 0.8621476136772704,
+            "real_median_hz": 4.361111111111111,
+            "model_median_hz": 4.550239398585876
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.09377435623137462,
+            "wasserstein_hz": 1.594097222222223,
+            "real_median_hz": 15.36111111111111,
+            "model_median_hz": 16.475
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0571872421689021,
+            "median_isi_s": 0.041346621516254345,
+            "median_burst_fraction": 0.15809956123973112
+          },
+          "generated_pairwise_corr_median": 0.05045632156954723,
+          "generated_participation_ratio": 7.213157066612742,
+          "generated_wheel_decode": {
+            "r2": -0.029813855893602748,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.24664598099479917
+        },
+        "global_region_ar1": {
+          "heldout_loglik_per_spike": -0.7245969498610525,
+          "heldout_loglik_per_bin": -0.4134167159809091,
+          "bits_per_spike_vs_homogeneous": 0.011982997631399806,
+          "n_heldout_spikes": 67781.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.3610581353706219,
+            "wasserstein_hz": 1.026021679877376,
+            "real_median_hz": 4.361111111111111,
+            "model_median_hz": 4.944115709824846
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.17160808730345736,
+            "wasserstein_hz": 3.3512731481481457,
+            "real_median_hz": 15.36111111111111,
+            "model_median_hz": 18.577777777777776
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.1035336459745078,
+            "median_isi_s": 0.032362568969794836,
+            "median_burst_fraction": 0.2052634864264405
+          },
+          "generated_pairwise_corr_median": 0.03814073094580697,
+          "generated_participation_ratio": 5.7270697137394535,
+          "generated_wheel_decode": {
+            "r2": -0.03937536837091904,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.396238089997496
+        },
+        "task_movement_glm": {
+          "heldout_loglik_per_spike": -0.7327433503439845,
+          "heldout_loglik_per_bin": -0.41806462146183176,
+          "bits_per_spike_vs_homogeneous": 0.000230226053578431,
+          "n_heldout_spikes": 67781.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.3224792019131434,
+            "wasserstein_hz": 0.7397977584608156,
+            "real_median_hz": 4.361111111111111,
+            "model_median_hz": 4.423825191084905
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.053254395297265125,
+            "wasserstein_hz": 0.6864583333333332,
+            "real_median_hz": 15.36111111111111,
+            "model_median_hz": 15.136111111111111
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 0.9912316676344131,
+            "median_isi_s": 0.04625461346742199,
+            "median_burst_fraction": 0.1377715981103751
+          },
+          "generated_pairwise_corr_median": 1.2446230475595537e-05,
+          "generated_participation_ratio": 22.42851571170382,
+          "generated_wheel_decode": {
+            "r2": -0.04061629777962383,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.22266631299862638
+        }
+      }
+    },
+    {
+      "source": "ibl",
+      "subject_id": "ibl:NR_0027",
+      "insertion_id": "4d2e7e49-5b08-4914-afa6-fd311d957082",
+      "session_id": "195443eb-08e9-4a18-a7e1-d105b2ce1429",
+      "n_units": 10,
+      "n_bins": 3600,
+      "train_bins": 2520,
+      "duration_s": 180.0,
+      "window_t0_s": 0.002745379612923333,
+      "behavior_available": {
+        "stim": true,
+        "choice": true,
+        "wheel": true,
+        "lick": true
+      },
+      "null_homogeneous": {
+        "loglik": -270.8084994017457,
+        "loglik_per_bin": -0.02507486105571719,
+        "loglik_per_spike": -3.70970547125679,
+        "n_spikes": 73.0,
+        "n_obs": 10800.0
+      },
+      "real_heldout_pairwise_corr_median": null,
+      "real_heldout_participation_ratio": 1.0,
+      "real_isi": {
+        "n_units": 10,
+        "median_cv": 0.9949369981821982,
+        "median_isi_s": 0.4643597922080289,
+        "median_burst_fraction": 0.00749063670411985
+      },
+      "real_wheel_decode": {
+        "r2": -0.004702438037937684,
+        "n_train": 2520,
+        "n_test": 1080,
+        "reason": null
+      },
+      "models": {
+        "independent_inhomogeneous_poisson": {
+          "heldout_loglik_per_spike": -11.052412695402603,
+          "heldout_loglik_per_bin": -0.07470612284855464,
+          "bits_per_spike_vs_homogeneous": -10.593287298974731,
+          "n_heldout_spikes": 73.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.001,
+            "wasserstein_hz": 1.3351941109792306e-05,
+            "real_median_hz": 0.0,
+            "model_median_hz": 1e-06
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 41.666666666666664,
+            "wasserstein_hz": 0.05388888888888887,
+            "real_median_hz": 0.0,
+            "model_median_hz": 0.05
+          },
+          "generated_isi": {
+            "n_units": 10,
+            "median_cv": 0.6255556411869121,
+            "median_isi_s": 12.3419641596001,
+            "median_burst_fraction": 0.0
+          },
+          "generated_pairwise_corr_median": -0.0024435994843636667,
+          "generated_participation_ratio": 1.6267313990951442,
+          "generated_wheel_decode": {
+            "r2": -0.004610256665338985,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.03225416300119832
+        },
+        "shared_global_ar1": {
+          "heldout_loglik_per_spike": -3.793449740537408,
+          "heldout_loglik_per_bin": -0.02564091028326211,
+          "bits_per_spike_vs_homogeneous": -0.12081744199401737,
+          "n_heldout_spikes": 73.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 6.709252558050237,
+            "wasserstein_hz": 0.02680745233515795,
+            "real_median_hz": 0.0,
+            "model_median_hz": 0.006709252558050238
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 44.44444444444444,
+            "wasserstein_hz": 0.04722222222222223,
+            "real_median_hz": 0.0,
+            "model_median_hz": 0.05
+          },
+          "generated_isi": {
+            "n_units": 10,
+            "median_cv": 0.975432686240828,
+            "median_isi_s": 8.991973542339874,
+            "median_burst_fraction": 0.0
+          },
+          "generated_pairwise_corr_median": -0.0024907469386809275,
+          "generated_participation_ratio": 1.656346210212645,
+          "generated_wheel_decode": {
+            "r2": -0.004731581358186965,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.027762668003560975
+        },
+        "global_region_ar1": {
+          "heldout_loglik_per_spike": -3.903213061552006,
+          "heldout_loglik_per_bin": -0.02638282902715708,
+          "bits_per_spike_vs_homogeneous": -0.27917244089328147,
+          "n_heldout_spikes": 73.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 6.709252558050237,
+            "wasserstein_hz": 0.03709535277456353,
+            "real_median_hz": 0.0,
+            "model_median_hz": 0.006709252558050238
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 47.22222222222222,
+            "wasserstein_hz": 0.08444444444444442,
+            "real_median_hz": 0.0,
+            "model_median_hz": 0.05555555555555555
+          },
+          "generated_isi": {
+            "n_units": 10,
+            "median_cv": 0.8013746595106309,
+            "median_isi_s": 14.133007872924066,
+            "median_burst_fraction": 0.0
+          },
+          "generated_pairwise_corr_median": -0.002362600990245715,
+          "generated_participation_ratio": 1.5670756911595576,
+          "generated_wheel_decode": {
+            "r2": -0.004831206456018977,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.09725488800177118
+        },
+        "task_movement_glm": {
+          "heldout_loglik_per_spike": -3.7492812881449886,
+          "heldout_loglik_per_bin": -0.0253423642624615,
+          "bits_per_spike_vs_homogeneous": -0.057095834763733894,
+          "n_heldout_spikes": 73.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 6.709252558050237,
+            "wasserstein_hz": 0.025750032502468673,
+            "real_median_hz": 0.0,
+            "model_median_hz": 0.006709252558050238
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 36.111111111111114,
+            "wasserstein_hz": 0.05111111111111109,
+            "real_median_hz": 0.0,
+            "model_median_hz": 0.044444444444444446
+          },
+          "generated_isi": {
+            "n_units": 10,
+            "median_cv": 0.9368848838493387,
+            "median_isi_s": 12.968393948874372,
+            "median_burst_fraction": 0.0
+          },
+          "generated_pairwise_corr_median": -0.002262018758970151,
+          "generated_participation_ratio": 1.5755665078059853,
+          "generated_wheel_decode": {
+            "r2": -0.004484147515249948,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.007815999997546896
+        }
+      }
+    },
+    {
+      "source": "ibl",
+      "subject_id": "ibl:NYU-47",
+      "insertion_id": "7dcd74a9-fc7a-4c3c-85b9-769d869629ec",
+      "session_id": "288bfbf3-3700-4abe-b6e4-130b5c541e61",
+      "n_units": 12,
+      "n_bins": 3600,
+      "train_bins": 2520,
+      "duration_s": 180.0,
+      "window_t0_s": 0.0010440587636877205,
+      "behavior_available": {
+        "stim": true,
+        "choice": true,
+        "wheel": true,
+        "lick": true
+      },
+      "null_homogeneous": {
+        "loglik": -7267.0598284399985,
+        "loglik_per_bin": -0.5607299250339505,
+        "loglik_per_spike": -0.614083135747845,
+        "n_spikes": 11834.0,
+        "n_obs": 12960.0
+      },
+      "real_heldout_pairwise_corr_median": 0.0005708960999315361,
+      "real_heldout_participation_ratio": 3.6861347150374915,
+      "real_isi": {
+        "n_units": 12,
+        "median_cv": 1.7304796899948234,
+        "median_isi_s": 0.0325163769531307,
+        "median_burst_fraction": 0.21456797635759667
+      },
+      "real_wheel_decode": {
+        "r2": -0.05431591295092253,
+        "n_train": 2520,
+        "n_test": 1080,
+        "reason": null
+      },
+      "models": {
+        "independent_inhomogeneous_poisson": {
+          "heldout_loglik_per_spike": -1.126214124803512,
+          "heldout_loglik_per_bin": -1.0283655827874043,
+          "bits_per_spike_vs_homogeneous": -0.7388488381961706,
+          "n_heldout_spikes": 11834.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.0010008620556774292,
+            "wasserstein_hz": 0.01927413727196069,
+            "real_median_hz": 12.88888888888889,
+            "model_median_hz": 12.876000568421226
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.06098803756744787,
+            "wasserstein_hz": 0.5222222222222226,
+            "real_median_hz": 13.569444444444445,
+            "model_median_hz": 14.855555555555556
+          },
+          "generated_isi": {
+            "n_units": 12,
+            "median_cv": 1.0387593513954143,
+            "median_isi_s": 0.044432719797516285,
+            "median_burst_fraction": 0.14977522855972297
+          },
+          "generated_pairwise_corr_median": 0.0028443324603770618,
+          "generated_participation_ratio": 5.321786966818673,
+          "generated_wheel_decode": {
+            "r2": -0.06664625045314443,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.07572975699440576
+        },
+        "shared_global_ar1": {
+          "heldout_loglik_per_spike": -0.6235214100436262,
+          "heldout_loglik_per_bin": -0.5693481764240951,
+          "bits_per_spike_vs_homogeneous": -0.013616551521073203,
+          "n_heldout_spikes": 11834.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.06516586802543019,
+            "wasserstein_hz": 1.326355518028099,
+            "real_median_hz": 12.88888888888889,
+            "model_median_hz": 14.389320221225642
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.03898791500839608,
+            "wasserstein_hz": 0.3939814814814819,
+            "real_median_hz": 13.569444444444445,
+            "model_median_hz": 14.102777777777778
+          },
+          "generated_isi": {
+            "n_units": 12,
+            "median_cv": 1.0469515603619657,
+            "median_isi_s": 0.04896171426395313,
+            "median_burst_fraction": 0.12874798237960514
+          },
+          "generated_pairwise_corr_median": 0.05497513237973905,
+          "generated_participation_ratio": 3.9902241825432596,
+          "generated_wheel_decode": {
+            "r2": -0.07664140329159674,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.07005516399658518
+        },
+        "global_region_ar1": {
+          "heldout_loglik_per_spike": -0.6496889952422902,
+          "heldout_loglik_per_bin": -0.5932422507482455,
+          "bits_per_spike_vs_homogeneous": -0.05136839691922519,
+          "n_heldout_spikes": 11834.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.07909700188683114,
+            "wasserstein_hz": 1.3488036639532215,
+            "real_median_hz": 12.88888888888889,
+            "model_median_hz": 15.61874141520678
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.06060751627370254,
+            "wasserstein_hz": 0.9569444444444449,
+            "real_median_hz": 13.569444444444445,
+            "model_median_hz": 14.405555555555555
+          },
+          "generated_isi": {
+            "n_units": 12,
+            "median_cv": 1.0824037877792718,
+            "median_isi_s": 0.043835519000062106,
+            "median_burst_fraction": 0.16078317123850028
+          },
+          "generated_pairwise_corr_median": 0.05317812912866893,
+          "generated_participation_ratio": 4.626987389574655,
+          "generated_wheel_decode": {
+            "r2": -0.07108201132440906,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.13491592799982755
+        },
+        "task_movement_glm": {
+          "heldout_loglik_per_spike": -0.6144149125504796,
+          "heldout_loglik_per_bin": -0.56103287616685,
+          "bits_per_spike_vs_homogeneous": -0.00047865274784288987,
+          "n_heldout_spikes": 11834.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.12028512666355887,
+            "wasserstein_hz": 2.153070954652624,
+            "real_median_hz": 12.88888888888889,
+            "model_median_hz": 13.845438175346123
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.03159784540423937,
+            "wasserstein_hz": 0.5907407407407402,
+            "real_median_hz": 13.569444444444445,
+            "model_median_hz": 13.691666666666666
+          },
+          "generated_isi": {
+            "n_units": 12,
+            "median_cv": 1.004984619502427,
+            "median_isi_s": 0.050618887300573234,
+            "median_burst_fraction": 0.130329799510834
+          },
+          "generated_pairwise_corr_median": 0.002965827002538647,
+          "generated_participation_ratio": 6.005091534498721,
+          "generated_wheel_decode": {
+            "r2": -0.06488078989659285,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.04974375500023598
+        }
+      }
+    },
+    {
+      "source": "ibl",
+      "subject_id": "ibl:ibl_witten_19",
+      "insertion_id": "20469b30-1cd8-4078-9883-a840a0f6d787",
+      "session_id": "4ddb8a95-788b-48d0-8a0a-66c7c796da96",
+      "n_units": 67,
+      "n_bins": 3600,
+      "train_bins": 2520,
+      "duration_s": 180.0,
+      "window_t0_s": 1.448154395537886,
+      "behavior_available": {
+        "stim": true,
+        "choice": true,
+        "wheel": true,
+        "lick": true
+      },
+      "null_homogeneous": {
+        "loglik": -28491.43378830122,
+        "loglik_per_bin": -0.39374563002074653,
+        "loglik_per_spike": -2.0205257633005616,
+        "n_spikes": 14101.0,
+        "n_obs": 72360.0
+      },
+      "real_heldout_pairwise_corr_median": 0.0014948643750130118,
+      "real_heldout_participation_ratio": 22.024874045798914,
+      "real_isi": {
+        "n_units": 67,
+        "median_cv": 1.5439584661321546,
+        "median_isi_s": 0.14476617957069493,
+        "median_burst_fraction": 0.016129032258064516
+      },
+      "real_wheel_decode": {
+        "r2": -0.033415834413720535,
+        "n_train": 2520,
+        "n_test": 1080,
+        "reason": null
+      },
+      "models": {
+        "independent_inhomogeneous_poisson": {
+          "heldout_loglik_per_spike": -3.5911949446023614,
+          "heldout_loglik_per_bin": -0.6998264222476216,
+          "bits_per_spike_vs_homogeneous": -2.2659966387412354,
+          "n_heldout_spikes": 14101.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.0005422258926638922,
+            "wasserstein_hz": 0.007615996742833568,
+            "real_median_hz": 1.7592592592592593,
+            "model_median_hz": 1.761767742715266
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.1327661431064572,
+            "wasserstein_hz": 0.33796296296296313,
+            "real_median_hz": 1.7000000000000002,
+            "model_median_hz": 2.0083333333333333
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.012359285872745,
+            "median_isi_s": 0.34828565009391044,
+            "median_burst_fraction": 0.016140061434262082
+          },
+          "generated_pairwise_corr_median": 2.714560821322362e-05,
+          "generated_participation_ratio": 15.003244735075215,
+          "generated_wheel_decode": {
+            "r2": -0.004297089022578859,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.15110857899708208
+        },
+        "shared_global_ar1": {
+          "heldout_loglik_per_spike": -2.0059075740617995,
+          "heldout_loglik_per_bin": -0.39089694170599004,
+          "bits_per_spike_vs_homogeneous": 0.02108958912153823,
+          "n_heldout_spikes": 14101.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.28689135954507833,
+            "wasserstein_hz": 0.4576726504558433,
+            "real_median_hz": 1.7592592592592593,
+            "model_median_hz": 1.9578287263629295
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.19334478137041378,
+            "wasserstein_hz": 0.4395833333333334,
+            "real_median_hz": 1.7000000000000002,
+            "model_median_hz": 2.0555555555555554
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0539145232686027,
+            "median_isi_s": 0.3110099274048146,
+            "median_burst_fraction": 0.024187158203759274
+          },
+          "generated_pairwise_corr_median": 0.018554301033654595,
+          "generated_participation_ratio": 13.65184503268827,
+          "generated_wheel_decode": {
+            "r2": -0.01774499049858913,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.11641942300047958
+        },
+        "global_region_ar1": {
+          "heldout_loglik_per_spike": -1.9942928912232274,
+          "heldout_loglik_per_bin": -0.3886335552672572,
+          "bits_per_spike_vs_homogeneous": 0.037846034454244594,
+          "n_heldout_spikes": 14101.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.30164988029027723,
+            "wasserstein_hz": 0.4562090361131056,
+            "real_median_hz": 1.7592592592592593,
+            "model_median_hz": 1.9824944676604623
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.22318007662835251,
+            "wasserstein_hz": 0.5605324074074077,
+            "real_median_hz": 1.7000000000000002,
+            "model_median_hz": 2.1333333333333333
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.069507415774667,
+            "median_isi_s": 0.2921659849041962,
+            "median_burst_fraction": 0.026245993707548
+          },
+          "generated_pairwise_corr_median": 0.017613016666327422,
+          "generated_participation_ratio": 11.249077310286046,
+          "generated_wheel_decode": {
+            "r2": -0.03492284640783305,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.2316409470004146
+        },
+        "task_movement_glm": {
+          "heldout_loglik_per_spike": -2.020324324436488,
+          "heldout_loglik_per_bin": -0.39370637505360584,
+          "bits_per_spike_vs_homogeneous": 0.00029061485024132604,
+          "n_heldout_spikes": 14101.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.2869919090648906,
+            "wasserstein_hz": 0.4527350541118923,
+            "real_median_hz": 1.7592592592592593,
+            "model_median_hz": 1.9568110940108
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.11017775337901786,
+            "wasserstein_hz": 0.2645833333333333,
+            "real_median_hz": 1.7000000000000002,
+            "model_median_hz": 1.7555555555555555
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 0.9914048465957412,
+            "median_isi_s": 0.40166660745965643,
+            "median_burst_fraction": 0.01838731443994602
+          },
+          "generated_pairwise_corr_median": -0.0009098188678622198,
+          "generated_participation_ratio": 16.95240853517886,
+          "generated_wheel_decode": {
+            "r2": -0.025309912665891998,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.09271680700476281
+        }
+      }
+    },
+    {
+      "source": "ibl",
+      "subject_id": "ibl:ibl_witten_26",
+      "insertion_id": "5b489aee-75e8-42af-aca6-3026d9a54c2d",
+      "session_id": "8c2f7f4d-7346-42a4-a715-4d37a5208535",
+      "n_units": 121,
+      "n_bins": 3600,
+      "train_bins": 2520,
+      "duration_s": 180.0,
+      "window_t0_s": 1.5076854693659012,
+      "behavior_available": {
+        "stim": true,
+        "choice": true,
+        "wheel": true,
+        "lick": true
+      },
+      "null_homogeneous": {
+        "loglik": -5490.789118912449,
+        "loglik_per_bin": -0.04201705784291743,
+        "loglik_per_spike": -0.02814014298115778,
+        "n_spikes": 195123.0,
+        "n_obs": 130680.0
+      },
+      "real_heldout_pairwise_corr_median": 0.049511991851211995,
+      "real_heldout_participation_ratio": 13.790328525401176,
+      "real_isi": {
+        "n_units": 121,
+        "median_cv": 2.1253841516558767,
+        "median_isi_s": 0.016933295481877053,
+        "median_burst_fraction": 0.2743391319248838
+      },
+      "real_wheel_decode": {
+        "r2": -0.12518110050283227,
+        "n_train": 2520,
+        "n_test": 1080,
+        "reason": null
+      },
+      "models": {
+        "independent_inhomogeneous_poisson": {
+          "heldout_loglik_per_spike": -0.08967326735029198,
+          "heldout_loglik_per_bin": -0.13389437515450736,
+          "bits_per_spike_vs_homogeneous": -0.08877353337775373,
+          "n_heldout_spikes": 195123.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.001,
+            "wasserstein_hz": 0.03875106716954145,
+            "real_median_hz": 13.648148148148149,
+            "model_median_hz": 13.653339432244929
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.0959671539848817,
+            "wasserstein_hz": 0.9896990740740744,
+            "real_median_hz": 11.655555555555555,
+            "model_median_hz": 11.002777777777778
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0485173396457401,
+            "median_isi_s": 0.06138389187949844,
+            "median_burst_fraction": 0.11375050247190073
+          },
+          "generated_pairwise_corr_median": 0.0003797738265452063,
+          "generated_participation_ratio": 22.53183789704481,
+          "generated_wheel_decode": {
+            "r2": -0.048524581643935694,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.25969612699555
+        },
+        "shared_global_ar1": {
+          "heldout_loglik_per_spike": 0.014641611228773886,
+          "heldout_loglik_per_bin": 0.02186191542540593,
+          "bits_per_spike_vs_homogeneous": 0.06172102463919894,
+          "n_heldout_spikes": 195123.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.24658866403518478,
+            "wasserstein_hz": 2.704547844476443,
+            "real_median_hz": 13.648148148148149,
+            "model_median_hz": 14.64326885483898
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.11666208830089894,
+            "wasserstein_hz": 1.53900462962963,
+            "real_median_hz": 11.655555555555555,
+            "model_median_hz": 11.341666666666667
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.049896930731346,
+            "median_isi_s": 0.05869498250225519,
+            "median_burst_fraction": 0.12357951482479784
+          },
+          "generated_pairwise_corr_median": 0.037677530561171825,
+          "generated_participation_ratio": 10.186428552681035,
+          "generated_wheel_decode": {
+            "r2": -0.03698023318707033,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.2287039660004666
+        },
+        "global_region_ar1": {
+          "heldout_loglik_per_spike": 0.0007923638693134239,
+          "heldout_loglik_per_bin": 0.0011831069427000551,
+          "bits_per_spike_vs_homogeneous": 0.04174078415366077,
+          "n_heldout_spikes": 195123.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.2505842171869573,
+            "wasserstein_hz": 3.7505679041398765,
+            "real_median_hz": 13.648148148148149,
+            "model_median_hz": 17.90980476751137
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.11627858676435082,
+            "wasserstein_hz": 1.5881944444444447,
+            "real_median_hz": 11.655555555555555,
+            "model_median_hz": 11.672222222222222
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0907295650467674,
+            "median_isi_s": 0.05333892730515899,
+            "median_burst_fraction": 0.1336065155414914
+          },
+          "generated_pairwise_corr_median": 0.06956209282962653,
+          "generated_participation_ratio": 12.907814247121992,
+          "generated_wheel_decode": {
+            "r2": -0.04812288846816282,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.3327018740019412
+        },
+        "task_movement_glm": {
+          "heldout_loglik_per_spike": -0.028099630012743713,
+          "heldout_loglik_per_bin": -0.04195656647518053,
+          "bits_per_spike_vs_homogeneous": 5.844785862266612e-05,
+          "n_heldout_spikes": 195123.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.2567977484738972,
+            "wasserstein_hz": 2.638729053929306,
+            "real_median_hz": 13.648148148148149,
+            "model_median_hz": 12.231165286158339
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.07086892147074657,
+            "wasserstein_hz": 0.8893518518518516,
+            "real_median_hz": 11.655555555555555,
+            "model_median_hz": 10.26388888888889
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 0.997871683864066,
+            "median_isi_s": 0.06698036811165053,
+            "median_burst_fraction": 0.09889423379256593
+          },
+          "generated_pairwise_corr_median": 0.0004859964751929832,
+          "generated_participation_ratio": 24.501722878810302,
+          "generated_wheel_decode": {
+            "r2": -0.06501309637382202,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.201824651005154
+        }
+      }
+    },
+    {
+      "source": "steinmetz",
+      "subject_id": "steinmetz:Forssmann",
+      "insertion_id": "steinmetz:sub-Forssmann_ses-20171101T120000",
+      "session_id": "sub-Forssmann_ses-20171101T120000",
+      "n_units": 1769,
+      "n_bins": 3600,
+      "train_bins": 2520,
+      "duration_s": 180.0,
+      "window_t0_s": 0.004966666666666667,
+      "behavior_available": {
+        "stim": true,
+        "choice": true,
+        "wheel": true,
+        "lick": true
+      },
+      "null_homogeneous": {
+        "loglik": -512819.9485973609,
+        "loglik_per_bin": -0.26841904224889607,
+        "loglik_per_spike": -2.3278148923398483,
+        "n_spikes": 220301.0,
+        "n_obs": 1910520.0
+      },
+      "real_heldout_pairwise_corr_median": 0.002830267109310578,
+      "real_heldout_participation_ratio": 96.92087739433236,
+      "real_isi": {
+        "n_units": 1769,
+        "median_cv": 1.2668098133635644,
+        "median_isi_s": 0.339425887112629,
+        "median_burst_fraction": 0.024390243902439025
+      },
+      "real_wheel_decode": {
+        "r2": -1.1466336230755725,
+        "n_train": 2520,
+        "n_test": 1080,
+        "reason": null
+      },
+      "models": {
+        "independent_inhomogeneous_poisson": {
+          "heldout_loglik_per_spike": -4.775354991005316,
+          "heldout_loglik_per_bin": -0.550643531537729,
+          "bits_per_spike_vs_homogeneous": -3.531053962721555,
+          "n_heldout_spikes": 220301.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.00010832730405683652,
+            "wasserstein_hz": 0.004486627707382374,
+            "real_median_hz": 0.9629629629629629,
+            "model_median_hz": 0.9629636109051052
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.04282894190916677,
+            "wasserstein_hz": 0.40868055555555555,
+            "real_median_hz": 4.533333333333333,
+            "model_median_hz": 4.694444444444445
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0245145551086685,
+            "median_isi_s": 0.1480692752060881,
+            "median_burst_fraction": 0.06150373571766023
+          },
+          "generated_pairwise_corr_median": -0.0005277262475045112,
+          "generated_participation_ratio": 17.800002126023006,
+          "generated_wheel_decode": {
+            "r2": -0.012774007004191512,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.3485845729956054
+        },
+        "shared_global_ar1": {
+          "heldout_loglik_per_spike": -2.3081886322055527,
+          "heldout_loglik_per_bin": -0.26615594909423373,
+          "bits_per_spike_vs_homogeneous": 0.02831470816694511,
+          "n_heldout_spikes": 220301.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.2368278424182202,
+            "wasserstein_hz": 0.1067292680303263,
+            "real_median_hz": 0.9629629629629629,
+            "model_median_hz": 0.9373425821818822
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.06560288320153274,
+            "wasserstein_hz": 0.8292824074074073,
+            "real_median_hz": 4.533333333333333,
+            "model_median_hz": 4.919444444444444
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0442415155862697,
+            "median_isi_s": 0.13216245323688725,
+            "median_burst_fraction": 0.05990328388204262
+          },
+          "generated_pairwise_corr_median": 0.03561321526933507,
+          "generated_participation_ratio": 10.423557765451235,
+          "generated_wheel_decode": {
+            "r2": -0.008741323562740932,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.4187456720028422
+        },
+        "global_region_ar1": {
+          "heldout_loglik_per_spike": -2.302308796687795,
+          "heldout_loglik_per_bin": -0.26547794852664086,
+          "bits_per_spike_vs_homogeneous": 0.03679751770965705,
+          "n_heldout_spikes": 220301.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.23519148988655234,
+            "wasserstein_hz": 0.10053919045823122,
+            "real_median_hz": 0.9629629629629629,
+            "model_median_hz": 0.9381418545367339
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.09438398181450175,
+            "wasserstein_hz": 0.8746527777777782,
+            "real_median_hz": 4.533333333333333,
+            "model_median_hz": 4.85
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.056776063773352,
+            "median_isi_s": 0.12302296748345753,
+            "median_burst_fraction": 0.05714285714285714
+          },
+          "generated_pairwise_corr_median": 0.03455139312503551,
+          "generated_participation_ratio": 12.114737510642279,
+          "generated_wheel_decode": {
+            "r2": -0.0109070368924844,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.6623596319986973
+        },
+        "task_movement_glm": {
+          "heldout_loglik_per_spike": -2.3280707036024157,
+          "heldout_loglik_per_bin": -0.26844853970349214,
+          "bits_per_spike_vs_homogeneous": -0.0003690576399097479,
+          "n_heldout_spikes": 220301.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.23293469768436806,
+            "wasserstein_hz": 0.09809854505482116,
+            "real_median_hz": 0.9629629629629629,
+            "model_median_hz": 0.9516714697751215
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.04823199629536168,
+            "wasserstein_hz": 0.29687499999999994,
+            "real_median_hz": 4.533333333333333,
+            "model_median_hz": 4.608333333333333
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.004188008664785,
+            "median_isi_s": 0.15071887999982536,
+            "median_burst_fraction": 0.0503177350399752
+          },
+          "generated_pairwise_corr_median": 0.006103839633334843,
+          "generated_participation_ratio": 18.923790444339854,
+          "generated_wheel_decode": {
+            "r2": -0.07067965908151375,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.22181825299776392
+        }
+      }
+    },
+    {
+      "source": "steinmetz",
+      "subject_id": "steinmetz:Cori",
+      "insertion_id": "steinmetz:sub-Cori_ses-20161214T120000",
+      "session_id": "sub-Cori_ses-20161214T120000",
+      "n_units": 734,
+      "n_bins": 3600,
+      "train_bins": 2520,
+      "duration_s": 180.0,
+      "window_t0_s": 0.0033666666666666667,
+      "behavior_available": {
+        "stim": true,
+        "choice": true,
+        "wheel": true,
+        "lick": true
+      },
+      "null_homogeneous": {
+        "loglik": -256458.95890682878,
+        "loglik_per_bin": -0.3235177097926491,
+        "loglik_per_spike": -1.9004561743721842,
+        "n_spikes": 134946.0,
+        "n_obs": 792720.0
+      },
+      "real_heldout_pairwise_corr_median": 0.041246293333452026,
+      "real_heldout_participation_ratio": 65.59103839961003,
+      "real_isi": {
+        "n_units": 734,
+        "median_cv": 1.3909499068184898,
+        "median_isi_s": 0.2047592491275605,
+        "median_burst_fraction": 0.04332186424773225
+      },
+      "real_wheel_decode": {
+        "r2": -0.010741852141772146,
+        "n_train": 2520,
+        "n_test": 1080,
+        "reason": null
+      },
+      "models": {
+        "independent_inhomogeneous_poisson": {
+          "heldout_loglik_per_spike": -3.672578448365534,
+          "heldout_loglik_per_bin": -0.6251889334104543,
+          "bits_per_spike_vs_homogeneous": -2.556632016539079,
+          "n_heldout_spikes": 134946.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 8.059868336897174e-05,
+            "wasserstein_hz": 0.005863598403615272,
+            "real_median_hz": 1.2222222222222223,
+            "model_median_hz": 1.2173087308163542
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.07937464265733835,
+            "wasserstein_hz": 0.397337962962963,
+            "real_median_hz": 4.238888888888889,
+            "model_median_hz": 4.477777777777778
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.027169382459162,
+            "median_isi_s": 0.16160884258751196,
+            "median_burst_fraction": 0.046587819736868215
+          },
+          "generated_pairwise_corr_median": 0.000630777859856097,
+          "generated_participation_ratio": 20.756463213056232,
+          "generated_wheel_decode": {
+            "r2": -0.023313661224083626,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.21610867100389441
+        },
+        "shared_global_ar1": {
+          "heldout_loglik_per_spike": -1.8925420837617517,
+          "heldout_loglik_per_bin": -0.3221704814251102,
+          "bits_per_spike_vs_homogeneous": 0.011417619276817068,
+          "n_heldout_spikes": 134946.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.23587970735070274,
+            "wasserstein_hz": 0.12650134982013966,
+            "real_median_hz": 1.2222222222222223,
+            "model_median_hz": 1.179038033537373
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.10007144217946282,
+            "wasserstein_hz": 0.5103009259259257,
+            "real_median_hz": 4.238888888888889,
+            "model_median_hz": 4.65
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0423202620706848,
+            "median_isi_s": 0.14409809266044604,
+            "median_burst_fraction": 0.054905000782653424
+          },
+          "generated_pairwise_corr_median": 0.026403325202307128,
+          "generated_participation_ratio": 20.013219330980252,
+          "generated_wheel_decode": {
+            "r2": -0.006613511101466241,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.20634163499926217
+        },
+        "global_region_ar1": {
+          "heldout_loglik_per_spike": -1.8841132046689113,
+          "heldout_loglik_per_bin": -0.32073561978662185,
+          "bits_per_spike_vs_homogeneous": 0.023577921344310596,
+          "n_heldout_spikes": 134946.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.23671036462887457,
+            "wasserstein_hz": 0.13410702209247144,
+            "real_median_hz": 1.2222222222222223,
+            "model_median_hz": 1.1777394002377863
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.12858251731550036,
+            "wasserstein_hz": 0.6836805555555556,
+            "real_median_hz": 4.238888888888889,
+            "model_median_hz": 4.7027777777777775
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.046425191545343,
+            "median_isi_s": 0.14270716609333256,
+            "median_burst_fraction": 0.05350487462399489
+          },
+          "generated_pairwise_corr_median": 0.021417636878167088,
+          "generated_participation_ratio": 16.73126741326153,
+          "generated_wheel_decode": {
+            "r2": -0.004168580548047585,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.36652465099905385
+        },
+        "task_movement_glm": {
+          "heldout_loglik_per_spike": -1.9038828351317263,
+          "heldout_loglik_per_bin": -0.3241010357625466,
+          "bits_per_spike_vs_homogeneous": -0.004943626484600183,
+          "n_heldout_spikes": 134946.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.24161762415934213,
+            "wasserstein_hz": 0.14716587993732616,
+            "real_median_hz": 1.2222222222222223,
+            "model_median_hz": 1.209775704665041
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.05929962220284801,
+            "wasserstein_hz": 0.2510416666666668,
+            "real_median_hz": 4.238888888888889,
+            "model_median_hz": 4.013888888888889
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 0.9931703300562571,
+            "median_isi_s": 0.16633370795904767,
+            "median_burst_fraction": 0.04130034219531456
+          },
+          "generated_pairwise_corr_median": 0.0029189580044288264,
+          "generated_participation_ratio": 22.298684536379035,
+          "generated_wheel_decode": {
+            "r2": -0.017220721810689454,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.15099872700375272
+        }
+      }
+    },
+    {
+      "source": "steinmetz",
+      "subject_id": "steinmetz:Forssmann",
+      "insertion_id": "steinmetz:sub-Forssmann_ses-20171102T120000",
+      "session_id": "sub-Forssmann_ses-20171102T120000",
+      "n_units": 1077,
+      "n_bins": 3600,
+      "train_bins": 2520,
+      "duration_s": 180.0,
+      "window_t0_s": 0.004566666666666667,
+      "behavior_available": {
+        "stim": true,
+        "choice": true,
+        "wheel": true,
+        "lick": true
+      },
+      "null_homogeneous": {
+        "loglik": -318348.55169649515,
+        "loglik_per_bin": -0.2736928296162997,
+        "loglik_per_spike": -1.7790202166938358,
+        "n_spikes": 178946.0,
+        "n_obs": 1163160.0
+      },
+      "real_heldout_pairwise_corr_median": 0.01380785167689428,
+      "real_heldout_participation_ratio": 67.12576316596123,
+      "real_isi": {
+        "n_units": 1077,
+        "median_cv": 1.3131180669492528,
+        "median_isi_s": 0.31179859089760953,
+        "median_burst_fraction": 0.029914529914529916
+      },
+      "real_wheel_decode": {
+        "r2": -0.37314295607496617,
+        "n_train": 2520,
+        "n_test": 1080,
+        "reason": null
+      },
+      "models": {
+        "independent_inhomogeneous_poisson": {
+          "heldout_loglik_per_spike": -3.5221614904495153,
+          "heldout_loglik_per_bin": -0.5418658740585809,
+          "bits_per_spike_vs_homogeneous": -2.51482127121619,
+          "n_heldout_spikes": 178946.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.0002376305575208061,
+            "wasserstein_hz": 0.0060060761315362836,
+            "real_median_hz": 0.8703703703703703,
+            "model_median_hz": 0.8703710268793318
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.06864886718965969,
+            "wasserstein_hz": 0.9408564814814819,
+            "real_median_hz": 7.069444444444445,
+            "model_median_hz": 7.6194444444444445
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.045332918697984,
+            "median_isi_s": 0.08790964452538264,
+            "median_burst_fraction": 0.07285981064782987
+          },
+          "generated_pairwise_corr_median": 0.0001607422273441779,
+          "generated_participation_ratio": 16.9409803129118,
+          "generated_wheel_decode": {
+            "r2": -0.026967060441698498,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.30409481300011976
+        },
+        "shared_global_ar1": {
+          "heldout_loglik_per_spike": -1.762757495368455,
+          "heldout_loglik_per_bin": -0.2711908961503177,
+          "bits_per_spike_vs_homogeneous": 0.023462147407486027,
+          "n_heldout_spikes": 178946.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.2846522230839146,
+            "wasserstein_hz": 0.30059261753371447,
+            "real_median_hz": 0.8703703703703703,
+            "model_median_hz": 0.9446030995993696
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.09728690961473632,
+            "wasserstein_hz": 1.3958333333333326,
+            "real_median_hz": 7.069444444444445,
+            "model_median_hz": 7.927777777777777
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0416070236014607,
+            "median_isi_s": 0.08623335373720575,
+            "median_burst_fraction": 0.08211365509748828
+          },
+          "generated_pairwise_corr_median": 0.07392277549858642,
+          "generated_participation_ratio": 6.792020593174312,
+          "generated_wheel_decode": {
+            "r2": -0.02128189391791402,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.32426985599886393
+        },
+        "global_region_ar1": {
+          "heldout_loglik_per_spike": -1.7561896004474795,
+          "heldout_loglik_per_bin": -0.27018046033363824,
+          "bits_per_spike_vs_homogeneous": 0.03293761683905747,
+          "n_heldout_spikes": 178946.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.2826858089835937,
+            "wasserstein_hz": 0.3103838589324235,
+            "real_median_hz": 0.8703703703703703,
+            "model_median_hz": 0.9480713552318919
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.08339594459396622,
+            "wasserstein_hz": 1.1780092592592593,
+            "real_median_hz": 7.069444444444445,
+            "model_median_hz": 7.75
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0635328765533294,
+            "median_isi_s": 0.08948251145119457,
+            "median_burst_fraction": 0.0863547960934006
+          },
+          "generated_pairwise_corr_median": 0.1013370102301927,
+          "generated_participation_ratio": 5.940334311500857,
+          "generated_wheel_decode": {
+            "r2": -0.011168769735791395,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.5206164159972104
+        },
+        "task_movement_glm": {
+          "heldout_loglik_per_spike": -1.7765301156265823,
+          "heldout_loglik_per_bin": -0.2733097407673187,
+          "bits_per_spike_vs_homogeneous": 0.0035924564610391877,
+          "n_heldout_spikes": 178946.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.28237404926679804,
+            "wasserstein_hz": 0.2836330275276639,
+            "real_median_hz": 0.8703703703703703,
+            "model_median_hz": 0.952616126220315
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.04940188954832027,
+            "wasserstein_hz": 1.2038194444444443,
+            "real_median_hz": 7.069444444444445,
+            "model_median_hz": 7.272222222222222
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0121646456502111,
+            "median_isi_s": 0.09614986572752438,
+            "median_burst_fraction": 0.0660794548354357
+          },
+          "generated_pairwise_corr_median": 0.02015426041766436,
+          "generated_participation_ratio": 18.145247150645098,
+          "generated_wheel_decode": {
+            "r2": 0.07471487284929423,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.23237590200005798
+        }
+      }
+    },
+    {
+      "source": "steinmetz",
+      "subject_id": "steinmetz:Cori",
+      "insertion_id": "steinmetz:sub-Cori_ses-20161217T120000",
+      "session_id": "sub-Cori_ses-20161217T120000",
+      "n_units": 1070,
+      "n_bins": 3600,
+      "train_bins": 2520,
+      "duration_s": 180.0,
+      "window_t0_s": 0.0034333333333333334,
+      "behavior_available": {
+        "stim": true,
+        "choice": true,
+        "wheel": true,
+        "lick": true
+      },
+      "null_homogeneous": {
+        "loglik": -377401.1789564558,
+        "loglik_per_bin": -0.32658461315027326,
+        "loglik_per_spike": -2.231162748781885,
+        "n_spikes": 169150.0,
+        "n_obs": 1155600.0
+      },
+      "real_heldout_pairwise_corr_median": 0.002813382341025929,
+      "real_heldout_participation_ratio": 143.77651891692935,
+      "real_isi": {
+        "n_units": 1070,
+        "median_cv": 1.2633580334710777,
+        "median_isi_s": 0.23219999999999175,
+        "median_burst_fraction": 0.03770739064856712
+      },
+      "real_wheel_decode": {
+        "r2": -0.17032791640232037,
+        "n_train": 2520,
+        "n_test": 1080,
+        "reason": null
+      },
+      "models": {
+        "independent_inhomogeneous_poisson": {
+          "heldout_loglik_per_spike": -4.263898790537177,
+          "heldout_loglik_per_bin": -0.6241246801829038,
+          "bits_per_spike_vs_homogeneous": -2.932618206876622,
+          "n_heldout_spikes": 169150.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.00018315627519345864,
+            "wasserstein_hz": 0.005061332834104094,
+            "real_median_hz": 1.2592592592592593,
+            "model_median_hz": 1.259259567376994
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.07620643744744462,
+            "wasserstein_hz": 0.43668981481481495,
+            "real_median_hz": 5.611111111111111,
+            "model_median_hz": 5.916666666666667
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0228899235323325,
+            "median_isi_s": 0.11481680602888034,
+            "median_burst_fraction": 0.05922654804039355
+          },
+          "generated_pairwise_corr_median": 0.0011383407430052448,
+          "generated_participation_ratio": 28.226225640162216,
+          "generated_wheel_decode": {
+            "r2": -0.005842999354994438,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.26018422299966915
+        },
+        "shared_global_ar1": {
+          "heldout_loglik_per_spike": -2.21536105117992,
+          "heldout_loglik_per_bin": -0.32427165265410474,
+          "bits_per_spike_vs_homogeneous": 0.022797030767981615,
+          "n_heldout_spikes": 169150.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.25982054077177974,
+            "wasserstein_hz": 0.11846622199102169,
+            "real_median_hz": 1.2592592592592593,
+            "model_median_hz": 1.1950282785648958
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.07960372960372958,
+            "wasserstein_hz": 0.8650462962962963,
+            "real_median_hz": 5.611111111111111,
+            "model_median_hz": 6.166666666666667
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0312167245408803,
+            "median_isi_s": 0.1077694713885915,
+            "median_burst_fraction": 0.06726788236804931
+          },
+          "generated_pairwise_corr_median": 0.029282224985258135,
+          "generated_participation_ratio": 19.205369420368395,
+          "generated_wheel_decode": {
+            "r2": -0.0019034508888760016,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.2633581830014009
+        },
+        "global_region_ar1": {
+          "heldout_loglik_per_spike": -2.209929487285457,
+          "heldout_loglik_per_bin": -0.32347661195425326,
+          "bits_per_spike_vs_homogeneous": 0.03063312106279477,
+          "n_heldout_spikes": 169150.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.26138099535304365,
+            "wasserstein_hz": 0.11144883079888604,
+            "real_median_hz": 1.2592592592592593,
+            "model_median_hz": 1.2014603866156413
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.10414140039788639,
+            "wasserstein_hz": 0.8583333333333331,
+            "real_median_hz": 5.611111111111111,
+            "model_median_hz": 5.936111111111112
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 1.0579574490149501,
+            "median_isi_s": 0.11534080177752287,
+            "median_burst_fraction": 0.06799092811517349
+          },
+          "generated_pairwise_corr_median": 0.03619721222494683,
+          "generated_participation_ratio": 22.23349809015763,
+          "generated_wheel_decode": {
+            "r2": -0.0166070660044495,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.3962252429992077
+        },
+        "task_movement_glm": {
+          "heldout_loglik_per_spike": -2.228170680597041,
+          "heldout_loglik_per_bin": -0.32614665162944745,
+          "bits_per_spike_vs_homogeneous": 0.004316641932275407,
+          "n_heldout_spikes": 169150.0,
+          "rate_calibration_heldout_pred": {
+            "median_abs_rel_error": 0.26337730108137614,
+            "wasserstein_hz": 0.0922380908322376,
+            "real_median_hz": 1.2592592592592593,
+            "model_median_hz": 1.2434940657013516
+          },
+          "generated_rate_calibration": {
+            "median_abs_rel_error": 0.06724930367664042,
+            "wasserstein_hz": 0.3666666666666667,
+            "real_median_hz": 5.611111111111111,
+            "model_median_hz": 5.633333333333333
+          },
+          "generated_isi": {
+            "n_units": 48,
+            "median_cv": 0.9958391421013713,
+            "median_isi_s": 0.12608984997949513,
+            "median_burst_fraction": 0.05495529453015428
+          },
+          "generated_pairwise_corr_median": 0.0033627433231137576,
+          "generated_participation_ratio": 29.06733164747526,
+          "generated_wheel_decode": {
+            "r2": 0.0009699792278279329,
+            "n_train": 2520,
+            "n_test": 1080,
+            "reason": null
+          },
+          "predict_and_simulate_s": 0.18628572799934773
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "independent_inhomogeneous_poisson": {
+      "heldout_loglik_per_spike": {
+        "n": 9,
+        "median": -3.5911949446023614,
+        "mean": -3.68048994935885
+      },
+      "bits_per_spike_vs_homogeneous": {
+        "n": 9,
+        "median": -2.51482127121619,
+        "mean": -2.8502200729509215
+      },
+      "generated_rate_wasserstein_hz": {
+        "n": 9,
+        "median": 0.43668981481481495,
+        "mean": 0.5902854938271607
+      },
+      "generated_median_cv": {
+        "n": 9,
+        "median": 1.027169382459162,
+        "mean": 0.9887381260648682
+      },
+      "generated_pairwise_corr_median": {
+        "n": 9,
+        "median": 0.0001607422273441779,
+        "mean": 0.0002588376070023695
+      },
+      "generated_participation_ratio": {
+        "n": 9,
+        "median": 17.800002126023006,
+        "mean": 16.3088130689994
+      },
+      "generated_wheel_decode_r2": {
+        "n": 9,
+        "median": -0.023313661224083626,
+        "mean": -0.026291689528143092
+      },
+      "predict_and_simulate_s": {
+        "n": 9,
+        "median": 0.25969612699555,
+        "mean": 0.21382488455451998
+      }
+    },
+    "shared_global_ar1": {
+      "heldout_loglik_per_spike": {
+        "n": 9,
+        "median": -1.8925420837617517,
+        "mean": -1.7020282221165948
+      },
+      "bits_per_spike_vs_homogeneous": {
+        "n": 9,
+        "median": 0.02108958912153823,
+        "mean": 0.004096849530094246
+      },
+      "generated_rate_wasserstein_hz": {
+        "n": 9,
+        "median": 0.8292824074074073,
+        "mean": 0.8460390946502059
+      },
+      "generated_median_cv": {
+        "n": 9,
+        "median": 1.0442415155862697,
+        "mean": 1.0380853853967709
+      },
+      "generated_pairwise_corr_median": {
+        "n": 9,
+        "median": 0.03561321526933507,
+        "mean": 0.03604378661787983
+      },
+      "generated_participation_ratio": {
+        "n": 9,
+        "median": 10.186428552681035,
+        "mean": 10.348018683856905
+      },
+      "generated_wheel_decode_r2": {
+        "n": 9,
+        "median": -0.01774499049858913,
+        "mean": -0.022716915966671455
+      },
+      "predict_and_simulate_s": {
+        "n": 9,
+        "median": 0.2287039660004666,
+        "mean": 0.21136694977758452
+      }
+    },
+    "global_region_ar1": {
+      "heldout_loglik_per_spike": {
+        "n": 9,
+        "median": -1.8841132046689113,
+        "mean": -1.7137267358998785
+      },
+      "bits_per_spike_vs_homogeneous": {
+        "n": 9,
+        "median": 0.03063312106279477,
+        "mean": -0.01278053829082018
+      },
+      "generated_rate_wasserstein_hz": {
+        "n": 9,
+        "median": 0.8746527777777782,
+        "mean": 1.1262294238683126
+      },
+      "generated_median_cv": {
+        "n": 9,
+        "median": 1.0635328765533294,
+        "mean": 1.0413600727747576
+      },
+      "generated_pairwise_corr_median": {
+        "n": 9,
+        "median": 0.03619721222494683,
+        "mean": 0.041070513448725136
+      },
+      "generated_participation_ratio": {
+        "n": 9,
+        "median": 11.249077310286046,
+        "mean": 10.344206853049334
+      },
+      "generated_wheel_decode_r2": {
+        "n": 9,
+        "median": -0.0166070660044495,
+        "mean": -0.026798419356457312
+      },
+      "predict_and_simulate_s": {
+        "n": 9,
+        "median": 0.36652465099905385,
+        "mean": 0.3487197409995133
+      }
+    },
+    "task_movement_glm": {
+      "heldout_loglik_per_spike": {
+        "n": 9,
+        "median": -1.9038828351317263,
+        "mean": -1.7090575378273831
+      },
+      "bits_per_spike_vs_homogeneous": {
+        "n": 9,
+        "median": 5.844785862266612e-05,
+        "mean": -0.0060443093867033
+      },
+      "generated_rate_wasserstein_hz": {
+        "n": 9,
+        "median": 0.3666666666666667,
+        "mean": 0.5111831275720164
+      },
+      "generated_median_cv": {
+        "n": 9,
+        "median": 0.9958391421013713,
+        "mean": 0.9919710919909568
+      },
+      "generated_pairwise_corr_median": {
+        "n": 9,
+        "median": 0.0029189580044288264,
+        "mean": 0.003648025939990738
+      },
+      "generated_participation_ratio": {
+        "n": 9,
+        "median": 18.923790444339854,
+        "mean": 17.766484327426326
+      },
+      "generated_wheel_decode_r2": {
+        "n": 9,
+        "median": -0.025309912665891998,
+        "mean": -0.0236133081162513
+      },
+      "predict_and_simulate_s": {
+        "n": 9,
+        "median": 0.18628572799934773,
+        "mean": 0.1518051262230276
+      }
+    },
+    "real_validation": {
+      "pairwise_corr_median": {
+        "n": 8,
+        "median": 0.00831905939310243,
+        "mean": 0.017505101023925072
+      },
+      "participation_ratio": {
+        "n": 9,
+        "median": 22.024874045798914,
+        "mean": 46.97118213886266
+      },
+      "median_cv": {
+        "n": 9,
+        "median": 1.3909499068184898,
+        "mean": 1.4860793377851833
+      },
+      "wheel_decode_r2": {
+        "n": 9,
+        "median": -0.05431591295092253,
+        "mean": -0.19189958594139894
+      },
+      "homogeneous_loglik_per_spike": {
+        "n": 9,
+        "median": -1.9004561743721842,
+        "mean": -1.7048679418175579
+      }
+    }
+  },
+  "gpfa": {
+    "decision": {
+      "justified": true,
+      "reasons": [
+        "Global+region AR(1) generated pairwise correlations differ from validation correlations by more than 0.02."
+      ]
+    },
+    "aggregate": {
+      "gpfa_ar1": {
+        "heldout_loglik_per_spike": {
+          "n": 9,
+          "median": -1.8513488239213243,
+          "mean": -1.7320293410927559
+        },
+        "bits_per_spike_vs_homogeneous": {
+          "n": 9,
+          "median": 0.07084693096665204,
+          "mean": -0.03918561603793304
+        },
+        "generated_rate_wasserstein_hz": {
+          "n": 9,
+          "median": 2.301851851851852,
+          "mean": 2.2975720164609057
+        },
+        "generated_median_cv": {
+          "n": 9,
+          "median": 1.1156194425401225,
+          "mean": 1.1177849873378582
+        },
+        "generated_pairwise_corr_median": {
+          "n": 9,
+          "median": -0.0010419104528062687,
+          "mean": -0.0019310455411066599
+        },
+        "generated_participation_ratio": {
+          "n": 9,
+          "median": 9.336737295667687,
+          "mean": 9.637363346248685
+        },
+        "generated_wheel_decode_r2": {
+          "n": 9,
+          "median": -0.01505644524610461,
+          "mean": -0.025825953167282152
+        },
+        "predict_and_simulate_s": {
+          "n": 9,
+          "median": 0.309725172999606,
+          "mean": 0.6348700985545292
+        }
+      },
+      "real_validation": {
+        "pairwise_corr_median": {
+          "n": 8,
+          "median": 0.00831905939310243,
+          "mean": 0.017505101023925072
+        },
+        "participation_ratio": {
+          "n": 9,
+          "median": 22.024874045798914,
+          "mean": 46.97118213886266
+        },
+        "median_cv": {
+          "n": 9,
+          "median": 1.3909499068184898,
+          "mean": 1.4860793377851833
+        },
+        "wheel_decode_r2": {
+          "n": 9,
+          "median": -0.05431591295092253,
+          "mean": -0.19189958594139894
+        },
+        "homogeneous_loglik_per_spike": {
+          "n": 9,
+          "median": -1.9004561743721842,
+          "mean": -1.7048679418175579
+        }
+      }
+    },
+    "sessions": [
+      {
+        "source": "ibl",
+        "subject_id": "ibl:DY_009",
+        "insertion_id": "07abb39b-063b-4ef8-b3ab-963c6a1b5cc5",
+        "session_id": "30e5937e-e86a-47e6-93ae-d2ae3877ff8e",
+        "n_units": 110,
+        "n_bins": 3600,
+        "train_bins": 2520,
+        "duration_s": 180.0,
+        "window_t0_s": 0.0006656427265003426,
+        "behavior_available": {
+          "stim": true,
+          "choice": true,
+          "wheel": true,
+          "lick": true
+        },
+        "null_homogeneous": {
+          "loglik": -49676.89355824256,
+          "loglik_per_bin": -0.41815566968217643,
+          "loglik_per_spike": -0.7329029308839138,
+          "n_spikes": 67781.0,
+          "n_obs": 118800.0
+        },
+        "real_heldout_pairwise_corr_median": 0.027765261404561203,
+        "real_heldout_participation_ratio": 8.825104086693393,
+        "real_isi": {
+          "n_units": 110,
+          "median_cv": 1.7457189134992124,
+          "median_isi_s": 0.06520804401400326,
+          "median_burst_fraction": 0.03553136874444175
+        },
+        "real_wheel_decode": {
+          "r2": 0.19136536012745364,
+          "n_train": 2520,
+          "n_test": 1080,
+          "reason": null
+        },
+        "models": {
+          "gpfa_ar1": {
+            "heldout_loglik_per_spike": -0.620842957290594,
+            "heldout_loglik_per_bin": -0.35422017245886994,
+            "bits_per_spike_vs_homogeneous": 0.16166836818523073,
+            "n_heldout_spikes": 67781.0,
+            "rate_calibration_heldout_pred": {
+              "median_abs_rel_error": 0.3172858205063147,
+              "wasserstein_hz": 0.6571132958758007,
+              "real_median_hz": 4.361111111111111,
+              "model_median_hz": 4.288300713876357
+            },
+            "generated_rate_calibration": {
+              "median_abs_rel_error": 0.19536085682172472,
+              "wasserstein_hz": 5.152199074074073,
+              "real_median_hz": 15.36111111111111,
+              "model_median_hz": 19.225
+            },
+            "generated_isi": {
+              "n_units": 48,
+              "median_cv": 1.1906343080211714,
+              "median_isi_s": 0.027846746143112,
+              "median_burst_fraction": 0.2372413802548126
+            },
+            "generated_pairwise_corr_median": -0.0003392452574212322,
+            "generated_participation_ratio": 6.763949696134651,
+            "generated_wheel_decode": {
+              "r2": -0.01505644524610461,
+              "n_train": 2520,
+              "n_test": 1080,
+              "reason": null
+            },
+            "predict_and_simulate_s": 0.309725172999606
+          }
+        }
+      },
+      {
+        "source": "ibl",
+        "subject_id": "ibl:NR_0027",
+        "insertion_id": "4d2e7e49-5b08-4914-afa6-fd311d957082",
+        "session_id": "195443eb-08e9-4a18-a7e1-d105b2ce1429",
+        "n_units": 10,
+        "n_bins": 3600,
+        "train_bins": 2520,
+        "duration_s": 180.0,
+        "window_t0_s": 0.002745379612923333,
+        "behavior_available": {
+          "stim": true,
+          "choice": true,
+          "wheel": true,
+          "lick": true
+        },
+        "null_homogeneous": {
+          "loglik": -270.8084994017457,
+          "loglik_per_bin": -0.02507486105571719,
+          "loglik_per_spike": -3.70970547125679,
+          "n_spikes": 73.0,
+          "n_obs": 10800.0
+        },
+        "real_heldout_pairwise_corr_median": null,
+        "real_heldout_participation_ratio": 1.0,
+        "real_isi": {
+          "n_units": 10,
+          "median_cv": 0.9949369981821982,
+          "median_isi_s": 0.4643597922080289,
+          "median_burst_fraction": 0.00749063670411985
+        },
+        "real_wheel_decode": {
+          "r2": -0.004702438037937684,
+          "n_train": 2520,
+          "n_test": 1080,
+          "reason": null
+        },
+        "models": {
+          "gpfa_ar1": {
+            "heldout_loglik_per_spike": -4.400359751188008,
+            "heldout_loglik_per_bin": -0.029743172392289314,
+            "bits_per_spike_vs_homogeneous": -0.9964035046255058,
+            "n_heldout_spikes": 73.0,
+            "rate_calibration_heldout_pred": {
+              "median_abs_rel_error": 0.001,
+              "wasserstein_hz": 0.008643183989143585,
+              "real_median_hz": 0.0,
+              "model_median_hz": 1e-06
+            },
+            "generated_rate_calibration": {
+              "median_abs_rel_error": 50.0,
+              "wasserstein_hz": 0.09111111111111109,
+              "real_median_hz": 0.0,
+              "model_median_hz": 0.05555555555555555
+            },
+            "generated_isi": {
+              "n_units": 10,
+              "median_cv": 0.9478548391144137,
+              "median_isi_s": 7.857212519792423,
+              "median_burst_fraction": 0.0
+            },
+            "generated_pairwise_corr_median": -0.0027855153203342584,
+            "generated_participation_ratio": 1.6339017923525703,
+            "generated_wheel_decode": {
+              "r2": -0.004702923216045152,
+              "n_train": 2520,
+              "n_test": 1080,
+              "reason": null
+            },
+            "predict_and_simulate_s": 0.0317226870029117
+          }
+        }
+      },
+      {
+        "source": "ibl",
+        "subject_id": "ibl:NYU-47",
+        "insertion_id": "7dcd74a9-fc7a-4c3c-85b9-769d869629ec",
+        "session_id": "288bfbf3-3700-4abe-b6e4-130b5c541e61",
+        "n_units": 12,
+        "n_bins": 3600,
+        "train_bins": 2520,
+        "duration_s": 180.0,
+        "window_t0_s": 0.0010440587636877205,
+        "behavior_available": {
+          "stim": true,
+          "choice": true,
+          "wheel": true,
+          "lick": true
+        },
+        "null_homogeneous": {
+          "loglik": -7267.0598284399985,
+          "loglik_per_bin": -0.5607299250339505,
+          "loglik_per_spike": -0.614083135747845,
+          "n_spikes": 11834.0,
+          "n_obs": 12960.0
+        },
+        "real_heldout_pairwise_corr_median": 0.0005708960999315361,
+        "real_heldout_participation_ratio": 3.6861347150374915,
+        "real_isi": {
+          "n_units": 12,
+          "median_cv": 1.7304796899948234,
+          "median_isi_s": 0.0325163769531307,
+          "median_burst_fraction": 0.21456797635759667
+        },
+        "real_wheel_decode": {
+          "r2": -0.05431591295092253,
+          "n_train": 2520,
+          "n_test": 1080,
+          "reason": null
+        },
+        "models": {
+          "gpfa_ar1": {
+            "heldout_loglik_per_spike": -0.6245863857184951,
+            "heldout_loglik_per_bin": -0.5703206241198049,
+            "bits_per_spike_vs_homogeneous": -0.015152986645873969,
+            "n_heldout_spikes": 11834.0,
+            "rate_calibration_heldout_pred": {
+              "median_abs_rel_error": 0.0602107922850806,
+              "wasserstein_hz": 1.1277462207653548,
+              "real_median_hz": 12.88888888888889,
+              "model_median_hz": 13.159536521091812
+            },
+            "generated_rate_calibration": {
+              "median_abs_rel_error": 0.21211496942828417,
+              "wasserstein_hz": 3.4449074074074066,
+              "real_median_hz": 13.569444444444445,
+              "model_median_hz": 16.447222222222223
+            },
+            "generated_isi": {
+              "n_units": 12,
+              "median_cv": 1.1878357642870783,
+              "median_isi_s": 0.036858342105257055,
+              "median_burst_fraction": 0.1826931130880295
+            },
+            "generated_pairwise_corr_median": -0.007576877906057434,
+            "generated_participation_ratio": 3.6941760045625673,
+            "generated_wheel_decode": {
+              "r2": -0.06924508108717387,
+              "n_train": 2520,
+              "n_test": 1080,
+              "reason": null
+            },
+            "predict_and_simulate_s": 0.08127293299912708
+          }
+        }
+      },
+      {
+        "source": "ibl",
+        "subject_id": "ibl:ibl_witten_19",
+        "insertion_id": "20469b30-1cd8-4078-9883-a840a0f6d787",
+        "session_id": "4ddb8a95-788b-48d0-8a0a-66c7c796da96",
+        "n_units": 67,
+        "n_bins": 3600,
+        "train_bins": 2520,
+        "duration_s": 180.0,
+        "window_t0_s": 1.448154395537886,
+        "behavior_available": {
+          "stim": true,
+          "choice": true,
+          "wheel": true,
+          "lick": true
+        },
+        "null_homogeneous": {
+          "loglik": -28491.43378830122,
+          "loglik_per_bin": -0.39374563002074653,
+          "loglik_per_spike": -2.0205257633005616,
+          "n_spikes": 14101.0,
+          "n_obs": 72360.0
+        },
+        "real_heldout_pairwise_corr_median": 0.0014948643750130118,
+        "real_heldout_participation_ratio": 22.024874045798914,
+        "real_isi": {
+          "n_units": 67,
+          "median_cv": 1.5439584661321546,
+          "median_isi_s": 0.14476617957069493,
+          "median_burst_fraction": 0.016129032258064516
+        },
+        "real_wheel_decode": {
+          "r2": -0.033415834413720535,
+          "n_train": 2520,
+          "n_test": 1080,
+          "reason": null
+        },
+        "models": {
+          "gpfa_ar1": {
+            "heldout_loglik_per_spike": -2.0218941588951393,
+            "heldout_loglik_per_bin": -0.3940122931810442,
+            "bits_per_spike_vs_homogeneous": -0.001974177538271359,
+            "n_heldout_spikes": 14101.0,
+            "rate_calibration_heldout_pred": {
+              "median_abs_rel_error": 0.2855923499423249,
+              "wasserstein_hz": 0.3056032513978484,
+              "real_median_hz": 1.7592592592592593,
+              "model_median_hz": 1.9379702548219695
+            },
+            "generated_rate_calibration": {
+              "median_abs_rel_error": 0.262215502148655,
+              "wasserstein_hz": 0.7325231481481485,
+              "real_median_hz": 1.7000000000000002,
+              "model_median_hz": 2.2333333333333334
+            },
+            "generated_isi": {
+              "n_units": 48,
+              "median_cv": 1.084358415784862,
+              "median_isi_s": 0.27581807037365635,
+              "median_burst_fraction": 0.04885177744293766
+            },
+            "generated_pairwise_corr_median": 0.0013286535321773599,
+            "generated_participation_ratio": 12.516542352813575,
+            "generated_wheel_decode": {
+              "r2": -0.03712362390299351,
+              "n_train": 2520,
+              "n_test": 1080,
+              "reason": null
+            },
+            "predict_and_simulate_s": 0.1470995219933684
+          }
+        }
+      },
+      {
+        "source": "ibl",
+        "subject_id": "ibl:ibl_witten_26",
+        "insertion_id": "5b489aee-75e8-42af-aca6-3026d9a54c2d",
+        "session_id": "8c2f7f4d-7346-42a4-a715-4d37a5208535",
+        "n_units": 121,
+        "n_bins": 3600,
+        "train_bins": 2520,
+        "duration_s": 180.0,
+        "window_t0_s": 1.5076854693659012,
+        "behavior_available": {
+          "stim": true,
+          "choice": true,
+          "wheel": true,
+          "lick": true
+        },
+        "null_homogeneous": {
+          "loglik": -5490.789118912449,
+          "loglik_per_bin": -0.04201705784291743,
+          "loglik_per_spike": -0.02814014298115778,
+          "n_spikes": 195123.0,
+          "n_obs": 130680.0
+        },
+        "real_heldout_pairwise_corr_median": 0.049511991851211995,
+        "real_heldout_participation_ratio": 13.790328525401176,
+        "real_isi": {
+          "n_units": 121,
+          "median_cv": 2.1253841516558767,
+          "median_isi_s": 0.016933295481877053,
+          "median_burst_fraction": 0.2743391319248838
+        },
+        "real_wheel_decode": {
+          "r2": -0.12518110050283227,
+          "n_train": 2520,
+          "n_test": 1080,
+          "reason": null
+        },
+        "models": {
+          "gpfa_ar1": {
+            "heldout_loglik_per_spike": 0.035751110829814345,
+            "heldout_loglik_per_bin": 0.05338126720573817,
+            "bits_per_spike_vs_homogeneous": 0.09217559502926756,
+            "n_heldout_spikes": 195123.0,
+            "rate_calibration_heldout_pred": {
+              "median_abs_rel_error": 0.18613048089421827,
+              "wasserstein_hz": 2.2244107713486017,
+              "real_median_hz": 13.648148148148149,
+              "model_median_hz": 13.055608908760549
+            },
+            "generated_rate_calibration": {
+              "median_abs_rel_error": 0.18065534509035497,
+              "wasserstein_hz": 3.2667824074074083,
+              "real_median_hz": 11.655555555555555,
+              "model_median_hz": 12.761111111111111
+            },
+            "generated_isi": {
+              "n_units": 48,
+              "median_cv": 1.174045876996743,
+              "median_isi_s": 0.045408141289943416,
+              "median_burst_fraction": 0.16132953865124966
+            },
+            "generated_pairwise_corr_median": -0.0010419104528062687,
+            "generated_participation_ratio": 9.844314929179088,
+            "generated_wheel_decode": {
+              "r2": -0.06167767532799018,
+              "n_train": 2520,
+              "n_test": 1080,
+              "reason": null
+            },
+            "predict_and_simulate_s": 0.29575837800075533
+          }
+        }
+      },
+      {
+        "source": "steinmetz",
+        "subject_id": "steinmetz:Forssmann",
+        "insertion_id": "steinmetz:sub-Forssmann_ses-20171101T120000",
+        "session_id": "sub-Forssmann_ses-20171101T120000",
+        "n_units": 1769,
+        "n_bins": 3600,
+        "train_bins": 2520,
+        "duration_s": 180.0,
+        "window_t0_s": 0.004966666666666667,
+        "behavior_available": {
+          "stim": true,
+          "choice": true,
+          "wheel": true,
+          "lick": true
+        },
+        "null_homogeneous": {
+          "loglik": -512819.9485973609,
+          "loglik_per_bin": -0.26841904224889607,
+          "loglik_per_spike": -2.3278148923398483,
+          "n_spikes": 220301.0,
+          "n_obs": 1910520.0
+        },
+        "real_heldout_pairwise_corr_median": 0.002830267109310578,
+        "real_heldout_participation_ratio": 96.92087739433236,
+        "real_isi": {
+          "n_units": 1769,
+          "median_cv": 1.2668098133635644,
+          "median_isi_s": 0.339425887112629,
+          "median_burst_fraction": 0.024390243902439025
+        },
+        "real_wheel_decode": {
+          "r2": -1.1466336230755725,
+          "n_train": 2520,
+          "n_test": 1080,
+          "reason": null
+        },
+        "models": {
+          "gpfa_ar1": {
+            "heldout_loglik_per_spike": -2.2242583126478945,
+            "heldout_loglik_per_bin": -0.25647799056520937,
+            "bits_per_spike_vs_homogeneous": 0.1494005639730043,
+            "n_heldout_spikes": 220301.0,
+            "rate_calibration_heldout_pred": {
+              "median_abs_rel_error": 0.19209650703193962,
+              "wasserstein_hz": 0.07651326834183132,
+              "real_median_hz": 0.9629629629629629,
+              "model_median_hz": 0.9656720154126935
+            },
+            "generated_rate_calibration": {
+              "median_abs_rel_error": 0.1827497823232479,
+              "wasserstein_hz": 2.301851851851852,
+              "real_median_hz": 4.533333333333333,
+              "model_median_hz": 5.936111111111111
+            },
+            "generated_isi": {
+              "n_units": 48,
+              "median_cv": 1.1150545071871187,
+              "median_isi_s": 0.09700381000831504,
+              "median_burst_fraction": 0.08716213758230565
+            },
+            "generated_pairwise_corr_median": 0.0005359700817545746,
+            "generated_participation_ratio": 5.398187487033798,
+            "generated_wheel_decode": {
+              "r2": -0.011554869942603574,
+              "n_train": 2520,
+              "n_test": 1080,
+              "reason": null
+            },
+            "predict_and_simulate_s": 2.105327680998016
+          }
+        }
+      },
+      {
+        "source": "steinmetz",
+        "subject_id": "steinmetz:Cori",
+        "insertion_id": "steinmetz:sub-Cori_ses-20161214T120000",
+        "session_id": "sub-Cori_ses-20161214T120000",
+        "n_units": 734,
+        "n_bins": 3600,
+        "train_bins": 2520,
+        "duration_s": 180.0,
+        "window_t0_s": 0.0033666666666666667,
+        "behavior_available": {
+          "stim": true,
+          "choice": true,
+          "wheel": true,
+          "lick": true
+        },
+        "null_homogeneous": {
+          "loglik": -256458.95890682878,
+          "loglik_per_bin": -0.3235177097926491,
+          "loglik_per_spike": -1.9004561743721842,
+          "n_spikes": 134946.0,
+          "n_obs": 792720.0
+        },
+        "real_heldout_pairwise_corr_median": 0.041246293333452026,
+        "real_heldout_participation_ratio": 65.59103839961003,
+        "real_isi": {
+          "n_units": 734,
+          "median_cv": 1.3909499068184898,
+          "median_isi_s": 0.2047592491275605,
+          "median_burst_fraction": 0.04332186424773225
+        },
+        "real_wheel_decode": {
+          "r2": -0.010741852141772146,
+          "n_train": 2520,
+          "n_test": 1080,
+          "reason": null
+        },
+        "models": {
+          "gpfa_ar1": {
+            "heldout_loglik_per_spike": -1.8513488239213243,
+            "heldout_loglik_per_bin": -0.3151580865789775,
+            "bits_per_spike_vs_homogeneous": 0.07084693096665204,
+            "n_heldout_spikes": 134946.0,
+            "rate_calibration_heldout_pred": {
+              "median_abs_rel_error": 0.22053682886055775,
+              "wasserstein_hz": 0.13493988018760356,
+              "real_median_hz": 1.2222222222222223,
+              "model_median_hz": 1.1913908542501934
+            },
+            "generated_rate_calibration": {
+              "median_abs_rel_error": 0.21572061374603246,
+              "wasserstein_hz": 1.3425925925925921,
+              "real_median_hz": 4.238888888888889,
+              "model_median_hz": 5.208333333333334
+            },
+            "generated_isi": {
+              "n_units": 48,
+              "median_cv": 1.0975845972401195,
+              "median_isi_s": 0.1171881255353261,
+              "median_burst_fraction": 0.06837278911564626
+            },
+            "generated_pairwise_corr_median": -0.002337248055918841,
+            "generated_participation_ratio": 14.325056005753249,
+            "generated_wheel_decode": {
+              "r2": -0.008331078613704301,
+              "n_train": 2520,
+              "n_test": 1080,
+              "reason": null
+            },
+            "predict_and_simulate_s": 0.6847500579970074
+          }
+        }
+      },
+      {
+        "source": "steinmetz",
+        "subject_id": "steinmetz:Forssmann",
+        "insertion_id": "steinmetz:sub-Forssmann_ses-20171102T120000",
+        "session_id": "sub-Forssmann_ses-20171102T120000",
+        "n_units": 1077,
+        "n_bins": 3600,
+        "train_bins": 2520,
+        "duration_s": 180.0,
+        "window_t0_s": 0.004566666666666667,
+        "behavior_available": {
+          "stim": true,
+          "choice": true,
+          "wheel": true,
+          "lick": true
+        },
+        "null_homogeneous": {
+          "loglik": -318348.55169649515,
+          "loglik_per_bin": -0.2736928296162997,
+          "loglik_per_spike": -1.7790202166938358,
+          "n_spikes": 178946.0,
+          "n_obs": 1163160.0
+        },
+        "real_heldout_pairwise_corr_median": 0.01380785167689428,
+        "real_heldout_participation_ratio": 67.12576316596123,
+        "real_isi": {
+          "n_units": 1077,
+          "median_cv": 1.3131180669492528,
+          "median_isi_s": 0.31179859089760953,
+          "median_burst_fraction": 0.029914529914529916
+        },
+        "real_wheel_decode": {
+          "r2": -0.37314295607496617,
+          "n_train": 2520,
+          "n_test": 1080,
+          "reason": null
+        },
+        "models": {
+          "gpfa_ar1": {
+            "heldout_loglik_per_spike": -1.675787003857769,
+            "heldout_loglik_per_bin": -0.2578109470686168,
+            "bits_per_spike_vs_homogeneous": 0.14893404421362874,
+            "n_heldout_spikes": 178946.0,
+            "rate_calibration_heldout_pred": {
+              "median_abs_rel_error": 0.2503158495195798,
+              "wasserstein_hz": 0.2468056896627805,
+              "real_median_hz": 0.8703703703703703,
+              "model_median_hz": 0.9471691165247689
+            },
+            "generated_rate_calibration": {
+              "median_abs_rel_error": 0.1760228867537515,
+              "wasserstein_hz": 2.9319444444444454,
+              "real_median_hz": 7.069444444444445,
+              "model_median_hz": 8.538888888888888
+            },
+            "generated_isi": {
+              "n_units": 48,
+              "median_cv": 1.1156194425401225,
+              "median_isi_s": 0.07034245239232462,
+              "median_burst_fraction": 0.10168214615040924
+            },
+            "generated_pairwise_corr_median": -0.005643374941064316,
+            "generated_participation_ratio": 9.336737295667687,
+            "generated_wheel_decode": {
+              "r2": -0.015704095559024633,
+              "n_train": 2520,
+              "n_test": 1080,
+              "reason": null
+            },
+            "predict_and_simulate_s": 1.060624543002632
+          }
+        }
+      },
+      {
+        "source": "steinmetz",
+        "subject_id": "steinmetz:Cori",
+        "insertion_id": "steinmetz:sub-Cori_ses-20161217T120000",
+        "session_id": "sub-Cori_ses-20161217T120000",
+        "n_units": 1070,
+        "n_bins": 3600,
+        "train_bins": 2520,
+        "duration_s": 180.0,
+        "window_t0_s": 0.0034333333333333334,
+        "behavior_available": {
+          "stim": true,
+          "choice": true,
+          "wheel": true,
+          "lick": true
+        },
+        "null_homogeneous": {
+          "loglik": -377401.1789564558,
+          "loglik_per_bin": -0.32658461315027326,
+          "loglik_per_spike": -2.231162748781885,
+          "n_spikes": 169150.0,
+          "n_obs": 1155600.0
+        },
+        "real_heldout_pairwise_corr_median": 0.002813382341025929,
+        "real_heldout_participation_ratio": 143.77651891692935,
+        "real_isi": {
+          "n_units": 1070,
+          "median_cv": 1.2633580334710777,
+          "median_isi_s": 0.23219999999999175,
+          "median_burst_fraction": 0.03770739064856712
+        },
+        "real_wheel_decode": {
+          "r2": -0.17032791640232037,
+          "n_train": 2520,
+          "n_test": 1080,
+          "reason": null
+        },
+        "models": {
+          "gpfa_ar1": {
+            "heldout_loglik_per_spike": -2.2049377871453926,
+            "heldout_loglik_per_bin": -0.32274595594984695,
+            "bits_per_spike_vs_homogeneous": 0.03783462210047037,
+            "n_heldout_spikes": 169150.0,
+            "rate_calibration_heldout_pred": {
+              "median_abs_rel_error": 0.232205195555032,
+              "wasserstein_hz": 0.10762800579569308,
+              "real_median_hz": 1.2592592592592593,
+              "model_median_hz": 1.2416015087404975
+            },
+            "generated_rate_calibration": {
+              "median_abs_rel_error": 0.18918797481535152,
+              "wasserstein_hz": 1.414236111111111,
+              "real_median_hz": 5.611111111111111,
+              "model_median_hz": 7.208333333333334
+            },
+            "generated_isi": {
+              "n_units": 48,
+              "median_cv": 1.147077134869094,
+              "median_isi_s": 0.07843821233632475,
+              "median_burst_fraction": 0.10272993008724951
+            },
+            "generated_pairwise_corr_median": 0.0004801384497104777,
+            "generated_participation_ratio": 23.22340455274099,
+            "generated_wheel_decode": {
+              "r2": -0.00903778560989954,
+              "n_train": 2520,
+              "n_test": 1080,
+              "reason": null
+            },
+            "predict_and_simulate_s": 0.9975499119973392
+          }
+        }
+      }
+    ]
+  },
+  "learned_sequence_model": {
+    "evaluated": false,
+    "reason": "No learned sequence model was evaluated. The calibration environment has numpy, scipy, h5py, and pyarrow, and does not have torch or scikit-learn. LFADS, a recurrent state-space model, and a modern state-space network were not installed.",
+    "missing_modules": [
+      "torch",
+      "sklearn"
+    ]
+  },
+  "downstream": {
+    "existing_generator": {
+      "runtime_s": 0.4026517279999098,
+      "n_spikes": 34,
+      "n_neurons": 10,
+      "ground_truth_checksum": "dfb7a3c5e1aefafaf3cb4b0c0d5f5f0ee83e4b7839e06480d871c4f0535b4fac",
+      "detector": {
+        "n_detections": 98,
+        "metrics_vs_resolvable_ground_truth": {
+          "true_positives": 16,
+          "false_positives": 82,
+          "false_negatives": 8,
+          "precision": 0.16326530612244897,
+          "recall": 0.6666666666666666,
+          "f1": 0.2622950819672131,
+          "mean_absolute_timing_error_ms": 0.25416666666666665,
+          "maximum_absolute_timing_error_ms": 0.7333333333333334
+        }
+      },
+      "localizer": {
+        "method": "amplitude",
+        "note": "Localization error is against simulator ground truth only. Null times keep a +20 ms shift only when the snippet window (1.0 ms before to 1.5 ms after) contains no ground-truth spike; otherwise a replacement time at least 3 ms from every ground-truth spike is used. Baseline subtraction is applied on the reported path.",
+        "n_isolated_events": 21,
+        "baseline_subtraction": true,
+        "null_shift_ms": 20.0,
+        "raw_median_error_um": 19.776403705850548,
+        "baseline_subtracted_median_error_um": 24.701800910753573,
+        "null_raw_n": 21,
+        "null_baseline_subtracted_n": 21,
+        "null_baseline_subtracted_spread_um": 132.91780451944467
+      },
+      "note": "Detector and localizer metrics are against simulator ground truth. Localization used the existing AmplitudeLocalizer with baseline subtraction and a spike-free null control."
+    },
+    "independent_inhomogeneous_poisson": {
+      "runtime_s": 0.40906081599678146,
+      "n_spikes": 38,
+      "n_neurons": 10,
+      "ground_truth_checksum": "3e8b804f1fc35a022ad05f232adb407db9513a4ad77a9eac4600d6750dbefa7e",
+      "detector": {
+        "n_detections": 111,
+        "metrics_vs_resolvable_ground_truth": {
+          "true_positives": 22,
+          "false_positives": 89,
+          "false_negatives": 6,
+          "precision": 0.1981981981981982,
+          "recall": 0.7857142857142857,
+          "f1": 0.3165467625899281,
+          "mean_absolute_timing_error_ms": 0.2848484848484848,
+          "maximum_absolute_timing_error_ms": 1.0
+        }
+      },
+      "localizer": {
+        "method": "amplitude",
+        "note": "Localization error is against simulator ground truth only. Null times keep a +20 ms shift only when the snippet window (1.0 ms before to 1.5 ms after) contains no ground-truth spike; otherwise a replacement time at least 3 ms from every ground-truth spike is used. Baseline subtraction is applied on the reported path.",
+        "n_isolated_events": 24,
+        "baseline_subtraction": true,
+        "null_shift_ms": 20.0,
+        "raw_median_error_um": 29.20561524006405,
+        "baseline_subtracted_median_error_um": 21.66320515017483,
+        "null_raw_n": 24,
+        "null_baseline_subtracted_n": 24,
+        "null_baseline_subtracted_spread_um": 128.73605850509378
+      },
+      "note": "Detector and localizer metrics are against simulator ground truth. Localization used the existing AmplitudeLocalizer with baseline subtraction and a spike-free null control."
+    },
+    "shared_global_ar1": {
+      "runtime_s": 0.39529590500023915,
+      "n_spikes": 29,
+      "n_neurons": 10,
+      "ground_truth_checksum": "3e22f92ffae747f8b0b56739f1e7b2152d35255e748e46fe7e2ba3c7f5dd8c59",
+      "detector": {
+        "n_detections": 110,
+        "metrics_vs_resolvable_ground_truth": {
+          "true_positives": 17,
+          "false_positives": 93,
+          "false_negatives": 5,
+          "precision": 0.15454545454545454,
+          "recall": 0.7727272727272727,
+          "f1": 0.25757575757575757,
+          "mean_absolute_timing_error_ms": 0.22156862745098038,
+          "maximum_absolute_timing_error_ms": 0.9333333333333333
+        }
+      },
+      "localizer": {
+        "method": "amplitude",
+        "note": "Localization error is against simulator ground truth only. Null times keep a +20 ms shift only when the snippet window (1.0 ms before to 1.5 ms after) contains no ground-truth spike; otherwise a replacement time at least 3 ms from every ground-truth spike is used. Baseline subtraction is applied on the reported path.",
+        "n_isolated_events": 22,
+        "baseline_subtraction": true,
+        "null_shift_ms": 20.0,
+        "raw_median_error_um": 12.91286168715164,
+        "baseline_subtracted_median_error_um": 11.48030350873972,
+        "null_raw_n": 22,
+        "null_baseline_subtracted_n": 22,
+        "null_baseline_subtracted_spread_um": 107.65270663372098
+      },
+      "note": "Detector and localizer metrics are against simulator ground truth. Localization used the existing AmplitudeLocalizer with baseline subtraction and a spike-free null control."
+    },
+    "global_region_ar1": {
+      "runtime_s": 0.4147207450005226,
+      "n_spikes": 34,
+      "n_neurons": 10,
+      "ground_truth_checksum": "14fbb8f18aa29a4b89e0b06d79189381f7bb767736d1d53ce252ff7e0116e9a3",
+      "detector": {
+        "n_detections": 110,
+        "metrics_vs_resolvable_ground_truth": {
+          "true_positives": 19,
+          "false_positives": 91,
+          "false_negatives": 7,
+          "precision": 0.17272727272727273,
+          "recall": 0.7307692307692307,
+          "f1": 0.27941176470588236,
+          "mean_absolute_timing_error_ms": 0.1824561403508772,
+          "maximum_absolute_timing_error_ms": 0.9333333333333333
+        }
+      },
+      "localizer": {
+        "method": "amplitude",
+        "note": "Localization error is against simulator ground truth only. Null times keep a +20 ms shift only when the snippet window (1.0 ms before to 1.5 ms after) contains no ground-truth spike; otherwise a replacement time at least 3 ms from every ground-truth spike is used. Baseline subtraction is applied on the reported path.",
+        "n_isolated_events": 24,
+        "baseline_subtraction": true,
+        "null_shift_ms": 20.0,
+        "raw_median_error_um": 18.816186117336713,
+        "baseline_subtracted_median_error_um": 17.237764461194296,
+        "null_raw_n": 24,
+        "null_baseline_subtracted_n": 24,
+        "null_baseline_subtracted_spread_um": 108.9298820650504
+      },
+      "note": "Detector and localizer metrics are against simulator ground truth. Localization used the existing AmplitudeLocalizer with baseline subtraction and a spike-free null control."
+    },
+    "task_movement_glm": {
+      "runtime_s": 0.39021753599809017,
+      "n_spikes": 33,
+      "n_neurons": 10,
+      "ground_truth_checksum": "dedea2e6268a6a4e3b7bc9b82138ea861b86810b199465e54aa8330a67b79632",
+      "detector": {
+        "n_detections": 106,
+        "metrics_vs_resolvable_ground_truth": {
+          "true_positives": 17,
+          "false_positives": 89,
+          "false_negatives": 7,
+          "precision": 0.16037735849056603,
+          "recall": 0.7083333333333334,
+          "f1": 0.26153846153846155,
+          "mean_absolute_timing_error_ms": 0.26862745098039215,
+          "maximum_absolute_timing_error_ms": 0.9666666666666667
+        }
+      },
+      "localizer": {
+        "method": "amplitude",
+        "note": "Localization error is against simulator ground truth only. Null times keep a +20 ms shift only when the snippet window (1.0 ms before to 1.5 ms after) contains no ground-truth spike; otherwise a replacement time at least 3 ms from every ground-truth spike is used. Baseline subtraction is applied on the reported path.",
+        "n_isolated_events": 21,
+        "baseline_subtraction": true,
+        "null_shift_ms": 20.0,
+        "raw_median_error_um": 14.201367212711475,
+        "baseline_subtracted_median_error_um": 12.346752305908467,
+        "null_raw_n": 21,
+        "null_baseline_subtracted_n": 21,
+        "null_baseline_subtracted_spread_um": 121.99559731436406
+      },
+      "note": "Detector and localizer metrics are against simulator ground truth. Localization used the existing AmplitudeLocalizer with baseline subtraction and a spike-free null control."
+    },
+    "gpfa_ar1": {
+      "runtime_s": 0.41501442099979613,
+      "n_spikes": 36,
+      "n_neurons": 10,
+      "ground_truth_checksum": "adcd77c2ca2fc3d0d8214ce45f45faed921bb908bf3d93f378035e6007b1f2ae",
+      "detector": {
+        "n_detections": 110,
+        "metrics_vs_resolvable_ground_truth": {
+          "true_positives": 20,
+          "false_positives": 90,
+          "false_negatives": 6,
+          "precision": 0.18181818181818182,
+          "recall": 0.7692307692307693,
+          "f1": 0.29411764705882354,
+          "mean_absolute_timing_error_ms": 0.26,
+          "maximum_absolute_timing_error_ms": 0.9333333333333333
+        }
+      },
+      "localizer": {
+        "method": "amplitude",
+        "note": "Localization error is against simulator ground truth only. Null times keep a +20 ms shift only when the snippet window (1.0 ms before to 1.5 ms after) contains no ground-truth spike; otherwise a replacement time at least 3 ms from every ground-truth spike is used. Baseline subtraction is applied on the reported path.",
+        "n_isolated_events": 23,
+        "baseline_subtraction": true,
+        "null_shift_ms": 20.0,
+        "raw_median_error_um": 24.725090119272025,
+        "baseline_subtracted_median_error_um": 18.99607336717125,
+        "null_raw_n": 23,
+        "null_baseline_subtracted_n": 23,
+        "null_baseline_subtracted_spread_um": 115.26076769306954
+      },
+      "note": "Detector and localizer metrics are against simulator ground truth. Localization used the existing AmplitudeLocalizer with baseline subtraction and a spike-free null control."
+    }
+  },
+  "compute": {
+    "load_calibration_s": 24.76843979000114,
+    "fit_s": 2.098452851998445,
+    "load_validation_s": 8.367281945997092,
+    "score_validation_s": 9.709795579998172,
+    "gpfa_s": 7.087027043002308,
+    "downstream_s": 2.4277150130001246,
+    "total_s": 54.46090018399991,
+    "peak_rss_mb": 1210.24609375
+  },
+  "honesty": {
+    "fit_split": "calibration",
+    "compare_split": "validation",
+    "locked_test": "not loaded",
+    "existing_generator": "slice-1 global and region AR(1) generator; not a new result",
+    "synthetic_localization": "error against simulator ground truth only"
+  }
+}

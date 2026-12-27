@@ -12,7 +12,7 @@ import numpy as np
 from edge.simfactory import FACTORY_VERSION
 from edge.simfactory.config import FactoryConfig, SeedHierarchy
 from edge.simfactory.geometry import factory_probe
-from edge.simfactory.latent import simulate_latent
+from edge.simfactory.latent import simulate_latent, simulate_latent_model
 from edge.simfactory.population import sample_neurons
 from edge.simfactory.priors import PLACEHOLDER_WARNING, load_priors
 from edge.simfactory.render import (
@@ -23,7 +23,32 @@ from edge.simfactory.render import (
 )
 from edge.simfactory.seeds import derive_seeds, rng_for
 from edge.simfactory.session import GeneratedSession
-from edge.simfactory.spikes import COUPLING_NOTE, generate_spikes
+from edge.simfactory.spikes import COUPLING_NOTE, default_latent_drive, generate_spikes
+
+
+def _drive_for_model(model: str):
+    def drive(neuron, latent, t_s: float) -> float:
+        idx = int(np.clip(np.searchsorted(latent.t_s, t_s, side="right") - 1, 0, len(latent.t_s) - 1))
+        if model == "independent_inhomogeneous_poisson":
+            series = latent.neuron_factors.get(str(neuron.neuron_id))
+            return 0.0 if series is None else float(series[idx])
+        if model == "shared_global_ar1":
+            return float(neuron.global_weight * latent.global_factors["shared_rate"][idx])
+        if model == "global_region_ar1":
+            region = latent.region_factors.get(neuron.region)
+            region_term = 0.0 if region is None else float(region[idx])
+            return float(
+                neuron.global_weight * latent.global_factors["shared_rate"][idx]
+                + neuron.region_weight * region_term
+            )
+        if model == "task_movement_glm":
+            series = latent.behavior.get("glm_drive")
+            return 0.0 if series is None else float(series[idx])
+        if model == "gpfa_ar1":
+            return float(neuron.global_weight * latent.global_factors["shared_rate"][idx])
+        return default_latent_drive(neuron, latent, t_s)
+
+    return drive
 
 
 def resolve_seeds(
@@ -80,19 +105,35 @@ def generate_session(
         n_background_units=config.n_background_units,
         region_weights=config.extra.get("region_weights"),
     )
-    latent = simulate_latent(
-        rng_for(seeds.latent),
-        duration_s=config.duration_s,
-        latent_hz=config.latent_hz,
-        neurons=neurons,
-        table=priors,
-    )
+    dynamics_model = str(config.extra.get("dynamics_model") or "existing_generator")
+    dynamics_fit = config.extra.get("dynamics_fit")
+    latent_rng = rng_for(seeds.latent)
+    if dynamics_model == "existing_generator":
+        latent = simulate_latent(
+            latent_rng,
+            duration_s=config.duration_s,
+            latent_hz=config.latent_hz,
+            neurons=neurons,
+            table=priors,
+        )
+    else:
+        latent = simulate_latent_model(
+            latent_rng,
+            duration_s=config.duration_s,
+            latent_hz=config.latent_hz,
+            neurons=neurons,
+            table=priors,
+            model=dynamics_model,
+            fit=dynamics_fit if isinstance(dynamics_fit, dict) else None,
+        )
+    drive_fn = None if dynamics_model == "existing_generator" else _drive_for_model(dynamics_model)
     spikes = generate_spikes(
         rng_for(seeds.spikes),
         neurons,
         latent,
         duration_s=config.duration_s,
         sample_rate_hz=config.sample_rate_hz,
+        drive_fn=drive_fn,
     )
     artifact_rng = rng_for(seeds.artifacts)
     channels = sample_channel_state(
@@ -135,6 +176,7 @@ def generate_session(
         "animal": animal,
         "probe": probe_meta,
         "coupling": COUPLING_NOTE,
+        "dynamics_model": dynamics_model,
         "amplitude_model": config.amplitude_model,
         "forward_model": (
             "Quasi-static gains from edge.forward.predicted_amplitude_patterns; "

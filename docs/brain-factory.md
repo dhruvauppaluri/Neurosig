@@ -20,7 +20,6 @@ The Brain Factory generates seeded synthetic Neuropixels-style sessions with exa
 
 ## What this slice does not include
 
-- Continuous limb kinematics
 - Stress-test campaigns
 - Dashboard
 - Sparse neuron-to-neuron coupling (interface reserved; omitted here)
@@ -81,6 +80,16 @@ Follow-up 2 compares interpretable spike-dynamics models on validation sessions:
 ```
 
 The default generator remains the slice-1 global and region AR(1) path. Other models can be selected with `FactoryConfig.extra["dynamics_model"]`. See `.neurosig-bf-3/builder-report.md`.
+
+## Movement kinematics
+
+Follow-up 3 adds an optional kinematics behavior path. The default generator stays the slice-1 placeholder behavior so checksums remain comparable to `c5a9b7f`. Select the kinematics path with `FactoryConfig.extra["behavior_model"] = "kinematics"`. Fitted scalars, when provided, go in `FactoryConfig.extra["kinematics_fit"]`.
+
+```sh
+/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/.venv/bin/python -m edge.simfactory.kinematics --out .neurosig-bf-4
+```
+
+The kinematics generator writes preparatory and movement latent states that drive spikes before the delayed wheel and paw traces. IBL wheel fits stay in rad/s. Steinmetz wheel conversion is applied and recorded separately. Monkey MC_Maze and Area2_Bump reaching data, when loaded, stay separate from mouse waveform and noise priors. See `.neurosig-bf-4/builder-report.md`.
 
 ## Assumptions that still need real-data calibration
 

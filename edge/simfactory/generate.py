@@ -12,6 +12,7 @@ import numpy as np
 from edge.simfactory import FACTORY_VERSION
 from edge.simfactory.config import FactoryConfig, SeedHierarchy
 from edge.simfactory.geometry import factory_probe
+from edge.simfactory.kinematics.simulate import kinematics_drive, simulate_kinematics
 from edge.simfactory.latent import simulate_latent, simulate_latent_model
 from edge.simfactory.population import sample_neurons
 from edge.simfactory.priors import PLACEHOLDER_WARNING, load_priors
@@ -107,8 +108,20 @@ def generate_session(
     )
     dynamics_model = str(config.extra.get("dynamics_model") or "existing_generator")
     dynamics_fit = config.extra.get("dynamics_fit")
+    behavior_model = str(config.extra.get("behavior_model") or "placeholder")
+    kinematics_fit = config.extra.get("kinematics_fit")
     latent_rng = rng_for(seeds.latent)
-    if dynamics_model == "existing_generator":
+    if behavior_model == "kinematics":
+        latent = simulate_kinematics(
+            latent_rng,
+            duration_s=config.duration_s,
+            latent_hz=config.latent_hz,
+            neurons=neurons,
+            table=priors,
+            fit=kinematics_fit if isinstance(kinematics_fit, dict) else None,
+        )
+        drive_fn = kinematics_drive
+    elif dynamics_model == "existing_generator":
         latent = simulate_latent(
             latent_rng,
             duration_s=config.duration_s,
@@ -116,6 +129,7 @@ def generate_session(
             neurons=neurons,
             table=priors,
         )
+        drive_fn = None
     else:
         latent = simulate_latent_model(
             latent_rng,
@@ -126,7 +140,7 @@ def generate_session(
             model=dynamics_model,
             fit=dynamics_fit if isinstance(dynamics_fit, dict) else None,
         )
-    drive_fn = None if dynamics_model == "existing_generator" else _drive_for_model(dynamics_model)
+        drive_fn = _drive_for_model(dynamics_model)
     spikes = generate_spikes(
         rng_for(seeds.spikes),
         neurons,
@@ -177,6 +191,7 @@ def generate_session(
         "probe": probe_meta,
         "coupling": COUPLING_NOTE,
         "dynamics_model": dynamics_model,
+        "behavior_model": behavior_model,
         "amplitude_model": config.amplitude_model,
         "forward_model": (
             "Quasi-static gains from edge.forward.predicted_amplitude_patterns; "

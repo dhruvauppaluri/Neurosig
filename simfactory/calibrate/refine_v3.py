@@ -340,7 +340,7 @@ def fit(iterations: int = ITERATIONS) -> None:
         "n_mice": len(rows), "seeds": seeds, "history": history,
         "parameters": values_of(x), "at_limit": [n for n, v, a, b in zip(NAMES, x, lo, hi) if min(v - a, b - v) < 1e-6],
         "loss_fresh_seeds": loss(check, target, tol), "loss_half_of_the_real_mice": floor,
-        "moments": {n: [float(t), float(e), float(g)] for n, t, e, g in zip(joint.names(), target, tol, check)},
+        "moments": {n: [float(v) if np.isfinite(v) else None for v in (t, e, g)] for n, t, e, g in zip(joint.names(), target, tol, check)},
         "moment_columns": ["target", "tolerance", "achieved with fresh seeds"]}, indent=1) + "\n")
     print("fresh", loss(check, target, tol), "real halves", floor, "at limit", json.loads(REPORT_PATH.read_text())["at_limit"])
     write(body)

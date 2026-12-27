@@ -34,7 +34,7 @@ SHAPE_COLUMNS = ("trough_ms", "peak_to_trough_ms", "repol_ratio", "repol_ms", "p
                  "propagation_ms_per_mm")
 SHAPE_REL_BOUNDS = (0.3, 3.0)           # shape draws are clipped to [0.3 mean, 3 mean]
 UNIT_LIBRARY_COLUMNS = ("narrow", "trough_ms", "peak_to_trough_ms", "repol_ratio", "repol_ms", "prepeak_ratio",
-                        "propagation_ms_per_mm", "amplitude_z", "decay_z")
+                        "propagation_ms_per_mm", "amplitude_z", "decay_z", "log10_rate_offset")
 SHAPE_NOT_SHRUNK = ("decay_um",)        # template_similarity leaves the length constant alone
 STIM_IPSI_RATIO = 0.3
 SHARED_LOADINGS = ("shared1_loading", "shared2_loading")
@@ -81,7 +81,7 @@ def _units_per_mm(config: FactoryConfig, priors: PriorSet, region: str) -> float
     return priors.region_value(region, "units_per_mm")
 
 
-def _broad_log10_shift(narrow_fraction: float) -> float:
+def broad_log10_shift(narrow_fraction: float) -> float:
     """Log10 shift for broad units that keeps the expected region log10 rate unchanged after the narrow doubling."""
     if narrow_fraction >= 1.0:
         return 0.0
@@ -109,15 +109,18 @@ def burst_gain_ceiling(rate_hz: np.ndarray, tau_ms: np.ndarray, limit: float) ->
 
 
 def _firing_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
-                    region: str, narrow: np.ndarray, session_shift: float = 0.0) -> dict[str, np.ndarray]:
+                    region: str, narrow: np.ndarray, session_shift: float = 0.0,
+                    rate_offset: np.ndarray | None = None) -> dict[str, np.ndarray]:
     n = narrow.size
     narrow_fraction = priors.region_value(region, "narrow_fraction")
-    shift = np.where(narrow, np.log10(NARROW_RATE_FACTOR), _broad_log10_shift(narrow_fraction))
+    shift = np.where(narrow, np.log10(NARROW_RATE_FACTOR), broad_log10_shift(narrow_fraction))
     log10_rate = rng("base_rate_hz").normal(priors.region_value(region, "log10_rate_mean"),
                                             priors.region_value(region, "log10_rate_sd"), n)
     centre = priors.region_value(region, "log10_rate_mean")
     log10_rate = np.where(log10_rate < centre, centre + priors.history_spread("log10_rate_lower_ratio", 1.0)
                           * (log10_rate - centre), log10_rate)     # real rates have a longer tail towards silence
+    if rate_offset is not None:
+        log10_rate = centre + rate_offset
     amplitude = np.clip(np.exp(rng("amplitude_uv").normal(priors.region_value(region, "ln_amplitude_mean"),
                                                           priors.region_value(region, "ln_amplitude_sd"), n)),
                         *AMPLITUDE_CLIP_UV) * config.population.amplitude_scale
@@ -168,12 +171,12 @@ def _shape_columns(priors: PriorSet, rng: Callable[[str], np.random.Generator],
     return out
 
 
-def _library_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator], region: str,
-                     narrow: np.ndarray) -> dict[str, np.ndarray]:
-    """Shape, amplitude and decay of whole real units (calibrate/unit_library.py) instead of independent draws."""
+def _library_units(priors: PriorSet, rng: Callable[[str], np.random.Generator],
+                   narrow: np.ndarray) -> dict[str, np.ndarray] | None:
+    """One real unit of the same waveform class per neuron: the columns of calibrate/unit_library.py."""
     library = priors.unit_library
     if library is None:
-        return {}
+        return None
     table = {name: library[:, k] for k, name in enumerate(UNIT_LIBRARY_COLUMNS)}
     u = rng("unit_library").uniform(size=narrow.size)
     row = np.empty(narrow.size, dtype=np.int64)
@@ -181,13 +184,21 @@ def _library_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str
         pool = np.flatnonzero(table["narrow"] == flag)
         mask = narrow == flag
         row[mask] = pool[(u[mask] * pool.size).astype(np.int64)]
-    out = {key: table[key][row] for key in SHAPE_COLUMNS if key != "decay_um"}
+    return {key: values[row] for key, values in table.items()}
+
+
+def _library_columns(config: FactoryConfig, priors: PriorSet, units: dict[str, np.ndarray] | None, region: str,
+                     narrow: np.ndarray) -> dict[str, np.ndarray]:
+    """Shape, amplitude and decay of whole real units instead of independent draws."""
+    if units is None:
+        return {}
+    out = {key: units[key] for key in SHAPE_COLUMNS if key != "decay_um"}
     out["amplitude_uv"] = config.population.amplitude_scale * np.clip(np.exp(
         priors.region_value(region, "ln_amplitude_mean") + priors.region_value(region, "ln_amplitude_sd")
-        * table["amplitude_z"][row]), *AMPLITUDE_CLIP_UV)
+        * units["amplitude_z"]), *AMPLITUDE_CLIP_UV)
     decay = [priors.shape("narrow" if flag else "broad", "decay_um") for flag in narrow]
     mean, sd = np.array(decay, dtype=np.float64).reshape(-1, 2).T
-    out["decay_um"] = np.clip(mean + sd * table["decay_z"][row], SHAPE_REL_BOUNDS[0] * mean, SHAPE_REL_BOUNDS[1] * mean)
+    out["decay_um"] = np.clip(mean + sd * units["decay_z"], SHAPE_REL_BOUNDS[0] * mean, SHAPE_REL_BOUNDS[1] * mean)
     return out
 
 
@@ -279,9 +290,11 @@ def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, inde
         "narrow": narrow,
         "xyz": np.column_stack([x, y, z]),
     }
-    block.update(_firing_columns(config, priors, rng, region, narrow, session_log10_rate_shift(priors, seeds)))
+    units = _library_units(priors, rng, narrow)
+    block.update(_firing_columns(config, priors, rng, region, narrow, session_log10_rate_shift(priors, seeds),
+                                 None if units is None else units["log10_rate_offset"]))
     block.update(_shape_columns(priors, rng, narrow))
-    block.update(_library_columns(config, priors, rng, region, narrow))
+    block.update(_library_columns(config, priors, units, region, narrow))
     block.update(_loading_columns(config, priors, rng, region, n))
     block.update(_shared_columns(config, priors, seeds, rng, region, n))
     block.update(_field_loading_columns(config, priors, rng, n))

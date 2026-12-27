@@ -247,7 +247,7 @@ def _template_job(args: tuple[dict[str, Any], int]) -> dict[str, list[float]]:
 
 
 def match_templates(payload: dict[str, Any], window: dict[str, np.ndarray], workers: int = 4,
-                    units: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+                    units: list[dict[str, Any]] | None = None, seeds: list[int] = TEMPLATE_SEEDS) -> dict[str, Any]:
     """Joint matching of amplitude, footprint length, irregularity and widening on the templates themselves.
 
     The irregular field makes a site other than the nearest one the largest in many units, so the measured trough and
@@ -275,7 +275,7 @@ def match_templates(payload: dict[str, Any], window: dict[str, np.ndarray], work
     block, history = payload["footprint_field"], []
     with ProcessPoolExecutor(workers) as pool:
         for step in range(TEMPLATE_ITERATIONS + 1):
-            parts = list(pool.map(_template_job, [(payload, seed) for seed in TEMPLATE_SEEDS]))
+            parts = list(pool.map(_template_job, [(payload, seed) for seed in seeds]))
             got = measure(*(np.concatenate([p[k] for p in parts]) for k in
                             ("amp_uv", "length_um", "residual", "sigma_relative_slope", "ptt_ms")))
             history.append(got)
@@ -341,11 +341,12 @@ def match_class_mix(payload: dict[str, Any], window: dict[str, np.ndarray]) -> d
 # ---------------------------------------------------------------- orchestration
 
 def match_all(payload: dict[str, Any], window: dict[str, np.ndarray],
-              units: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+              units: list[dict[str, Any]] | None = None, class_mix: bool = True,
+              template_seeds: list[int] = TEMPLATE_SEEDS) -> dict[str, Any]:
     units = units or fs.load_units()
-    report = {"class_mix": match_class_mix(payload, window)}
+    report = {"class_mix": match_class_mix(payload, window)} if class_mix else {}
     report["footprint"] = match_footprints(payload, window, units=units)
-    report["templates"] = match_templates(payload, window, units=units)
+    report["templates"] = match_templates(payload, window, units=units, seeds=template_seeds)
     return report
 
 

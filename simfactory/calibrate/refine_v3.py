@@ -1,12 +1,13 @@
-"""Build the ``ibl_v3`` priors from 75 calibration mice.
+"""Build the ``ibl_v3`` priors from 74 calibration mice.
 
 What changes against ``ibl_v2``, which stays as it is:
 
 - shared drive depends on distance along the probe and has a fast and a slow part (latent mode ``task_local``);
-- waveform shape, amplitude and footprint length come from whole real units (unit_library.py);
-- spike history, private fluctuations, shared drive, task gains and the rate distribution are fitted together on whole
+- waveform shape, amplitude, footprint length and firing rate come from whole real units (unit_library.py);
+- the share of narrow units per region comes from all these mice;
+- spike history, private fluctuations, shared drive, task gains and the rate level are fitted together on whole
   sessions, by Gauss-Newton steps on one vector of moments (joint.py) with common random numbers;
-- noise, wheel and drift are matched to 75 mice instead of 12.
+- noise, wheel and drift are matched to 74 mice instead of 12.
 
     OPENBLAS_NUM_THREADS=1 .venv/bin/python -m simfactory.calibrate.refine_v3 shapes   # about 10 min
     OPENBLAS_NUM_THREADS=1 .venv/bin/python -m simfactory.calibrate.refine_v3 fit      # about 1 h
@@ -27,7 +28,7 @@ from typing import Any
 import numpy as np
 from scipy.special import ndtri
 
-from simfactory.calibrate import extended, extract, footprint_study, joint, refine as v1, splits, unit_library
+from simfactory.calibrate import extended, extract, fit as direct, footprint_study, joint, refine as v1, splits, unit_library
 from simfactory.calibrate.match_footprint import match_all
 from simfactory.calibrate.simstats import DRIFT_REPORT_DT_S
 from simfactory.config import FactoryConfig
@@ -42,10 +43,11 @@ REPORT_PATH = v1.REPORT_DIR / "refine_v3.json"
 UNITS_PATH = extended.EXTRACT_DIR / "window_units_calibration.npz"
 SHAPES_PATH = extended.EXTRACT_DIR / "ibl_v3_shapes.json"
 STATE_PATH = extended.EXTRACT_DIR / "ibl_v3_fit_state.json"
+TEMPLATE_SEEDS = list(range(401, 473))    # animals for amplitude and length; a few would follow the regions they happen to cross
 FOOTPRINT_UNITS = 2500                   # templates used for the footprint statistics, drawn at random
 # candidates (from, to) and number used. A Jacobian needs fewer animals than the residual, whose noise is what gets fitted.
 SEED_RANGES = {"jacobian": (5001, 5201, 12), "fit": (5201, 5601, 36), "check": (6001, 6401, 36)}
-RATE_FLOOR_HZ = 0.005                    # ibl_v2 has 0.05; a tenth of the real units fire below 0.04 Hz in 300 s
+RATE_FLOOR_HZ = 0.003                    # ibl_v2 has 0.05; a tenth of the real units fire below 0.04 Hz in 300 s
 MAX_UNITS = 250
 ITERATIONS = 4
 RIDGE = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0)
@@ -85,8 +87,6 @@ PARAMETERS: dict[str, tuple[str, str, int | None, float | None, float, float, fl
     "state_tau_s": ("local", "state_tau_s", None, 4.0, 0.3, 0.5, 30.0, "log"),
     "state_loading_sd": ("local", "state_loading_sd", None, 0.25, 0.3, 0.01, 2.0, "log"),
     "rate_shift": ("all", "log10_rate_mean", None, 0.0, 0.05, -1.0, 1.0, "linear"),
-    "rate_sd": ("all", "log10_rate_sd", None, 1.0, 0.1, 0.3, 3.0, "log"),
-    "rate_lower_ratio": ("session", "log10_rate_lower_ratio", None, None, 0.15, 0.5, 8.0, "log"),
     "move_mean": ("all", "movement_gain_mean", None, 1.0, 1.0, -20.0, 40.0, "factor"),
     "move_sd": ("all", "movement_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
     "stim_sd": ("all", "stim_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
@@ -224,17 +224,35 @@ def match_drift(payload: dict[str, Any], rms_um: np.ndarray, iterations: int = 6
     return {"target_ln_mean_sd": target, "after": got, "n": int(ln.size)}
 
 
+def install_class_mix(payload: dict[str, Any], window: dict[str, np.ndarray]) -> dict[str, float]:
+    """Share of narrow units per region, division and overall, shrunk like the other region tables (fit.py)."""
+    ptt = np.asarray(window["peak_to_trough_ms"], float)
+    narrow = np.where(np.isfinite(ptt), ptt < extract.NARROW_PTT_MS, np.nan)
+    table = direct.hierarchical(narrow, window["region"].astype(str), window["division"].astype(str), window["pid"].astype(str))
+    for blocks, got in ((payload["regions"], table["regions"]), (payload["divisions"], table["divisions"])):
+        for name, block in blocks.items():
+            block.pop("narrow_fraction", None)                      # no units here: the level above applies
+            if name in got:
+                block["narrow_fraction"] = round(float(np.clip(got[name]["value_shrunk"], 0.0, 0.95)), 6)
+    payload["global"]["narrow_fraction"] = round(table["global"]["value"], 6)
+    return {"global": payload["global"]["narrow_fraction"], "regions": sum(r in payload["regions"] for r in table["regions"])}
+
+
 def shapes() -> None:
     """Everything that does not depend on spike trains."""
     window, rows, report = real_side()
     payload = copy.deepcopy(load_priors(BASE).payload)
     payload["name"] = "ibl_v3"
-    payload["unit_library"] = unit_library.build(window)
+    payload["session"]["log10_rate_session_sd"] = round(between_mice_rate_sd(window), 4)
+    payload["session"]["rate_floor_hz"] = RATE_FLOOR_HZ
+    mix = install_class_mix(payload, window)
+    payload["unit_library"] = unit_library.build(window, PriorSet(copy.deepcopy(payload), source="shapes"))
     print("library", payload["unit_library"]["detail"], flush=True)
     probe = {r["pid"]: r["probe"] for r in rows}
     units = footprint_study.units_of(window, sorted(probe), probe)
     pick = np.random.default_rng(8).permutation(len(units))[:FOOTPRINT_UNITS]
-    out: dict[str, Any] = {"templates": match_all(payload, window, [units[i] for i in sorted(pick)])}
+    out: dict[str, Any] = {"class_mix": mix, "templates": match_all(
+        payload, window, [units[i] for i in sorted(pick)], class_mix=False, template_seeds=TEMPLATE_SEEDS)}
     print("templates", out["templates"]["templates"]["target"], out["templates"]["templates"]["after"], flush=True)
     del units
     arrays = session_arrays(rows)
@@ -297,8 +315,6 @@ def fit(iterations: int = ITERATIONS) -> None:
     tol = joint.tolerance(target, se)
     known = np.isfinite(target)
     base = json.loads(SHAPES_PATH.read_text())["payload"] if SHAPES_PATH.exists() else copy.deepcopy(load_priors(BASE).payload)
-    base["session"]["log10_rate_session_sd"] = round(between_mice_rate_sd(window), 4)
-    base["session"]["rate_floor_hz"] = RATE_FLOOR_HZ
     seeds = {k: balanced_seeds(*v) for k, v in SEED_RANGES.items()}
     x = start_values(base)
     history: list[dict[str, Any]] = []
@@ -348,12 +364,14 @@ def fit(iterations: int = ITERATIONS) -> None:
 
 
 def write(body: dict[str, Any]) -> None:
-    fitted = "fitted by simulation to 75 calibration windows (refine_v3.py), same estimators on both sides; parameters trade " \
+    fitted = "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade " \
         "off, so the statistics are constrained and not each value"
     for where, key, *_ in PARAMETERS.values():
         v1._note(body, key if where in ("session", "global", "all") else f"{where}.{key}", "inferred", fitted)
     v1._note(body, "unit_library", "measured", "template parameters that reproduce the features of real calibration units")
-    v1._note(body, "ln_drift_um_mean", "inferred", "drift RMS of 75 calibration mice, same estimator on both sides")
+    v1._note(body, "narrow_fraction", "measured", "share of units with trough-to-peak below 0.35 ms per region, shrunk "
+             "towards the division, 74 calibration mice")
+    v1._note(body, "ln_drift_um_mean", "inferred", "drift RMS of 74 calibration mice, same estimator on both sides")
     v1._note(body, "rate_floor_hz", "assumed", "low enough not to shape the distribution; a tenth of the real units fire "
              "below 0.04 Hz in the 300 s window")
     v1._note(body, "log10_rate_session_sd", "measured", "SD over calibration mice of the mean log10 rate after removing "

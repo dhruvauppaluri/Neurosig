@@ -20,7 +20,8 @@ def window(n: int = 200) -> dict[str, np.ndarray]:
     return {"trough_ms": trough, "peak_to_trough_ms": np.round((0.2 + 4.0 * trough + rng.normal(0, 0.03, n)) * 30) / 30,
             "repol_ratio": rng.uniform(0.2, 0.5, n), "repol_ms": rng.uniform(0.12, 0.25, n),
             "prepeak_ratio": rng.uniform(0.0, 0.15, n), "amp_uv": np.exp(rng.normal(4.6, 0.5, n) - 5.0 * (trough - 0.075)),
-            "L_exp_um": rng.normal(20, 4, n), "prop_ms_per_mm": rng.uniform(0, 1, n), "pid": np.repeat(["a", "b"], n // 2)}
+            "L_exp_um": rng.normal(20, 4, n), "prop_ms_per_mm": rng.uniform(0, 1, n), "pid": np.repeat(["a", "b"], n // 2),
+            "rate_hz": 10.0 ** (rng.normal(0.4, 0.4, n) + np.repeat([0.5, -0.5], n // 2)), "region": np.full(n, "CA1")}
 
 
 class InversionTests(unittest.TestCase):
@@ -42,7 +43,7 @@ class InversionTests(unittest.TestCase):
 class SamplingTests(unittest.TestCase):
     def test_sampled_units_keep_the_joint_structure(self) -> None:
         body = copy.deepcopy(load_priors("ibl_v2").payload)
-        body["unit_library"] = L.build(window())
+        body["unit_library"] = L.build(window(), load_priors("ibl_v2"))
         self.assertEqual(tuple(body["unit_library"]["columns"]), UNIT_LIBRARY_COLUMNS)
         neurons = generate_session(FactoryConfig(duration_s=0.05).with_updates({"probe.kind": "np1_384"}), 3,
                                    priors=PriorSet(body, source="test")).neurons
@@ -52,6 +53,32 @@ class SamplingTests(unittest.TestCase):
         self.assertTrue(drawn <= rows)
         narrow = np.array([c == "narrow" for c in neurons.cell_class])
         self.assertLess(neurons["peak_to_trough_ms"][narrow].max(), 0.4)
+
+    def test_rates_come_from_the_same_real_unit(self) -> None:
+        body = copy.deepcopy(load_priors("ibl_v2").payload)
+        body["session"].update(rate_floor_hz=0.001, log10_rate_session_sd=0.0)
+        body["unit_library"] = L.build(window(), load_priors("ibl_v2"))
+        slow = max(body["unit_library"]["rows"], key=lambda r: r[1])
+        slow[-1] = -2.0
+        priors = PriorSet(body, source="test")
+        neurons = generate_session(FactoryConfig(duration_s=0.05).with_updates({"probe.kind": "np1_384"}), 3, priors=priors).neurons
+        table = {tuple(r[1:6]): r for r in body["unit_library"]["rows"]}
+        for i in range(len(neurons)):
+            row, region = table[tuple(neurons[k][i] for k in L.SHAPE_KEYS)], neurons.region[i]
+            shift = np.log10(2.0) if row[0] else L.broad_log10_shift(priors.region_value(region, "narrow_fraction"))
+            expected = priors.region_value(region, "log10_rate_mean") + shift + row[-1]
+            self.assertAlmostEqual(np.log10(neurons["base_rate_hz"][i]), min(expected, 2.0), places=6)
+
+    def test_level_of_the_animal_is_removed_only_as_far_as_animals_differ(self) -> None:
+        w, body = window(), copy.deepcopy(load_priors("ibl_v2").payload)
+        narrow = w["peak_to_trough_ms"] < 0.35
+        gap = {}
+        for sd in (0.0, 1.0):
+            body["session"]["log10_rate_session_sd"] = sd
+            rest = L.rate_offsets(w, PriorSet(copy.deepcopy(body), source="test"), narrow)
+            gap[sd] = rest[w["pid"] == "a"].mean() - rest[w["pid"] == "b"].mean()
+        self.assertGreater(gap[0.0], 0.8)
+        self.assertLess(abs(gap[1.0]), 0.05)
 
 
 if __name__ == "__main__":

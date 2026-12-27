@@ -52,7 +52,7 @@ DEFAULT_CONTROLS: dict[str, Any] = {
     "seed": 7, "duration_s": 10.0, "priors": "placeholder", "probe": "np1_32", "trajectory": None,
     "density_scale": 1.0, "rate_scale": 1.0, "amplitude_scale": 1.0, "noise_scale": 1.0, "hash_scale": 1.0,
     "shared_gain": 1.0, "movement_gain": 1.0, "drift_um": None, "drift_speed_um_per_s": 0.0,
-    "dead_fraction": None, "behavior_mode": "ibl_wheel", "decay_model": "offset_reciprocal",
+    "dead_fraction": None, "behavior_mode": "ibl_wheel", "decay_model": None,
     "detector": "real_v2", "localizer": "amplitude",
 }
 # Control name -> dotted FactoryConfig key. seed, detector and localizer are not config fields.
@@ -292,6 +292,7 @@ class FactorySession:
 
     def _sample_truth(self) -> None:
         session = generate_session(self.config, self.seed)
+        self.config = session.config  # the decay model is now resolved from the priors
         neurons, placement, channels = session.neurons, session.placement, session.channels
         self.session = session
         self.site_xyz = placement.array.xyz_um()

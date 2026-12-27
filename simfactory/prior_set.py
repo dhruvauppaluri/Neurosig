@@ -19,6 +19,8 @@ from typing import Any
 
 import numpy as np
 
+from simfactory.config import DECAY_MODELS
+
 PRIORS_DIR = Path(__file__).resolve().parent / "priors"
 EVIDENCE = ("measured", "inferred", "assumed", "placeholder")
 
@@ -97,8 +99,18 @@ class PriorSet:
     def session(self, key: str) -> float:
         return float(self.payload["session"][key])
 
+    def common_noise_ln(self) -> tuple[float, float] | None:
+        """(mean, SD) of ln common-mode noise (uV), or None when the priors do not describe a common mode."""
+        mean = self.payload["session"].get("ln_common_noise_uv_mean")
+        return None if mean is None else (float(mean), float(self.payload["session"]["ln_common_noise_uv_sd"]))
+
     def dynamics(self, key: str) -> float:
         return float(self.payload["dynamics"][key])
+
+    @property
+    def decay_model(self) -> str:
+        """Spatial decay that ``decay_um`` was defined with. A length constant means nothing without it."""
+        return str(self.payload.get("decay_model", "offset_reciprocal"))
 
     @property
     def behavior(self) -> dict[str, Any]:
@@ -127,6 +139,8 @@ def validate_priors(payload: dict[str, Any]) -> None:
         missing = [k for k in keys if payload[section].get(k) is None]
         if missing:
             raise ValueError(f"priors section {section!r} lacks {missing}")
+    if payload.get("decay_model", "offset_reciprocal") not in DECAY_MODELS:
+        raise ValueError(f"decay_model must be one of {DECAY_MODELS}")
     for name in ("broad", "narrow"):
         missing = [k for k in SHAPE_KEYS if k not in payload["cell_classes"].get(name, {})]
         if missing:

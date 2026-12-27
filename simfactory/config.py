@@ -80,9 +80,10 @@ class BehaviorConfig:
 
 @dataclass(frozen=True)
 class RecordingConfig:
-    decay_model: str = "offset_reciprocal"
+    decay_model: str | None = None        # None: the model the priors' decay_um belongs to
     noise_scale: float = 1.0
     noise_uv: float | None = None         # per-channel AP-band noise SD; None samples from priors
+    common_noise_uv: float | None = None  # probe-wide common-mode noise SD; None samples from priors
     noise_spatial_um: float = 60.0        # exponential spatial correlation length
     noise_shared_fraction: float = 0.3    # variance fraction that is spatially correlated
     hash_scale: float = 1.0               # density of unresolved background units
@@ -100,7 +101,8 @@ class RecordingConfig:
     chunk_s: float = 1.0
 
     def __post_init__(self) -> None:
-        _require(self.decay_model in DECAY_MODELS, f"decay_model must be one of {DECAY_MODELS}")
+        _require(self.decay_model is None or self.decay_model in DECAY_MODELS,
+                 f"decay_model must be one of {DECAY_MODELS}")
         _require(0 <= self.noise_shared_fraction <= 1, "noise_shared_fraction must be in [0, 1]")
         for name in ("noise_scale", "hash_scale", "gain_sd", "offset_sd_uv", "artifact_rate_hz", "artifact_uv"):
             _require(getattr(self, name) >= 0, f"{name} cannot be negative")

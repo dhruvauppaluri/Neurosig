@@ -170,6 +170,7 @@ class ChannelState:
     offset_uv: np.ndarray                 # [C] static offset
     noise_uv: np.ndarray                  # [C] AP-band noise SD
     status: np.ndarray                    # int8 [C] CHANNEL_GOOD / DEAD / NOISY
+    common_noise_uv: float = 0.0          # SD of noise that is identical on every live channel (removed by CAR)
 
 
 @dataclass(frozen=True)

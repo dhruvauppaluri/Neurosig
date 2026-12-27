@@ -10,6 +10,7 @@ import numpy as np
 from edge.forward import predicted_amplitude_patterns
 from edge.geometry import linear_probe_um
 from simfactory.config import FactoryConfig, ProbeConfig, RecordingConfig
+from simfactory.generate import generate_session
 from simfactory.contracts import (CHANNEL_DEAD, CHANNEL_GOOD, NEURON_COLUMNS, Artifacts, Behavior, ChannelState,
                                   DriftTrace, HashUnits, NeuronTable, ProbePlacement, RegionSegment, SpikeTrains,
                                   StateSeries, VirtualSession)
@@ -72,8 +73,9 @@ def make_session(
         neuron_id=np.array([s[1] for s in spikes], dtype=np.int32),
         amplitude_scale=np.array([s[2] for s in spikes], dtype=np.float64),
     )
-    config = FactoryConfig(duration_s=duration_s, probe=ProbeConfig(kind="np1_32"),
-                           recording=recording or RecordingConfig(noise_uv=noise_uv))
+    recording = recording or RecordingConfig(noise_uv=noise_uv)
+    recording = replace(recording, decay_model=recording.decay_model or "offset_reciprocal")
+    config = FactoryConfig(duration_s=duration_s, probe=ProbeConfig(kind="np1_32"), recording=recording)
     if channels is None:
         channels = ChannelState(gain=np.ones(N_CH), offset_uv=np.zeros(N_CH), noise_uv=np.full(N_CH, noise_uv),
                                 status=np.zeros(N_CH, dtype=np.int8))
@@ -154,6 +156,23 @@ class DecayAndTemplateTests(unittest.TestCase):
         delays = site_delays_ms(np.array([100.0, 1100.0]), 100.0, 0.3)
         np.testing.assert_allclose(delays, [0.0, 0.3], atol=1e-12)
         self.assertGreater(KERNEL_PRE_MS, 0)
+
+
+class CommonNoiseTests(unittest.TestCase):
+    def _render(self, common_uv: float, seed_overrides: dict[str, int] | None = None) -> np.ndarray:
+        config = FactoryConfig(duration_s=1.0, probe=ProbeConfig(kind="np1_32")).with_updates(
+            {"recording.common_noise_uv": common_uv, "recording.noise_shared_fraction": 0.0,
+             "recording.dead_fraction": 0.0, "recording.noisy_fraction": 0.0, "recording.gain_sd": 0.0})
+        session = generate_session(config, 3, seed_overrides)
+        return Recorder(session).render(0, session.n_samples, components=("noise",))
+
+    def test_common_noise_is_shared_and_removed_by_car(self) -> None:
+        difference = self._render(12.0) - self._render(0.0)
+        self.assertLess(np.ptp(difference, axis=1).max(), 1e-3)
+        self.assertAlmostEqual(float(difference[:, 0].std()), 12.0, delta=0.6)
+
+    def test_common_noise_follows_the_noise_seed(self) -> None:
+        self.assertFalse(np.array_equal(self._render(12.0), self._render(12.0, {"noise": 99})))
 
 
 class RecorderPhysicsTests(unittest.TestCase):

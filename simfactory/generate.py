@@ -23,8 +23,10 @@ def generate_session(
     seed_overrides: Mapping[str, int] | None = None,
     priors: PriorSet | None = None,
 ) -> VirtualSession:
-    """Sample every ground-truth object. No voltage is rendered here; see ``Recorder``."""
+    """Sample every ground-truth object. The session keeps the resolved config. No voltage is rendered here; see ``Recorder``."""
     priors = priors or load_priors(config.priors)
+    if config.recording.decay_model is None:
+        config = config.with_updates({"recording.decay_model": priors.decay_model})
     seeds = SeedTree(int(seed), dict(seed_overrides or {}))
     placement = place_probe(config, priors, seeds)
     neurons = sample_neurons(config, priors, placement, seeds)

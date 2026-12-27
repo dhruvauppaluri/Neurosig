@@ -32,7 +32,7 @@ A viewer position is a display transform; errors are computed in `probe_um` only
 Controls = { seed:int, duration_s:number, priors:string, probe:string, trajectory:string|null,
   density_scale, rate_scale, amplitude_scale, noise_scale, hash_scale, shared_gain, movement_gain: number,
   drift_um:number|null, drift_speed_um_per_s:number, dead_fraction:number|null,
-  behavior_mode:string, decay_model:string, detector:string, localizer:string }   // all optional, defaults from /options
+  behavior_mode:string, decay_model:string|null, detector:string, localizer:string }   // all optional, defaults from /options; decay_model null = the model of the priors
 Status = { session_id, state:"sampling"|"processing"|"ready"|"failed", message, processed_until_s, duration_s, error:string|null }
 Manifest = { schema_version:1, session_id, seed, duration_s, sample_rate_hz, controls:Controls,
   factory_version, truth_sha256, priors:{name,status,version,digest,evidence:{group:label}},

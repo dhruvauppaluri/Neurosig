@@ -34,7 +34,7 @@
         "drift_speed_um_per_s": { "type": "number", "minimum": -100, "maximum": 100 },
         "dead_fraction": { "type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 1 },
         "behavior_mode": { "type": "string", "enum": ["passive", "ibl_wheel", "paw", "reach"] },
-        "decay_model": { "type": "string", "enum": ["offset_reciprocal", "line_source", "exponential"] },
+        "decay_model": { "type": ["string", "null"], "enum": ["offset_reciprocal", "line_source", "exponential", null] },
         "detector": { "type": "string", "enum": ["mearec_golden", "real_v2", "real_v2_fixed"] },
         "localizer": { "type": "string" }
       }

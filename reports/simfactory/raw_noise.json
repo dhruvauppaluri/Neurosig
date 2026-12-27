@@ -1,0 +1,3339 @@
+{
+ "version": "raw-noise-1",
+ "command": "python -m simfactory.calibrate.raw_noise",
+ "method": "one raw 1 s AP chunk per insertion; 300 Hz zero-phase high-pass; MAD / 0.6745 per live channel",
+ "lsb_uv": 2.34375,
+ "total_bytes": 157618006,
+ "insertions": [
+  {
+   "pid": "a6fe3779-2b77-4b66-a625-a6078720e412",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_018/2020-10-17/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.862cf9f3-a670-4703-a609-e453c5a633c0.cbin",
+    "byte_range": [
+     6656009195,
+     6665049144
+    ],
+    "bytes": 9039949,
+    "sha256": "bb96f8d5163ef6fb64052ff403c36444fcc6c1821d9e5b5324ac3e09ca48fc6c"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 17.44554676819346,
+     "noise_p10_uv": 13.748021383578571,
+     "noise_p90_uv": 30.62929746992727,
+     "ln_noise_channel_sd": 0.32609866804806686,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.14726935644487116,
+      0.24262667539875327,
+      0.1667936615391648,
+      0.07614802900346174,
+      0.03121064886591278,
+      0.0157429712524758,
+      0.007843988300478529,
+      0.003882982025273201
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.6351777917710598,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.5649367664246412,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.4870120295463652,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.4254503044479251,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.39731410996033545,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.3781789337588561,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.3478399263159478,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.30998849412893525,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 15.453516247822016,
+     "noise_p10_uv": 11.753430883109019,
+     "noise_p90_uv": 25.919484564005792,
+     "ln_noise_channel_sd": 0.31779836551547586,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.0660687608938729,
+      0.10985485014176957,
+      0.09889664856509656,
+      0.060839688962250116,
+      0.02930618076655543,
+      0.015602283676614183,
+      0.007851544667091793,
+      0.0038696938809282258
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.4764975453090997,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.3844046672706474,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.25791883651289993,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.16144294938159093,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.12649442636996872,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.11097607805589657,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.06993882105869309,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.04352454796183229,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "f211d54e-e7eb-4188-bdcd-faa9c4317e9e",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/zadorlab/Subjects/CSH_ZAD_026/2020-08-18/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.ap.0a33b919-b9f4-4a03-be99-4348e278c6d6.cbin",
+    "byte_range": [
+     6564060102,
+     6572836309
+    ],
+    "bytes": 8776207,
+    "sha256": "3b8e618b4b59f0bb782e9dba465f04b24776e37e8a54cfa13598fafb2b5549a2"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 18.079839032484475,
+     "noise_p10_uv": 15.41888656852296,
+     "noise_p90_uv": 20.408105991927588,
+     "ln_noise_channel_sd": 0.12806718725343616,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.1434672950043729,
+      0.25946309322252936,
+      0.19626009722195173,
+      0.08253630050380326,
+      0.03863588719590351,
+      0.015221632866858379,
+      0.006673241902298701,
+      0.0032235281540640205
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.5998955339790502,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.5315250545825498,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.46630139655667563,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.41793659296073,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.39877442804851654,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.38657055458711187,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.3600097331470139,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.3396897497036119,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 15.089219972310367,
+     "noise_p10_uv": 12.801648437283111,
+     "noise_p90_uv": 17.097322337226608,
+     "ln_noise_channel_sd": 0.11717578914593411,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.06957342344958332,
+      0.09962310839613353,
+      0.08404361379774233,
+      0.05085503539362371,
+      0.029326628729097474,
+      0.014459169289962527,
+      0.006727187439020919,
+      0.003341383969551832
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.42073393683950555,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.3123788766024347,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.1968221344741677,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.1073267411436552,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.07614685112279522,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.06540340687666235,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.041259791812160176,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.013954437166683355,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "4431f9fd-aaa8-4b10-905c-0c6869ea1088",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-40/2021-04-15/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.3b66dcd2-6c82-4abf-9263-7f1a4b3a3fe4.cbin",
+    "byte_range": [
+     7604489641,
+     7614687023
+    ],
+    "bytes": 10197382,
+    "sha256": "c82d43da042548a8615580a15d20e956de7c12f159b8b382cfc66605e6691a27"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 42.35525591526371,
+     "noise_p10_uv": 30.959640353029922,
+     "noise_p90_uv": 62.36231412045158,
+     "ln_noise_channel_sd": 0.28683175806272393,
+     "dead_fraction": 0.0026041666666666665,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.7417688821174834,
+      1.2437799279570578,
+      0.9352860447108148,
+      0.452722166612535,
+      0.23004368206996678,
+      0.07112773264955555,
+      0.01489144314075829,
+      0.00442560197049073
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.8401773525201526,
+       "n_pairs": 1138
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.7615133728508978,
+       "n_pairs": 947
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.6414451687296525,
+       "n_pairs": 1500
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.5135503127735092,
+       "n_pairs": 2220
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.4560913451343979,
+       "n_pairs": 1822
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.41358734363213534,
+       "n_pairs": 3580
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.34029179433255685,
+       "n_pairs": 6860
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.3084045849413419,
+       "n_pairs": 55826
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 33.35122411058473,
+     "noise_p10_uv": 21.593107972720546,
+     "noise_p90_uv": 52.70786570447031,
+     "ln_noise_channel_sd": 0.34016753654957926,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.4005061050221656,
+      0.5579286507163772,
+      0.4085109716936959,
+      0.31041277045671917,
+      0.1897701881858992,
+      0.06517134549502832,
+      0.01478956686676036,
+      0.004531217776511741
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.7391663733927766,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.6365545562899784,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.4711022032844465,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.28154279965992934,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.18089845898633444,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.12948827337654006,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.03254513783183788,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.061420265624662795,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "07abb39b-063b-4ef8-b3ab-963c6a1b5cc5",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_009/2020-03-04/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.90850a76-44ab-404e-9514-c0d2ad6660fa.cbin",
+    "byte_range": [
+     6596006885,
+     6604733251
+    ],
+    "bytes": 8726366,
+    "sha256": "2d4fe1e0a50a61a48c80e671bc15c9aeb8352caa4584113e032310920a925bd7"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 16.435051757481386,
+     "noise_p10_uv": 9.763372847535418,
+     "noise_p90_uv": 21.304564848065507,
+     "ln_noise_channel_sd": 0.31979268951536227,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.05066608414605202,
+      0.08944867845310002,
+      0.0904919800857461,
+      0.07722360505064713,
+      0.0470891669101997,
+      0.02052313869001623,
+      0.007285329474577617,
+      0.0031234215358421956
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.5029323523561808,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.4101070831575809,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.27458528504356056,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.17550309528447067,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.12979259492370554,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.10377772973980498,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.07152559716882062,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.031145779745752188,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 15.752287587308135,
+     "noise_p10_uv": 10.012579861899578,
+     "noise_p90_uv": 20.430417514337908,
+     "ln_noise_channel_sd": 0.2878575753331269,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.04340613463644074,
+      0.07506744054382439,
+      0.08011357261330833,
+      0.06959856903440595,
+      0.04356692705406884,
+      0.019315015222952356,
+      0.007122882665324997,
+      0.003162365731923975
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.46312865658768726,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.36868465294302594,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.2373259944348507,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.1447746688498387,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.10057524063238742,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.07318948874067908,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.02320241013985451,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.035201090297673654,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "00c425fd-ec3e-4cd2-b8af-c0bc0c4bdd44",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.d04db482-2600-4d5d-8536-ba00cc8d23d6.cbin",
+    "byte_range": [
+     6484032408,
+     6493724658
+    ],
+    "bytes": 9692250,
+    "sha256": "b5e5be34eacb61244c45a38afd91112d3e3b1227c6b542f5fca2631f7c645327"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 46.967957768744625,
+     "noise_p10_uv": 45.82920158595223,
+     "noise_p90_uv": 48.39129836242195,
+     "ln_noise_channel_sd": 0.03945699827613125,
+     "dead_fraction": 0.0026041666666666665,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      2.4533897751160585,
+      4.544319533821162,
+      4.272044573180511,
+      0.6408906817766236,
+      0.10218186224449693,
+      0.03151534653115147,
+      0.00899860980916756,
+      0.0036138601402509246
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.9761801780743578,
+       "n_pairs": 1138
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.974217845168682,
+       "n_pairs": 947
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.967976623627818,
+       "n_pairs": 1500
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.9633910017776908,
+       "n_pairs": 2220
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.9636983569618192,
+       "n_pairs": 1822
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.9662856232328788,
+       "n_pairs": 3580
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.9622075925791739,
+       "n_pairs": 6860
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.9574557248247288,
+       "n_pairs": 55826
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 12.935212499437382,
+     "noise_p10_uv": 11.17602374889451,
+     "noise_p90_uv": 15.826822237113696,
+     "ln_noise_channel_sd": 0.16411378278474437,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.03820633692937585,
+      0.06767119139499128,
+      0.06492020432496172,
+      0.03596428124951709,
+      0.01942600275621151,
+      0.011089567266224405,
+      0.005873692809298119,
+      0.0033076345096004077
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.4129242404597583,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.33829761495623256,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.2034548899381605,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.11146387489300516,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.12566427243008543,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.16963287648423922,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.0612396439913316,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.03025764843865031,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "a5f2ec22-0ff3-4249-bd2f-6247c3990e53",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02368/2021-06-01/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.ap.2b615b7d-d699-4edd-9b15-aca9e5db3cf5.cbin",
+    "byte_range": [
+     6390598714,
+     6399185553
+    ],
+    "bytes": 8586839,
+    "sha256": "02fabfe80696df276f1b266fe88d6eac58aeaf545239d4dcad99d8f2207860a6"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 13.549588524721424,
+     "noise_p10_uv": 11.505684614958696,
+     "noise_p90_uv": 21.560616915219295,
+     "ln_noise_channel_sd": 0.25487421441886043,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.07200947683068093,
+      0.1193030129098118,
+      0.09262238838009539,
+      0.046905055181803865,
+      0.022087086256190002,
+      0.011702040834111176,
+      0.006689435149969376,
+      0.0037440374135050145
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.5659811689954654,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.5015474131220349,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.38849268810509097,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.29133718456994173,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.28182796469759563,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.30391055165291914,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.2450756469110632,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.22850080840490333,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 12.485783280009631,
+     "noise_p10_uv": 11.016347888847166,
+     "noise_p90_uv": 19.43536419889123,
+     "ln_noise_channel_sd": 0.2329066593662241,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.0456050686042731,
+      0.07666718020446076,
+      0.06471850246790689,
+      0.037189714726458406,
+      0.019669942270596638,
+      0.01007170924747477,
+      0.005491354833841291,
+      0.003190675314366841
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.43384657962683565,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.34042108918405944,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.2045748506447329,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.08258048407453747,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.07268457895342756,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.10426893790339237,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.022489098289648964,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.015803533625685817,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "5a2f99aa-d3f5-469d-882e-0a16ee869746",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_2241/2020-01-28/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.ap.a7d9a765-d906-4923-b553-a0e91d4bf9f1.cbin",
+    "byte_range": [
+     6238036824,
+     6246404126
+    ],
+    "bytes": 8367302,
+    "sha256": "bc30cc6a670a733b560a284f07809a85950e2df80d4309e90be8302b86ad362f"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 13.801268040950445,
+     "noise_p10_uv": 12.347163628393638,
+     "noise_p90_uv": 18.431802852882843,
+     "ln_noise_channel_sd": 0.1582799522993616,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.06816730041696703,
+      0.09920754131758423,
+      0.08718884699404042,
+      0.04505001970989979,
+      0.021831467805008914,
+      0.009982427865089336,
+      0.00493343096865183,
+      0.0025101860866213934
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.49665057340222285,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.4365369707332149,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.3760303041582138,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.33738884003233915,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.31214324638601654,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.30271376339662615,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.28987562312386395,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.19439463693365164,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 12.544855908292877,
+     "noise_p10_uv": 10.683121785092132,
+     "noise_p90_uv": 15.721803527399855,
+     "ln_noise_channel_sd": 0.153261490685469,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.042423093237387056,
+      0.05904962584608473,
+      0.0564043087996393,
+      0.03533932236304786,
+      0.019599034904098048,
+      0.009704748210566178,
+      0.004913698990402331,
+      0.0025705449799595438
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.3668077863555456,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.2743882578281829,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.19610905242754115,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.14053174715760353,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.11649586306848138,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.09975041756559322,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.07624529570604727,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.024146001559078072,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "8f2e16c4-893b-4f8f-bfb2-94fa452710ec",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZM_1897/2019-12-02/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.ap.3d6e0136-274a-44de-92ce-68e5d51bdd55.cbin",
+    "byte_range": [
+     6269359839,
+     6277743077
+    ],
+    "bytes": 8383238,
+    "sha256": "0615c249998246584ea1041a64fca06d1c49db3fbeb237346d3cfe4af403da71"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 15.242091031287842,
+     "noise_p10_uv": 12.261105790858165,
+     "noise_p90_uv": 20.08355155214509,
+     "ln_noise_channel_sd": 0.21150487698235956,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.20292804315992088,
+      0.12554891380626437,
+      0.07640884976893941,
+      0.05272538558637546,
+      0.02364557289748393,
+      0.009898772160619657,
+      0.005929773446764786,
+      0.0028105021193988054
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.6402629942204946,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.606970186639381,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.5463038211727714,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.49020306639763744,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.4696443665164045,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.4649100691387231,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.4466135368177838,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.3915985620210721,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 11.440900237924804,
+     "noise_p10_uv": 8.941577075633257,
+     "noise_p90_uv": 16.272706971559717,
+     "ln_noise_channel_sd": 0.2226508956320672,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.03516364224458497,
+      0.044971397340009475,
+      0.040851228498934314,
+      0.02997133171595832,
+      0.01703497844851093,
+      0.009240602734371679,
+      0.005012539725673157,
+      0.002772880160091428
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.3123733042543657,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.2766640701292546,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.19970513737377432,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.11981867841729128,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.07838322592840045,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.061620185235257884,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.031548684502628835,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.017440899293091464,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "f142d2c6-6d85-4e9d-9c56-07620486e068",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/wittenlab/Subjects/ibl_witten_18/2020-09-03/002/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.ap.cf54ae01-3a59-4a58-a069-51b4bdb36238.cbin",
+    "byte_range": [
+     6402114188,
+     6410605443
+    ],
+    "bytes": 8491255,
+    "sha256": "3f4f2a2524cf139dffb0e0e25d59cdcbd769c2b91655f3971a49ac8e6f56f803"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 15.628212047437533,
+     "noise_p10_uv": 14.300903325058517,
+     "noise_p90_uv": 17.6203688276742,
+     "ln_noise_channel_sd": 0.2381105688348437,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.10201940936605738,
+      0.19572243447250678,
+      0.10511235307354433,
+      0.059822464806175146,
+      0.02437993013949461,
+      0.010210435130441491,
+      0.005947599025130921,
+      0.0032548031727341773
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.6914235745393091,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.6463508741049967,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.5956701764992547,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.549913227082693,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.5316582600522262,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.5258927160905682,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.5061807560577682,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.4749046735289155,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 11.42189075006257,
+     "noise_p10_uv": 9.842802462097389,
+     "noise_p90_uv": 13.51511911849688,
+     "ln_noise_channel_sd": 0.24678079785399104,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.037946608341034485,
+      0.04814511766476677,
+      0.03897346016284753,
+      0.026743216006695235,
+      0.015768386572679212,
+      0.008803985909804588,
+      0.0051262220063440465,
+      0.003176761010716293
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.38724302257532767,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.30470362598779305,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.19424993293468215,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.10398176444376425,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.07007559276115771,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.05864001250825933,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.021770956259594507,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.018393764025850006,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "22609d51-0a6a-425d-a3ef-eeb43a9ba350",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL050/2023-06-12/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.ap.094c5332-9ef2-4695-9d75-6f84b6592181.cbin",
+    "byte_range": [
+     6327413425,
+     6335897664
+    ],
+    "bytes": 8484239,
+    "sha256": "1af421e0d6fa63bcf43f6a7b268f672ff3cf0f25d31af1c4ab174b1ac20a722c"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 15.50594084163069,
+     "noise_p10_uv": 13.789678329504971,
+     "noise_p90_uv": 18.142321949139983,
+     "ln_noise_channel_sd": 0.11959550175063335,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.09069464164372665,
+      0.13693586220246484,
+      0.10677051120256568,
+      0.0540754523650914,
+      0.025178578275791463,
+      0.011957415153625637,
+      0.00582136999412705,
+      0.0028229225497269925
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.537335164555794,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.46992452459379513,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.4106114154004821,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.3638013136201711,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.34541074864377197,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.34017729421651755,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.3239290718943868,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.2687001260802256,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 12.92280599585186,
+     "noise_p10_uv": 11.385984384996668,
+     "noise_p90_uv": 15.442563898002078,
+     "ln_noise_channel_sd": 0.12138256624837811,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.04099473499995797,
+      0.06535977607963983,
+      0.05918243650086668,
+      0.04054329285714548,
+      0.022807955165014108,
+      0.011399618701368798,
+      0.005671827785504759,
+      0.002843987665037248
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.3494171697246537,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.2701356194431067,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.18581561504540786,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.11254897932468538,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.080409478086315,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.06764652748619361,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.042681742691534824,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.011000731470674433,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "6358854e-51d2-47de-a278-5cbfd155feb6",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/UCLA034/2022-01-26/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.81ee131e-f1d3-4c9a-b0a6-94d1babb5308.cbin",
+    "byte_range": [
+     6589057401,
+     6597861022
+    ],
+    "bytes": 8803621,
+    "sha256": "f973d280516fd2b8ec4133886c33c41bb5d4e4edb69881bf75588653ae4bb422"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 17.783582990106353,
+     "noise_p10_uv": 15.71194718544485,
+     "noise_p90_uv": 25.996192126279983,
+     "ln_noise_channel_sd": 0.20476267055328304,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.89,
+      9198.54,
+      14999.96
+     ],
+     "psd_band_uv2_per_hz": [
+      0.13975320148378917,
+      0.2266040240362188,
+      0.16899086279914738,
+      0.0778513176290369,
+      0.02886536519379982,
+      0.013429136034012574,
+      0.006826345631791625,
+      0.0035746845679476467
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.6608133107166164,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.6062864833934091,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.5415065401269138,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.5004056736351457,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.4899995132176444,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.4862674392947423,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.48420174300406627,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.4473913377698304,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 12.945155409570459,
+     "noise_p10_uv": 10.912107165629685,
+     "noise_p90_uv": 21.83231452922325,
+     "ln_noise_channel_sd": 0.26221824803479565,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.89,
+      9198.54,
+      14999.96
+     ],
+     "psd_band_uv2_per_hz": [
+      0.04513435486419961,
+      0.07124358134678974,
+      0.06012269355622648,
+      0.038656406461498136,
+      0.02243586431090754,
+      0.012657615726935613,
+      0.006773851784521704,
+      0.003660135493277031
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.3444026781063102,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.2585106814291156,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.1588616274044734,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.08315852397783988,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.053971176970807916,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.04413454381390297,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.0327173732336646,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.0025038997054637148,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "24149f5c-2984-4b48-922b-3cd1452cd4bd",
+   "split": "calibration",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/churchlandlab_ucla/Subjects/MFD_07/2023-09-01/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.13b5c38f-ccf3-4806-a6b6-f2a52c07eeb1.cbin",
+    "byte_range": [
+     6609075498,
+     6617986038
+    ],
+    "bytes": 8910540,
+    "sha256": "9fa971e45daf0896936d52abc7e520174d7803cf5d0385cbcc104a45b83e36b7"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 25.09560204085829,
+     "noise_p10_uv": 20.021223558236052,
+     "noise_p90_uv": 31.99052842110052,
+     "ln_noise_channel_sd": 0.18570798616286785,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.55,
+      14999.97
+     ],
+     "psd_band_uv2_per_hz": [
+      0.3323596865551882,
+      0.48889005813254954,
+      0.3625939090900211,
+      0.1671510864135647,
+      0.06376822131978202,
+      0.02315882676644334,
+      0.007140381008352736,
+      0.002634033418871669
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.8403594794611225,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.7982280164784562,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.7525668098907333,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.7146130778122285,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.6943026931933953,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.6821441177112146,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.6563242886996747,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.5970405790301445,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 15.817588541591562,
+     "noise_p10_uv": 13.421767674833639,
+     "noise_p90_uv": 19.66684308112999,
+     "ln_noise_channel_sd": 0.14017810500025296,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.55,
+      14999.97
+     ],
+     "psd_band_uv2_per_hz": [
+      0.05797753614986346,
+      0.08809614187995288,
+      0.08403347470404249,
+      0.06597079230731978,
+      0.04607065609051214,
+      0.020425642156088365,
+      0.006936338997901383,
+      0.002667206091146083
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.5987707161102257,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.4915547188933081,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.37465265857044583,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.26115860953196013,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.20264679824838702,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.17169172320818743,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.10526152513635913,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.07045135740290179,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "8ac7e5d5-57a4-41c8-a35d-8195784bfe95",
+   "split": "validation",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-01935/2021-02-05/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.278fce71-1ec9-448e-a85b-ae2e3afb5927.cbin",
+    "byte_range": [
+     6244869544,
+     6253125013
+    ],
+    "bytes": 8255469,
+    "sha256": "b51ccf2ccb0c2cfd31dd05fe9df731daf6795694a3e369895465845fcdcb1550"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 13.06053046133006,
+     "noise_p10_uv": 8.614252959563926,
+     "noise_p90_uv": 19.77393287705837,
+     "ln_noise_channel_sd": 0.28644301195618527,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.04752333655812868,
+      0.07563756183100383,
+      0.06615563360031063,
+      0.04117111947216548,
+      0.021298963627588346,
+      0.010305334432572094,
+      0.004879917632524351,
+      0.0025788449739779546
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.4471986404666077,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.37550884254523625,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.29514282947192183,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.22373082926987892,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.18683578873163878,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.1647117726786394,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.13518816279861337,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.09650668086570086,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 12.327140894139642,
+     "noise_p10_uv": 8.41584995648717,
+     "noise_p90_uv": 18.546992929854458,
+     "ln_noise_channel_sd": 0.27610938281880604,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.03379555604003695,
+      0.05350014174676801,
+      0.049501922433860396,
+      0.03477483191286851,
+      0.020482905909004485,
+      0.010206744339472858,
+      0.004896877190220455,
+      0.0026306398082063965
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.3572034877777133,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.2786530791425872,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.20210763723958758,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.13050750731619054,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.0832160846155088,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.05977099940552462,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.02848197370843241,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.01995278526857931,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "6a22a5b4-79ec-4b3c-b023-1ec7b4a2b675",
+   "split": "validation",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/cortexlab/Subjects/KS023/2019-12-07/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.ap.643f1219-ea86-400b-8971-4f7040d0b036.cbin",
+    "byte_range": [
+     6194622615,
+     6202914205
+    ],
+    "bytes": 8291590,
+    "sha256": "ae442a4dbe1dff533e8f9e2b50ed48115c52c2a7dd82cb4ee6b86279eebb25b6"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 13.252511803874793,
+     "noise_p10_uv": 11.377326963139355,
+     "noise_p90_uv": 15.557680786609883,
+     "ln_noise_channel_sd": 0.14551565689310794,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.05436832424727156,
+      0.08047051934381186,
+      0.07232970411958259,
+      0.04165796687556759,
+      0.019936165943743592,
+      0.009787501919478053,
+      0.005094789281205913,
+      0.0026666092140189696
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.422554882714094,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.34832272141349596,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.28502788315837224,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.23627265948184728,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.21849856304515144,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.21440654729652367,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.2031443820285096,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.16231579956797865,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 12.071535797034219,
+     "noise_p10_uv": 10.70667313336303,
+     "noise_p90_uv": 14.001008901670085,
+     "ln_noise_channel_sd": 0.1040906314561742,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.03438999239358945,
+      0.05198807756876589,
+      0.04873574571715962,
+      0.03230676584988853,
+      0.01864165432655482,
+      0.009686953077991172,
+      0.005106952748384578,
+      0.0027383396757124133
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.3288700220951009,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.2452824668865398,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.1639901502952003,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.09393757578155343,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.06580286400958482,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.05306422432169164,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.0355536943269189,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.007543017723963378,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "5bfcf68f-4e0b-46f8-a9e3-8e919d5ddd1c",
+   "split": "validation",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hausserlab/Subjects/PL030/2022-10-17/002/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.9369a7b7-d2fa-4197-b62e-050b0e447066.cbin",
+    "byte_range": [
+     6370576376,
+     6379085091
+    ],
+    "bytes": 8508715,
+    "sha256": "1e686b580f647849efa40a631c79ac7280c57801b9212fd439fb09ceba8d5b2b"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 13.089691085231607,
+     "noise_p10_uv": 10.176397539764913,
+     "noise_p90_uv": 16.43680767264509,
+     "ln_noise_channel_sd": 0.1757763823100559,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.04161046449477053,
+      0.05876071006077893,
+      0.051355224593180676,
+      0.03638036931933536,
+      0.021083943861844767,
+      0.01190806392319671,
+      0.006569941040586796,
+      0.0033850101076609174
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.4661397621594675,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.41709795987373177,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.35862809427987286,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.30016967704796044,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.27107124772190994,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.24899955765794232,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.21741983851856317,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.1890201644331287,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 11.890682553147627,
+     "noise_p10_uv": 8.942534272302945,
+     "noise_p90_uv": 15.183184820487384,
+     "ln_noise_channel_sd": 0.18145766417500783,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.01848441880851486,
+      0.03354291161922999,
+      0.03476010033379243,
+      0.029627490827046358,
+      0.019303934046161663,
+      0.011375611672390172,
+      0.00647343392917823,
+      0.0034722841973167944
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.3119771481617169,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.25547973954716113,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.18843478919530893,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.1296433308417847,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.09828965541327853,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.07961344167034215,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.0445347446492662,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.006520875899710479,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "eb7e9f3f-b79d-4cdd-bc24-b13a4008c1b5",
+   "split": "validation",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/steinmetzlab/Subjects/NR_0027/2022-08-22/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.ap.1f23bd61-ec05-4a7b-b556-d457b40154be.cbin",
+    "byte_range": [
+     6205970157,
+     6214387732
+    ],
+    "bytes": 8417575,
+    "sha256": "2c5a96ce29a25dbf7a707e212def5d0acf62f2c4804caabb407ee8866d62937a"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 17.459918902278137,
+     "noise_p10_uv": 13.60743919321388,
+     "noise_p90_uv": 22.320548093462797,
+     "ln_noise_channel_sd": 0.2020025626336419,
+     "dead_fraction": 0.0026041666666666665,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.1549581222447025,
+      0.2778631884651925,
+      0.21426419529632762,
+      0.07782764514906523,
+      0.023048687278476733,
+      0.009624338465246797,
+      0.00486613006201627,
+      0.002596590364838828
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.7231851791643868,
+       "n_pairs": 1140
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.6730532257618013,
+       "n_pairs": 945
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.612640028638644,
+       "n_pairs": 1500
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.5641580858843629,
+       "n_pairs": 2220
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.5432226298073322,
+       "n_pairs": 1822
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.5331922883767568,
+       "n_pairs": 3580
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.5130512999233756,
+       "n_pairs": 6860
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.36101068983543066,
+       "n_pairs": 55826
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 13.49610900311626,
+     "noise_p10_uv": 11.861175812977143,
+     "noise_p90_uv": 18.283314577926102,
+     "ln_noise_channel_sd": 0.17192909103780069,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.06706380874508075,
+      0.12413163849914097,
+      0.09504958503289924,
+      0.04144221590757362,
+      0.01914900180906421,
+      0.009312919518785465,
+      0.004907907246764582,
+      0.002670309711624314
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.5456508343825527,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.4843468849785428,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.3939198069476135,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.2812305970251612,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.21653189716953747,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.1866459648632797,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.12471644267416837,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.05565436208533066,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "68f5f1e4-5e88-4aa5-8a1a-94b691adb11e",
+   "split": "validation",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/hoferlab/Subjects/SWC_061/2020-11-23/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.ac4d8245-8f04-49c8-afd6-9afe6d3b8122.cbin",
+    "byte_range": [
+     6397865386,
+     6406422329
+    ],
+    "bytes": 8556943,
+    "sha256": "39afa70d8c13e94a16de67b94c3d858adc6d50e6ab53d6fc87590e369e3ccc82"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 13.532512004066646,
+     "noise_p10_uv": 12.293873855154935,
+     "noise_p90_uv": 17.774981294748326,
+     "ln_noise_channel_sd": 0.15971822798843716,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.75,
+      1300.88,
+      2121.33,
+      3459.24,
+      5640.96,
+      9198.67,
+      15000.2
+     ],
+     "psd_band_uv2_per_hz": [
+      0.04267811719294062,
+      0.07269756896253335,
+      0.06634502568557862,
+      0.03985247885676177,
+      0.020681686620944585,
+      0.012094088608152682,
+      0.0064567696009326814,
+      0.003225964680520205
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.3711708610699522,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.31154824059920894,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.2590243873996747,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.21568362439638156,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.20286016855499034,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.195927577325116,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.18778823490640204,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.13279338384581463,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 12.765912877726034,
+     "noise_p10_uv": 11.34894648878301,
+     "noise_p90_uv": 15.674891701220556,
+     "ln_noise_channel_sd": 0.13802752729997952,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.75,
+      1300.88,
+      2121.33,
+      3459.24,
+      5640.96,
+      9198.67,
+      15000.2
+     ],
+     "psd_band_uv2_per_hz": [
+      0.03157400704256989,
+      0.0500589016155802,
+      0.04586908344126703,
+      0.03311462439674801,
+      0.02003980703036165,
+      0.012113364980835456,
+      0.006491819353164905,
+      0.003294482198586872
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.2694429814664383,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.2004217693233049,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.14208486182975238,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.09399400408369529,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.07126995781287476,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.059647003924473946,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.04348094998563758,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.003243549876742588,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  },
+  {
+   "pid": "dab512bd-a02d-4c1f-8dbc-9155a163efc0",
+   "split": "validation",
+   "chunk_index": 750,
+   "n_channels": 384,
+   "source": {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/danlab/Subjects/DY_016/2020-09-12/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.8cb6749e-846b-4c1e-94da-2d026c410921.cbin",
+    "byte_range": [
+     6866448492,
+     6875577018
+    ],
+    "bytes": 9128526,
+    "sha256": "beb231d045f9c0c3e0cb472b196fb105b9bc51b9e9503299e8de8a9ef4127570"
+   },
+   "stats": {
+    "raw": {
+     "noise_median_uv": 16.921856727708185,
+     "noise_p10_uv": 12.635202496556362,
+     "noise_p90_uv": 22.310664411032718,
+     "ln_noise_channel_sd": 0.23176236132021216,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.06884032279168704,
+      0.13797972337542214,
+      0.1301859343465463,
+      0.0636612800092054,
+      0.03428771499887234,
+      0.0167160191397373,
+      0.008379529020262426,
+      0.005809498407056286
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.5338706856114114,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.4628929193044394,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.37724965216902173,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.2984843194234966,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.28863386749416053,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.30220774080889284,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.2611069805291336,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": 0.23507755672353448,
+       "n_pairs": 56112
+      }
+     ]
+    },
+    "car": {
+     "noise_median_uv": 14.619759664173003,
+     "noise_p10_uv": 11.30737883126018,
+     "noise_p90_uv": 19.33202032174158,
+     "ln_noise_channel_sd": 0.21916422579682773,
+     "dead_fraction": 0.0,
+     "psd_band_edges_hz": [
+      300.0,
+      489.21,
+      797.74,
+      1300.87,
+      2121.32,
+      3459.21,
+      5640.9,
+      9198.56,
+      15000.0
+     ],
+     "psd_band_uv2_per_hz": [
+      0.04698918899778456,
+      0.07445581691060738,
+      0.0692950659610074,
+      0.044741681415305316,
+      0.028140739917766656,
+      0.01485564023598698,
+      0.007934512416447312,
+      0.005417864505688243
+     ],
+     "channel_correlation_by_distance": [
+      {
+       "lo_um": 0.0,
+       "hi_um": 20.0,
+       "median_corr": NaN,
+       "n_pairs": 0
+      },
+      {
+       "lo_um": 20.0,
+       "hi_um": 40.0,
+       "median_corr": 0.39009584603167763,
+       "n_pairs": 1145
+      },
+      {
+       "lo_um": 40.0,
+       "hi_um": 60.0,
+       "median_corr": 0.29784943026356775,
+       "n_pairs": 951
+      },
+      {
+       "lo_um": 60.0,
+       "hi_um": 100.0,
+       "median_corr": 0.18351286480629486,
+       "n_pairs": 1508
+      },
+      {
+       "lo_um": 100.0,
+       "hi_um": 150.0,
+       "median_corr": 0.08808132286616224,
+       "n_pairs": 2232
+      },
+      {
+       "lo_um": 150.0,
+       "hi_um": 200.0,
+       "median_corr": 0.06761858892786853,
+       "n_pairs": 1832
+      },
+      {
+       "lo_um": 200.0,
+       "hi_um": 300.0,
+       "median_corr": 0.07118202623420972,
+       "n_pairs": 3600
+      },
+      {
+       "lo_um": 300.0,
+       "hi_um": 500.0,
+       "median_corr": 0.0233493841363989,
+       "n_pairs": 6900
+      },
+      {
+       "lo_um": 500.0,
+       "hi_um": Infinity,
+       "median_corr": -0.013156792232393,
+       "n_pairs": 56112
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

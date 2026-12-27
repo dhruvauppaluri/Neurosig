@@ -51,6 +51,7 @@ def truth_arrays(session: VirtualSession) -> dict[str, np.ndarray]:
         "channel_gain": session.channels.gain,
         "channel_offset_uv": session.channels.offset_uv,
         "channel_noise_uv": session.channels.noise_uv,
+        "channel_common_noise_uv": np.asarray([session.channels.common_noise_uv]),
         "channel_status": session.channels.status,
         "artifact_sample": session.artifacts.sample,
         "artifact_amplitude_uv": session.artifacts.amplitude_uv,

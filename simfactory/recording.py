@@ -111,7 +111,14 @@ def sample_channels(config: Any, priors: PriorSet, placement: Any, seeds: Any) -
     gain = np.clip(1.0 + rec.gain_sd * rng.standard_normal(n_ch), *GAIN_BOUNDS)
     offset = rec.offset_sd_uv * rng.standard_normal(n_ch)
     status = np.where(dead, CHANNEL_DEAD, np.where(noisy, CHANNEL_NOISY, CHANNEL_GOOD)).astype(np.int8)
-    return ChannelState(gain=gain, offset_uv=offset, noise_uv=noise_uv, status=status)
+    if rec.common_noise_uv is not None:
+        common = float(rec.common_noise_uv)
+    else:
+        prior = priors.common_noise_ln()
+        common = 0.0 if prior is None else \
+            float(np.exp(prior[0] + prior[1] * seeds.rng("channels", "common_noise").standard_normal()))
+    return ChannelState(gain=gain, offset_uv=offset, noise_uv=noise_uv, status=status,
+                        common_noise_uv=common * rec.noise_scale)
 
 
 def sample_drift(config: Any, priors: PriorSet, placement: Any, seeds: Any) -> DriftTrace:
@@ -169,6 +176,8 @@ class Recorder:
             raise ValueError("sample rate must be an integer number of samples per block")
         self.n_samples = int(session.n_samples)
         self.rec = session.config.recording
+        if self.rec.decay_model is None:
+            raise ValueError("the session config has no decay model; build sessions with generate_session")
         self.site_xyz = session.placement.array.xyz_um()
         self.n_channels = self.site_xyz.shape[0]
         self.site_y = self.site_xyz[:, 1]
@@ -448,9 +457,19 @@ class Recorder:
         extended = np.concatenate([previous, self._mixed_block(k)], axis=0)
         return oaconvolve(extended, self._fir[:, None], mode="valid", axes=0)
 
+    def _common_noise(self, k: int) -> np.ndarray:
+        """Unit-variance series shared by every live channel, coloured like the channel noise, [block_len]."""
+        def white(block: int) -> np.ndarray:
+            return self.session.seeds.rng("noise", "common", block).standard_normal(self.block_len, dtype=np.float32)
+        extended = np.concatenate([white(k - 1)[-(NOISE_FIR_TAPS - 1):], white(k)])
+        return oaconvolve(extended, self._fir, mode="valid")
+
     def _noise_component(self, k: int, length: int) -> np.ndarray:
         coloured = self._filtered_noise(k)[:length]
         out = (coloured * self.noise_uv.astype(np.float32)[None, :]) * self.gain_any[None, :]
+        common = float(self.session.channels.common_noise_uv)
+        if common > 0:
+            out += (common * self._common_noise(k)[:length, None]) * self.gain_live[None, :]
         dead_idx = np.flatnonzero(self.dead)
         if dead_idx.size:
             dead_rng = self.session.seeds.rng("noise", "dead", k)

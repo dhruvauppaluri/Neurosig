@@ -597,10 +597,17 @@ class FactorySession:
         da = int(np.searchsorted(dets["sample"], s0, side="left"))
         db = int(np.searchsorted(dets["sample"], s1, side="left"))
         dsel = da + _even_positions(db - da, max_spikes)
+        final = int(np.searchsorted(self._spike_sample, round(self.final_until_s() * self.fs), side="left"))
+        with self._lock:
+            missed = a + np.flatnonzero(~self._matched[a:max(a, min(b, final))])
+        msel = missed[_even_positions(len(missed), max_spikes)]
         return {"t0": t0, "t1": t1,
                 "spikes": {"t": self._spike_time[sel].tolist(), "n": self._spike_neuron[sel].tolist()},
                 "detections": {"t": (dets["sample"][dsel] / self.fs).tolist(), "ch": dets["channel"][dsel].tolist(),
-                               "cls": ["tp" if v else "fp" for v in dets["tp"][dsel]]},
+                               "cls": ["tp" if v else "fp" for v in dets["tp"][dsel]], "k": dsel.tolist()},
+                "missed": {"s": msel.tolist(), "n": self._spike_neuron[msel].tolist(),
+                           "t": self._spike_time[msel].tolist()},
+                "missed_total": int(len(missed)),
                 "total_spikes": int(b - a), "shown_spikes": int(len(sel)),
                 "detections_total": int(db - da), "detections_shown": int(len(dsel))}
 

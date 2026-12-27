@@ -21,7 +21,7 @@ A viewer position is a display transform; errors are computed in `probe_um` only
 | `GET /sessions/{id}` | | `Status` |
 | `GET /sessions/{id}/manifest` | | `Manifest` (409 until ground truth is ready) |
 | `GET /sessions/{id}/timeline` | `bins` (<=2000) | `Timeline` for the whole session |
-| `GET /sessions/{id}/raster` | `t0,t1,max_spikes` | `{t0,t1,spikes:{t:[],n:[]},detections:{t:[],ch:[],cls:[]},total_spikes,shown_spikes}` (subsampling is stated by the two counts) |
+| `GET /sessions/{id}/raster` | `t0,t1,max_spikes` | `{t0,t1,spikes:{t:[],n:[]},detections:{k:[],t:[],ch:[],cls:[]},missed:{s:[],n:[],t:[]},total_spikes,shown_spikes,detections_total,missed_total}` (subsampling is stated by the two counts) |
 | `GET /sessions/{id}/neurons/{n}` | `t` | `NeuronDetail` |
 | `GET /sessions/{id}/events/{k}` | | `EventDetail` (k = detection index) |
 | `GET /sessions/{id}/missed/{s}` | | `EventDetail` with `cls:"fn"` (s = spike index) |

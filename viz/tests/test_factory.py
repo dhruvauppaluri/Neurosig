@@ -301,6 +301,10 @@ class FactoryApiTests(unittest.TestCase):
         raster = self.client.get(f"{BASE}/sessions/{self.a}/raster",
                                  params={"t0": 0.0, "t1": 2.0, "max_spikes": 20000}).json()
         self.assertEqual(raster["total_spikes"], raster["shown_spikes"])
+        self.assertEqual(raster["missed_total"] + raster["detections"]["cls"].count("tp"), raster["total_spikes"])
+        for k, cls in list(zip(raster["detections"]["k"], raster["detections"]["cls"]))[:3]:
+            event = self.client.get(f"{BASE}/sessions/{self.a}/events/{k}").json()
+            self.assertEqual(event["cls"], cls)
         streamed_i: list[int] = []
         streamed_n: list[int] = []
         streamed_t: list[float] = []

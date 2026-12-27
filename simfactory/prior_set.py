@@ -108,6 +108,11 @@ class PriorSet:
         return float(self.payload["dynamics"][key])
 
     @property
+    def private_loading_sd(self) -> float:
+        """Half-normal scale of neuron-private slow rate fluctuations; 0 when the priors do not describe them."""
+        return float(self.payload["dynamics"].get("private_loading_sd", 0.0))
+
+    @property
     def decay_model(self) -> str:
         """Spatial decay that ``decay_um`` was defined with. A length constant means nothing without it."""
         return str(self.payload.get("decay_model", "offset_reciprocal"))

@@ -2,7 +2,7 @@
 
 Per step h = spike_dt_s and neuron i:
 
-    log lambda_i = log(rate_scale * base_i) + drive_i(t) - normaliser_i - correction_i
+    log lambda_i = log(rate_scale * base_i) + drive_i(t) + private_i(t) - normaliser_i - correction_i
                    + burst_gain_i * B_i(t) - adapt_gain_i * A_i(t) + coupling_gain * (W @ C)(t)
 
 with the rate clipped at 400 Hz and P(spike in step) = 1 - exp(-lambda h). ``normaliser_i`` is the log time-mean of
@@ -22,7 +22,7 @@ import scipy.sparse as sp
 
 from simfactory.config import FactoryConfig
 from simfactory.contracts import Behavior, NeuronTable, SpikeTrains, StateSeries
-from simfactory.latent import log_rate_drive
+from simfactory.latent import log_rate_drive, ou_process
 from simfactory.seeds import SeedTree
 
 LOG_MAX_RATE = math.log(400.0)
@@ -32,6 +32,7 @@ CALIBRATION_REPLICATES = 4
 CALIBRATION_ITERATIONS = 3
 CORRECTION_LIMIT = 4.0
 COUPLING_TAU_S = 0.01
+PRIVATE_TAU_S = 5.0                  # assumed time constant of neuron-private rate fluctuations
 POSITIVE_SYNAPSE_FRACTION = 0.8
 ATTENUATION_DEPTH = 0.25
 ATTENUATION_TAU_S = 0.01
@@ -137,6 +138,15 @@ def _refractory_steps(neurons: NeuronTable, h: float) -> np.ndarray:
     return (np.ceil(neurons["refractory_ms"] / 1000.0 / h - 1e-9) + 1).astype(np.int64)
 
 
+def private_drive(neurons: NeuronTable, n_steps: int, dt: float, seeds: SeedTree) -> np.ndarray:
+    """Slow log-rate fluctuation of each neuron that no other neuron shares, [T, N]. Not a latent factor."""
+    out = np.zeros((n_steps, len(neurons)))
+    for i in np.flatnonzero(neurons["private_loading"] > 0):
+        out[:, i] = neurons["private_loading"][i] * ou_process(n_steps, dt, PRIVATE_TAU_S,
+                                                               seeds.rng("spikes", "private", int(i)))
+    return out
+
+
 def generate_spikes(config: FactoryConfig, neurons: NeuronTable, latent: StateSeries, behavior: Behavior,
                     seeds: SeedTree) -> SpikeTrains:
     n = len(neurons)
@@ -147,6 +157,7 @@ def generate_spikes(config: FactoryConfig, neurons: NeuronTable, latent: StateSe
         return empty
 
     drive = log_rate_drive(config, neurons, latent, behavior).astype(np.float64)
+    drive += private_drive(neurons, latent.n, latent.dt_s, seeds)
     drive_max = drive.max(axis=0)
     normaliser = drive_max + np.log(np.mean(np.exp(drive - drive_max), axis=0))
     target = float(config.population.rate_scale) * np.asarray(neurons["base_rate_hz"], dtype=np.float64)

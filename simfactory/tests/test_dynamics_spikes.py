@@ -34,7 +34,8 @@ def make_neurons(n: int, seed: int = 0, base_hz: float = 3.0, loading_sd: float 
         "repol_ratio": np.full(n, 0.35), "repol_ms": np.full(n, 0.25), "prepeak_ratio": np.full(n, 0.08),
         "decay_um": np.full(n, 35.0), "propagation_ms_per_mm": np.full(n, 0.6),
         "global_loading": rng.normal(0.0, loading_sd, n), "region_loading": rng.normal(0.0, loading_sd, n),
-        "osc_loading": rng.normal(0.0, 0.1, n), "stim_gain": rng.normal(0.0, 0.4, n),
+        "osc_loading": rng.normal(0.0, 0.1, n), "private_loading": np.zeros(n),
+        "stim_gain": rng.normal(0.0, 0.4, n),
         "stim_ipsi_gain": np.zeros(n), "choice_gain": rng.normal(0.0, 0.15, n),
         "movement_gain": rng.normal(0.15, 0.3, n), "movement_dir_gain": rng.normal(0.0, 0.1, n),
         "movement_lag_s": rng.normal(0.05, 0.05, n), "lick_gain": rng.normal(0.0, 0.2, n),
@@ -282,6 +283,22 @@ class TestSpikes(unittest.TestCase):
         independent = mean_pair_corr(0.0)
         shared = mean_pair_corr(2.0)
         self.assertGreater(shared, independent + 0.005)
+
+    def test_private_loading_raises_fano_but_not_pairwise_correlation(self) -> None:
+        config = config_for(60.0, mode="independent", behavior="passive")
+        base = make_neurons(24, base_hz=8.0)
+        fano, corr = [], []
+        for private in (0.0, 0.8):
+            neurons = zero_columns(base, private_loading=private)
+            seeds, behavior, latent = build_latent(config, neurons)
+            spikes = generate_spikes(config, neurons, latent, behavior, seeds)
+            counts = np.histogram2d(spikes.times_s, spikes.neuron_id,
+                                    bins=[np.arange(0.0, 61.0), np.arange(25) - 0.5])[0]
+            fano.append(np.median(counts.var(axis=0) / counts.mean(axis=0)))
+            matrix = np.corrcoef(counts.T)
+            corr.append(np.mean(matrix[np.triu_indices(24, k=1)]))
+        self.assertGreater(fano[1], 1.8 * fano[0])
+        self.assertLess(abs(corr[1] - corr[0]), 0.05)
 
     def test_positive_burst_gain_raises_short_isi_fraction(self) -> None:
         config = config_for(10.0, behavior="passive")

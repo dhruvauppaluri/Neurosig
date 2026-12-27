@@ -37,6 +37,7 @@ NEURON_COLUMNS: dict[str, str] = {
     "global_loading": "log-rate per unit of the global factor",
     "region_loading": "log-rate per unit of its own region factor",
     "osc_loading": "log-rate per unit of the oscillation",
+    "private_loading": "log-rate SD of a slow fluctuation private to the neuron (>= 0)",
     "stim_gain": "log-rate per unit contralateral contrast drive",
     "stim_ipsi_gain": "log-rate per unit ipsilateral contrast drive",
     "choice_gain": "log-rate per unit signed choice drive",

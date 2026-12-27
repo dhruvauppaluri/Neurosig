@@ -133,6 +133,7 @@ def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str
         "region_loading": rng("region_loading").normal(0.0, priors.region_value(region, "region_loading_sd"), n)
         * shared,
         "osc_loading": rng("osc_loading").normal(0.0, priors.dynamics("osc_loading_sd"), n) * shared,
+        "private_loading": np.abs(rng("private_loading").normal(0.0, priors.private_loading_sd, n)),
         "stim_gain": stim,
         "stim_ipsi_gain": stim_ipsi,
         "choice_gain": rng("choice_gain").normal(0.0, priors.region_value(region, "choice_gain_sd"), n),

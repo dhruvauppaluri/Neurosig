@@ -21,6 +21,15 @@ Use `.venv/bin/python` after `bash scripts/setup.sh`. Locks in `requirements*.tx
 - Claim C5G IBL playback as the CAR/4σ detector. That board path is the no-CAR 32 kHz adaptation.
 - Report area, power, or clock as measured unless the tool actually ran. The 100 MHz figure on the generic pipeline is an assumption; C5G is a 50 MHz fit of a different schedule.
 
+## Brain Factory (`simfactory/`, `docs/brain-factory.md`, `reports/simfactory/`)
+
+Seeded generator of synthetic mouse Neuropixels sessions with exact ground truth, plus the `/factory` dashboard.
+
+- `placeholder` priors are never calibrated values. `ibl_v1` is fitted on calibration mice only; do not tune on the validation split and do not read the locked split (`reports/simfactory/split_manifest.json`).
+- Synthetic scores are accuracy against simulator truth. Report the spike-free null and the peak-channel baseline next to any localization error.
+- Randomness goes through named streams in `seeds.py`; adding a draw to an existing stream changes every session after it.
+- Monkey NLB data is a kinematics reference only and must not enter the mouse priors.
+
 ## Tests
 
 ```sh

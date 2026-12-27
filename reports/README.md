@@ -16,6 +16,7 @@ JSON and markdown here are measured results, not targets. Prefer the files in th
 | `phase6/corrected_history/CORRECTED_PHASE3_4.md` | Phase 3–4 IBL numbers on the probe clock |
 | `localization-benchmark-v3.json` | synthetic + MEArec localization |
 | `neuropixels-decoder.json`, `synthetic-decoder.json` | Q8.8 count-decoder software/RTL |
+| `simfactory/` | Brain Factory: calibration, comparison with validation mice, stress tests, acceptance. Synthetic scores are against simulator truth only |
 | `regression-summary.json` | last `scripts/run_regression.py` |
 
 ## Historical (kept, some conclusions superseded)

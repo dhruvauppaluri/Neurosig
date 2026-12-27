@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest import mock
 import zlib
 
 import numpy as np
 
 from simfactory.calibrate import extract, raw_noise, refine, simstats
-from simfactory.config import small_config
+from simfactory.config import FactoryConfig, small_config
 from simfactory.generate import generate_session
 from simfactory.prior_set import load_priors
 
@@ -49,6 +52,35 @@ class RefineTests(unittest.TestCase):
         centre, spread = refine.robust_mean_sd(values)
         self.assertAlmostEqual(centre, 3.0, delta=0.05)
         self.assertAlmostEqual(spread, 0.5, delta=0.05)
+
+    def test_shape_and_wheel_matching_reproduce_the_measurements(self) -> None:
+        payload = json.loads(json.dumps(load_priors("placeholder").payload))
+        rng = np.random.default_rng(5)
+        window = {"cls": np.array(["broad"] * 50 + ["narrow"] * 50), "trough_ms": 0.09 + 0.01 * rng.random(100),
+                  "peak_to_trough_ms": np.full(100, 0.4), "repol_ratio": np.full(100, 0.35)}
+        session = {"wheel_peak_speed_rad_s_median": np.array([2.5]), "wheel_movement_duration_s_median": np.array([0.33])}
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(refine, "WORK_PATH", Path(folder) / "work.json"), \
+                mock.patch.object(refine, "SHAPE_DRAWS", 60), mock.patch.object(refine, "SEEDS", [1, 2, 3]):
+            payload.setdefault("evidence_detail", {})
+            shapes = refine.match_shapes(payload, window)
+            wheel = refine.match_wheel(payload, session)
+        for cls in ("broad", "narrow"):
+            for key, value in shapes[cls]["target"].items():
+                self.assertAlmostEqual(shapes[cls]["history"][-1][key] / value, 1.0, delta=0.08, msg=f"{cls} {key}")
+        self.assertAlmostEqual(wheel[-1]["wheel_peak_speed_rad_s_median"], 2.5, delta=0.1)
+        self.assertAlmostEqual(wheel[-1]["wheel_movement_duration_s_median"], 0.33, delta=0.03)
+
+    def test_priors_noise_model_reaches_the_config_and_an_explicit_value_wins(self) -> None:
+        priors = load_priors("placeholder")
+        payload = json.loads(json.dumps(priors.payload))
+        payload["session"].update({"noise_spatial_um": 95.0, "noise_shared_fraction": 0.5, "noise_band_db": [0.0] * 8})
+        changed = type(priors)(payload, source="test")
+        session = generate_session(small_config(0.5, **{"recording.noise_shared_fraction": 0.1}), 1, priors=changed)
+        recording = session.config.recording
+        self.assertEqual((recording.noise_spatial_um, recording.noise_shared_fraction), (95.0, 0.1))
+        self.assertEqual(recording.noise_band_db, (0.0,) * 8)
+        self.assertEqual(FactoryConfig.from_dict(json.loads(json.dumps(session.config.to_dict()))), session.config)
 
     def test_adjust_moves_parameters_toward_the_target(self) -> None:
         payload = json.loads(json.dumps(load_priors("placeholder").payload))

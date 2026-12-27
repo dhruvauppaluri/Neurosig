@@ -39,6 +39,9 @@ ARTIFACT_DURATION_MS = (1.0, 4.0)
 NOISE_FIR_TAPS = 129
 NOISE_BAND_HZ = (300.0, 5000.0)
 NOISE_BAND_POWER_DROP_DB = 6.0
+NOISE_BAND_EDGES_HZ = tuple(float(v) for v in np.geomspace(300.0, 15000.0, 9))
+NOISE_SPATIAL_UM = 60.0            # used when neither the config nor the priors set them
+NOISE_SHARED_FRACTION = 0.3
 _TEMPLATE_CACHE_SIZE = 4096
 
 
@@ -156,11 +159,23 @@ def sample_artifacts(config: Any, placement: Any, seeds: Any) -> Artifacts:
     return Artifacts(sample=sample, amplitude_uv=amplitude, duration_ms=duration, channel_gain=channel_gain)
 
 
-def _noise_fir(fs: float) -> np.ndarray:
-    """Mild low-pass: power falls by NOISE_BAND_POWER_DROP_DB between the band edges; unit output variance."""
-    low, high = NOISE_BAND_HZ
-    ratio = 10.0 ** (-NOISE_BAND_POWER_DROP_DB / 20.0)
-    taps = firwin2(NOISE_FIR_TAPS, [0.0, low, high, fs / 2.0], [1.0, 1.0, ratio, ratio], fs=fs)
+def _noise_fir(fs: float, band_db: tuple[float, ...] | None = None) -> np.ndarray:
+    """Noise colouring filter with unit output variance.
+
+    ``band_db`` is the power in each band of NOISE_BAND_EDGES_HZ, interpolated between band centres. Without it, a
+    mild low-pass: power falls by NOISE_BAND_POWER_DROP_DB between the edges of NOISE_BAND_HZ.
+    """
+    if band_db is None:
+        low, high = NOISE_BAND_HZ
+        ratio = 10.0 ** (-NOISE_BAND_POWER_DROP_DB / 20.0)
+        freqs, gains = [0.0, low, high, fs / 2.0], [1.0, 1.0, ratio, ratio]
+    else:
+        centres = np.sqrt(np.multiply(NOISE_BAND_EDGES_HZ[:-1], NOISE_BAND_EDGES_HZ[1:]))
+        keep = centres < fs / 2.0
+        amplitude = 10.0 ** (np.asarray(band_db)[keep] / 20.0)
+        freqs = [0.0, *centres[keep], fs / 2.0]
+        gains = [amplitude[0], *amplitude, amplitude[-1]]
+    taps = firwin2(NOISE_FIR_TAPS, freqs, gains, fs=fs)
     return (taps / np.sqrt(np.sum(taps**2))).astype(np.float32)
 
 
@@ -214,7 +229,7 @@ class Recorder:
         self._blocks = _LRU(2)
         self._mixed = _LRU(3)
         self._noise_chol = self._cholesky_mixing()
-        self._fir = _noise_fir(fs)
+        self._fir = _noise_fir(fs, self.rec.noise_band_db)
 
     # ----- public API -------------------------------------------------------------------------------------
 
@@ -426,9 +441,11 @@ class Recorder:
 
     def _cholesky_mixing(self) -> np.ndarray:
         """Lower-triangular L with L L^T = (1 - f) I + f exp(-d / lambda): f is the correlated variance fraction."""
-        frac = float(self.rec.noise_shared_fraction)
+        shared, length = self.rec.noise_shared_fraction, self.rec.noise_spatial_um
+        frac = NOISE_SHARED_FRACTION if shared is None else float(shared)
+        length = NOISE_SPATIAL_UM if length is None else float(length)
         dist = np.linalg.norm(self.site_xyz[:, None, :] - self.site_xyz[None, :, :], axis=2)
-        kernel = np.exp(-dist / float(self.rec.noise_spatial_um))
+        kernel = np.exp(-dist / length)
         corr = frac * kernel + (1.0 - frac) * np.eye(self.n_channels)
         jitter = 1e-9
         while True:

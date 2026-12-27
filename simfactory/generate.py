@@ -27,6 +27,8 @@ def generate_session(
     priors = priors or load_priors(config.priors)
     if config.recording.decay_model is None:
         config = config.with_updates({"recording.decay_model": priors.decay_model})
+    config = config.with_updates({f"recording.{key}": value for key, value in priors.noise_model().items()
+                                  if getattr(config.recording, key) is None})
     seeds = SeedTree(int(seed), dict(seed_overrides or {}))
     placement = place_probe(config, priors, seeds)
     neurons = sample_neurons(config, priors, placement, seeds)

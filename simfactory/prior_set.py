@@ -104,6 +104,11 @@ class PriorSet:
         mean = self.payload["session"].get("ln_common_noise_uv_mean")
         return None if mean is None else (float(mean), float(self.payload["session"]["ln_common_noise_uv_sd"]))
 
+    def noise_model(self) -> dict[str, Any]:
+        """Recording fields that describe noise colour and spread; keys the priors do not describe are absent."""
+        keys = ("noise_spatial_um", "noise_shared_fraction", "noise_band_db")
+        return {k: self.payload["session"][k] for k in keys if k in self.payload["session"]}
+
     def dynamics(self, key: str) -> float:
         return float(self.payload["dynamics"][key])
 

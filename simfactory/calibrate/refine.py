@@ -4,6 +4,7 @@ Only calibration mice are used. Two kinds of step:
 
 1. Unit fixes that need no simulation: waveform-trough amplitude instead of the sorter's amplitude, robust shape
    spread, lick rate from de-duplicated licks, measured AP noise and common mode (raw_noise.json).
+   Spike shape, wheel movement and noise colour are then matched against their own estimators.
 2. Fixed-point matching. Parameters are nudged until the estimators of extract.py give the same value on simulated
    sessions as on the 12 calibration windows. The targets and what each iteration achieved go into the report.
 
@@ -25,13 +26,17 @@ from typing import Any
 import numpy as np
 
 from simfactory.calibrate import splits
-from simfactory.calibrate.extract import EXTRACT_DIR
+from simfactory.behavior import sample_behavior
+from simfactory.calibrate.extract import EXTRACT_DIR, waveform_features, wheel_bouts
 from simfactory.calibrate.raw_noise import OUT_PATH as RAW_NOISE_PATH, measure
 from simfactory.calibrate.simstats import simulate_statistics
 from simfactory.config import FactoryConfig
 from simfactory.generate import generate_session
+from simfactory.population import _shape_columns
 from simfactory.prior_set import load_priors, validate_priors
 from simfactory.recording import Recorder
+from simfactory.seeds import SeedTree
+from simfactory.waveforms import neuron_shape, template_kernel
 
 REPORT_DIR = splits.REPO / "reports" / "simfactory"
 DIRECT_PATH = REPORT_DIR / "ibl_v1_direct.json"
@@ -45,6 +50,9 @@ ITERATIONS = 8
 DAMPING = 0.7
 LICK_DEDUP_S = 0.05                      # tongue detections closer than this are one lick
 LICK_BOUT_GAP_S = 0.5
+NEAR_UM, FAR_UM = 30.0, 120.0            # inside the 20-40 and 100-150 um bins of raw_noise.measure
+SHAPE_MATCHED = ("trough_ms", "peak_to_trough_ms", "repol_ratio")
+SHAPE_DRAWS = 400
 BOUNDS = {"burst_gain_mean": (0.0, 6.0), "refractory_ms": (0.5, 4.0), "loading": (0.02, 1.5), "gain_sd": (0.02, 3.0),
           "tau_s": (0.2, 60.0), "region_loading_mean_ratio": (0.0, 3.0)}
 
@@ -238,22 +246,91 @@ def simulated_noise(path: str, seeds: list[int], workers: int = 4) -> list[dict[
         return list(pool.map(_noise_one, [(path, s) for s in seeds]))
 
 
-def match_noise(payload: dict[str, Any], iterations: int = 3) -> list[dict[str, float]]:
-    """Total CAR noise includes hash and spikes, so the generator's own noise SD must be lower than the target."""
-    target = noise_targets("calibration")
+def noise_shape(stats: list[dict[str, Any]]) -> dict[str, Any]:
+    """Medians over recordings: noise level, spectrum relative to its mean (dB) and correlation at two distances."""
+    def corr(lo: float) -> float:
+        return float(np.nanmedian([next(c["median_corr"] for c in s["car"]["channel_correlation_by_distance"]
+                                        if c["lo_um"] <= lo < c["hi_um"]) for s in stats]))
+    db = np.array([10.0 * np.log10(s["car"]["psd_band_uv2_per_hz"]) for s in stats])
+    return {"car_ln": float(np.mean(np.log([s["car"]["noise_median_uv"] for s in stats]))),
+            "raw_median": float(np.median([s["raw"]["noise_median_uv"] for s in stats])),
+            "band_db": np.median(db - db.mean(axis=1, keepdims=True), axis=0).tolist(),
+            "corr_near": corr(NEAR_UM), "corr_far": corr(FAR_UM)}
+
+
+def match_noise(payload: dict[str, Any], iterations: int = 6) -> dict[str, Any]:
+    """Level, spectrum and spatial spread of the generator noise, given that hash and spikes add their own share.
+
+    CAR noise is matched. The correlated part has covariance f exp(-d / L): the level at two distances fixes f and L.
+    """
+    target = noise_shape([r["stats"] for r in _insertions("calibration")])
+    session = payload["session"]
+    session.update({"noise_shared_fraction": 0.4, "noise_spatial_um": 60.0, "noise_band_db": target["band_db"]})
     history = []
+    for step in range(iterations + 1):
+        WORK_PATH.write_text(json.dumps(payload))
+        got = noise_shape(simulated_noise(str(WORK_PATH), NOISE_SEEDS))
+        history.append({**got, **{k: session[k] for k in ("ln_noise_uv_mean", "noise_shared_fraction",
+                                                          "noise_spatial_um")}})
+        if step == iterations:
+            break
+        own, want, have = (np.exp(2 * v) for v in (session["ln_noise_uv_mean"], target["car_ln"], got["car_ln"]))
+        session["ln_noise_uv_mean"] = float(0.5 * np.log(max(own + want - have, 9.0)))
+        db = np.asarray(session["noise_band_db"]) + DAMPING * (np.subtract(target["band_db"], got["band_db"]))
+        session["noise_band_db"] = np.round(np.clip(db - db.max(), -40.0, 0.0), 3).tolist()
+        fraction, length = session["noise_shared_fraction"], session["noise_spatial_um"]
+        near = fraction * np.exp(-NEAR_UM / length) + DAMPING * (target["corr_near"] - got["corr_near"])
+        far = fraction * np.exp(-FAR_UM / length) + DAMPING * (target["corr_far"] - got["corr_far"])
+        near, far = float(np.clip(near, 0.05, 0.9)), float(np.clip(far, 0.01, 0.85))
+        length = float(np.clip((FAR_UM - NEAR_UM) / np.log(max(near / far, 1.05)), 15.0, 400.0))
+        session["noise_spatial_um"] = round(length, 3)
+        session["noise_shared_fraction"] = round(float(np.clip(near * np.exp(NEAR_UM / length), 0.0, 0.95)), 4)
+    return {"target": target, "history": history}
+
+
+def match_wheel(payload: dict[str, Any], session: dict[str, np.ndarray], iterations: int = 5) -> list[dict[str, float]]:
+    """A bout measured above a speed threshold is shorter than the movement that made it, so match the measurement."""
+    target = {k: float(np.nanmedian(session[k])) for k in ("wheel_peak_speed_rad_s_median",
+                                                           "wheel_movement_duration_s_median")}
+    behavior, history = payload["behavior"], []
     for _ in range(iterations):
         WORK_PATH.write_text(json.dumps(payload))
-        stats = simulated_noise(str(WORK_PATH), NOISE_SEEDS)
-        car = np.array([s["car"]["noise_median_uv"] for s in stats])
-        raw = np.array([s["raw"]["noise_median_uv"] for s in stats])
-        history.append({"target_car_ln": float(np.log(target["car_uv"]).mean()), "car_ln": float(np.log(car).mean()),
-                        "target_raw_median": float(np.median(target["raw_uv"])), "raw_median": float(np.median(raw)),
-                        "ln_noise_uv_mean": payload["session"]["ln_noise_uv_mean"]})
-        own = np.exp(payload["session"]["ln_noise_uv_mean"])
-        got, want = float(np.exp(np.log(car).mean())), float(np.exp(np.log(target["car_uv"]).mean()))
-        payload["session"]["ln_noise_uv_mean"] = float(np.log(np.sqrt(max(own ** 2 + want ** 2 - got ** 2, 9.0))))
-    return history
+        priors, config, bouts = load_priors(str(WORK_PATH)), FactoryConfig(duration_s=300.0), []
+        for seed in SEEDS:
+            series = sample_behavior(config, priors, SeedTree(seed, {})).series
+            bouts.append(wheel_bouts(series.values["wheel_velocity_rad_s"], series.t_s))
+        got = {"wheel_peak_speed_rad_s_median": float(np.median([np.median([b[2] for b in s]) for s in bouts])),
+               "wheel_movement_duration_s_median": float(np.median([np.median([b[1] - b[0] for b in s]) for s in bouts]))}
+        history.append({**got, "wheel_speed_peak_rad_s": behavior["wheel_speed_peak_rad_s"],
+                        "movement_duration_s": behavior["movement_duration_s"]})
+        for key, name in (("wheel_speed_peak_rad_s", "wheel_peak_speed_rad_s_median"),
+                          ("movement_duration_s", "wheel_movement_duration_s_median")):
+            behavior[key] = round(float(behavior[key] * target[name] / got[name]), 5)
+    return [{"target": target}, *history]
+
+
+def match_shapes(payload: dict[str, Any], window: dict[str, np.ndarray], iterations: int = 6) -> dict[str, Any]:
+    """Shape priors such that waveform_features on generated templates returns the medians measured on real units."""
+    out: dict[str, Any] = {}
+    for narrow, cls in ((False, "broad"), (True, "narrow")):
+        block = payload["cell_classes"][cls]
+        target = {k: float(np.nanmedian(window[k][window["cls"] == cls])) for k in SHAPE_MATCHED}
+        history = []
+        for _ in range(iterations):
+            WORK_PATH.write_text(json.dumps(payload))
+            draws = _shape_columns(load_priors(str(WORK_PATH)), lambda key: np.random.default_rng([301, *key.encode()]),
+                                   np.full(SHAPE_DRAWS, narrow))
+            features = [waveform_features(template_kernel(neuron_shape(draws, i), np.zeros(1), 30_000.0)[:, 0], 30_000.0)
+                        for i in range(SHAPE_DRAWS)]
+            got = {k: float(np.nanmedian([f[k] for f in features])) for k in SHAPE_MATCHED}
+            history.append(got)
+            for key in SHAPE_MATCHED:
+                block[key][0] = round(block[key][0] * (target[key] / got[key]) ** DAMPING, 6)
+        out[cls] = {"target": target, "history": history}
+        for key in SHAPE_MATCHED:
+            _note(payload, f"{cls}.{key}", "inferred", "matched so that the feature estimator returns the calibration "
+                  "median on generated templates; spread is the measured one")
+    return out
 
 
 def main() -> None:
@@ -264,6 +341,11 @@ def main() -> None:
     window, session, tau, n_units = real_arrays("calibration")
     table_file = np.load(EXTRACT_DIR / "table_units_calibration.npz", allow_pickle=True)
     fixes = apply_unit_fixes(payload, window, {k: table_file[k] for k in table_file.files})
+    fixes["shapes"] = match_shapes(payload, window)
+    wheel_history = match_wheel(payload, session)
+    print("wheel", wheel_history[0], wheel_history[-1], flush=True)
+    noise_history = match_noise(payload)
+    print("noise", noise_history["target"], noise_history["history"][-1], flush=True)
     payload["dynamics"].update({"private_loading_sd": 0.3, "region_loading_mean_ratio": 0.5})
     target = summary(window, session, tau)
     history: list[dict[str, Any]] = []
@@ -280,19 +362,21 @@ def main() -> None:
             best = (loss, copy.deepcopy(payload))
         adjust(payload, target, got)
     payload = best[1]
-    noise_history = match_noise(payload)
-    print("noise", noise_history[-1])
 
     matched = "matched by simulation to the calibration windows (refine.py), using the same estimator on both sides"
     for key in ("burst_gain_mean", "refractory_ms", "global_loading_sd", "region_loading_sd", "movement_gain_sd",
-                "stim_gain_sd", "choice_gain_sd", "private_loading_sd", "region_loading_mean_ratio", "global_tau_s", "region_tau_s",
-                "ln_drift_um_mean"):
+                "stim_gain_sd", "choice_gain_sd", "private_loading_sd", "region_loading_mean_ratio", "global_tau_s",
+                "region_tau_s", "ln_drift_um_mean"):
         _note(payload, key, "inferred", matched)
     for key in ("ln_noise_uv_mean", "ln_noise_uv_sd"):
         _note(payload, key, "inferred", "raw AP chunks: generator noise such that total CAR noise (noise, hash and "
               "spikes) matches; the hash share itself is a placeholder")
+    for key in ("noise_band_db", "noise_shared_fraction", "noise_spatial_um"):
+        _note(payload, key, "inferred", "raw AP chunks: spectrum and channel correlation at 30 and 120 um after CAR match")
+    for key in ("wheel_speed_peak_rad_s", "movement_duration_s"):
+        _note(payload, key, "inferred", "matched so that wheel_bouts returns the calibration medians")
     payload["evidence"].update({"noise": "inferred", "history": "placeholder", "loadings": "inferred"})
-    payload["version"] = "ibl-v1.1"
+    payload["version"] = "ibl-v1.2"
     payload["provenance"]["refine"] = {
         "script": "simfactory/calibrate/refine.py", "direct_sha256": hashlib.sha256(DIRECT_PATH.read_bytes()).hexdigest(),
         "raw_noise_sha256": hashlib.sha256(RAW_NOISE_PATH.read_bytes()).hexdigest(), "seeds": SEEDS,
@@ -305,7 +389,7 @@ def main() -> None:
     Path(REPORT_PATH).write_text(json.dumps(
         {"version": "refine-1", "command": "python -m simfactory.calibrate.refine", "split": "calibration",
          "target": target, "unit_fixes": fixes, "history": history, "chosen_loss": best[0],
-         "noise_history": noise_history}, indent=1) + "\n")
+         "noise_history": noise_history, "wheel_history": wheel_history}, indent=1) + "\n")
     print("wrote", PRIORS_PATH, "loss", best[0], "digest", load_priors("ibl_v1").digest)
 
 

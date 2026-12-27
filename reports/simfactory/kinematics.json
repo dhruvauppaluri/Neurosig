@@ -1,0 +1,6055 @@
+{
+  "area2_source": {
+    "dandiset": "000127",
+    "licence": "CC-BY-4.0",
+    "range_stats": {
+      "block_bytes": 1048576,
+      "budget_bytes": 157286400,
+      "bytes_fetched": 81191498,
+      "n_requests": 78,
+      "ranges": [
+        [
+          0,
+          1048575
+        ],
+        [
+          1814036480,
+          1815085055
+        ],
+        [
+          1822425088,
+          1822876233
+        ],
+        [
+          1815085056,
+          1816133631
+        ],
+        [
+          1816133632,
+          1817182207
+        ],
+        [
+          1817182208,
+          1818230783
+        ],
+        [
+          1818230784,
+          1819279359
+        ],
+        [
+          1819279360,
+          1820327935
+        ],
+        [
+          1820327936,
+          1821376511
+        ],
+        [
+          1821376512,
+          1822425087
+        ],
+        [
+          871366656,
+          872415231
+        ],
+        [
+          34603008,
+          35651583
+        ],
+        [
+          1048576,
+          2097151
+        ],
+        [
+          2097152,
+          3145727
+        ],
+        [
+          3145728,
+          4194303
+        ],
+        [
+          4194304,
+          5242879
+        ],
+        [
+          5242880,
+          6291455
+        ],
+        [
+          6291456,
+          7340031
+        ],
+        [
+          7340032,
+          8388607
+        ],
+        [
+          8388608,
+          9437183
+        ],
+        [
+          9437184,
+          10485759
+        ],
+        [
+          10485760,
+          11534335
+        ],
+        [
+          11534336,
+          12582911
+        ],
+        [
+          12582912,
+          13631487
+        ],
+        [
+          13631488,
+          14680063
+        ],
+        [
+          14680064,
+          15728639
+        ],
+        [
+          15728640,
+          16777215
+        ],
+        [
+          16777216,
+          17825791
+        ],
+        [
+          17825792,
+          18874367
+        ],
+        [
+          18874368,
+          19922943
+        ],
+        [
+          19922944,
+          20971519
+        ],
+        [
+          20971520,
+          22020095
+        ],
+        [
+          22020096,
+          23068671
+        ],
+        [
+          23068672,
+          24117247
+        ],
+        [
+          24117248,
+          25165823
+        ],
+        [
+          25165824,
+          26214399
+        ],
+        [
+          26214400,
+          27262975
+        ],
+        [
+          27262976,
+          28311551
+        ],
+        [
+          28311552,
+          29360127
+        ],
+        [
+          29360128,
+          30408703
+        ],
+        [
+          30408704,
+          31457279
+        ],
+        [
+          31457280,
+          32505855
+        ],
+        [
+          32505856,
+          33554431
+        ],
+        [
+          33554432,
+          34603007
+        ],
+        [
+          35651584,
+          36700159
+        ],
+        [
+          36700160,
+          37748735
+        ],
+        [
+          37748736,
+          38797311
+        ],
+        [
+          38797312,
+          39845887
+        ],
+        [
+          39845888,
+          40894463
+        ],
+        [
+          40894464,
+          41943039
+        ],
+        [
+          41943040,
+          42991615
+        ],
+        [
+          42991616,
+          44040191
+        ],
+        [
+          44040192,
+          45088767
+        ],
+        [
+          45088768,
+          46137343
+        ],
+        [
+          46137344,
+          47185919
+        ],
+        [
+          47185920,
+          48234495
+        ],
+        [
+          48234496,
+          49283071
+        ],
+        [
+          49283072,
+          50331647
+        ],
+        [
+          50331648,
+          51380223
+        ],
+        [
+          51380224,
+          52428799
+        ],
+        [
+          52428800,
+          53477375
+        ],
+        [
+          53477376,
+          54525951
+        ],
+        [
+          54525952,
+          55574527
+        ],
+        [
+          55574528,
+          56623103
+        ],
+        [
+          56623104,
+          57671679
+        ],
+        [
+          57671680,
+          58720255
+        ],
+        [
+          58720256,
+          59768831
+        ],
+        [
+          59768832,
+          60817407
+        ],
+        [
+          60817408,
+          61865983
+        ],
+        [
+          61865984,
+          62914559
+        ],
+        [
+          62914560,
+          63963135
+        ],
+        [
+          63963136,
+          65011711
+        ],
+        [
+          65011712,
+          66060287
+        ],
+        [
+          66060288,
+          67108863
+        ],
+        [
+          67108864,
+          68157439
+        ],
+        [
+          68157440,
+          69206015
+        ],
+        [
+          69206016,
+          70254591
+        ],
+        [
+          70254592,
+          71303167
+        ]
+      ],
+      "size_bytes": 1822876234,
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a28/c9d/a28c9d7d-1b7c-4e6d-a9d3-bfa6fbb47405"
+    },
+    "url": "https://dandiarchive.s3.amazonaws.com/blobs/a28/c9d/a28c9d7d-1b7c-4e6d-a9d3-bfa6fbb47405"
+  },
+  "dimensionality_null": {
+    "Area2_Bump": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 24.866729269830053,
+      "null_pr_p05": 23.394348115054594,
+      "null_pr_p95": 26.11891133506489,
+      "participation_ratio": 22.298573684284744,
+      "shuffles": 20
+    },
+    "IBL 00c425fd": {
+      "available": false
+    },
+    "IBL 07abb39b": {
+      "available": false
+    },
+    "IBL 24149f5c": {
+      "available": false
+    },
+    "IBL 4431f9fd": {
+      "available": false
+    },
+    "IBL 5bfcf68f": {
+      "available": false
+    },
+    "IBL 6358854e": {
+      "available": false
+    },
+    "IBL 68f5f1e4": {
+      "available": false
+    },
+    "IBL 8ac7e5d5": {
+      "available": false
+    },
+    "IBL 8f2e16c4": {
+      "available": false
+    },
+    "IBL a6fe3779": {
+      "available": false
+    },
+    "IBL dab512bd": {
+      "available": false
+    },
+    "MC_Maze_Small": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 21.627763515817996,
+      "null_pr_p05": 19.992902787113117,
+      "null_pr_p95": 22.840201122365983,
+      "participation_ratio": 24.41310310434891,
+      "shuffles": 20
+    },
+    "synthetic ibl_wheel seed 1": {
+      "available": false
+    },
+    "synthetic ibl_wheel seed 2": {
+      "available": false
+    },
+    "synthetic ibl_wheel seed 3": {
+      "available": false
+    },
+    "synthetic ibl_wheel seed 4": {
+      "available": false
+    },
+    "synthetic ibl_wheel seed 5": {
+      "available": false
+    },
+    "synthetic paw seed 1": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 20.97946453881208,
+      "null_pr_p05": 19.520678092018635,
+      "null_pr_p95": 22.531701028220905,
+      "participation_ratio": 19.526600904083665,
+      "shuffles": 20
+    },
+    "synthetic paw seed 2": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 24.21215062985972,
+      "null_pr_p05": 23.034958149298703,
+      "null_pr_p95": 25.47484956507122,
+      "participation_ratio": 23.11309023067677,
+      "shuffles": 20
+    },
+    "synthetic paw seed 3": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 26.819842350924326,
+      "null_pr_p05": 25.854709397446047,
+      "null_pr_p95": 27.819995250816085,
+      "participation_ratio": 27.158809617635942,
+      "shuffles": 20
+    },
+    "synthetic paw seed 4": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 28.037568177257192,
+      "null_pr_p05": 27.17705118070718,
+      "null_pr_p95": 28.86468553851477,
+      "participation_ratio": 27.271480571082062,
+      "shuffles": 20
+    },
+    "synthetic paw seed 5": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 23.955051037784347,
+      "null_pr_p05": 22.223781339235675,
+      "null_pr_p95": 24.715298279495524,
+      "participation_ratio": 23.69854161243995,
+      "shuffles": 20
+    },
+    "synthetic reach seed 1": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 28.416120755511727,
+      "null_pr_p05": 27.084713560827883,
+      "null_pr_p95": 31.729842954406113,
+      "participation_ratio": 28.555879698786118,
+      "shuffles": 20
+    },
+    "synthetic reach seed 2": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 31.14038957334659,
+      "null_pr_p05": 30.546970443831377,
+      "null_pr_p95": 32.78908067428127,
+      "participation_ratio": 30.805635013216655,
+      "shuffles": 20
+    },
+    "synthetic reach seed 3": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 36.229697580499206,
+      "null_pr_p05": 35.65506476849722,
+      "null_pr_p95": 36.935044100342346,
+      "participation_ratio": 35.986847862130354,
+      "shuffles": 20
+    },
+    "synthetic reach seed 4": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 35.24773701210167,
+      "null_pr_p05": 34.71817175092633,
+      "null_pr_p95": 36.26252072171696,
+      "participation_ratio": 36.73193057605006,
+      "shuffles": 20
+    },
+    "synthetic reach seed 5": {
+      "available": true,
+      "n_units": 60,
+      "null_pr_median": 36.5924971423301,
+      "null_pr_p05": 35.51828157669432,
+      "null_pr_p95": 37.4381016144712,
+      "participation_ratio": 37.55910271036524,
+      "shuffles": 20
+    }
+  },
+  "groups": {
+    "ibl_real": {
+      "across_inputs": {
+        "best_lag_s": {
+          "max": 0.10999999999999999,
+          "mean": -0.009090909090909094,
+          "min": -0.4,
+          "n": 11,
+          "sd": 0.13538497298109164
+        },
+        "best_r2": {
+          "max": 0.29087638484104855,
+          "mean": 0.10099885746143406,
+          "min": -0.028969420885321284,
+          "n": 11,
+          "sd": 0.10461189365654698
+        },
+        "decode_null_r2_median": {
+          "max": -0.14434019355990585,
+          "mean": -0.23971862542723504,
+          "min": -0.679670511502638,
+          "n": 11,
+          "sd": 0.14945700873289275
+        },
+        "decode_null_r2_p95": {
+          "max": -0.11778535490778175,
+          "mean": -0.16310837070926387,
+          "min": -0.27994607959315676,
+          "n": 11,
+          "sd": 0.04281542618888075
+        },
+        "decode_p_value": {
+          "max": 0.8571428571428571,
+          "mean": 0.16103896103896104,
+          "min": 0.047619047619047616,
+          "n": 11,
+          "sd": 0.2482575849575826
+        },
+        "decode_r2": {
+          "max": 0.3754399265317813,
+          "mean": 0.0009114818450482794,
+          "min": -0.4778400169406435,
+          "n": 11,
+          "sd": 0.23182671955425366
+        },
+        "frac_move_modulated": {
+          "max": 0.6799999999999999,
+          "mean": 0.363939393939394,
+          "min": 0.0,
+          "n": 11,
+          "sd": 0.1812966763304966
+        },
+        "frac_prep_modulated": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.5370339643746185,
+          "mean": 0.3021907161691534,
+          "min": 0.13886856658614585,
+          "n": 11,
+          "sd": 0.11665354955101218
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "n_inputs": 11
+    },
+    "monkey_dandi": {
+      "across_inputs": {
+        "best_lag_s": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "sd": 0.0
+        },
+        "best_r2": {
+          "max": 0.26846028762976026,
+          "mean": 0.26846028762976026,
+          "min": 0.26846028762976026,
+          "n": 1,
+          "sd": 0.0
+        },
+        "decode_null_r2_median": {
+          "max": -0.1727177869651393,
+          "mean": -0.1727177869651393,
+          "min": -0.1727177869651393,
+          "n": 1,
+          "sd": 0.0
+        },
+        "decode_null_r2_p95": {
+          "max": -0.14731062292674796,
+          "mean": -0.14731062292674796,
+          "min": -0.14731062292674796,
+          "n": 1,
+          "sd": 0.0
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 1,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": 0.5970796670007265,
+          "mean": 0.5970796670007265,
+          "min": 0.5970796670007265,
+          "n": 1,
+          "sd": 0.0
+        },
+        "frac_move_modulated": {
+          "max": 0.36333333333333334,
+          "mean": 0.36333333333333334,
+          "min": 0.36333333333333334,
+          "n": 1,
+          "sd": 0.0
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": 21.922950220590845,
+          "mean": 21.922950220590845,
+          "min": 21.922950220590845,
+          "n": 1,
+          "sd": 0.0
+        },
+        "peak_velocity_gain": {
+          "max": 0.6261312878496039,
+          "mean": 0.6261312878496039,
+          "min": 0.6261312878496039,
+          "n": 1,
+          "sd": 0.0
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": 0.5317177471734318,
+          "mean": 0.5317177471734318,
+          "min": 0.5317177471734318,
+          "n": 1,
+          "sd": 0.0
+        }
+      },
+      "n_inputs": 1
+    },
+    "monkey_nlb": {
+      "across_inputs": {
+        "best_lag_s": {
+          "max": 0.17,
+          "mean": 0.17,
+          "min": 0.17,
+          "n": 1,
+          "sd": 0.0
+        },
+        "best_r2": {
+          "max": 0.11313314591528441,
+          "mean": 0.11313314591528441,
+          "min": 0.11313314591528441,
+          "n": 1,
+          "sd": 0.0
+        },
+        "decode_null_r2_median": {
+          "max": -0.1760140951627382,
+          "mean": -0.1760140951627382,
+          "min": -0.1760140951627382,
+          "n": 1,
+          "sd": 0.0
+        },
+        "decode_null_r2_p95": {
+          "max": -0.15002773424383803,
+          "mean": -0.15002773424383803,
+          "min": -0.15002773424383803,
+          "n": 1,
+          "sd": 0.0
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 1,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": 0.2643548729636643,
+          "mean": 0.2643548729636643,
+          "min": 0.2643548729636643,
+          "n": 1,
+          "sd": 0.0
+        },
+        "frac_move_modulated": {
+          "max": 0.6066666666666667,
+          "mean": 0.6066666666666667,
+          "min": 0.6066666666666667,
+          "n": 1,
+          "sd": 0.0
+        },
+        "frac_prep_modulated": {
+          "max": 0.3166666666666667,
+          "mean": 0.3166666666666667,
+          "min": 0.3166666666666667,
+          "n": 1,
+          "sd": 0.0
+        },
+        "participation_ratio": {
+          "max": 24.585881623187838,
+          "mean": 24.585881623187838,
+          "min": 24.585881623187838,
+          "n": 1,
+          "sd": 0.0
+        },
+        "peak_velocity_gain": {
+          "max": 0.42799077668136676,
+          "mean": 0.42799077668136676,
+          "min": 0.42799077668136676,
+          "n": 1,
+          "sd": 0.0
+        },
+        "prep_move_tuning_corr": {
+          "max": 0.09495927665862078,
+          "mean": 0.09495927665862078,
+          "min": 0.09495927665862078,
+          "n": 1,
+          "sd": 0.0
+        },
+        "top10_variance_fraction": {
+          "max": 0.5117563742949386,
+          "mean": 0.5117563742949386,
+          "min": 0.5117563742949386,
+          "n": 1,
+          "sd": 0.0
+        }
+      },
+      "n_inputs": 1
+    },
+    "synthetic_ibl_wheel": {
+      "across_inputs": {
+        "best_lag_s": {
+          "max": 0.05,
+          "mean": -0.042,
+          "min": -0.13,
+          "n": 5,
+          "sd": 0.0712039324756716
+        },
+        "best_r2": {
+          "max": 0.004277576245572745,
+          "mean": -0.0013348950643486334,
+          "min": -0.006084226563271766,
+          "n": 5,
+          "sd": 0.004877512101751187
+        },
+        "decode_null_r2_median": {
+          "max": -0.16575176808356412,
+          "mean": -0.169206747595727,
+          "min": -0.17143767311131108,
+          "n": 5,
+          "sd": 0.002101667795464844
+        },
+        "decode_null_r2_p95": {
+          "max": -0.13427859061948827,
+          "mean": -0.1376915643120457,
+          "min": -0.1435452516467962,
+          "n": 5,
+          "sd": 0.004516343483318722
+        },
+        "decode_p_value": {
+          "max": 0.05714285714285714,
+          "mean": 0.04952380952380952,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0042591770999996
+        },
+        "decode_r2": {
+          "max": -0.06695850654101983,
+          "mean": -0.08696883974329542,
+          "min": -0.11516417873703966,
+          "n": 5,
+          "sd": 0.019941657532019322
+        },
+        "frac_move_modulated": {
+          "max": 0.12,
+          "mean": 0.06266666666666668,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.05324993479390896
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.1563107964646324,
+          "mean": 0.12587391960733663,
+          "min": 0.10190059825883391,
+          "n": 5,
+          "sd": 0.019710021839138357
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "n_inputs": 5
+    },
+    "synthetic_paw": {
+      "across_inputs": {
+        "best_lag_s": {
+          "max": 0.0,
+          "mean": -0.05,
+          "min": -0.1,
+          "n": 5,
+          "sd": 0.0360555127546399
+        },
+        "best_r2": {
+          "max": -0.004537971896758197,
+          "mean": -0.007532227442472487,
+          "min": -0.009938625218187313,
+          "n": 5,
+          "sd": 0.002426532125645825
+        },
+        "decode_null_r2_median": {
+          "max": -0.16314747518782655,
+          "mean": -0.16535512727481225,
+          "min": -0.16745058926587744,
+          "n": 5,
+          "sd": 0.0018189562498805065
+        },
+        "decode_null_r2_p95": {
+          "max": -0.1376737388415053,
+          "mean": -0.14297005752706354,
+          "min": -0.14657710196665313,
+          "n": 5,
+          "sd": 0.003248397113083529
+        },
+        "decode_p_value": {
+          "max": 0.2761904761904762,
+          "mean": 0.12,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0956182887467515
+        },
+        "decode_r2": {
+          "max": -0.10790593016504255,
+          "mean": -0.13063186366128585,
+          "min": -0.14675638494370719,
+          "n": 5,
+          "sd": 0.016766066194165243
+        },
+        "frac_move_modulated": {
+          "max": 0.15,
+          "mean": 0.05866666666666666,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.06058052492344383
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": 27.757799170105443,
+          "mean": 24.27628380020596,
+          "min": 19.503122266574113,
+          "n": 5,
+          "sd": 3.1828181763711156
+        },
+        "peak_velocity_gain": {
+          "max": 0.16921108658829082,
+          "mean": 0.15499072031172959,
+          "min": 0.14519647680196468,
+          "n": 5,
+          "sd": 0.008895932739307751
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": 0.6119449974283709,
+          "mean": 0.5481901763825997,
+          "min": 0.4878856042682463,
+          "n": 5,
+          "sd": 0.04758545609513856
+        }
+      },
+      "n_inputs": 5
+    },
+    "synthetic_reach": {
+      "across_inputs": {
+        "best_lag_s": {
+          "max": 0.4,
+          "mean": 0.05,
+          "min": -0.26,
+          "n": 5,
+          "sd": 0.2353720459187964
+        },
+        "best_r2": {
+          "max": -0.007628776497093259,
+          "mean": -0.010795710074917652,
+          "min": -0.012537925974541153,
+          "n": 5,
+          "sd": 0.001936751356947039
+        },
+        "decode_null_r2_median": {
+          "max": -0.15930997512095713,
+          "mean": -0.16470674439838792,
+          "min": -0.1682313325029069,
+          "n": 5,
+          "sd": 0.003297864247852565
+        },
+        "decode_null_r2_p95": {
+          "max": -0.13654233999324092,
+          "mean": -0.14044114987359074,
+          "min": -0.1454877616983456,
+          "n": 5,
+          "sd": 0.0032857134949259414
+        },
+        "decode_p_value": {
+          "max": 0.8476190476190476,
+          "mean": 0.3238095238095238,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.31464625784155786
+        },
+        "decode_r2": {
+          "max": -0.10564611013690475,
+          "mean": -0.1486995375146057,
+          "min": -0.18887475997304942,
+          "n": 5,
+          "sd": 0.03026421554967336
+        },
+        "frac_move_modulated": {
+          "max": 0.17666666666666664,
+          "mean": 0.06533333333333333,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.07312850181548762
+        },
+        "frac_prep_modulated": {
+          "max": 0.01666666666666667,
+          "mean": 0.003333333333333334,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0074535599249993005
+        },
+        "participation_ratio": {
+          "max": 37.22529709685493,
+          "mean": 33.87421262328494,
+          "min": 29.138001153857566,
+          "n": 5,
+          "sd": 3.5680067562461217
+        },
+        "peak_velocity_gain": {
+          "max": 0.14232671820319803,
+          "mean": 0.13143791836555044,
+          "min": 0.1254996028562964,
+          "n": 5,
+          "sd": 0.006464423455473875
+        },
+        "prep_move_tuning_corr": {
+          "max": 0.5904556332007438,
+          "mean": 0.4035587281324771,
+          "min": 0.30631486062215696,
+          "n": 5,
+          "sd": 0.12739093045541433
+        },
+        "top10_variance_fraction": {
+          "max": 0.4913024238804118,
+          "mean": 0.43455895614792855,
+          "min": 0.39850411464942714,
+          "n": 5,
+          "sd": 0.0400024555223118
+        }
+      },
+      "n_inputs": 5
+    }
+  },
+  "inputs": [
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.2,
+          "mean": 0.17,
+          "min": 0.15000000000000002,
+          "n": 5,
+          "sd": 0.027386127875258303
+        },
+        "best_r2": {
+          "max": 0.14043075252471882,
+          "mean": 0.11313314591528441,
+          "min": 0.08228632838477057,
+          "n": 5,
+          "sd": 0.021241848850795605
+        },
+        "decode_null_r2_median": {
+          "max": -0.16844029876674316,
+          "mean": -0.1760140951627382,
+          "min": -0.18667372869601906,
+          "n": 5,
+          "sd": 0.007462642569638176
+        },
+        "decode_null_r2_p95": {
+          "max": -0.14268920106713906,
+          "mean": -0.15002773424383803,
+          "min": -0.15832998677612165,
+          "n": 5,
+          "sd": 0.006662276851295433
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": 0.2841113031748558,
+          "mean": 0.2643548729636643,
+          "min": 0.22461808779204628,
+          "n": 5,
+          "sd": 0.024123302206828366
+        },
+        "frac_move_modulated": {
+          "max": 0.6833333333333333,
+          "mean": 0.6066666666666667,
+          "min": 0.5,
+          "n": 5,
+          "sd": 0.07031674369909663
+        },
+        "frac_prep_modulated": {
+          "max": 0.4,
+          "mean": 0.3166666666666667,
+          "min": 0.23333333333333334,
+          "n": 5,
+          "sd": 0.06666666666666668
+        },
+        "participation_ratio": {
+          "max": 26.92829932480624,
+          "mean": 24.585881623187838,
+          "min": 22.755676572410795,
+          "n": 5,
+          "sd": 1.5872299415716853
+        },
+        "peak_velocity_gain": {
+          "max": 0.4455223027896914,
+          "mean": 0.42799077668136676,
+          "min": 0.3904079152245498,
+          "n": 5,
+          "sd": 0.02313518506868782
+        },
+        "prep_move_tuning_corr": {
+          "max": 0.11791797571538622,
+          "mean": 0.09495927665862078,
+          "min": 0.058454015840791004,
+          "n": 5,
+          "sd": 0.022853630487962438
+        },
+        "top10_variance_fraction": {
+          "max": 0.5335611528292814,
+          "mean": 0.5117563742949386,
+          "min": 0.49821529267442266,
+          "n": 5,
+          "sd": 0.01735195603866732
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.2,
+          "best_r2": 0.11220011181661693,
+          "decode_null_r2_median": -0.16957331571212952,
+          "decode_null_r2_p95": -0.14931546072183205,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.27084710611673635,
+          "frac_move_modulated": 0.6166666666666667,
+          "frac_prep_modulated": 0.23333333333333334,
+          "participation_ratio": 24.41310310434891,
+          "peak_velocity_gain": 0.44188287852958935,
+          "prep_move_tuning_corr": 0.11791797571538622,
+          "top10_variance_fraction": 0.49821529267442266
+        },
+        {
+          "best_lag_s": 0.2,
+          "best_r2": 0.12234790733171641,
+          "decode_null_r2_median": -0.18667372869601906,
+          "decode_null_r2_p95": -0.14469512554934325,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.28171242529862883,
+          "frac_move_modulated": 0.5833333333333334,
+          "frac_prep_modulated": 0.36666666666666664,
+          "participation_ratio": 22.755676572410795,
+          "peak_velocity_gain": 0.44129689569923136,
+          "prep_move_tuning_corr": 0.08967229036544934,
+          "top10_variance_fraction": 0.5335611528292814
+        },
+        {
+          "best_lag_s": 0.15000000000000002,
+          "best_r2": 0.08228632838477057,
+          "decode_null_r2_median": -0.17921840925215748,
+          "decode_null_r2_p95": -0.15510889710475428,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.22461808779204628,
+          "frac_move_modulated": 0.5,
+          "frac_prep_modulated": 0.2833333333333333,
+          "participation_ratio": 26.92829932480624,
+          "peak_velocity_gain": 0.3904079152245498,
+          "prep_move_tuning_corr": 0.10784839038287504,
+          "top10_variance_fraction": 0.5009604652469002
+        },
+        {
+          "best_lag_s": 0.15000000000000002,
+          "best_r2": 0.1084006295185993,
+          "decode_null_r2_median": -0.16844029876674316,
+          "decode_null_r2_p95": -0.14268920106713906,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.2604854424360543,
+          "frac_move_modulated": 0.65,
+          "frac_prep_modulated": 0.3,
+          "participation_ratio": 25.17549457482892,
+          "peak_velocity_gain": 0.4208438911637717,
+          "prep_move_tuning_corr": 0.10090371098860229,
+          "top10_variance_fraction": 0.49843148050311903
+        },
+        {
+          "best_lag_s": 0.15000000000000002,
+          "best_r2": 0.14043075252471882,
+          "decode_null_r2_median": -0.1761647233866418,
+          "decode_null_r2_p95": -0.15832998677612165,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.2841113031748558,
+          "frac_move_modulated": 0.6833333333333333,
+          "frac_prep_modulated": 0.4,
+          "participation_ratio": 23.65683453954433,
+          "peak_velocity_gain": 0.4455223027896914,
+          "prep_move_tuning_corr": 0.058454015840791004,
+          "top10_variance_fraction": 0.5276134802209698
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "monkey_nlb",
+      "meta": {
+        "area": "M1 / PMd (units as provided in the NLB file, incl. heldout flag ignored)",
+        "behaviour": "hand position and velocity (2-D, cm, 1 kHz)",
+        "recording_type": "Utah array, spiking units",
+        "species": "rhesus macaque (monkey Jenkins)",
+        "task": "delayed reaching in mazes (target_on -> go cue -> move onset)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 82,
+        "move": 82,
+        "prep": 79
+      },
+      "n_units_full": 142,
+      "n_units_matched": 60,
+      "name": "MC_Maze_Small"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "best_r2": {
+          "max": 0.29207481040675853,
+          "mean": 0.26846028762976026,
+          "min": 0.2241594662921007,
+          "n": 5,
+          "sd": 0.027080761634365867
+        },
+        "decode_null_r2_median": {
+          "max": -0.17042220694296173,
+          "mean": -0.1727177869651393,
+          "min": -0.17752867276177275,
+          "n": 5,
+          "sd": 0.0028714527637848687
+        },
+        "decode_null_r2_p95": {
+          "max": -0.13960383020836495,
+          "mean": -0.14731062292674796,
+          "min": -0.15619204529187733,
+          "n": 5,
+          "sd": 0.007262999893304019
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": 0.6179920220193282,
+          "mean": 0.5970796670007265,
+          "min": 0.5826428635281687,
+          "n": 5,
+          "sd": 0.013299671377231101
+        },
+        "frac_move_modulated": {
+          "max": 0.4166666666666667,
+          "mean": 0.36333333333333334,
+          "min": 0.3333333333333333,
+          "n": 5,
+          "sd": 0.03205897343611892
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": 22.602526859977125,
+          "mean": 21.922950220590845,
+          "min": 20.69339536410395,
+          "n": 5,
+          "sd": 0.7352228415936051
+        },
+        "peak_velocity_gain": {
+          "max": 0.6347799347816785,
+          "mean": 0.6261312878496039,
+          "min": 0.6160467603007002,
+          "n": 5,
+          "sd": 0.0073921748183075255
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": 0.5378516145919093,
+          "mean": 0.5317177471734318,
+          "min": 0.5257168395329096,
+          "n": 5,
+          "sd": 0.004326251336633757
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.2675992209396092,
+          "decode_null_r2_median": -0.17237646029423692,
+          "decode_null_r2_p95": -0.13960383020836495,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.5918312945687599,
+          "frac_move_modulated": 0.35,
+          "frac_prep_modulated": null,
+          "participation_ratio": 22.298573684284744,
+          "peak_velocity_gain": 0.6239977324211198,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5310678418031197
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.29207481040675853,
+          "decode_null_r2_median": -0.17060926482834438,
+          "decode_null_r2_p95": -0.15619204529187733,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.6005574556079758,
+          "frac_move_modulated": 0.4166666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": 21.88306820803336,
+          "peak_velocity_gain": 0.6318630116317061,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5313954501656969
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.2241594662921007,
+          "decode_null_r2_median": -0.17752867276177275,
+          "decode_null_r2_p95": -0.15167976928738242,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.5826428635281687,
+          "frac_move_modulated": 0.35,
+          "frac_prep_modulated": null,
+          "participation_ratio": 22.137186986555054,
+          "peak_velocity_gain": 0.6160467603007002,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5325569897735232
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.2697372277836153,
+          "decode_null_r2_median": -0.17042220694296173,
+          "decode_null_r2_p95": -0.14891333127231904,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.5923746992793996,
+          "frac_move_modulated": 0.3333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": 22.602526859977125,
+          "peak_velocity_gain": 0.623969000112815,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5257168395329096
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.28873071272671746,
+          "decode_null_r2_median": -0.17265232999838076,
+          "decode_null_r2_p95": -0.14016413857379603,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.6179920220193282,
+          "frac_move_modulated": 0.36666666666666664,
+          "frac_prep_modulated": null,
+          "participation_ratio": 20.69339536410395,
+          "peak_velocity_gain": 0.6347799347816785,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5378516145919093
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "monkey_dandi",
+      "meta": {
+        "area": "area 2 (somatosensory cortex)",
+        "behaviour": "hand position and velocity (2-D, cm, 1 kHz)",
+        "recording_type": "Utah array, spiking units",
+        "species": "rhesus macaque (monkey Han)",
+        "task": "centre-out reaching with mechanical bumps during the centre hold (active-passive)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 24,
+        "move": 24,
+        "prep": 0
+      },
+      "n_units_full": 65,
+      "n_units_matched": 60,
+      "name": "Area2_Bump"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.35000000000000003,
+          "mean": 0.05,
+          "min": -0.35000000000000003,
+          "n": 5,
+          "sd": 0.25248762345905196
+        },
+        "best_r2": {
+          "max": -0.007215841502832276,
+          "mean": -0.01805224673534509,
+          "min": -0.02564929273933325,
+          "n": 5,
+          "sd": 0.007589459377166814
+        },
+        "decode_null_r2_median": {
+          "max": -0.3294703063935235,
+          "mean": -0.679670511502638,
+          "min": -0.9154424695757781,
+          "n": 5,
+          "sd": 0.22048023935846514
+        },
+        "decode_null_r2_p95": {
+          "max": -0.19304685945913083,
+          "mean": -0.27994607959315676,
+          "min": -0.371603281831124,
+          "n": 5,
+          "sd": 0.06830471468935122
+        },
+        "decode_p_value": {
+          "max": 0.8095238095238095,
+          "mean": 0.32380952380952377,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.31298431857438064
+        },
+        "decode_r2": {
+          "max": -0.11644408038763565,
+          "mean": -0.4778400169406435,
+          "min": -1.137314227305267,
+          "n": 5,
+          "sd": 0.3952565301026016
+        },
+        "frac_move_modulated": {
+          "max": 0.21666666666666667,
+          "mean": 0.18666666666666668,
+          "min": 0.15,
+          "n": 5,
+          "sd": 0.027386127875258313
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.501900197044547,
+          "mean": 0.32623237827588003,
+          "min": 0.23368546241921867,
+          "n": 5,
+          "sd": 0.11005755465414854
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.1,
+          "best_r2": -0.02408778053426519,
+          "decode_null_r2_median": -0.7120248044129435,
+          "decode_null_r2_p95": -0.3074322904106286,
+          "decode_p_value": 0.38095238095238093,
+          "decode_r2": -0.478120781309636,
+          "frac_move_modulated": 0.21666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.3635380187018177,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.1,
+          "best_r2": -0.013922875516834354,
+          "decode_null_r2_median": -0.9154424695757781,
+          "decode_null_r2_p95": -0.371603281831124,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.24238041729501636,
+          "frac_move_modulated": 0.2,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.2798675755210209,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.35000000000000003,
+          "best_r2": -0.019385443383460377,
+          "decode_null_r2_median": -0.3294703063935235,
+          "decode_null_r2_p95": -0.19304685945913083,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.11644408038763565,
+          "frac_move_modulated": 0.2,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.23368546241921867,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.007215841502832276,
+          "decode_null_r2_median": -0.6438873197440006,
+          "decode_null_r2_p95": -0.29060348312313333,
+          "decode_p_value": 0.8095238095238095,
+          "decode_r2": -1.137314227305267,
+          "frac_move_modulated": 0.15,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.501900197044547,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.35000000000000003,
+          "best_r2": -0.02564929273933325,
+          "decode_null_r2_median": -0.7975276573869443,
+          "decode_null_r2_p95": -0.237044483141767,
+          "decode_p_value": 0.3333333333333333,
+          "decode_r2": -0.4149405784056628,
+          "frac_move_modulated": 0.16666666666666666,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.25217063769279596,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "ibl_real",
+      "meta": {
+        "area": "brain-wide (Beryl regions of the calibration insertion)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "eid": "2d9bfc10-59fb-424a-b699-7c42f86c7871",
+        "recording_type": "Neuropixels 1.0, KS2 sorter",
+        "species": "mouse (IBL)",
+        "task": "IBL two-alternative visual choice (stimulus -> wheel response)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 50,
+        "move": 50,
+        "prep": 0
+      },
+      "n_units_full": 88,
+      "n_units_matched": 60,
+      "name": "IBL 00c425fd"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.15000000000000002,
+          "mean": 0.10999999999999999,
+          "min": 0.1,
+          "n": 5,
+          "sd": 0.022360679774997904
+        },
+        "best_r2": {
+          "max": 0.2123377498535267,
+          "mean": 0.16889813349593621,
+          "min": 0.12372629102280619,
+          "n": 5,
+          "sd": 0.03494909613612176
+        },
+        "decode_null_r2_median": {
+          "max": -0.25406060701294997,
+          "mean": -0.26332981685629975,
+          "min": -0.27087121104566625,
+          "n": 5,
+          "sd": 0.006551002727933448
+        },
+        "decode_null_r2_p95": {
+          "max": -0.14761924015335803,
+          "mean": -0.18166375196833062,
+          "min": -0.23394846385695192,
+          "n": 5,
+          "sd": 0.03583265698698996
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": 0.21272763403058526,
+          "mean": 0.13943254758596707,
+          "min": 0.0315584398544454,
+          "n": 5,
+          "sd": 0.07256789542950647
+        },
+        "frac_move_modulated": {
+          "max": 0.7333333333333333,
+          "mean": 0.6799999999999999,
+          "min": 0.65,
+          "n": 5,
+          "sd": 0.03205897343611889
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.4125982415377581,
+          "mean": 0.38473240174896606,
+          "min": 0.3619847993971506,
+          "n": 5,
+          "sd": 0.019579822287168785
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.1,
+          "best_r2": 0.17752810919653383,
+          "decode_null_r2_median": -0.25985336056685204,
+          "decode_null_r2_p95": -0.14761924015335803,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.15795825409632902,
+          "frac_move_modulated": 0.7333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.37559928632691325,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.15000000000000002,
+          "best_r2": 0.12372629102280619,
+          "decode_null_r2_median": -0.27087121104566625,
+          "decode_null_r2_p95": -0.23394846385695192,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.0315584398544454,
+          "frac_move_modulated": 0.65,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.3619847993971506,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.1,
+          "best_r2": 0.2123377498535267,
+          "decode_null_r2_median": -0.26720547117556104,
+          "decode_null_r2_p95": -0.15578516273032347,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.21272763403058526,
+          "frac_move_modulated": 0.6666666666666666,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.4125982415377581,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.1,
+          "best_r2": 0.18618564828734407,
+          "decode_null_r2_median": -0.25406060701294997,
+          "decode_null_r2_p95": -0.20198027162960347,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.1897873794748569,
+          "frac_move_modulated": 0.6666666666666666,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.3953434999446409,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.1,
+          "best_r2": 0.14471286911947023,
+          "decode_null_r2_median": -0.2646584344804691,
+          "decode_null_r2_p95": -0.16898562147141627,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.10513103047361871,
+          "frac_move_modulated": 0.6833333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.37813618153836753,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "ibl_real",
+      "meta": {
+        "area": "brain-wide (Beryl regions of the calibration insertion)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "eid": "30e5937e-e86a-47e6-93ae-d2ae3877ff8e",
+        "recording_type": "Neuropixels 1.0, KS2 sorter",
+        "species": "mouse (IBL)",
+        "task": "IBL two-alternative visual choice (stimulus -> wheel response)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 62,
+        "move": 62,
+        "prep": 0
+      },
+      "n_units_full": 83,
+      "n_units_matched": 60,
+      "name": "IBL 07abb39b"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": -0.4,
+          "mean": -0.4,
+          "min": -0.4,
+          "n": 5,
+          "sd": 0.0
+        },
+        "best_r2": {
+          "max": 0.23617900241463252,
+          "mean": 0.2361790024146325,
+          "min": 0.23617900241463252,
+          "n": 5,
+          "sd": 3.1031676915590914e-17
+        },
+        "decode_null_r2_median": {
+          "max": -0.1664564229817893,
+          "mean": -0.1729916086540184,
+          "min": -0.17806739352941037,
+          "n": 5,
+          "sd": 0.004565746071980028
+        },
+        "decode_null_r2_p95": {
+          "max": -0.13153976416936153,
+          "mean": -0.14013020688133077,
+          "min": -0.15688031994433058,
+          "n": 5,
+          "sd": 0.010118880501041544
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": -0.08689219153028693,
+          "mean": -0.08689219153028693,
+          "min": -0.08689219153028693,
+          "n": 5,
+          "sd": 0.0
+        },
+        "frac_move_modulated": {
+          "max": 0.3,
+          "mean": 0.27666666666666667,
+          "min": 0.25,
+          "n": 5,
+          "sd": 0.019002923751652294
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.13886856658614585,
+          "mean": 0.13886856658614585,
+          "min": 0.13886856658614585,
+          "n": 5,
+          "sd": 0.0
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.4,
+          "best_r2": 0.23617900241463252,
+          "decode_null_r2_median": -0.1664564229817893,
+          "decode_null_r2_p95": -0.1420468359363375,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.08689219153028693,
+          "frac_move_modulated": 0.3,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.13886856658614585,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.4,
+          "best_r2": 0.23617900241463252,
+          "decode_null_r2_median": -0.1706740297377083,
+          "decode_null_r2_p95": -0.13447334683736775,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.08689219153028693,
+          "frac_move_modulated": 0.25,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.13886856658614585,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.4,
+          "best_r2": 0.23617900241463252,
+          "decode_null_r2_median": -0.17378284170533853,
+          "decode_null_r2_p95": -0.13153976416936153,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.08689219153028693,
+          "frac_move_modulated": 0.2833333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.13886856658614585,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.4,
+          "best_r2": 0.23617900241463252,
+          "decode_null_r2_median": -0.17597735531584546,
+          "decode_null_r2_p95": -0.15688031994433058,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.08689219153028693,
+          "frac_move_modulated": 0.26666666666666666,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.13886856658614585,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.4,
+          "best_r2": 0.23617900241463252,
+          "decode_null_r2_median": -0.17806739352941037,
+          "decode_null_r2_p95": -0.13571076751925648,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.08689219153028693,
+          "frac_move_modulated": 0.2833333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.13886856658614585,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "ibl_real",
+      "meta": {
+        "area": "brain-wide (Beryl regions of the calibration insertion)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "eid": "11163613-a6c9-4975-9586-84dc00481547",
+        "recording_type": "Neuropixels 1.0, KS2 sorter",
+        "species": "mouse (IBL)",
+        "task": "IBL two-alternative visual choice (stimulus -> wheel response)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 65,
+        "move": 64,
+        "prep": 0
+      },
+      "n_units_full": 60,
+      "n_units_matched": 60,
+      "name": "IBL 24149f5c"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.05,
+          "mean": 0.01,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.022360679774997897
+        },
+        "best_r2": {
+          "max": 0.12940365164728462,
+          "mean": 0.10405817287437143,
+          "min": 0.0669223509328356,
+          "n": 5,
+          "sd": 0.028600090273044713
+        },
+        "decode_null_r2_median": {
+          "max": -0.16943994190550737,
+          "mean": -0.17562521330457664,
+          "min": -0.18414252191561087,
+          "n": 5,
+          "sd": 0.0056059420410197154
+        },
+        "decode_null_r2_p95": {
+          "max": -0.13208953924176364,
+          "mean": -0.140897012800194,
+          "min": -0.1554462587456195,
+          "n": 5,
+          "sd": 0.009352773664114031
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": 0.21801141190767026,
+          "mean": 0.14185359125657498,
+          "min": 0.06470376105550435,
+          "n": 5,
+          "sd": 0.05584144583138728
+        },
+        "frac_move_modulated": {
+          "max": 0.4666666666666667,
+          "mean": 0.44000000000000006,
+          "min": 0.4,
+          "n": 5,
+          "sd": 0.027888667551135844
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.3436263504992977,
+          "mean": 0.32722974934642857,
+          "min": 0.29635824905515334,
+          "n": 5,
+          "sd": 0.01931141042979732
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.11475988080683441,
+          "decode_null_r2_median": -0.16943994190550737,
+          "decode_null_r2_p95": -0.13208953924176364,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.21801141190767026,
+          "frac_move_modulated": 0.43333333333333335,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.33441340449235574,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.12940365164728462,
+          "decode_null_r2_median": -0.17738100906637932,
+          "decode_null_r2_p95": -0.14449227390557293,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.14996328615031296,
+          "frac_move_modulated": 0.43333333333333335,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.3406640947225917,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.1284276764622725,
+          "decode_null_r2_median": -0.18414252191561087,
+          "decode_null_r2_p95": -0.13479159780587963,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.15604102242154028,
+          "frac_move_modulated": 0.4666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.3436263504992977,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.0669223509328356,
+          "decode_null_r2_median": -0.17489777098103054,
+          "decode_null_r2_p95": -0.13766539430213443,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.06470376105550435,
+          "frac_move_modulated": 0.4,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.29635824905515334,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.08077730452262999,
+          "decode_null_r2_median": -0.17226482265435505,
+          "decode_null_r2_p95": -0.1554462587456195,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.12054847474784713,
+          "frac_move_modulated": 0.4666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.3210866479627444,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "ibl_real",
+      "meta": {
+        "area": "brain-wide (Beryl regions of the calibration insertion)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "eid": "71855308-7e54-41d7-a7a4-b042e78e3b4f",
+        "recording_type": "Neuropixels 1.0, KS2 sorter",
+        "species": "mouse (IBL)",
+        "task": "IBL two-alternative visual choice (stimulus -> wheel response)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 49,
+        "move": 49,
+        "prep": 0
+      },
+      "n_units_full": 72,
+      "n_units_matched": 60,
+      "name": "IBL 4431f9fd"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.05,
+          "mean": 0.05,
+          "min": 0.05,
+          "n": 5,
+          "sd": 0.0
+        },
+        "best_r2": {
+          "max": -0.028969420885321284,
+          "mean": -0.028969420885321284,
+          "min": -0.028969420885321284,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_null_r2_median": {
+          "max": -0.2023147321848454,
+          "mean": -0.21471197215706073,
+          "min": -0.22339214397807294,
+          "n": 5,
+          "sd": 0.00849800017626188
+        },
+        "decode_null_r2_p95": {
+          "max": -0.13914556134969053,
+          "mean": -0.16132466467894702,
+          "min": -0.1832031296270257,
+          "n": 5,
+          "sd": 0.019554263794064563
+        },
+        "decode_p_value": {
+          "max": 0.2857142857142857,
+          "mean": 0.2095238095238095,
+          "min": 0.09523809523809523,
+          "n": 5,
+          "sd": 0.10432810619146021
+        },
+        "decode_r2": {
+          "max": -0.18097530924874472,
+          "mean": -0.18097530924874472,
+          "min": -0.18097530924874472,
+          "n": 5,
+          "sd": 0.0
+        },
+        "frac_move_modulated": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "frac_prep_modulated": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.16093046415794976,
+          "mean": 0.16093046415794976,
+          "min": 0.16093046415794976,
+          "n": 5,
+          "sd": 0.0
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.028969420885321284,
+          "decode_null_r2_median": -0.22339214397807294,
+          "decode_null_r2_p95": -0.1510078712490715,
+          "decode_p_value": 0.2857142857142857,
+          "decode_r2": -0.18097530924874472,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.16093046415794976,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.028969420885321284,
+          "decode_null_r2_median": -0.21007518190145336,
+          "decode_null_r2_p95": -0.13914556134969053,
+          "decode_p_value": 0.2857142857142857,
+          "decode_r2": -0.18097530924874472,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.16093046415794976,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.028969420885321284,
+          "decode_null_r2_median": -0.22019920422564365,
+          "decode_null_r2_p95": -0.1832031296270257,
+          "decode_p_value": 0.09523809523809523,
+          "decode_r2": -0.18097530924874472,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.16093046415794976,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.028969420885321284,
+          "decode_null_r2_median": -0.21757859849528827,
+          "decode_null_r2_p95": -0.18070633196880326,
+          "decode_p_value": 0.09523809523809523,
+          "decode_r2": -0.18097530924874472,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.16093046415794976,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.028969420885321284,
+          "decode_null_r2_median": -0.2023147321848454,
+          "decode_null_r2_p95": -0.15256042920014412,
+          "decode_p_value": 0.2857142857142857,
+          "decode_r2": -0.18097530924874472,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.16093046415794976,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "ibl_real",
+      "meta": {
+        "area": "brain-wide (Beryl regions of the calibration insertion)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "eid": "233617ec-c5cf-4eda-afc8-3b1d94f36d73",
+        "recording_type": "Neuropixels 1.0, KS2 sorter",
+        "species": "mouse (IBL)",
+        "task": "IBL two-alternative visual choice (stimulus -> wheel response)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 17,
+        "move": 16,
+        "prep": 2
+      },
+      "n_units_full": 60,
+      "n_units_matched": 60,
+      "name": "IBL 5bfcf68f"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.1,
+          "mean": 0.04,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.041833001326703784
+        },
+        "best_r2": {
+          "max": 0.16476371411915292,
+          "mean": 0.09389882826492899,
+          "min": 0.05329808961824922,
+          "n": 5,
+          "sd": 0.04372398033372998
+        },
+        "decode_null_r2_median": {
+          "max": -0.13822711948675326,
+          "mean": -0.14434019355990585,
+          "min": -0.15509635206358585,
+          "n": 5,
+          "sd": 0.006572021517821522
+        },
+        "decode_null_r2_p95": {
+          "max": -0.10783376674015228,
+          "mean": -0.11778535490778175,
+          "min": -0.13937331047421225,
+          "n": 5,
+          "sd": 0.012893650221305416
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": 0.2367399743263624,
+          "mean": 0.15872570805862124,
+          "min": 0.08791019923129406,
+          "n": 5,
+          "sd": 0.06335077050439104
+        },
+        "frac_move_modulated": {
+          "max": 0.43333333333333335,
+          "mean": 0.37,
+          "min": 0.3,
+          "n": 5,
+          "sd": 0.06497862896539311
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.45661406772186736,
+          "mean": 0.3630484455323137,
+          "min": 0.31087268404619295,
+          "n": 5,
+          "sd": 0.0622902859309755
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.10291582121825116,
+          "decode_null_r2_median": -0.13822711948675326,
+          "decode_null_r2_p95": -0.11080721442792982,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.212528970793467,
+          "frac_move_modulated": 0.4166666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.3970974514738052,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.06638159483570505,
+          "decode_null_r2_median": -0.15509635206358585,
+          "decode_null_r2_p95": -0.13937331047421225,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.08791019923129406,
+          "frac_move_modulated": 0.4,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.3209337285365939,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.05329808961824922,
+          "decode_null_r2_median": -0.14122392906348735,
+          "decode_null_r2_p95": -0.1109636393097667,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.11830491600295956,
+          "frac_move_modulated": 0.3,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.31087268404619295,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.08213492153328661,
+          "decode_null_r2_median": -0.14567732554380874,
+          "decode_null_r2_p95": -0.11994884358684765,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.13814447993902323,
+          "frac_move_modulated": 0.3,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.3297242958831091,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.1,
+          "best_r2": 0.16476371411915292,
+          "decode_null_r2_median": -0.14147624164189398,
+          "decode_null_r2_p95": -0.10783376674015228,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.2367399743263624,
+          "frac_move_modulated": 0.43333333333333335,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.45661406772186736,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "ibl_real",
+      "meta": {
+        "area": "brain-wide (Beryl regions of the calibration insertion)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "eid": "ebc9392c-1ecb-4b4b-a545-4e3d70d23611",
+        "recording_type": "Neuropixels 1.0, KS2 sorter",
+        "species": "mouse (IBL)",
+        "task": "IBL two-alternative visual choice (stimulus -> wheel response)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 64,
+        "move": 64,
+        "prep": 0
+      },
+      "n_units_full": 202,
+      "n_units_matched": 60,
+      "name": "IBL 6358854e"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.05,
+          "mean": 0.05,
+          "min": 0.05,
+          "n": 5,
+          "sd": 0.0
+        },
+        "best_r2": {
+          "max": 0.15933598245923597,
+          "mean": 0.13161513392576202,
+          "min": 0.10156575799708989,
+          "n": 5,
+          "sd": 0.024434781791158718
+        },
+        "decode_null_r2_median": {
+          "max": -0.18891281963134343,
+          "mean": -0.23104355243206828,
+          "min": -0.2523110395360425,
+          "n": 5,
+          "sd": 0.02589616363987104
+        },
+        "decode_null_r2_p95": {
+          "max": -0.1478737219863339,
+          "mean": -0.18027815932141733,
+          "min": -0.19770016488719344,
+          "n": 5,
+          "sd": 0.0191679032385774
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": 0.06653281450027082,
+          "mean": 0.0028440519968072177,
+          "min": -0.09105407472596538,
+          "n": 5,
+          "sd": 0.06307991234002655
+        },
+        "frac_move_modulated": {
+          "max": 0.4666666666666667,
+          "mean": 0.37,
+          "min": 0.31666666666666665,
+          "n": 5,
+          "sd": 0.05939509893735155
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.41346009592351946,
+          "mean": 0.37605118048350444,
+          "min": 0.35058852446800187,
+          "n": 5,
+          "sd": 0.03001816860282495
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.1328399278930068,
+          "decode_null_r2_median": -0.24659380226432903,
+          "decode_null_r2_p95": -0.18020503903546034,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.00026316845016394197,
+          "frac_move_modulated": 0.31666666666666665,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.36039455872667636,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.15933598245923597,
+          "decode_null_r2_median": -0.2523110395360425,
+          "decode_null_r2_p95": -0.19770016488719344,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.015700869061833433,
+          "frac_move_modulated": 0.4666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.403446279231299,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.15107089671443075,
+          "decode_null_r2_median": -0.24368043809812312,
+          "decode_null_r2_p95": -0.1866397340593965,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.09105407472596538,
+          "frac_move_modulated": 0.35,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.41346009592351946,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.11326310456504673,
+          "decode_null_r2_median": -0.18891281963134343,
+          "decode_null_r2_p95": -0.1478737219863339,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.054705557721728026,
+          "frac_move_modulated": 0.3333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.35236644406802575,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.10156575799708989,
+          "decode_null_r2_median": -0.22371966263050347,
+          "decode_null_r2_p95": -0.18897213663870244,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.06653281450027082,
+          "frac_move_modulated": 0.38333333333333336,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.35058852446800187,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "ibl_real",
+      "meta": {
+        "area": "brain-wide (Beryl regions of the calibration insertion)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "eid": "493170a6-fd94-4ee4-884f-cc018c17eeb9",
+        "recording_type": "Neuropixels 1.0, KS2 sorter",
+        "species": "mouse (IBL)",
+        "task": "IBL two-alternative visual choice (stimulus -> wheel response)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 59,
+        "move": 60,
+        "prep": 0
+      },
+      "n_units_full": 73,
+      "n_units_matched": 60,
+      "name": "IBL 68f5f1e4"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.0,
+          "mean": -0.030000000000000006,
+          "min": -0.05,
+          "n": 5,
+          "sd": 0.027386127875258306
+        },
+        "best_r2": {
+          "max": 0.11546181530293131,
+          "mean": 0.10458127184313577,
+          "min": 0.08643970501621745,
+          "n": 5,
+          "sd": 0.011499423850465647
+        },
+        "decode_null_r2_median": {
+          "max": -0.16212468384338152,
+          "mean": -0.17199759839880016,
+          "min": -0.17907482493349536,
+          "n": 5,
+          "sd": 0.007314624702094026
+        },
+        "decode_null_r2_p95": {
+          "max": -0.13299717529165703,
+          "mean": -0.14270406918913264,
+          "min": -0.15052791315973432,
+          "n": 5,
+          "sd": 0.007593050918912007
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": 0.14916841186635166,
+          "mean": 0.12181494748279112,
+          "min": 0.09157581286803929,
+          "n": 5,
+          "sd": 0.02131177192513173
+        },
+        "frac_move_modulated": {
+          "max": 0.55,
+          "mean": 0.51,
+          "min": 0.45,
+          "n": 5,
+          "sd": 0.041833001326703784
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.3006897140011989,
+          "mean": 0.27244033790649463,
+          "min": 0.2544327563354192,
+          "n": 5,
+          "sd": 0.019598787552967366
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.05,
+          "best_r2": 0.11107664903603165,
+          "decode_null_r2_median": -0.17907482493349536,
+          "decode_null_r2_p95": -0.15052791315973432,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.12344658372493644,
+          "frac_move_modulated": 0.48333333333333334,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.28338873144665555,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.11546181530293131,
+          "decode_null_r2_median": -0.1730633701272022,
+          "decode_null_r2_p95": -0.13299717529165703,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.14916841186635166,
+          "frac_move_modulated": 0.5333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.3006897140011989,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.05,
+          "best_r2": 0.10055040652118907,
+          "decode_null_r2_median": -0.16212468384338152,
+          "decode_null_r2_p95": -0.13656863588660167,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.11376150720612122,
+          "frac_move_modulated": 0.5333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.25593887890929407,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.08643970501621745,
+          "decode_null_r2_median": -0.16721361034581605,
+          "decode_null_r2_p95": -0.14835492387573454,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.09157581286803929,
+          "frac_move_modulated": 0.45,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.2544327563354192,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.05,
+          "best_r2": 0.10937778333930936,
+          "decode_null_r2_median": -0.17851150274410565,
+          "decode_null_r2_p95": -0.14507169773193568,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.13112242174850697,
+          "frac_move_modulated": 0.55,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.2677516088399054,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "ibl_real",
+      "meta": {
+        "area": "brain-wide (Beryl regions of the calibration insertion)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "eid": "ab8a0899-a59f-42e4-8807-95b14056104b",
+        "recording_type": "Neuropixels 1.0, KS2 sorter",
+        "species": "mouse (IBL)",
+        "task": "IBL two-alternative visual choice (stimulus -> wheel response)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 50,
+        "move": 50,
+        "prep": 0
+      },
+      "n_units_full": 99,
+      "n_units_matched": 60,
+      "name": "IBL 8ac7e5d5"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.4,
+          "mean": -0.019999999999999997,
+          "min": -0.4,
+          "n": 5,
+          "sd": 0.363318042491699
+        },
+        "best_r2": {
+          "max": -0.02410283139689673,
+          "mean": -0.026481058054591777,
+          "min": -0.02886135195184525,
+          "n": 5,
+          "sd": 0.001884879864103435
+        },
+        "decode_null_r2_median": {
+          "max": -0.17921829846388893,
+          "mean": -0.18450753915090534,
+          "min": -0.18899302480409752,
+          "n": 5,
+          "sd": 0.004169622178059665
+        },
+        "decode_null_r2_p95": {
+          "max": -0.14460948722648298,
+          "mean": -0.14834141395183176,
+          "min": -0.16077300895479218,
+          "n": 5,
+          "sd": 0.006964812150533071
+        },
+        "decode_p_value": {
+          "max": 1.0,
+          "mean": 0.8571428571428571,
+          "min": 0.5238095238095238,
+          "n": 5,
+          "sd": 0.1963383631246505
+        },
+        "decode_r2": {
+          "max": -0.18595480733937175,
+          "mean": -0.21719798541687313,
+          "min": -0.2440860358679755,
+          "n": 5,
+          "sd": 0.021094529369546432
+        },
+        "frac_move_modulated": {
+          "max": 0.5833333333333334,
+          "mean": 0.5266666666666666,
+          "min": 0.4666666666666667,
+          "n": 5,
+          "sd": 0.04503085362035433
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.19976721661684574,
+          "mean": 0.18471570555772493,
+          "min": 0.16627753323514297,
+          "n": 5,
+          "sd": 0.012354386072624117
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.2,
+          "best_r2": -0.02410283139689673,
+          "decode_null_r2_median": -0.18118735860033242,
+          "decode_null_r2_p95": -0.14588456735425487,
+          "decode_p_value": 0.9047619047619048,
+          "decode_r2": -0.21535187109031484,
+          "frac_move_modulated": 0.4666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.18135447092488982,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.1,
+          "best_r2": -0.02886135195184525,
+          "decode_null_r2_median": -0.18899302480409752,
+          "decode_null_r2_p95": -0.14460948722648298,
+          "decode_p_value": 0.8571428571428571,
+          "decode_r2": -0.22569200072627682,
+          "frac_move_modulated": 0.5833333333333334,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.19976721661684574,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.4,
+          "best_r2": -0.027571038271149817,
+          "decode_null_r2_median": -0.17921829846388893,
+          "decode_null_r2_p95": -0.14507841338855063,
+          "decode_p_value": 1.0,
+          "decode_r2": -0.21490521206042668,
+          "frac_move_modulated": 0.55,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.16627753323514297,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.4,
+          "best_r2": -0.02667833327044633,
+          "decode_null_r2_median": -0.1855896277157616,
+          "decode_null_r2_p95": -0.14536159283507807,
+          "decode_p_value": 0.5238095238095238,
+          "decode_r2": -0.18595480733937175,
+          "frac_move_modulated": 0.5,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.1858598228626252,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.4,
+          "best_r2": -0.02519173538262076,
+          "decode_null_r2_median": -0.18754938617044625,
+          "decode_null_r2_p95": -0.16077300895479218,
+          "decode_p_value": 1.0,
+          "decode_r2": -0.2440860358679755,
+          "frac_move_modulated": 0.5333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.190319484149121,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "ibl_real",
+      "meta": {
+        "area": "brain-wide (Beryl regions of the calibration insertion)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "eid": "dd4da095-4a99-4bf3-9727-f735077dba66",
+        "recording_type": "Neuropixels 1.0, KS2 sorter",
+        "species": "mouse (IBL)",
+        "task": "IBL two-alternative visual choice (stimulus -> wheel response)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 64,
+        "move": 64,
+        "prep": 0
+      },
+      "n_units_full": 109,
+      "n_units_matched": 60,
+      "name": "IBL 8f2e16c4"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.05,
+          "mean": 0.04,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.022360679774997897
+        },
+        "best_r2": {
+          "max": 0.3174589571400138,
+          "mean": 0.29087638484104855,
+          "min": 0.19831613444203322,
+          "n": 5,
+          "sd": 0.051906693738896614
+        },
+        "decode_null_r2_median": {
+          "max": -0.1824188564695579,
+          "mean": -0.1976091061494199,
+          "min": -0.20931749104131914,
+          "n": 5,
+          "sd": 0.01154549445707179
+        },
+        "decode_null_r2_p95": {
+          "max": -0.13354990963607616,
+          "mean": -0.14796570052529925,
+          "min": -0.16752253674914722,
+          "n": 5,
+          "sd": 0.01304770219259724
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": 0.40441979845780196,
+          "mean": 0.3754399265317813,
+          "min": 0.33089460570555207,
+          "n": 5,
+          "sd": 0.029146814888021302
+        },
+        "frac_move_modulated": {
+          "max": 0.36666666666666664,
+          "mean": 0.31666666666666665,
+          "min": 0.26666666666666666,
+          "n": 5,
+          "sd": 0.03726779962499649
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.566800028151369,
+          "mean": 0.5370339643746185,
+          "min": 0.4901956087437556,
+          "n": 5,
+          "sd": 0.03011450098282733
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.3174589571400138,
+          "decode_null_r2_median": -0.20931749104131914,
+          "decode_null_r2_p95": -0.13989969520935222,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.36989241262659645,
+          "frac_move_modulated": 0.36666666666666664,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.5381641605837957,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.19831613444203322,
+          "decode_null_r2_median": -0.19022630145117236,
+          "decode_null_r2_p95": -0.1526952222034472,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.33089460570555207,
+          "frac_move_modulated": 0.3,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.4901956087437556,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.3170885667248119,
+          "decode_null_r2_median": -0.1979503958040908,
+          "decode_null_r2_p95": -0.16752253674914722,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.398652931516546,
+          "frac_move_modulated": 0.3333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.5594848260178281,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.3143270799698933,
+          "decode_null_r2_median": -0.1824188564695579,
+          "decode_null_r2_p95": -0.13354990963607616,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.40441979845780196,
+          "frac_move_modulated": 0.31666666666666665,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.566800028151369,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.30719118592849026,
+          "decode_null_r2_median": -0.20813248598095924,
+          "decode_null_r2_p95": -0.14616113882847345,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.37333988435241006,
+          "frac_move_modulated": 0.26666666666666666,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.5305251983763443,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "ibl_real",
+      "meta": {
+        "area": "brain-wide (Beryl regions of the calibration insertion)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "eid": "e8b4fda3-7fe4-4706-8ec2-91036cfee6bd",
+        "recording_type": "Neuropixels 1.0, KS2 sorter",
+        "species": "mouse (IBL)",
+        "task": "IBL two-alternative visual choice (stimulus -> wheel response)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 63,
+        "move": 64,
+        "prep": 0
+      },
+      "n_units_full": 87,
+      "n_units_matched": 60,
+      "name": "IBL a6fe3779"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "best_r2": {
+          "max": 0.06460889356810384,
+          "mean": 0.05438323009121735,
+          "min": 0.04187241747042525,
+          "n": 5,
+          "sd": 0.008259775632819976
+        },
+        "decode_null_r2_median": {
+          "max": -0.18569559776393807,
+          "mean": -0.2010777675338929,
+          "min": -0.2146243767276006,
+          "n": 5,
+          "sd": 0.010709864302667325
+        },
+        "decode_null_r2_p95": {
+          "max": -0.135240111801826,
+          "mean": -0.1531556639844808,
+          "min": -0.1609619788393382,
+          "n": 5,
+          "sd": 0.01029544645311479
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": 0.07375397621884394,
+          "mean": 0.03282103051953637,
+          "min": -0.041170819204155995,
+          "n": 5,
+          "sd": 0.047044362943442455
+        },
+        "frac_move_modulated": {
+          "max": 0.38333333333333336,
+          "mean": 0.32666666666666666,
+          "min": 0.2833333333333333,
+          "n": 5,
+          "sd": 0.04013864859597433
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.26402124263376303,
+          "mean": 0.2528146838906607,
+          "min": 0.24131320971617057,
+          "n": 5,
+          "sd": 0.010873026509386674
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.04187241747042525,
+          "decode_null_r2_median": -0.20395429875600024,
+          "decode_null_r2_p95": -0.135240111801826,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.041170819204155995,
+          "frac_move_modulated": 0.31666666666666665,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.26366598896622884,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.056821806837458855,
+          "decode_null_r2_median": -0.18569559776393807,
+          "decode_null_r2_p95": -0.1609619788393382,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.07375397621884394,
+          "frac_move_modulated": 0.3,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.24297850421540873,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.06460889356810384,
+          "decode_null_r2_median": -0.20442165565519033,
+          "decode_null_r2_p95": -0.15874085796166554,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.07363304358667677,
+          "frac_move_modulated": 0.35,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.26402124263376303,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.05601714796886226,
+          "decode_null_r2_median": -0.19669290876673506,
+          "decode_null_r2_p95": -0.15484696980608706,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.03077651166300832,
+          "frac_move_modulated": 0.38333333333333336,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.25209447392173223,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.05259588461123654,
+          "decode_null_r2_median": -0.2146243767276006,
+          "decode_null_r2_p95": -0.15598840151348717,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": 0.02711244033330884,
+          "frac_move_modulated": 0.2833333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.24131320971617057,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "ibl_real",
+      "meta": {
+        "area": "brain-wide (Beryl regions of the calibration insertion)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "eid": "d23a44ef-1402-4ed7-97f5-47e9a7a504d9",
+        "recording_type": "Neuropixels 1.0, KS2 sorter",
+        "species": "mouse (IBL)",
+        "task": "IBL two-alternative visual choice (stimulus -> wheel response)"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 50,
+        "move": 50,
+        "prep": 0
+      },
+      "n_units_full": 83,
+      "n_units_matched": 60,
+      "name": "IBL dab512bd"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.1,
+          "mean": 0.039999999999999994,
+          "min": -0.15000000000000002,
+          "n": 5,
+          "sd": 0.108397416943394
+        },
+        "best_r2": {
+          "max": -0.006444961959718443,
+          "mean": -0.007628776497093259,
+          "min": -0.009714126606527929,
+          "n": 5,
+          "sd": 0.0013366810203895945
+        },
+        "decode_null_r2_median": {
+          "max": -0.15591952852840985,
+          "mean": -0.15930997512095713,
+          "min": -0.16500809361479807,
+          "n": 5,
+          "sd": 0.00426355325564708
+        },
+        "decode_null_r2_p95": {
+          "max": -0.12517447673222554,
+          "mean": -0.13654233999324092,
+          "min": -0.1468529199938839,
+          "n": 5,
+          "sd": 0.008547110727623968
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": -0.0869827259575009,
+          "mean": -0.10564611013690475,
+          "min": -0.11405810613059719,
+          "n": 5,
+          "sd": 0.011410832590889321
+        },
+        "frac_move_modulated": {
+          "max": 0.21666666666666667,
+          "mean": 0.17666666666666664,
+          "min": 0.13333333333333333,
+          "n": 5,
+          "sd": 0.03027650354097492
+        },
+        "frac_prep_modulated": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "participation_ratio": {
+          "max": 30.46577227735011,
+          "mean": 29.138001153857566,
+          "min": 28.239514177300407,
+          "n": 5,
+          "sd": 0.88398253316196
+        },
+        "peak_velocity_gain": {
+          "max": 0.15738828151468615,
+          "mean": 0.14232671820319803,
+          "min": 0.13446714330268814,
+          "n": 5,
+          "sd": 0.010023230914549094
+        },
+        "prep_move_tuning_corr": {
+          "max": 0.3588693703952864,
+          "mean": 0.30631486062215696,
+          "min": 0.2659816816825218,
+          "n": 5,
+          "sd": 0.03789637629509229
+        },
+        "top10_variance_fraction": {
+          "max": 0.5028337915564397,
+          "mean": 0.4913024238804118,
+          "min": 0.47114549257640626,
+          "n": 5,
+          "sd": 0.012866347510009245
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.009714126606527929,
+          "decode_null_r2_median": -0.16277703457417125,
+          "decode_null_r2_p95": -0.1468529199938839,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.10239420471862748,
+          "frac_move_modulated": 0.18333333333333332,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 28.555879698786118,
+          "peak_velocity_gain": 0.13446714330268814,
+          "prep_move_tuning_corr": 0.2998510720273732,
+          "top10_variance_fraction": 0.5018149669846119
+        },
+        {
+          "best_lag_s": 0.1,
+          "best_r2": -0.006444961959718443,
+          "decode_null_r2_median": -0.1562589014296989,
+          "decode_null_r2_p95": -0.13230818613159767,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.11238262227494245,
+          "frac_move_modulated": 0.18333333333333332,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 30.46577227735011,
+          "peak_velocity_gain": 0.15738828151468615,
+          "prep_move_tuning_corr": 0.32890611418882254,
+          "top10_variance_fraction": 0.47114549257640626
+        },
+        {
+          "best_lag_s": 0.1,
+          "best_r2": -0.0073699041036887625,
+          "decode_null_r2_median": -0.16500809361479807,
+          "decode_null_r2_p95": -0.12517447673222554,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.11405810613059719,
+          "frac_move_modulated": 0.21666666666666667,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 29.534498284618916,
+          "peak_velocity_gain": 0.1477523786430868,
+          "prep_move_tuning_corr": 0.3588693703952864,
+          "top10_variance_fraction": 0.48805639590921557
+        },
+        {
+          "best_lag_s": 0.1,
+          "best_r2": -0.00655803188192694,
+          "decode_null_r2_median": -0.15658631745770757,
+          "decode_null_r2_p95": -0.1356703661460026,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.0869827259575009,
+          "frac_move_modulated": 0.13333333333333333,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 28.239514177300407,
+          "peak_velocity_gain": 0.13743951143912755,
+          "prep_move_tuning_corr": 0.2659816816825218,
+          "top10_variance_fraction": 0.5028337915564397
+        },
+        {
+          "best_lag_s": -0.15000000000000002,
+          "best_r2": -0.008056857933604222,
+          "decode_null_r2_median": -0.15591952852840985,
+          "decode_null_r2_p95": -0.14270575096249494,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.11241289160285572,
+          "frac_move_modulated": 0.16666666666666666,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 28.89434133123228,
+          "peak_velocity_gain": 0.13458627611640153,
+          "prep_move_tuning_corr": 0.2779660648167809,
+          "top10_variance_fraction": 0.49266147237538566
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_reach",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "paw/hand 2-D velocity",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "reach"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 72,
+        "move": 72,
+        "prep": 72
+      },
+      "n_units_full": 112,
+      "n_units_matched": 60,
+      "name": "synthetic reach seed 1"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.25,
+          "mean": 0.06999999999999999,
+          "min": -0.25,
+          "n": 5,
+          "sd": 0.24899799195977465
+        },
+        "best_r2": {
+          "max": -0.010292612746760854,
+          "mean": -0.011990179384584687,
+          "min": -0.013930151926826007,
+          "n": 5,
+          "sd": 0.0016051358379958207
+        },
+        "decode_null_r2_median": {
+          "max": -0.16236719193046423,
+          "mean": -0.1648855140397418,
+          "min": -0.16835030347143876,
+          "n": 5,
+          "sd": 0.002272021634115009
+        },
+        "decode_null_r2_p95": {
+          "max": -0.1352427081094627,
+          "mean": -0.13895643997229354,
+          "min": -0.14251215673511736,
+          "n": 5,
+          "sd": 0.002921177268358931
+        },
+        "decode_p_value": {
+          "max": 0.14285714285714285,
+          "mean": 0.11428571428571428,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.04259177099999599
+        },
+        "decode_r2": {
+          "max": -0.12217782444635206,
+          "mean": -0.13875773506210964,
+          "min": -0.14645509165155435,
+          "n": 5,
+          "sd": 0.009583935234588182
+        },
+        "frac_move_modulated": {
+          "max": 0.11666666666666667,
+          "mean": 0.06333333333333332,
+          "min": 0.03333333333333333,
+          "n": 5,
+          "sd": 0.03205897343611891
+        },
+        "frac_prep_modulated": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "participation_ratio": {
+          "max": 31.76647111757039,
+          "mean": 31.007769814045975,
+          "min": 30.440827905049478,
+          "n": 5,
+          "sd": 0.5743201755445437
+        },
+        "peak_velocity_gain": {
+          "max": 0.13969124472215957,
+          "mean": 0.12972120183763441,
+          "min": 0.12047539837139343,
+          "n": 5,
+          "sd": 0.008414103809773874
+        },
+        "prep_move_tuning_corr": {
+          "max": 0.5219193997015493,
+          "mean": 0.48275450156437955,
+          "min": 0.40288891205565086,
+          "n": 5,
+          "sd": 0.04833229606208108
+        },
+        "top10_variance_fraction": {
+          "max": 0.46491775454101963,
+          "mean": 0.4616527630600255,
+          "min": 0.4557117085971254,
+          "n": 5,
+          "sd": 0.004115844727534503
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.15000000000000002,
+          "best_r2": -0.013146925265984155,
+          "decode_null_r2_median": -0.16236719193046423,
+          "decode_null_r2_p95": -0.1374168893246596,
+          "decode_p_value": 0.14285714285714285,
+          "decode_r2": -0.14645509165155435,
+          "frac_move_modulated": 0.03333333333333333,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 30.805635013216655,
+          "peak_velocity_gain": 0.12158975138555952,
+          "prep_move_tuning_corr": 0.47978934536650686,
+          "top10_variance_fraction": 0.46491775454101963
+        },
+        {
+          "best_lag_s": -0.25,
+          "best_r2": -0.010292612746760854,
+          "decode_null_r2_median": -0.16835030347143876,
+          "decode_null_r2_p95": -0.14251215673511736,
+          "decode_p_value": 0.09523809523809523,
+          "decode_r2": -0.14271721003809024,
+          "frac_move_modulated": 0.05,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 30.440827905049478,
+          "peak_velocity_gain": 0.13188401847754572,
+          "prep_move_tuning_corr": 0.4892659296061399,
+          "top10_variance_fraction": 0.464484258111155
+        },
+        {
+          "best_lag_s": 0.25,
+          "best_r2": -0.010470925388650576,
+          "decode_null_r2_median": -0.16438588275915367,
+          "decode_null_r2_p95": -0.14119933538745788,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.12217782444635206,
+          "frac_move_modulated": 0.11666666666666667,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 31.449656245022595,
+          "peak_velocity_gain": 0.13496559623151386,
+          "prep_move_tuning_corr": 0.5199089210920507,
+          "top10_variance_fraction": 0.45895064518938117
+        },
+        {
+          "best_lag_s": 0.25,
+          "best_r2": -0.012110281594701844,
+          "decode_null_r2_median": -0.16565006224567547,
+          "decode_null_r2_p95": -0.1352427081094627,
+          "decode_p_value": 0.14285714285714285,
+          "decode_r2": -0.14287286584242587,
+          "frac_move_modulated": 0.05,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 31.76647111757039,
+          "peak_velocity_gain": 0.12047539837139343,
+          "prep_move_tuning_corr": 0.40288891205565086,
+          "top10_variance_fraction": 0.4557117085971254
+        },
+        {
+          "best_lag_s": 0.25,
+          "best_r2": -0.013930151926826007,
+          "decode_null_r2_median": -0.16367412979197693,
+          "decode_null_r2_p95": -0.13841111030477013,
+          "decode_p_value": 0.14285714285714285,
+          "decode_r2": -0.1395656833321257,
+          "frac_move_modulated": 0.06666666666666667,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 30.576258789370755,
+          "peak_velocity_gain": 0.13969124472215957,
+          "prep_move_tuning_corr": 0.5219193997015493,
+          "top10_variance_fraction": 0.4641994488614463
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_reach",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "paw/hand 2-D velocity",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "reach"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 72,
+        "move": 72,
+        "prep": 72
+      },
+      "n_units_full": 97,
+      "n_units_matched": 60,
+      "name": "synthetic reach seed 2"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.4,
+          "mean": 5.551115123125783e-18,
+          "min": -0.25,
+          "n": 5,
+          "sd": 0.26925824035672524
+        },
+        "best_r2": {
+          "max": -0.009776642114217138,
+          "mean": -0.011403771709552046,
+          "min": -0.012619519382171873,
+          "n": 5,
+          "sd": 0.0010444636038118087
+        },
+        "decode_null_r2_median": {
+          "max": -0.1628619394470735,
+          "mean": -0.1682313325029069,
+          "min": -0.17584237064978503,
+          "n": 5,
+          "sd": 0.004783887706456859
+        },
+        "decode_null_r2_p95": {
+          "max": -0.1374364509873321,
+          "mean": -0.14096564199140277,
+          "min": -0.14807739634887196,
+          "n": 5,
+          "sd": 0.004316011572087608
+        },
+        "decode_p_value": {
+          "max": 0.6666666666666666,
+          "mean": 0.2857142857142857,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.24971639242146462
+        },
+        "decode_r2": {
+          "max": -0.12838081302573512,
+          "mean": -0.1523682703012835,
+          "min": -0.1748158081956004,
+          "n": 5,
+          "sd": 0.01712218191873088
+        },
+        "frac_move_modulated": {
+          "max": 0.11666666666666667,
+          "mean": 0.08666666666666667,
+          "min": 0.03333333333333333,
+          "n": 5,
+          "sd": 0.03205897343611891
+        },
+        "frac_prep_modulated": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "participation_ratio": {
+          "max": 36.75534597406541,
+          "mean": 36.05832991774935,
+          "min": 35.32699314430321,
+          "n": 5,
+          "sd": 0.5312398362988431
+        },
+        "peak_velocity_gain": {
+          "max": 0.13142282295805338,
+          "mean": 0.12821638703923963,
+          "min": 0.12205430745832099,
+          "n": 5,
+          "sd": 0.003787526339490336
+        },
+        "prep_move_tuning_corr": {
+          "max": 0.43617029452891976,
+          "mean": 0.31928050899701776,
+          "min": 0.0222966581841193,
+          "n": 5,
+          "sd": 0.17186075908908793
+        },
+        "top10_variance_fraction": {
+          "max": 0.4170813044169288,
+          "mean": 0.40903093876248475,
+          "min": 0.40403425472498844,
+          "n": 5,
+          "sd": 0.004929323394239552
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.25,
+          "best_r2": -0.009776642114217138,
+          "decode_null_r2_median": -0.16611058320319017,
+          "decode_null_r2_p95": -0.13812202311770128,
+          "decode_p_value": 0.6666666666666666,
+          "decode_r2": -0.1748158081956004,
+          "frac_move_modulated": 0.08333333333333333,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 35.986847862130354,
+          "peak_velocity_gain": 0.13025635741011563,
+          "prep_move_tuning_corr": 0.37864337168081924,
+          "top10_variance_fraction": 0.4068129542046394
+        },
+        {
+          "best_lag_s": 0.4,
+          "best_r2": -0.011840945154897753,
+          "decode_null_r2_median": -0.1628619394470735,
+          "decode_null_r2_p95": -0.1393470907695694,
+          "decode_p_value": 0.38095238095238093,
+          "decode_r2": -0.15955605553756746,
+          "frac_move_modulated": 0.1,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 35.32699314430321,
+          "peak_velocity_gain": 0.1301822454227796,
+          "prep_move_tuning_corr": 0.4319428183519537,
+          "top10_variance_fraction": 0.4170813044169288
+        },
+        {
+          "best_lag_s": -0.25,
+          "best_r2": -0.012619519382171873,
+          "decode_null_r2_median": -0.17584237064978503,
+          "decode_null_r2_p95": -0.14807739634887196,
+          "decode_p_value": 0.09523809523809523,
+          "decode_r2": -0.14595456442772492,
+          "frac_move_modulated": 0.1,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 35.890469670126855,
+          "peak_velocity_gain": 0.12205430745832099,
+          "prep_move_tuning_corr": 0.43617029452891976,
+          "top10_variance_fraction": 0.40964967782523565
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.011543471054022758,
+          "decode_null_r2_median": -0.16854448693744228,
+          "decode_null_r2_p95": -0.141845248733539,
+          "decode_p_value": 0.23809523809523808,
+          "decode_r2": -0.15313411031978963,
+          "frac_move_modulated": 0.11666666666666667,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 36.33199293812089,
+          "peak_velocity_gain": 0.1271662019469285,
+          "prep_move_tuning_corr": 0.3273494022392771,
+          "top10_variance_fraction": 0.4075765026406313
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.01123828084245071,
+          "decode_null_r2_median": -0.1677972822770435,
+          "decode_null_r2_p95": -0.1374364509873321,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.12838081302573512,
+          "frac_move_modulated": 0.03333333333333333,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 36.75534597406541,
+          "peak_velocity_gain": 0.13142282295805338,
+          "prep_move_tuning_corr": 0.0222966581841193,
+          "top10_variance_fraction": 0.40403425472498844
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_reach",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "paw/hand 2-D velocity",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "reach"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 69,
+        "move": 69,
+        "prep": 69
+      },
+      "n_units_full": 125,
+      "n_units_matched": 60,
+      "name": "synthetic reach seed 3"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": -0.15000000000000002,
+          "mean": -0.26,
+          "min": -0.30000000000000004,
+          "n": 5,
+          "sd": 0.06519202405202651
+        },
+        "best_r2": {
+          "max": -0.009376625133706407,
+          "mean": -0.010417896808817106,
+          "min": -0.011643642270156906,
+          "n": 5,
+          "sd": 0.0008732836111972513
+        },
+        "decode_null_r2_median": {
+          "max": -0.1596832537929016,
+          "mean": -0.16604843226305666,
+          "min": -0.17168822624248725,
+          "n": 5,
+          "sd": 0.005062413722116034
+        },
+        "decode_null_r2_p95": {
+          "max": -0.14261443483181643,
+          "mean": -0.1454877616983456,
+          "min": -0.149257062248002,
+          "n": 5,
+          "sd": 0.002678122255469985
+        },
+        "decode_p_value": {
+          "max": 0.47619047619047616,
+          "mean": 0.32380952380952377,
+          "min": 0.14285714285714285,
+          "n": 5,
+          "sd": 0.12325884862423604
+        },
+        "decode_r2": {
+          "max": -0.1558858183803331,
+          "mean": -0.15785081209968133,
+          "min": -0.16225591315167742,
+          "n": 5,
+          "sd": 0.0025965716873027583
+        },
+        "frac_move_modulated": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "frac_prep_modulated": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "participation_ratio": {
+          "max": 36.73193057605006,
+          "mean": 35.941665133916885,
+          "min": 34.94252709426673,
+          "n": 5,
+          "sd": 0.7600114447921162
+        },
+        "peak_velocity_gain": {
+          "max": 0.14294380534170412,
+          "mean": 0.13142568189138365,
+          "min": 0.1254817593792027,
+          "n": 5,
+          "sd": 0.006929464503751865
+        },
+        "prep_move_tuning_corr": {
+          "max": 0.6165479932052322,
+          "mean": 0.5904556332007438,
+          "min": 0.5640703712312339,
+          "n": 5,
+          "sd": 0.018707068533240615
+        },
+        "top10_variance_fraction": {
+          "max": 0.42532896686661825,
+          "mean": 0.41230454038729364,
+          "min": 0.4046753173933114,
+          "n": 5,
+          "sd": 0.008693431307525451
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.25,
+          "best_r2": -0.010619660765328609,
+          "decode_null_r2_median": -0.16445369606061078,
+          "decode_null_r2_p95": -0.1450427425628357,
+          "decode_p_value": 0.2857142857142857,
+          "decode_r2": -0.1558858183803331,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 36.73193057605006,
+          "peak_velocity_gain": 0.14294380534170412,
+          "prep_move_tuning_corr": 0.5915335021548387,
+          "top10_variance_fraction": 0.4046753173933114
+        },
+        {
+          "best_lag_s": -0.30000000000000004,
+          "best_r2": -0.009376625133706407,
+          "decode_null_r2_median": -0.1596832537929016,
+          "decode_null_r2_p95": -0.14354094783449453,
+          "decode_p_value": 0.47619047619047616,
+          "decode_r2": -0.15619191872622418,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 36.54451732404867,
+          "peak_velocity_gain": 0.12857637603727676,
+          "prep_move_tuning_corr": 0.5933307531519133,
+          "top10_variance_fraction": 0.40618689820611004
+        },
+        {
+          "best_lag_s": -0.30000000000000004,
+          "best_r2": -0.011643642270156906,
+          "decode_null_r2_median": -0.16367616376613803,
+          "decode_null_r2_p95": -0.14261443483181643,
+          "decode_p_value": 0.38095238095238093,
+          "decode_r2": -0.15689207324089027,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 36.09583952336091,
+          "peak_velocity_gain": 0.1254817593792027,
+          "prep_move_tuning_corr": 0.5640703712312339,
+          "top10_variance_fraction": 0.4083776506941685
+        },
+        {
+          "best_lag_s": -0.15000000000000002,
+          "best_r2": -0.010642210527126883,
+          "decode_null_r2_median": -0.17168822624248725,
+          "decode_null_r2_p95": -0.1469836210145794,
+          "decode_p_value": 0.14285714285714285,
+          "decode_r2": -0.15802833699928165,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 34.94252709426673,
+          "peak_velocity_gain": 0.1325372452757432,
+          "prep_move_tuning_corr": 0.5867955462605006,
+          "top10_variance_fraction": 0.42532896686661825
+        },
+        {
+          "best_lag_s": -0.30000000000000004,
+          "best_r2": -0.009807345347766727,
+          "decode_null_r2_median": -0.17074082145314562,
+          "decode_null_r2_p95": -0.149257062248002,
+          "decode_p_value": 0.3333333333333333,
+          "decode_r2": -0.16225591315167742,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 35.393511151858036,
+          "peak_velocity_gain": 0.1275892234229915,
+          "prep_move_tuning_corr": 0.6165479932052322,
+          "top10_variance_fraction": 0.41695386877625973
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_reach",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "paw/hand 2-D velocity",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "reach"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 71,
+        "move": 71,
+        "prep": 71
+      },
+      "n_units_full": 81,
+      "n_units_matched": 60,
+      "name": "synthetic reach seed 4"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.4,
+          "mean": 0.4,
+          "min": 0.4,
+          "n": 5,
+          "sd": 0.0
+        },
+        "best_r2": {
+          "max": -0.011124267761116302,
+          "mean": -0.012537925974541153,
+          "min": -0.013537934543946362,
+          "n": 5,
+          "sd": 0.0011609040840781257
+        },
+        "decode_null_r2_median": {
+          "max": -0.15651912182848016,
+          "mean": -0.16505846806527708,
+          "min": -0.17216585745672097,
+          "n": 5,
+          "sd": 0.007132808016485814
+        },
+        "decode_null_r2_p95": {
+          "max": -0.12272325443571938,
+          "mean": -0.140253565712671,
+          "min": -0.14998100296095054,
+          "n": 5,
+          "sd": 0.011234911621425257
+        },
+        "decode_p_value": {
+          "max": 1.0,
+          "mean": 0.8476190476190476,
+          "min": 0.6190476190476191,
+          "n": 5,
+          "sd": 0.1730085916627138
+        },
+        "decode_r2": {
+          "max": -0.16827405699616693,
+          "mean": -0.18887475997304942,
+          "min": -0.20871626921718844,
+          "n": 5,
+          "sd": 0.01627281501480315
+        },
+        "frac_move_modulated": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "frac_prep_modulated": {
+          "max": 0.05,
+          "mean": 0.01666666666666667,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.023570226039551587
+        },
+        "participation_ratio": {
+          "max": 37.74220480375044,
+          "mean": 37.22529709685493,
+          "min": 36.42498227311007,
+          "n": 5,
+          "sd": 0.5284064289594447
+        },
+        "peak_velocity_gain": {
+          "max": 0.13351868725350027,
+          "mean": 0.1254996028562964,
+          "min": 0.10911158045466061,
+          "n": 5,
+          "sd": 0.009981150016453406
+        },
+        "prep_move_tuning_corr": {
+          "max": 0.3900557030763847,
+          "mean": 0.31898813627808764,
+          "min": 0.24246337749104713,
+          "n": 5,
+          "sd": 0.0529807723038902
+        },
+        "top10_variance_fraction": {
+          "max": 0.4088739045599089,
+          "mean": 0.39850411464942714,
+          "min": 0.39210271217732273,
+          "n": 5,
+          "sd": 0.006817909243312437
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.4,
+          "best_r2": -0.011439269887616454,
+          "decode_null_r2_median": -0.17207956168414973,
+          "decode_null_r2_p95": -0.14763526150461878,
+          "decode_p_value": 0.9047619047619048,
+          "decode_r2": -0.19604371643613283,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 37.55910271036524,
+          "peak_velocity_gain": 0.13219818638853056,
+          "prep_move_tuning_corr": 0.31205326988436577,
+          "top10_variance_fraction": 0.392649708309383
+        },
+        {
+          "best_lag_s": 0.4,
+          "best_r2": -0.013149567634237691,
+          "decode_null_r2_median": -0.1595109556048807,
+          "decode_null_r2_p95": -0.12272325443571938,
+          "decode_p_value": 1.0,
+          "decode_r2": -0.19486789784839553,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 36.980484745243814,
+          "peak_velocity_gain": 0.13351868725350027,
+          "prep_move_tuning_corr": 0.3152761573383816,
+          "top10_variance_fraction": 0.400275508720988
+        },
+        {
+          "best_lag_s": 0.4,
+          "best_r2": -0.013438590045788956,
+          "decode_null_r2_median": -0.15651912182848016,
+          "decode_null_r2_p95": -0.13554582282920025,
+          "decode_p_value": 0.6190476190476191,
+          "decode_r2": -0.16827405699616693,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.03333333333333333,
+          "participation_ratio": 37.74220480375044,
+          "peak_velocity_gain": 0.12322396296275864,
+          "prep_move_tuning_corr": 0.33509217360025906,
+          "top10_variance_fraction": 0.39210271217732273
+        },
+        {
+          "best_lag_s": 0.4,
+          "best_r2": -0.013537934543946362,
+          "decode_null_r2_median": -0.16501684375215375,
+          "decode_null_r2_p95": -0.14998100296095054,
+          "decode_p_value": 1.0,
+          "decode_r2": -0.20871626921718844,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.0,
+          "participation_ratio": 36.42498227311007,
+          "peak_velocity_gain": 0.129445597222032,
+          "prep_move_tuning_corr": 0.3900557030763847,
+          "top10_variance_fraction": 0.4088739045599089
+        },
+        {
+          "best_lag_s": 0.4,
+          "best_r2": -0.011124267761116302,
+          "decode_null_r2_median": -0.17216585745672097,
+          "decode_null_r2_p95": -0.14538248683286603,
+          "decode_p_value": 0.7142857142857143,
+          "decode_r2": -0.17647185936736332,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": 0.05,
+          "participation_ratio": 37.41971095180511,
+          "peak_velocity_gain": 0.10911158045466061,
+          "prep_move_tuning_corr": 0.24246337749104713,
+          "top10_variance_fraction": 0.39861873947953314
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_reach",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "paw/hand 2-D velocity",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "reach"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 71,
+        "move": 71,
+        "prep": 71
+      },
+      "n_units_full": 102,
+      "n_units_matched": 60,
+      "name": "synthetic reach seed 5"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": -0.05,
+          "mean": -0.09,
+          "min": -0.1,
+          "n": 5,
+          "sd": 0.0223606797749979
+        },
+        "best_r2": {
+          "max": 0.002073717610115877,
+          "mean": -0.0035493459369922986,
+          "min": -0.008789088804671996,
+          "n": 5,
+          "sd": 0.004979924450554046
+        },
+        "decode_null_r2_median": {
+          "max": -0.14538945223220767,
+          "mean": -0.16575176808356412,
+          "min": -0.1734913869153657,
+          "n": 5,
+          "sd": 0.011663184245748625
+        },
+        "decode_null_r2_p95": {
+          "max": -0.12229764752795276,
+          "mean": -0.13427859061948827,
+          "min": -0.14290031216713,
+          "n": 5,
+          "sd": 0.008336123365620018
+        },
+        "decode_p_value": {
+          "max": 0.09523809523809523,
+          "mean": 0.05714285714285714,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.021295885499997995
+        },
+        "decode_r2": {
+          "max": -0.02686827593032004,
+          "mean": -0.09728101055618676,
+          "min": -0.1402003989317715,
+          "n": 5,
+          "sd": 0.04214199737576582
+        },
+        "frac_move_modulated": {
+          "max": 0.18333333333333332,
+          "mean": 0.12,
+          "min": 0.1,
+          "n": 5,
+          "sd": 0.036132472314464655
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.19368429892279124,
+          "mean": 0.1563107964646324,
+          "min": 0.13004079449451228,
+          "n": 5,
+          "sd": 0.032294538973550314
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.05,
+          "best_r2": -0.002482227812382387,
+          "decode_null_r2_median": -0.16837770993330214,
+          "decode_null_r2_p95": -0.1312497574243251,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.11231856443865729,
+          "frac_move_modulated": 0.1,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.13779238151651269,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": 0.002073717610115877,
+          "decode_null_r2_median": -0.1682271778775266,
+          "decode_null_r2_p95": -0.14290031216713,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.02686827593032004,
+          "frac_move_modulated": 0.18333333333333332,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.19368429892279124,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": 8.05588672934121e-05,
+          "decode_null_r2_median": -0.17327311345941843,
+          "decode_null_r2_p95": -0.13356689916523123,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.10368676444443281,
+          "frac_move_modulated": 0.11666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.13073997565325948,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.008789088804671996,
+          "decode_null_r2_median": -0.1734913869153657,
+          "decode_null_r2_p95": -0.1413783368128023,
+          "decode_p_value": 0.09523809523809523,
+          "decode_r2": -0.1402003989317715,
+          "frac_move_modulated": 0.1,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.13004079449451228,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.008629689545316399,
+          "decode_null_r2_median": -0.14538945223220767,
+          "decode_null_r2_p95": -0.12229764752795276,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.10333104903575219,
+          "frac_move_modulated": 0.1,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.18929653173608627,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_ibl_wheel",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "ibl_wheel"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 75,
+        "move": 75,
+        "prep": 0
+      },
+      "n_units_full": 112,
+      "n_units_matched": 60,
+      "name": "synthetic ibl_wheel seed 1"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "best_r2": {
+          "max": 0.0112113937516507,
+          "mean": 0.0035412187664425553,
+          "min": -0.003931419080746457,
+          "n": 5,
+          "sd": 0.005591186076203014
+        },
+        "decode_null_r2_median": {
+          "max": -0.16265352902767627,
+          "mean": -0.16968594745989513,
+          "min": -0.17681172763049147,
+          "n": 5,
+          "sd": 0.005048244032399964
+        },
+        "decode_null_r2_p95": {
+          "max": -0.11969036791639327,
+          "mean": -0.14161700648482695,
+          "min": -0.150373248315817,
+          "n": 5,
+          "sd": 0.01269472726105129
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": -0.040180447948582554,
+          "mean": -0.06695850654101983,
+          "min": -0.10477773335690643,
+          "n": 5,
+          "sd": 0.02464335019109686
+        },
+        "frac_move_modulated": {
+          "max": 0.13333333333333333,
+          "mean": 0.08,
+          "min": 0.03333333333333333,
+          "n": 5,
+          "sd": 0.044721359549995794
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.13073294041043673,
+          "mean": 0.1187590743250769,
+          "min": 0.10505291610315436,
+          "n": 5,
+          "sd": 0.011612743686013444
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.0112113937516507,
+          "decode_null_r2_median": -0.16265352902767627,
+          "decode_null_r2_p95": -0.150373248315817,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.06164418351207468,
+          "frac_move_modulated": 0.03333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.12095369436505593,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": -0.003931419080746457,
+          "decode_null_r2_median": -0.1704825804335448,
+          "decode_null_r2_p95": -0.14879871600104203,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.10477773335690643,
+          "frac_move_modulated": 0.1,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.10505291610315436,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.002931370678387557,
+          "decode_null_r2_median": -0.16982265011623665,
+          "decode_null_r2_p95": -0.11969036791639327,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.040180447948582554,
+          "frac_move_modulated": 0.03333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.13073294041043673,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.0015206466643097327,
+          "decode_null_r2_median": -0.17681172763049147,
+          "decode_null_r2_p95": -0.14758338745424618,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.0749849895548318,
+          "frac_move_modulated": 0.13333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.10844654660727392,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.005974101818611244,
+          "decode_null_r2_median": -0.1686592500915265,
+          "decode_null_r2_p95": -0.14163931273663627,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.05320517833270366,
+          "frac_move_modulated": 0.1,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.12860927413946355,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_ibl_wheel",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "ibl_wheel"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 78,
+        "move": 78,
+        "prep": 0
+      },
+      "n_units_full": 97,
+      "n_units_matched": 60,
+      "name": "synthetic ibl_wheel seed 2"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.0,
+          "mean": -0.04,
+          "min": -0.05,
+          "n": 5,
+          "sd": 0.022360679774997897
+        },
+        "best_r2": {
+          "max": 0.003550707921385232,
+          "mean": -0.004859697833494403,
+          "min": -0.011719020449450834,
+          "n": 5,
+          "sd": 0.0055846148480173516
+        },
+        "decode_null_r2_median": {
+          "max": -0.164793793921308,
+          "mean": -0.16922769091029952,
+          "min": -0.1753140172588169,
+          "n": 5,
+          "sd": 0.0041765171594467295
+        },
+        "decode_null_r2_p95": {
+          "max": -0.11745056258860578,
+          "mean": -0.13447440696764718,
+          "min": -0.1470720828087946,
+          "n": 5,
+          "sd": 0.010852364864068001
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": -0.042604704776636915,
+          "mean": -0.0853973148972305,
+          "min": -0.10478693229670721,
+          "n": 5,
+          "sd": 0.02498982921763159
+        },
+        "frac_move_modulated": {
+          "max": 0.11666666666666667,
+          "mean": 0.1,
+          "min": 0.08333333333333333,
+          "n": 5,
+          "sd": 0.011785113019775794
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.14540569916695054,
+          "mean": 0.12719533598328742,
+          "min": 0.11687060393310189,
+          "n": 5,
+          "sd": 0.010720450370007182
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.05,
+          "best_r2": -0.003906564799066148,
+          "decode_null_r2_median": -0.164793793921308,
+          "decode_null_r2_p95": -0.1470720828087946,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.08493455166895503,
+          "frac_move_modulated": 0.08333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.1251525406068336,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.05,
+          "best_r2": -0.011719020449450834,
+          "decode_null_r2_median": -0.1685508322842456,
+          "decode_null_r2_p95": -0.13907395798099922,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.10478693229670721,
+          "frac_move_modulated": 0.1,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.11687060393310189,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.05,
+          "best_r2": -0.004902994853761555,
+          "decode_null_r2_median": -0.1753140172588169,
+          "decode_null_r2_p95": -0.13522785805868034,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.09903316235945914,
+          "frac_move_modulated": 0.1,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.12391865231535322,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.05,
+          "best_r2": -0.00732061698657871,
+          "decode_null_r2_median": -0.17120327363170018,
+          "decode_null_r2_p95": -0.11745056258860578,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.09562722338439422,
+          "frac_move_modulated": 0.1,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.12462918389419775,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": 0.003550707921385232,
+          "decode_null_r2_median": -0.16627653745542692,
+          "decode_null_r2_p95": -0.1335475734011559,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.042604704776636915,
+          "frac_move_modulated": 0.11666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.14540569916695054,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_ibl_wheel",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "ibl_wheel"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 76,
+        "move": 76,
+        "prep": 0
+      },
+      "n_units_full": 125,
+      "n_units_matched": 60,
+      "name": "synthetic ibl_wheel seed 3"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": -0.1,
+          "mean": -0.13,
+          "min": -0.15000000000000002,
+          "n": 5,
+          "sd": 0.027386127875258317
+        },
+        "best_r2": {
+          "max": -0.003754220531901664,
+          "mean": -0.006084226563271766,
+          "min": -0.009160451582058027,
+          "n": 5,
+          "sd": 0.0024072634687423316
+        },
+        "decode_null_r2_median": {
+          "max": -0.16813855987328852,
+          "mean": -0.17143767311131108,
+          "min": -0.17557734430925176,
+          "n": 5,
+          "sd": 0.0032259468150487003
+        },
+        "decode_null_r2_p95": {
+          "max": -0.1358083847642632,
+          "mean": -0.1435452516467962,
+          "min": -0.1490872808736232,
+          "n": 5,
+          "sd": 0.00484821512534483
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": -0.09921722040851888,
+          "mean": -0.11516417873703966,
+          "min": -0.139592682232355,
+          "n": 5,
+          "sd": 0.01905403601742777
+        },
+        "frac_move_modulated": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.11127171810279161,
+          "mean": 0.10190059825883391,
+          "min": 0.09464757977182707,
+          "n": 5,
+          "sd": 0.0060422310204176636
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.15000000000000002,
+          "best_r2": -0.004925561588074778,
+          "decode_null_r2_median": -0.1733649358114634,
+          "decode_null_r2_p95": -0.1358083847642632,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.10093456148261515,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.11127171810279161,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.00814247828104464,
+          "decode_null_r2_median": -0.16831290831992918,
+          "decode_null_r2_p95": -0.1490872808736232,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.131861487144731,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.09464757977182707,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.15000000000000002,
+          "best_r2": -0.0044384208332797215,
+          "decode_null_r2_median": -0.16813855987328852,
+          "decode_null_r2_p95": -0.14497571265670406,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.10421494241697826,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.09960831876496024,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.003754220531901664,
+          "decode_null_r2_median": -0.17557734430925176,
+          "decode_null_r2_p95": -0.143182722584286,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.09921722040851888,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.10240020655350444,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": -0.15000000000000002,
+          "best_r2": -0.009160451582058027,
+          "decode_null_r2_median": -0.17179461724262257,
+          "decode_null_r2_p95": -0.14467215735510464,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.139592682232355,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.10157516810108619,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_ibl_wheel",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "ibl_wheel"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 73,
+        "move": 73,
+        "prep": 0
+      },
+      "n_units_full": 81,
+      "n_units_matched": 60,
+      "name": "synthetic ibl_wheel seed 4"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.05,
+          "mean": 0.05,
+          "min": 0.05,
+          "n": 5,
+          "sd": 0.0
+        },
+        "best_r2": {
+          "max": 0.01014099169962357,
+          "mean": 0.004277576245572745,
+          "min": -0.003355325137762044,
+          "n": 5,
+          "sd": 0.00508914453173348
+        },
+        "decode_null_r2_median": {
+          "max": -0.16410695903813044,
+          "mean": -0.16993065841356497,
+          "min": -0.17545348271000827,
+          "n": 5,
+          "sd": 0.005163827332209945
+        },
+        "decode_null_r2_p95": {
+          "max": -0.12750026300071152,
+          "mean": -0.13454256584147012,
+          "min": -0.14109471331108706,
+          "n": 5,
+          "sd": 0.006572695003613751
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": -0.04965823427645644,
+          "mean": -0.07004318798500035,
+          "min": -0.09779703086165625,
+          "n": 5,
+          "sd": 0.017838654759824987
+        },
+        "frac_move_modulated": {
+          "max": 0.03333333333333333,
+          "mean": 0.013333333333333332,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.018257418583505537
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "peak_velocity_gain": {
+          "max": 0.13517745417592555,
+          "mean": 0.1252037930048525,
+          "min": 0.10541934879143837,
+          "n": 5,
+          "sd": 0.012056569381995275
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.01014099169962357,
+          "decode_null_r2_median": -0.1753320977374372,
+          "decode_null_r2_p95": -0.14109471331108706,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.07429891311695536,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.13453636400290053,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.005534384177964702,
+          "decode_null_r2_median": -0.16410695903813044,
+          "decode_null_r2_p95": -0.12818260254807262,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.04965823427645644,
+          "frac_move_modulated": 0.03333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.13517745417592555,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.006684003428466423,
+          "decode_null_r2_median": -0.16720722366316232,
+          "decode_null_r2_p95": -0.12750026300071152,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.06505890777532275,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.12673403926902088,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": 0.0023838270595710753,
+          "decode_null_r2_median": -0.1675535289190866,
+          "decode_null_r2_p95": -0.13510708180533454,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.06340285389461098,
+          "frac_move_modulated": 0.03333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.12415175878497708,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.003355325137762044,
+          "decode_null_r2_median": -0.17545348271000827,
+          "decode_null_r2_p95": -0.14082816854214497,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.09779703086165625,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": null,
+          "peak_velocity_gain": 0.10541934879143837,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": null
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_ibl_wheel",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "wheel velocity (rad/s, 1-D)",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "ibl_wheel"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 75,
+        "move": 75,
+        "prep": 0
+      },
+      "n_units_full": 102,
+      "n_units_matched": 60,
+      "name": "synthetic ibl_wheel seed 5"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.1,
+          "mean": -0.04,
+          "min": -0.1,
+          "n": 5,
+          "sd": 0.0894427190999916
+        },
+        "best_r2": {
+          "max": -0.006666856192244719,
+          "mean": -0.009938625218187313,
+          "min": -0.012699126699895924,
+          "n": 5,
+          "sd": 0.002173617334267203
+        },
+        "decode_null_r2_median": {
+          "max": -0.16034299936088725,
+          "mean": -0.16418032981872563,
+          "min": -0.1721478894656473,
+          "n": 5,
+          "sd": 0.004690606351114087
+        },
+        "decode_null_r2_p95": {
+          "max": -0.13479555128921908,
+          "mean": -0.14345243481496583,
+          "min": -0.14824497409756524,
+          "n": 5,
+          "sd": 0.0052968326948676335
+        },
+        "decode_p_value": {
+          "max": 0.8571428571428571,
+          "mean": 0.2761904761904762,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.35539253632467216
+        },
+        "decode_r2": {
+          "max": -0.11735237074898608,
+          "mean": -0.14477573914015038,
+          "min": -0.17954108275730318,
+          "n": 5,
+          "sd": 0.024505915251769504
+        },
+        "frac_move_modulated": {
+          "max": 0.2,
+          "mean": 0.15,
+          "min": 0.11666666666666667,
+          "n": 5,
+          "sd": 0.039086797998528586
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": 21.514029506044682,
+          "mean": 19.503122266574113,
+          "min": 17.384642141813195,
+          "n": 5,
+          "sd": 1.5150034058721686
+        },
+        "peak_velocity_gain": {
+          "max": 0.18834712335009707,
+          "mean": 0.16921108658829082,
+          "min": 0.1571866330571742,
+          "n": 5,
+          "sd": 0.011935156235342886
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": 0.6206841792207294,
+          "mean": 0.6119449974283709,
+          "min": 0.5926320789449427,
+          "n": 5,
+          "sd": 0.011291050433069697
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.010675627768112594,
+          "decode_null_r2_median": -0.1721478894656473,
+          "decode_null_r2_p95": -0.14824497409756524,
+          "decode_p_value": 0.38095238095238093,
+          "decode_r2": -0.15877351805356343,
+          "frac_move_modulated": 0.11666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": 19.526600904083665,
+          "peak_velocity_gain": 0.1571866330571742,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.6147305663868675
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": -0.006666856192244719,
+          "decode_null_r2_median": -0.16430651134892948,
+          "decode_null_r2_p95": -0.13479555128921908,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.11735237074898608,
+          "frac_move_modulated": 0.11666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": 21.514029506044682,
+          "peak_velocity_gain": 0.1625703555545899,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5926320789449427
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.00987554410244229,
+          "decode_null_r2_median": -0.16144979476931787,
+          "decode_null_r2_p95": -0.14554099310011995,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.13709408149826752,
+          "frac_move_modulated": 0.18333333333333332,
+          "frac_prep_modulated": null,
+          "participation_ratio": 18.97721334164529,
+          "peak_velocity_gain": 0.1716965309589047,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.6206841792207294
+        },
+        {
+          "best_lag_s": 0.1,
+          "best_r2": -0.00977597132824104,
+          "decode_null_r2_median": -0.16265445414884627,
+          "decode_null_r2_p95": -0.1463868978075806,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.1311176426426317,
+          "frac_move_modulated": 0.2,
+          "frac_prep_modulated": null,
+          "participation_ratio": 17.384642141813195,
+          "peak_velocity_gain": 0.18834712335009707,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.6191933314376236
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.012699126699895924,
+          "decode_null_r2_median": -0.16034299936088725,
+          "decode_null_r2_p95": -0.14229375778034428,
+          "decode_p_value": 0.8571428571428571,
+          "decode_r2": -0.17954108275730318,
+          "frac_move_modulated": 0.13333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": 20.11312543928374,
+          "peak_velocity_gain": 0.1662547900206882,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.6124848311516912
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_paw",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "paw/hand 2-D velocity",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "paw"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 75,
+        "move": 75,
+        "prep": 0
+      },
+      "n_units_full": 112,
+      "n_units_matched": 60,
+      "name": "synthetic paw seed 1"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "best_r2": {
+          "max": -0.001253261175079512,
+          "mean": -0.004537971896758197,
+          "min": -0.008988409807338726,
+          "n": 5,
+          "sd": 0.0029570668866402707
+        },
+        "decode_null_r2_median": {
+          "max": -0.1559851180284204,
+          "mean": -0.16314747518782655,
+          "min": -0.1690938893495305,
+          "n": 5,
+          "sd": 0.0056301271170390785
+        },
+        "decode_null_r2_p95": {
+          "max": -0.14069592515979557,
+          "mean": -0.14326888654889552,
+          "min": -0.14709148611018003,
+          "n": 5,
+          "sd": 0.002555850277581416
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": -0.08906373457673245,
+          "mean": -0.10790593016504255,
+          "min": -0.13370707977066232,
+          "n": 5,
+          "sd": 0.018516338101576837
+        },
+        "frac_move_modulated": {
+          "max": 0.11666666666666667,
+          "mean": 0.06999999999999999,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.043140597018482614
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": 23.967706872505012,
+          "mean": 23.63075504493988,
+          "min": 23.11309023067677,
+          "n": 5,
+          "sd": 0.3592341127988438
+        },
+        "peak_velocity_gain": {
+          "max": 0.16187378454900264,
+          "mean": 0.15461383021638997,
+          "min": 0.14910065313704984,
+          "n": 5,
+          "sd": 0.005295578322629143
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": 0.5682734667699686,
+          "mean": 0.5623550602123547,
+          "min": 0.5575116967083108,
+          "n": 5,
+          "sd": 0.00396084369239574
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": 0.0,
+          "best_r2": -0.005717607205323327,
+          "decode_null_r2_median": -0.15841378173791287,
+          "decode_null_r2_p95": -0.14395734762571033,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.09065282844454026,
+          "frac_move_modulated": 0.06666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": 23.11309023067677,
+          "peak_velocity_gain": 0.15792196186394233,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5629864814267429
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": -0.008988409807338726,
+          "decode_null_r2_median": -0.16623887674558502,
+          "decode_null_r2_p95": -0.14709148611018003,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.13370707977066232,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": 23.772819891194978,
+          "peak_velocity_gain": 0.15045071784494712,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5575116967083108
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": -0.003019346950482449,
+          "decode_null_r2_median": -0.16600571007768394,
+          "decode_null_r2_p95": -0.1411717873141957,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.08906373457673245,
+          "frac_move_modulated": 0.08333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": 23.967706872505012,
+          "peak_velocity_gain": 0.16187378454900264,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5626001727214557
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": -0.001253261175079512,
+          "decode_null_r2_median": -0.1690938893495305,
+          "decode_null_r2_p95": -0.14069592515979557,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.11318937439895538,
+          "frac_move_modulated": 0.08333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": 23.411590187486876,
+          "peak_velocity_gain": 0.14910065313704984,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5682734667699686
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": -0.0037112343455669716,
+          "decode_null_r2_median": -0.1559851180284204,
+          "decode_null_r2_p95": -0.1434278865345959,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.11291663363432236,
+          "frac_move_modulated": 0.11666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": 23.888568042835775,
+          "peak_velocity_gain": 0.1537220336870079,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5604034834352958
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_paw",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "paw/hand 2-D velocity",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "paw"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 78,
+        "move": 78,
+        "prep": 0
+      },
+      "n_units_full": 97,
+      "n_units_matched": 60,
+      "name": "synthetic paw seed 2"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.05,
+          "mean": -0.05,
+          "min": -0.1,
+          "n": 5,
+          "sd": 0.07071067811865477
+        },
+        "best_r2": {
+          "max": -0.003075969758261854,
+          "mean": -0.005713640386514207,
+          "min": -0.009145533916471882,
+          "n": 5,
+          "sd": 0.0024345211230993673
+        },
+        "decode_null_r2_median": {
+          "max": -0.16289269495531988,
+          "mean": -0.16745058926587744,
+          "min": -0.17055795650594685,
+          "n": 5,
+          "sd": 0.0030003571409365866
+        },
+        "decode_null_r2_p95": {
+          "max": -0.12973836329927815,
+          "mean": -0.1376737388415053,
+          "min": -0.14231115267310512,
+          "n": 5,
+          "sd": 0.005556804539390537
+        },
+        "decode_p_value": {
+          "max": 0.19047619047619047,
+          "mean": 0.08571428571428572,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.062087641954310935
+        },
+        "decode_r2": {
+          "max": -0.12486676124909968,
+          "mean": -0.13458857072649325,
+          "min": -0.14292354825791453,
+          "n": 5,
+          "sd": 0.00876883634210865
+        },
+        "frac_move_modulated": {
+          "max": 0.08333333333333333,
+          "mean": 0.06666666666666667,
+          "min": 0.05,
+          "n": 5,
+          "sd": 0.01178511301977579
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": 27.59519544253107,
+          "mean": 26.534110409570456,
+          "min": 24.973989874285174,
+          "n": 5,
+          "sd": 0.9963662717210215
+        },
+        "peak_velocity_gain": {
+          "max": 0.15993367663132735,
+          "mean": 0.15520934554605742,
+          "min": 0.1440704029232832,
+          "n": 5,
+          "sd": 0.006412972435343627
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": 0.5342986611195796,
+          "mean": 0.5170175309987038,
+          "min": 0.5064798065799677,
+          "n": 5,
+          "sd": 0.011057370450189086
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.00677956566752802,
+          "decode_null_r2_median": -0.16959132447864156,
+          "decode_null_r2_p95": -0.14006065333963438,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.12534858835428642,
+          "frac_move_modulated": 0.05,
+          "frac_prep_modulated": null,
+          "participation_ratio": 27.158809617635942,
+          "peak_velocity_gain": 0.1440704029232832,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5082486660504283
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.009145533916471882,
+          "decode_null_r2_median": -0.16772091158790392,
+          "decode_null_r2_p95": -0.14218661074320524,
+          "decode_p_value": 0.09523809523809523,
+          "decode_r2": -0.14083543053555592,
+          "frac_move_modulated": 0.06666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": 27.59519544253107,
+          "peak_velocity_gain": 0.15705560365549218,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5064798065799677
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.003075969758261854,
+          "decode_null_r2_median": -0.16289269495531988,
+          "decode_null_r2_p95": -0.14231115267310512,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.13896852523560965,
+          "frac_move_modulated": 0.08333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": 24.973989874285174,
+          "peak_velocity_gain": 0.15603305669379605,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5342986611195796
+        },
+        {
+          "best_lag_s": 0.0,
+          "best_r2": -0.003757383924516633,
+          "decode_null_r2_median": -0.17055795650594685,
+          "decode_null_r2_p95": -0.13407191415230355,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.12486676124909968,
+          "frac_move_modulated": 0.06666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": 26.3907780167229,
+          "peak_velocity_gain": 0.15895398782638834,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5175631226062886
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.005809748665792647,
+          "decode_null_r2_median": -0.16649005880157497,
+          "decode_null_r2_p95": -0.12973836329927815,
+          "decode_p_value": 0.19047619047619047,
+          "decode_r2": -0.14292354825791453,
+          "frac_move_modulated": 0.06666666666666667,
+          "frac_prep_modulated": null,
+          "participation_ratio": 26.551779096677183,
+          "peak_velocity_gain": 0.15993367663132735,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5184973986372549
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_paw",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "paw/hand 2-D velocity",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "paw"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 76,
+        "move": 76,
+        "prep": 0
+      },
+      "n_units_full": 125,
+      "n_units_matched": 60,
+      "name": "synthetic paw seed 3"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": -0.05,
+          "mean": -0.06,
+          "min": -0.1,
+          "n": 5,
+          "sd": 0.022360679774997897
+        },
+        "best_r2": {
+          "max": -0.0059756002027337995,
+          "mean": -0.007596773240061694,
+          "min": -0.010944237334588935,
+          "n": 5,
+          "sd": 0.0020362469987294683
+        },
+        "decode_null_r2_median": {
+          "max": -0.16241657599711445,
+          "mean": -0.1650601645732933,
+          "min": -0.1669475351016677,
+          "n": 5,
+          "sd": 0.002193802698988738
+        },
+        "decode_null_r2_p95": {
+          "max": -0.13296645304408417,
+          "mean": -0.14387812546329795,
+          "min": -0.1506417381119156,
+          "n": 5,
+          "sd": 0.0068297147536780164
+        },
+        "decode_p_value": {
+          "max": 0.047619047619047616,
+          "mean": 0.047619047619047616,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.0
+        },
+        "decode_r2": {
+          "max": -0.10617991855770348,
+          "mean": -0.1191326933310358,
+          "min": -0.12708400540352516,
+          "n": 5,
+          "sd": 0.007944229231599594
+        },
+        "frac_move_modulated": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.0
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": 28.720575133132655,
+          "mean": 27.757799170105443,
+          "min": 27.271480571082062,
+          "n": 5,
+          "sd": 0.6234084186424433
+        },
+        "peak_velocity_gain": {
+          "max": 0.1588431171899377,
+          "mean": 0.15072286240594499,
+          "min": 0.1439924016019036,
+          "n": 5,
+          "sd": 0.0059319545344818855
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": 0.49128496596219867,
+          "mean": 0.4878856042682463,
+          "min": 0.4838127705120055,
+          "n": 5,
+          "sd": 0.002984057838262234
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.05,
+          "best_r2": -0.0059756002027337995,
+          "decode_null_r2_median": -0.1629318723479054,
+          "decode_null_r2_p95": -0.14851504683653097,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.12042033714262623,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": 27.271480571082062,
+          "peak_velocity_gain": 0.15033138679234465,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.4896082557011516
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.007929865912971401,
+          "decode_null_r2_median": -0.1664298748887142,
+          "decode_null_r2_p95": -0.13296645304408417,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.11845079179634466,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": 27.346756472645847,
+          "peak_velocity_gain": 0.1439924016019036,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.49128496596219867
+        },
+        {
+          "best_lag_s": -0.05,
+          "best_r2": -0.006057175464291298,
+          "decode_null_r2_median": -0.1665749645310648,
+          "decode_null_r2_p95": -0.1433612696568446,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.10617991855770348,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": 28.056764305214134,
+          "peak_velocity_gain": 0.1588431171899377,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.4838127705120055
+        },
+        {
+          "best_lag_s": -0.05,
+          "best_r2": -0.010944237334588935,
+          "decode_null_r2_median": -0.16241657599711445,
+          "decode_null_r2_p95": -0.14390611966711445,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.12708400540352516,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": 27.393419368452513,
+          "peak_velocity_gain": 0.14642481357784656,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.4887675801450317
+        },
+        {
+          "best_lag_s": -0.05,
+          "best_r2": -0.007076987285723035,
+          "decode_null_r2_median": -0.1669475351016677,
+          "decode_null_r2_p95": -0.1506417381119156,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.12352841375497947,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": 28.720575133132655,
+          "peak_velocity_gain": 0.15402259286769254,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.4859544490208439
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_paw",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "paw/hand 2-D velocity",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "paw"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 73,
+        "move": 73,
+        "prep": 0
+      },
+      "n_units_full": 81,
+      "n_units_matched": 60,
+      "name": "synthetic paw seed 4"
+    },
+    {
+      "draw_summary": {
+        "best_lag_s": {
+          "max": 0.05,
+          "mean": -0.1,
+          "min": -0.2,
+          "n": 5,
+          "sd": 0.10606601717798214
+        },
+        "best_r2": {
+          "max": -0.007765843380733273,
+          "mean": -0.009874126470841026,
+          "min": -0.012010134159440966,
+          "n": 5,
+          "sd": 0.0016834529904918194
+        },
+        "decode_null_r2_median": {
+          "max": -0.161527223110551,
+          "mean": -0.16693707752833833,
+          "min": -0.17456355010321756,
+          "n": 5,
+          "sd": 0.005006986562519068
+        },
+        "decode_null_r2_p95": {
+          "max": -0.13448280880595825,
+          "mean": -0.14657710196665313,
+          "min": -0.15612125644491287,
+          "n": 5,
+          "sd": 0.008359333807182737
+        },
+        "decode_p_value": {
+          "max": 0.23809523809523808,
+          "mean": 0.14285714285714285,
+          "min": 0.047619047619047616,
+          "n": 5,
+          "sd": 0.08908708063747478
+        },
+        "decode_r2": {
+          "max": -0.12765764283451597,
+          "mean": -0.14675638494370719,
+          "min": -0.1538004371224162,
+          "n": 5,
+          "sd": 0.010933275895116775
+        },
+        "frac_move_modulated": {
+          "max": 0.03333333333333333,
+          "mean": 0.006666666666666666,
+          "min": 0.0,
+          "n": 5,
+          "sd": 0.014907119849998597
+        },
+        "frac_prep_modulated": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "participation_ratio": {
+          "max": 24.30714397523761,
+          "mean": 23.9556321098399,
+          "min": 23.577256375929643,
+          "n": 5,
+          "sd": 0.33400467996726924
+        },
+        "peak_velocity_gain": {
+          "max": 0.15885142849445444,
+          "mean": 0.14519647680196468,
+          "min": 0.1347054146598658,
+          "n": 5,
+          "sd": 0.009201486422354745
+        },
+        "prep_move_tuning_corr": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "sd": null
+        },
+        "top10_variance_fraction": {
+          "max": 0.5691853024976214,
+          "mean": 0.5617476890053227,
+          "min": 0.5561503747222195,
+          "n": 5,
+          "sd": 0.005420631729717531
+        }
+      },
+      "draws": [
+        {
+          "best_lag_s": -0.2,
+          "best_r2": -0.007765843380733273,
+          "decode_null_r2_median": -0.161527223110551,
+          "decode_null_r2_p95": -0.13448280880595825,
+          "decode_p_value": 0.23809523809523808,
+          "decode_r2": -0.15031645110240954,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": 23.69854161243995,
+          "peak_velocity_gain": 0.141506264589022,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5654611102154891
+        },
+        {
+          "best_lag_s": -0.1,
+          "best_r2": -0.012010134159440966,
+          "decode_null_r2_median": -0.1646853560958822,
+          "decode_null_r2_p95": -0.1512570666266301,
+          "decode_p_value": 0.23809523809523808,
+          "decode_r2": -0.15374341199534114,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": 23.906432473308403,
+          "peak_velocity_gain": 0.141691804207734,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5598855881683439
+        },
+        {
+          "best_lag_s": 0.05,
+          "best_r2": -0.01026540143594512,
+          "decode_null_r2_median": -0.17456355010321756,
+          "decode_null_r2_p95": -0.15612125644491287,
+          "decode_p_value": 0.09523809523809523,
+          "decode_r2": -0.1538004371224162,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": 24.30714397523761,
+          "peak_velocity_gain": 0.1347054146598658,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5580560694229394
+        },
+        {
+          "best_lag_s": -0.05,
+          "best_r2": -0.010686339230692177,
+          "decode_null_r2_median": -0.16892683395541164,
+          "decode_null_r2_p95": -0.14851059576082354,
+          "decode_p_value": 0.09523809523809523,
+          "decode_r2": -0.14826398166385313,
+          "frac_move_modulated": 0.0,
+          "frac_prep_modulated": null,
+          "participation_ratio": 23.577256375929643,
+          "peak_velocity_gain": 0.14922747205874712,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5691853024976214
+        },
+        {
+          "best_lag_s": -0.2,
+          "best_r2": -0.008642914147393599,
+          "decode_null_r2_median": -0.16498242437662924,
+          "decode_null_r2_p95": -0.14251378219494087,
+          "decode_p_value": 0.047619047619047616,
+          "decode_r2": -0.12765764283451597,
+          "frac_move_modulated": 0.03333333333333333,
+          "frac_prep_modulated": null,
+          "participation_ratio": 24.28878611228391,
+          "peak_velocity_gain": 0.15885142849445444,
+          "prep_move_tuning_corr": null,
+          "top10_variance_fraction": 0.5561503747222195
+        }
+      ],
+      "duration_s": 240.0,
+      "group": "synthetic_paw",
+      "meta": {
+        "area": "simulated regions (placement from priors)",
+        "behaviour": "paw/hand 2-D velocity",
+        "recording_type": "simulated Neuropixels-like units",
+        "species": "mouse (simulated)",
+        "task": "paw"
+      },
+      "n_bins": 4800,
+      "n_trials": {
+        "baseline": 75,
+        "move": 75,
+        "prep": 0
+      },
+      "n_units_full": 102,
+      "n_units_matched": 60,
+      "name": "synthetic paw seed 5"
+    }
+  ],
+  "matched": {
+    "bin_s": 0.05,
+    "decode_lags_s": [
+      -0.2,
+      -0.15,
+      -0.1,
+      -0.05,
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "decode_shifts": 20,
+    "duration_s": 240.0,
+    "n_bins": 4800,
+    "n_units": 60,
+    "permutations": 1000,
+    "ridge_lambda": 10.0,
+    "subsample_draws": 5
+  },
+  "mc_maze_source": {
+    "dandiset": "000140",
+    "licence": "CC-BY-4.0",
+    "url": "https://dandiarchive.s3.amazonaws.com/blobs/7f4/e60/7f4e60f3-2184-4e68-ace1-504a2e564939"
+  },
+  "skipped_ibl_incomplete": [
+    "22609d51-0a6a-425d-a3ef-eeb43a9ba350",
+    "5a2f99aa-d3f5-469d-882e-0a16ee869746",
+    "6a22a5b4-79ec-4b3c-b023-1ec7b4a2b675",
+    "a5f2ec22-0ff3-4249-bd2f-6247c3990e53",
+    "eb7e9f3f-b79d-4cdd-bc24-b13a4008c1b5",
+    "f142d2c6-6d85-4e9d-9c56-07620486e068",
+    "f211d54e-e7eb-4188-bdcd-faa9c4317e9e"
+  ]
+}

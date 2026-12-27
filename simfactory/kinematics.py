@@ -17,6 +17,7 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
+from scipy.linalg import solve as _spd_solve
 
 from simfactory.seeds import SeedTree
 
@@ -140,7 +141,7 @@ def _ridge_cv_predict(x: np.ndarray, y: np.ndarray, gap: int, lam: float = RIDGE
         zte = (xte - mu) / sd
         ym = y[train].mean(axis=0)
         gram = ztr.T @ ztr + lam * np.eye(ztr.shape[1])
-        w = np.linalg.solve(gram, ztr.T @ (y[train] - ym))
+        w = _spd_solve(gram, ztr.T @ (y[train] - ym), assume_a="pos", check_finite=False)
         pred[a:b] = zte @ w + ym
     return pred
 
@@ -229,8 +230,12 @@ def _sign_flip_p(diff: np.ndarray, rng: np.random.Generator, n_perm: int) -> np.
 
 
 def _direction_sector(direction_rad: np.ndarray) -> np.ndarray:
-    d = np.mod(np.asarray(direction_rad, dtype=np.float64), 2.0 * np.pi)
-    return np.minimum((d / (2.0 * np.pi) * N_DIRECTIONS).astype(np.int64), N_DIRECTIONS - 1)
+    """Sector index 0..N_DIRECTIONS-1 of each direction; -1 where the direction is not finite."""
+    raw = np.asarray(direction_rad, dtype=np.float64)
+    finite = np.isfinite(raw)
+    d = np.mod(np.where(finite, raw, 0.0), 2.0 * np.pi)
+    sector = np.minimum((d / (2.0 * np.pi) * N_DIRECTIONS).astype(np.int64), N_DIRECTIONS - 1)
+    return np.where(finite, sector, -1)
 
 
 def _tuning_corr(rates_by_epoch: dict[str, np.ndarray], sector: np.ndarray, valid: dict[str, np.ndarray],
@@ -325,8 +330,7 @@ def epoch_modulation(times_s: np.ndarray, unit_ids: np.ndarray, n_units: int, tr
         out["tuning_sectors"] = 0
         out["tuning_reason"] = "no direction_rad in trials"
     else:
-        sector = _direction_sector(np.asarray(direction, dtype=np.float64))
-        sector = np.where(np.isfinite(np.asarray(direction, dtype=np.float64)), sector, -1)
+        sector = _direction_sector(direction)
         corr, n_sec = _tuning_corr(rates, sector, valid)
         out["prep_move_tuning_corr"] = corr
         out["tuning_sectors"] = n_sec
@@ -462,8 +466,7 @@ def structure_summary(times_s: np.ndarray, unit_ids: np.ndarray, n_units: int, d
     direction = trials.get("direction_rad")
     move = np.asarray(trials.get("move_onset_s", []), dtype=np.float64)
     if direction is not None and move.size:
-        labels = np.where(np.isfinite(direction) & np.isfinite(move),
-                          _direction_sector(np.nan_to_num(np.asarray(direction, dtype=np.float64))), -1)
+        labels = np.where(np.isfinite(move), _direction_sector(direction), -1)
         psth = condition_psth(times_s, unit_ids, n_units, move, labels, PSTH_WINDOW_S, bin_s)
         dim = population_dimensionality(psth)
     else:

@@ -90,6 +90,7 @@ Sources: [C5G validation](reports/c5g-fpga-validation.md),
 | `fpga/` | Cyclone V (C5G) build and JTAG playback ([README](fpga/README.md)) |
 | `formal/` | SVA proofs ([README](formal/README.md)) |
 | `edge/` | localization and the host software link |
+| `simfactory/` | seeded generator of synthetic mouse sessions with exact ground truth ([Brain Factory](docs/brain-factory.md)) |
 | `viz/` | 3D research viewer ([README](viz/README.md)) |
 | `docs/` | frozen specs and interface notes, plus the [phase history](docs/PHASE_HISTORY.md) |
 | `reports/` | measured results ([index](reports/README.md)) |

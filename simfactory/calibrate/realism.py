@@ -147,6 +147,9 @@ def markdown(report: dict[str, Any]) -> str:
         "# Synthetic sessions against validation mice", "",
         f"Command: `{report['command']}`. {report['n_validation_units']} good units from "
         f"{report['n_validation_insertions']} validation insertions, one per mouse. The locked split was not read.", "",
+        "Priors v1.2 followed a first look at this table with v1.1. The changes (noise colour and spread, wheel movement,",
+        "spike shape) were fitted to calibration mice, where the same gaps were visible; no target came from this table.",
+        "The locked mice remain the only fully unseen check.", "",
         "Distance is the Wasserstein distance divided by the validation interquartile range, so 0 is identical and 1 is",
         "a shift of one interquartile range. The last distance column compares calibration mice with validation mice and",
         "is the floor a perfect model would reach. Rates and other positive quantities are compared on a log10 scale,",

@@ -15,7 +15,8 @@ from simfactory.contracts import (CHANNEL_DEAD, CHANNEL_GOOD, NEURON_COLUMNS, Ar
                                   DriftTrace, HashUnits, NeuronTable, ProbePlacement, RegionSegment, SpikeTrains,
                                   StateSeries, VirtualSession)
 from simfactory.prior_set import load_priors
-from simfactory.recording import (COMPONENTS, Recorder, _ou_path, drift_at, sample_artifacts, sample_channels,
+from simfactory.recording import (
+    NOISE_BAND_EDGES_HZ,COMPONENTS, Recorder, _ou_path, drift_at, sample_artifacts, sample_channels,
                                   sample_drift)
 from simfactory.seeds import SeedTree
 from simfactory.waveforms import (KERNEL_PRE_MS, TemplateShape, decay_gain, kernel_trough_index, reference_gain,
@@ -311,6 +312,17 @@ class RecorderNoiseAndAdcTests(unittest.TestCase):
         drop_db = 10.0 * np.log10(high / low)
         self.assertLess(drop_db, -3.0)
         self.assertGreater(drop_db, -9.0)
+
+    def test_band_powers_set_the_noise_spectrum(self) -> None:
+        band_db = (0.0, -1.0, -2.0, -4.0, -6.0, -9.0, -12.0, -15.0)
+        session = make_session(duration_s=4.0, noise_uv=10.0, recording=RecordingConfig(
+            noise_uv=10.0, noise_shared_fraction=0.0, noise_band_db=band_db))
+        noise = Recorder(session).render(0, session.n_samples, ("noise",), dtype=np.float64)[:, 2]
+        self.assertAlmostEqual(float(noise.std()), 10.0, delta=0.3)
+        spectrum, freqs = np.abs(np.fft.rfft(noise)) ** 2, np.fft.rfftfreq(len(noise), 1.0 / FS)
+        edges = NOISE_BAND_EDGES_HZ
+        got = [10 * np.log10(spectrum[(freqs >= a) & (freqs < b)].mean()) for a, b in zip(edges[2:-1], edges[3:])]
+        np.testing.assert_allclose(np.subtract(got, got[0]), np.subtract(band_db[2:], band_db[2]), atol=1.0)
 
     def test_adc_rounds_half_away_from_zero_and_saturates(self) -> None:
         recording = RecordingConfig(adc_bits=10, adc_lsb_uv=2.34375)

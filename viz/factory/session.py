@@ -49,7 +49,7 @@ REGION_PALETTE = ("#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc94
 CCF_MODEL_JSON = Path(__file__).resolve().parents[1] / "web" / "public" / "models" / "mouse-ccf.json"
 DETECTOR_NOTE_SUFFIX = "thresholds estimated per 1 s chunk with 100 ms margins"
 DEFAULT_CONTROLS: dict[str, Any] = {
-    "seed": 7, "duration_s": 10.0, "priors": "placeholder", "probe": "np1_32", "trajectory": None,
+    "seed": 7, "duration_s": 10.0, "priors": "ibl_v1", "probe": "np1_32", "trajectory": None,
     "density_scale": 1.0, "rate_scale": 1.0, "amplitude_scale": 1.0, "noise_scale": 1.0, "hash_scale": 1.0,
     "shared_gain": 1.0, "movement_gain": 1.0, "drift_um": None, "drift_speed_um_per_s": 0.0,
     "dead_fraction": None, "behavior_mode": "ibl_wheel", "decay_model": None,

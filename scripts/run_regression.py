@@ -24,6 +24,7 @@ GROUPS = {
     "rtl_test_vectors": ["tests/test_phase6_vectors.py"],
     "timestamp_alignment": ["tests/test_phase6_sync.py"],
     "edge_package": ["edge/tests"],
+    "brain_factory": ["simfactory/tests"],
 }
 REALDATA = ["tests/test_phase6_realdata.py"]
 COMMANDS = {"vector_manifest_check": [PY, "scripts/phase6/generate_rtl_vectors.py", "--check"],

@@ -1,0 +1,274 @@
+"""Resolved neurons and unresolved background units for one virtual session.
+
+Positions are in the probe frame at zero drift. Every column draws from its own rng path,
+``seeds.rng("neurons", segment_index, column)``, so changing one scale never reshuffles the other columns.
+Assumption: resolved amplitudes are defined at the closest site at zero drift and do not depend on position,
+because the priors carry no position-dependent amplitude model.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+import numpy as np
+
+from simfactory.config import FactoryConfig
+from simfactory.contracts import NEURON_COLUMNS, HashUnits, NeuronTable, ProbePlacement
+from simfactory.prior_set import PriorSet
+from simfactory.seeds import SeedTree
+
+SPAN_MARGIN_UM = 40.0
+X_HALF_WIDTH_UM = 60.0
+Z_MIN_UM, Z_SD_UM, Z_MAX_UM = 8.0, 30.0, 120.0
+RATE_CLIP_HZ = (0.05, 100.0)
+AMPLITUDE_CLIP_UV = (25.0, 800.0)
+REFRACTORY_CLIP_MS = (1.0, 4.0)
+REFRACTORY_LN_SD = 0.15
+TAU_LN_SD = 0.2
+NARROW_RATE_FACTOR = 2.0
+NARROW_GAIN_FACTOR = 0.5
+GAIN_GAMMA_SHAPE = 2.0
+SHAPE_COLUMNS = ("trough_ms", "peak_to_trough_ms", "repol_ratio", "repol_ms", "prepeak_ratio", "decay_um",
+                 "propagation_ms_per_mm")
+SHAPE_REL_BOUNDS = (0.3, 3.0)           # shape draws are clipped to [0.3 mean, 3 mean]
+SHAPE_NOT_SHRUNK = ("decay_um",)        # template_similarity leaves the length constant alone
+STIM_IPSI_RATIO = 0.3
+LATENT_LOADINGS = ("global_loading", "region_loading", "osc_loading", "arousal_gain")
+TASK_GAINS = ("stim_gain", "stim_ipsi_gain", "choice_gain", "movement_gain", "movement_dir_gain", "lick_gain",
+              "reward_gain")
+KEPT_LATENT = {
+    "independent": (),
+    "global_ar1": ("global_loading",),
+    "region_ar1": ("global_loading", "region_loading"),
+    "task_glm": LATENT_LOADINGS,
+}
+HASH_X_HALF_WIDTH_UM = 150.0
+HASH_Z_RANGE_UM = (40.0, 200.0)
+HASH_DECAY_RANGE_UM = (45.0, 70.0)
+HASH_TROUGH_MS = (0.15, 0.03, 0.07, 0.25)   # mean, sd, lower and upper clip
+HASH_RATE_LN_SD = 0.7
+HASH_AMPLITUDE_CLIP_UV = (2.0, 24.9)        # below the 25 uV resolved-unit floor
+
+
+def recorded_span_um(placement: ProbePlacement) -> tuple[float, float]:
+    y = placement.array.xyz_um()[:, 1]
+    return float(y.min()) - SPAN_MARGIN_UM, float(y.max()) + SPAN_MARGIN_UM
+
+
+def session_density_factor(priors: PriorSet, seeds: SeedTree) -> float:
+    sd = priors.session("ln_density_scale_sd")
+    return float(np.exp(seeds.rng("animal", "density").normal(0.0, sd)))
+
+
+def _units_per_mm(config: FactoryConfig, priors: PriorSet, region: str) -> float:
+    if config.population.neurons_per_mm is not None:
+        return float(config.population.neurons_per_mm)
+    return priors.region_value(region, "units_per_mm")
+
+
+def _broad_log10_shift(narrow_fraction: float) -> float:
+    """Log10 shift for broad units that keeps the expected region log10 rate unchanged after the narrow doubling."""
+    if narrow_fraction >= 1.0:
+        return 0.0
+    return -narrow_fraction * np.log10(NARROW_RATE_FACTOR) / (1.0 - narrow_fraction)
+
+
+def _gamma_gain(gen: np.random.Generator, mean: float, narrow: np.ndarray) -> np.ndarray:
+    if mean <= 0.0:
+        return np.zeros(narrow.size)
+    gain = gen.gamma(GAIN_GAMMA_SHAPE, mean / GAIN_GAMMA_SHAPE, size=narrow.size)
+    return np.where(narrow, NARROW_GAIN_FACTOR * gain, gain)
+
+
+def _firing_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
+                    region: str, narrow: np.ndarray) -> dict[str, np.ndarray]:
+    n = narrow.size
+    narrow_fraction = priors.region_value(region, "narrow_fraction")
+    shift = np.where(narrow, np.log10(NARROW_RATE_FACTOR), _broad_log10_shift(narrow_fraction))
+    log10_rate = rng("base_rate_hz").normal(priors.region_value(region, "log10_rate_mean"),
+                                            priors.region_value(region, "log10_rate_sd"), n)
+    amplitude = np.clip(np.exp(rng("amplitude_uv").normal(priors.region_value(region, "ln_amplitude_mean"),
+                                                          priors.region_value(region, "ln_amplitude_sd"), n)),
+                        *AMPLITUDE_CLIP_UV) * config.population.amplitude_scale
+    refractory = priors.session("refractory_ms") * np.exp(rng("refractory_ms").normal(0.0, REFRACTORY_LN_SD, n))
+    return {
+        "base_rate_hz": np.clip(10.0 ** (log10_rate + shift), *RATE_CLIP_HZ),
+        "refractory_ms": np.clip(refractory, *REFRACTORY_CLIP_MS),
+        "burst_gain": _gamma_gain(rng("burst_gain"), priors.region_value(region, "burst_gain_mean"), narrow),
+        "burst_tau_ms": priors.session("burst_tau_ms") * np.exp(rng("burst_tau_ms").normal(0.0, TAU_LN_SD, n)),
+        "adapt_gain": _gamma_gain(rng("adapt_gain"), priors.region_value(region, "adapt_gain_mean"), narrow),
+        "adapt_tau_ms": priors.session("adapt_tau_ms") * np.exp(rng("adapt_tau_ms").normal(0.0, TAU_LN_SD, n)),
+        "amplitude_uv": amplitude,
+        "amplitude_cv": np.full(n, config.population.amplitude_jitter_cv),
+    }
+
+
+def _shape_columns(priors: PriorSet, rng: Callable[[str], np.random.Generator],
+                   narrow: np.ndarray) -> dict[str, np.ndarray]:
+    out: dict[str, np.ndarray] = {}
+    for key in SHAPE_COLUMNS:
+        mean_b, sd_b = priors.shape("broad", key)
+        mean_n, sd_n = priors.shape("narrow", key)
+        mean = np.where(narrow, mean_n, mean_b)
+        sd = np.where(narrow, sd_n, sd_b)
+        draw = mean + sd * rng(key).standard_normal(narrow.size)
+        if key == "propagation_ms_per_mm":
+            out[key] = np.maximum(draw, 0.0)
+        else:
+            bound_a, bound_b = SHAPE_REL_BOUNDS[0] * mean, SHAPE_REL_BOUNDS[1] * mean
+            out[key] = np.clip(draw, np.minimum(bound_a, bound_b), np.maximum(bound_a, bound_b))
+    return out
+
+
+def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
+                     region: str, n: int) -> dict[str, np.ndarray]:
+    shared = config.dynamics.shared_gain
+    move = config.behavior.movement_gain
+    stim_sd = priors.region_value(region, "stim_gain_sd")
+    stim = rng("stim_gain").normal(0.0, stim_sd, n)
+    stim_ipsi = STIM_IPSI_RATIO * stim + rng("stim_ipsi_gain").normal(0.0, STIM_IPSI_RATIO * stim_sd, n)
+    return {
+        "global_loading": rng("global_loading").normal(0.0, priors.region_value(region, "global_loading_sd"), n)
+        * shared,
+        "region_loading": rng("region_loading").normal(0.0, priors.region_value(region, "region_loading_sd"), n)
+        * shared,
+        "osc_loading": rng("osc_loading").normal(0.0, priors.dynamics("osc_loading_sd"), n) * shared,
+        "stim_gain": stim,
+        "stim_ipsi_gain": stim_ipsi,
+        "choice_gain": rng("choice_gain").normal(0.0, priors.region_value(region, "choice_gain_sd"), n),
+        "movement_gain": rng("movement_gain").normal(priors.region_value(region, "movement_gain_mean"),
+                                                     priors.region_value(region, "movement_gain_sd"), n) * move,
+        "movement_dir_gain": rng("movement_dir_gain").normal(0.0, priors.dynamics("movement_dir_gain_sd"), n) * move,
+        "lick_gain": rng("lick_gain").normal(0.0, priors.dynamics("lick_gain_sd"), n),
+        "reward_gain": rng("reward_gain").normal(0.0, priors.dynamics("reward_gain_sd"), n),
+        "arousal_gain": rng("arousal_gain").normal(0.0, priors.dynamics("arousal_gain_sd"), n),
+        "movement_lag_s": rng("movement_lag_s").normal(priors.dynamics("movement_lag_s_mean"),
+                                                       priors.dynamics("movement_lag_s_sd"), n),
+    }
+
+
+def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, index: int, region: str,
+                  y_lo_um: float, y_hi_um: float, n: int) -> dict[str, np.ndarray]:
+    def rng(column: str) -> np.random.Generator:
+        return seeds.rng("neurons", index, column)
+
+    narrow = rng("cell_class").uniform(size=n) < priors.region_value(region, "narrow_fraction")
+    x = rng("x").uniform(-X_HALF_WIDTH_UM, X_HALF_WIDTH_UM, n)
+    y = rng("y").uniform(y_lo_um, y_hi_um, n)
+    z = np.minimum(Z_MIN_UM + np.abs(rng("z").normal(0.0, Z_SD_UM, n)), Z_MAX_UM)
+    block: dict[str, np.ndarray] = {
+        "region": np.full(n, region, dtype=object),
+        "narrow": narrow,
+        "xyz": np.column_stack([x, y, z]),
+    }
+    block.update(_firing_columns(config, priors, rng, region, narrow))
+    block.update(_shape_columns(priors, rng, narrow))
+    block.update(_loading_columns(config, priors, rng, region, n))
+    return block
+
+
+def _segment_counts(config: FactoryConfig, priors: PriorSet, seeds: SeedTree,
+                    overlaps: list[tuple[int, str, float, float]]) -> np.ndarray:
+    density = session_density_factor(priors, seeds) * config.population.density_scale
+    counts = np.array([
+        seeds.rng("neurons", index, "count").poisson(
+            _units_per_mm(config, priors, region) * density * (hi - lo) / 1000.0)
+        for index, region, lo, hi in overlaps
+    ], dtype=np.int64)
+    if counts.sum() == 0:
+        counts[seeds.rng("neurons", "fallback").integers(len(overlaps))] = 1
+    return counts
+
+
+def _take(arrays: dict[str, np.ndarray], index: np.ndarray) -> dict[str, np.ndarray]:
+    return {key: value[index] for key, value in arrays.items()}
+
+
+def _apply_dynamics_mode(columns: dict[str, np.ndarray], mode: str) -> None:
+    keep = KEPT_LATENT[mode]
+    for name in LATENT_LOADINGS:
+        if name not in keep:
+            columns[name] = np.zeros_like(columns[name])
+    if mode != "task_glm":
+        for name in TASK_GAINS:
+            columns[name] = np.zeros_like(columns[name])
+
+
+def sample_neurons(config: FactoryConfig, priors: PriorSet, placement: ProbePlacement,
+                   seeds: SeedTree) -> NeuronTable:
+    lo, hi = recorded_span_um(placement)
+    overlaps = [(index, seg.region, max(seg.y_lo_um, lo), min(seg.y_hi_um, hi))
+                for index, seg in enumerate(placement.segments)
+                if min(seg.y_hi_um, hi) > max(seg.y_lo_um, lo)]
+    counts = _segment_counts(config, priors, seeds, overlaps)
+    blocks = [_draw_segment(config, priors, seeds, index, region, a, b, int(n))
+              for (index, region, a, b), n in zip(overlaps, counts) if n > 0]
+    merged = {key: np.concatenate([block[key] for block in blocks]) for key in blocks[0]}
+
+    total = merged["narrow"].size
+    cap = config.population.max_neurons
+    if total > cap:
+        keep = np.sort(seeds.rng("neurons", "subset").choice(total, size=cap, replace=False))
+        merged = _take(merged, keep)
+    merged = _take(merged, np.argsort(merged["xyz"][:, 1], kind="stable"))
+
+    similarity = config.population.template_similarity
+    for key in SHAPE_COLUMNS:
+        if key not in SHAPE_NOT_SHRUNK:
+            merged[key] = (1.0 - similarity) * merged[key] + similarity * merged[key].mean()
+
+    columns = {name: merged[name] for name in NEURON_COLUMNS}
+    _apply_dynamics_mode(columns, config.dynamics.mode)
+    narrow = merged["narrow"]
+    xyz = merged["xyz"]
+    return NeuronTable(
+        neuron_id=np.arange(xyz.shape[0], dtype=np.int32),
+        region=tuple(str(r) for r in merged["region"]),
+        cell_class=tuple("narrow" if flag else "broad" for flag in narrow),
+        xyz_um=xyz.astype(np.float64),
+        ccf_um=placement.to_ccf(xyz),
+        columns={name: np.asarray(values, dtype=np.float64) for name, values in columns.items()},
+    )
+
+
+def _empty_hash_units() -> HashUnits:
+    return HashUnits(
+        xyz_um=np.zeros((0, 3)), amplitude_uv=np.zeros(0), decay_um=np.zeros(0), trough_ms=np.zeros(0),
+        sample=np.zeros(0, dtype=np.int64), unit=np.zeros(0, dtype=np.int32),
+    )
+
+
+def sample_hash_units(config: FactoryConfig, priors: PriorSet, placement: ProbePlacement, seeds: SeedTree,
+                      n_samples: int) -> HashUnits:
+    lo, hi = recorded_span_um(placement)
+    rate_units = priors.session("hash_units_per_mm") * config.recording.hash_scale * (hi - lo) / 1000.0
+    n_units = int(seeds.rng("hash", "count").poisson(rate_units)) if rate_units > 0 else 0
+    if n_units == 0:
+        return _empty_hash_units()
+
+    xyz = np.column_stack([
+        seeds.rng("hash", "x").uniform(-HASH_X_HALF_WIDTH_UM, HASH_X_HALF_WIDTH_UM, n_units),
+        seeds.rng("hash", "y").uniform(lo, hi, n_units),
+        seeds.rng("hash", "z").uniform(*HASH_Z_RANGE_UM, n_units),
+    ])
+    amplitude = np.clip(seeds.rng("hash", "amplitude").exponential(priors.session("hash_amplitude_uv"), n_units),
+                        *HASH_AMPLITUDE_CLIP_UV)
+    decay = seeds.rng("hash", "decay").uniform(*HASH_DECAY_RANGE_UM, n_units)
+    trough_mean, trough_sd, trough_lo, trough_hi = HASH_TROUGH_MS
+    trough = np.clip(seeds.rng("hash", "trough").normal(trough_mean, trough_sd, n_units), trough_lo, trough_hi)
+    rate_hz = priors.session("hash_rate_hz") * np.exp(seeds.rng("hash", "rate").normal(0.0, HASH_RATE_LN_SD, n_units))
+
+    duration_s = n_samples / config.probe.sample_rate_hz
+    events_per_unit = seeds.rng("hash", "event_count").poisson(rate_hz * duration_s)
+    total = int(events_per_unit.sum())
+    sample = seeds.rng("hash", "event_sample").integers(0, n_samples, total).astype(np.int64)
+    unit = np.repeat(np.arange(n_units, dtype=np.int32), events_per_unit)
+    order = np.argsort(sample, kind="stable")
+    return HashUnits(
+        xyz_um=xyz,
+        amplitude_uv=amplitude,
+        decay_um=decay,
+        trough_ms=trough,
+        sample=sample[order],
+        unit=unit[order],
+    )

@@ -1,0 +1,156 @@
+"""Versioned factory priors: schema, loading, and region fallback.
+
+A priors file is JSON. ``simfactory/priors/placeholder.json`` holds hand-chosen
+values that were not fitted to any recording. Calibrated files are written by
+``simfactory.calibrate.fit`` from the calibration split only.
+
+Every scalar prior belongs to a group listed in ``evidence`` with one of the
+labels in ``EVIDENCE``. Reports must use those labels and never call a
+placeholder calibrated.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+PRIORS_DIR = Path(__file__).resolve().parent / "priors"
+EVIDENCE = ("measured", "inferred", "assumed", "placeholder")
+
+# Per-region keys (also required in "global"). A region entry may omit any of them.
+REGION_KEYS = {
+    "log10_rate_mean": "mean of log10 firing rate (Hz) over units",
+    "log10_rate_sd": "SD of log10 firing rate over units",
+    "ln_amplitude_mean": "mean of ln trough amplitude (uV) on the peak site",
+    "ln_amplitude_sd": "SD of ln trough amplitude",
+    "narrow_fraction": "fraction of narrow-waveform units",
+    "units_per_mm": "resolvable units per mm of shank",
+    "burst_gain_mean": "mean burst_gain (log-rate)",
+    "adapt_gain_mean": "mean adapt_gain (log-rate per spike)",
+    "global_loading_sd": "SD of loadings on the global factor",
+    "region_loading_sd": "SD of loadings on the region factor",
+    "stim_gain_sd": "SD of contralateral stimulus gain",
+    "choice_gain_sd": "SD of choice gain",
+    "movement_gain_mean": "mean gain on normalised movement speed",
+    "movement_gain_sd": "SD of gain on normalised movement speed",
+}
+# [mean, sd] of each template shape column, by waveform class.
+SHAPE_KEYS = ("trough_ms", "peak_to_trough_ms", "repol_ratio", "repol_ms", "prepeak_ratio", "decay_um",
+              "propagation_ms_per_mm")
+SESSION_KEYS = ("ln_noise_uv_mean", "ln_noise_uv_sd", "dead_fraction_mean", "noisy_fraction_mean",
+                "ln_drift_um_mean", "ln_drift_um_sd", "ln_density_scale_sd", "refractory_ms", "burst_tau_ms",
+                "adapt_tau_ms", "hash_units_per_mm", "hash_amplitude_uv", "hash_rate_hz")
+DYNAMICS_KEYS = ("global_tau_s", "region_tau_s", "arousal_tau_s", "osc_hz", "osc_bandwidth_hz", "osc_loading_sd",
+                 "lick_gain_sd", "reward_gain_sd", "arousal_gain_sd", "movement_dir_gain_sd", "movement_lag_s_mean",
+                 "movement_lag_s_sd")
+BEHAVIOR_KEYS = ("trial_interval_s", "reaction_time_median_s", "reaction_time_ln_sd", "wheel_speed_peak_rad_s",
+                 "movement_duration_s", "lick_rate_hz", "accuracy_by_contrast", "contrasts", "spontaneous_move_rate_hz")
+
+
+@dataclass(frozen=True)
+class PriorSet:
+    payload: dict[str, Any]
+    source: str
+
+    @property
+    def name(self) -> str:
+        return str(self.payload["name"])
+
+    @property
+    def status(self) -> str:
+        """"placeholder" or "ibl-calibrated"."""
+        return str(self.payload["status"])
+
+    @property
+    def digest(self) -> str:
+        return hashlib.sha256(json.dumps(self.payload, sort_keys=True).encode()).hexdigest()[:16]
+
+    @property
+    def regions(self) -> dict[str, dict[str, Any]]:
+        return self.payload["regions"]
+
+    @property
+    def trajectories(self) -> list[dict[str, Any]]:
+        return self.payload["trajectories"]
+
+    def region_value(self, region: str, key: str) -> float:
+        """Region value, else its parent division's, else the global value."""
+        if key not in REGION_KEYS:
+            raise KeyError(key)
+        entry = self.regions.get(region, {})
+        if entry.get(key) is not None:
+            return float(entry[key])
+        parent = self.payload["divisions"].get(entry.get("parent", ""), {})
+        if parent.get(key) is not None:
+            return float(parent[key])
+        return float(self.payload["global"][key])
+
+    def shape(self, cell_class: str, key: str) -> tuple[float, float]:
+        mean, sd = self.payload["cell_classes"][cell_class][key]
+        return float(mean), float(sd)
+
+    def session(self, key: str) -> float:
+        return float(self.payload["session"][key])
+
+    def dynamics(self, key: str) -> float:
+        return float(self.payload["dynamics"][key])
+
+    @property
+    def behavior(self) -> dict[str, Any]:
+        return self.payload["behavior"]
+
+    def summary(self) -> dict[str, Any]:
+        return {"name": self.name, "status": self.status, "version": self.payload["version"], "digest": self.digest,
+                "source": self.source, "provenance": self.payload["provenance"], "evidence": self.payload["evidence"],
+                "n_regions": len(self.regions), "n_trajectories": len(self.trajectories)}
+
+
+def validate_priors(payload: dict[str, Any]) -> None:
+    for key in ("name", "status", "version", "provenance", "evidence", "regions", "divisions", "global",
+                "cell_classes", "session", "dynamics", "behavior", "trajectories"):
+        if key not in payload:
+            raise ValueError(f"priors file lacks {key!r}")
+    if payload["status"] not in ("placeholder", "ibl-calibrated"):
+        raise ValueError("status must be placeholder or ibl-calibrated")
+    bad = {k: v for k, v in payload["evidence"].items() if v not in EVIDENCE}
+    if bad:
+        raise ValueError(f"evidence labels must be one of {EVIDENCE}: {bad}")
+    if payload["status"] == "placeholder" and set(payload["evidence"].values()) & {"measured", "inferred"}:
+        raise ValueError("a placeholder priors file cannot claim measured or inferred values")
+    for section, keys in (("global", REGION_KEYS), ("session", SESSION_KEYS), ("dynamics", DYNAMICS_KEYS),
+                          ("behavior", BEHAVIOR_KEYS)):
+        missing = [k for k in keys if payload[section].get(k) is None]
+        if missing:
+            raise ValueError(f"priors section {section!r} lacks {missing}")
+    for name in ("broad", "narrow"):
+        missing = [k for k in SHAPE_KEYS if k not in payload["cell_classes"].get(name, {})]
+        if missing:
+            raise ValueError(f"cell class {name} lacks {missing}")
+    if not payload["trajectories"]:
+        raise ValueError("at least one trajectory is required")
+    for item in payload["trajectories"]:
+        spans = item["segments"]
+        if any(a["y_hi_um"] != b["y_lo_um"] for a, b in zip(spans, spans[1:])):
+            raise ValueError(f"trajectory {item['name']} has gaps between segments")
+        if any(s["y_hi_um"] <= s["y_lo_um"] for s in spans):
+            raise ValueError(f"trajectory {item['name']} has an empty segment")
+        axis = np.asarray(item["axis_y_ccf"], dtype=float)
+        if axis.shape != (3,) or abs(np.linalg.norm(axis) - 1) > 1e-3:
+            raise ValueError(f"trajectory {item['name']} axis_y_ccf must be a unit vector")
+
+
+def load_priors(name_or_path: str) -> PriorSet:
+    path = Path(name_or_path)
+    if path.suffix != ".json":
+        path = PRIORS_DIR / f"{name_or_path}.json"
+    if not path.exists():
+        known = sorted(p.stem for p in PRIORS_DIR.glob("*.json"))
+        raise FileNotFoundError(f"no priors {name_or_path!r}; available: {known}")
+    payload = json.loads(path.read_text())
+    validate_priors(payload)
+    return PriorSet(payload, source=path.name)

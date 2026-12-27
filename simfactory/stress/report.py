@@ -406,7 +406,7 @@ def reading(out: dict[str, Any]) -> list[str]:
         f"coarser step up to 16 uV barely matters (F1 {get('adc_lsb', '16', 'f1'):.2f}).",
         f"* **Drift is session-dependent.** Changing the drift RMS from the prior value to 60 um moves F1 by "
         f"{drift[0]:+.2f} to {drift[1]:+.2f} depending on the seed. Four seeds are too few to call that nothing; "
-        "docs/brain-factory.md lists six more, two of which lose 0.09. Tracking units through drift is not tested.",
+        "an earlier check on ibl_v1 with six more seeds lost up to 0.09. Tracking units through drift is not tested.",
         "* **No measurable effect in these short sessions:** common-mode noise up to 40 uV (the common reference removes "
         "it), gain spread, offsets.",
         "* **Unresolved background units have no effect here, and that is weak evidence.** Their number, rate and 15 uV "

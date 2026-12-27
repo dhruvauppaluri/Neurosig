@@ -25,7 +25,10 @@ Use `.venv/bin/python` after `bash scripts/setup.sh`. Locks in `requirements*.tx
 
 Seeded generator of synthetic mouse Neuropixels sessions with exact ground truth, plus the `/factory` dashboard.
 
-- `placeholder` priors are never calibrated values. `ibl_v1` is fitted on calibration mice only; do not tune on the validation split and do not read the locked split (`reports/simfactory/split_manifest.json`).
+- `placeholder` priors are never calibrated values. `ibl_v1` (frozen) and `ibl_v2` (default) are fitted on calibration mice only; do not tune on the validation split (`reports/simfactory/split_manifest.json`).
+- The locked split was used once, on `ibl_v2` digest `b29afa664fea9ec8` (`reports/simfactory/final_check.json`, 10 insertions). Do not run it again or tune on it; a new claim needs new mice.
+- Do not change how `ibl_v1` or `placeholder` sessions are generated: `test_footprint.py` and `test_motor.py` hold their checksums.
+- `calibrate/real_merge.py` has no `--help`; any call without `--prepare` runs the whole evaluation.
 - Synthetic scores are accuracy against simulator truth. Report the spike-free null and the peak-channel baseline next to any localization error.
 - Randomness goes through named streams in `seeds.py`; adding a draw to an existing stream changes every session after it.
 - Monkey NLB data is a kinematics reference only and must not enter the mouse priors.

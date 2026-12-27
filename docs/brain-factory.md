@@ -49,7 +49,8 @@ A priors file is versioned JSON under `simfactory/priors/`. Every group carries 
 * `ibl_v2` (default in the viewer): starts from `ibl_v1` and replaces what the realism report showed to be wrong. Same
   calibration mice.
 * `ibl_v1`: frozen, still reproducible. Fitted on calibration mice of the public IBL Brain-Wide Map. Mice are split by a hash of the subject name
-  into 97 calibration, 21 validation and 21 locked mice (`reports/simfactory/split_manifest.json`). Mice that earlier phases used are forced into calibration.
+  into 97 calibration, 21 validation and 21 locked mice (`reports/simfactory/split_manifest.json`). Ten locked mice
+  were used once for the final check. Mice that earlier phases used are forced into calibration.
 
 Pipeline, in order (the first three need `data/calib-venv` with pandas and pyarrow):
 
@@ -74,35 +75,41 @@ and moves the parameter until both agree on calibration mice.
 
 ## What it shows so far
 
-All numbers are for `ibl_v1` v1.2. Reports are in `reports/simfactory/`.
+All numbers are for `ibl_v2` unless stated. Reports are in `reports/simfactory/`.
 
 ![Compare mode, 384 channels, seed 7](../reports/simfactory/dashboard-384-compare.png)
 
-* **Realism** (`realism.md`, 6 validation mice). Within the spread between mice: slow Fano factor, short intervals,
-  regional correlation, task coefficients, trough-to-peak, footprint length, noise correlation at 100 um. Outside it:
-  median rate (3.3 against 2.3 Hz), interval irregularity (too regular), spike amplitude (125 against 98 uV), trough
-  width. Version 1.2 was fitted on calibration mice only, but after v1.1 had been compared with these validation mice.
-  The locked mice are the only untouched check.
-* **Dynamics** (`dynamics.md`). On validation insertions two shared latent factors predict held-out neurons better than
-  the task alone in 6 of 6; region factors do not help. The generator still uses region factors, and
-  `dynamics_priors.json` is a recommendation that nothing reads yet. SLDS and LFADS were not evaluated.
-* **Movement** (`kinematics.md`). The synthetic wheel task decodes above its shift null, more strongly than real IBL
-  sessions. Reach and paw modes are at or below the null and should not be used to test decoders.
-* **Detection and localization** (`acceptance.md`). F1 0.64 to 0.83 over 8 sessions. The amplitude localizer has 9 to
-  14 um median axial error against 69 to 108 um for the spike-free null, but reporting the loudest site does better in
-  7 of 8 sessions. Baseline subtraction changes almost nothing here.
-* **Stress** (`stress.md`, 440 runs). Signal to noise is what breaks detection. The probe-wide 0.5 ms merge is the
-  largest avoidable loss when the probe is busy.
-* **Drift.** F1 on 10 s, 32-channel dashboard sessions with seeds 7, 8, 9, 10, 15, 16:
-
-  | drift RMS | F1 per seed |
-  |---|---|
-  | from priors | 0.643, 0.899, 0.828, 0.785, 0.740, 0.604 |
-  | 60 um | 0.552, 0.804, 0.818, 0.780, 0.762, 0.632 |
+* **Final check** (`final_check.md`, 10 locked mice, opened once after everything was committed). Distance of a
+  statistic is the Wasserstein distance over the interquartile range of the real units. The mean over 18 statistics is
+  0.259 for `ibl_v2` and 0.388 for `ibl_v1`; other real mice score 0.197. `ibl_v2` is closer in 14 of 18. By the rule fixed in
+  advance, 11 are within the range between mice, 4 are close and 3 mismatch: ISI CV, the 100 ms Fano factor and the
+  correlation of a unit with its own region are all too low. The median rate (2.7 against 3.7 Hz) got slightly worse than
+  in `ibl_v1`. Nothing was changed after this run, and these mice cannot serve as an untouched test again.
+* **Realism on validation mice** (`realism.md`, 6 mice). 0.232 for `ibl_v2`, 0.379 for `ibl_v1`, 0.222 for other mice.
+  What to fix was chosen after looking at this table, so the final check is the fairer number.
+* **Rates.** Realised rates match their targets within 1 to 2 % per rate band over 300 s (seeds 21 to 25, 200 neurons
+  each).
+* **Dynamics** (`dynamics.md`, `shared_factors.json`). On validation insertions two shared latent factors predict
+  held-out neurons better than the task alone in 6 of 6; region factors do not help. `ibl_v2` uses two shared factors. SLDS and LFADS were
+  not evaluated, because the simpler model met the requirement.
+* **Movement** (`kinematics.md`, `reach.md`, `reach_rows_ibl_v2.json`). Reach decodes 0.25 above its shift null, and 0.00
+  above it with movement tuning off. Paw gives 0.44, but 0.21 of that remains with tuning off, so it comes from other
+  task signals. The correlation between preparatory and movement tuning cannot be judged: the estimator gives similar
+  values for shuffled directions.
+* **Detection and localization** (`acceptance.md`). F1 0.56 to 0.80 over 8 sessions. The amplitude localizer has 11 to
+  17 um median axial error against 59 to 124 um for the spike-free null. Reporting the loudest site does as well (10 to
+  15 um; better in 3 of 8 sessions). Baseline subtraction changes almost nothing here.
+* **Stress** (`stress.md`, 440 runs; the `ibl_v1` sweep is `stress_ibl_v1.md`). Signal to noise is what breaks
+  detection: half the amplitude takes F1 from 0.68 to 0.33.
+* **Merging within 100 um does not help on real recordings** (`real_merge.md`). On 6 validation insertions F1 against the
+  sorter changes from 0.565 to 0.559 (95 % interval of the difference -0.011 to +0.001) and duplicates rise from 10 to
+  18 %. The simulator predicts a gain of about 0.02 at normal load, so it is still too kind to this change. The frozen
+  detector stays as it is.
+* **Drift.** Moving the drift RMS from the prior value to 60 um changes F1 by -0.03 to +0.01 over 4 seeds (`stress.md`).
 
 ## Dashboard cost
 
-At 384 channels, rendering plus detection takes about 4.3 s per simulated second in one process with the machine to
+At 384 channels, rendering plus detection takes about 4.3 s per simulated second (measured with `ibl_v1`) in one process with the machine to
 itself, and longer with a browser rendering in software on the same cores (10 s took 60 to 85 s). At 32 channels 10 s
 takes about 12 s in total. The brain, neurons, raster and metrics fill in as chunks finish. Sessions are limited to
 60 s and three are kept. Traces are rendered on demand in 1 s blocks and never sent whole; the browser gets events and

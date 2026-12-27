@@ -1,0 +1,3 @@
+# Optional reader for IBL parquet tables used by Brain Factory calibration.
+# numpy, scipy, and h5py come from the existing CI environment.
+pyarrow==21.0.0

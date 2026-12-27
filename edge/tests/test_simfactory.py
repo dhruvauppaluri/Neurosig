@@ -52,8 +52,8 @@ class PlaceholderPriorTests(unittest.TestCase):
             self.assertEqual(row["status"], "placeholder")
             self.assertEqual(row["label"], PLACEHOLDER_LABEL)
 
-    def test_calibration_interface_refuses_real_fitting(self) -> None:
-        with self.assertRaises(NotImplementedError):
+    def test_calibration_interface_requires_extracted_sessions(self) -> None:
+        with self.assertRaises(TypeError):
             fit_priors_from_unit_table({"unit": 1}, {"calibration": []})
 
     def test_unlabeled_table_is_rejected(self) -> None:

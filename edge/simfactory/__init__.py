@@ -1,13 +1,14 @@
 """NeuroSig Brain Factory: seeded hierarchical synthetic Neuropixels-style sessions.
 
-This package is a first working slice. Priors shipped here are placeholders, not
-calibrated on IBL, Steinmetz, or any other real recording. The factory is not a
-whole-brain model and not a trained raw-voltage network.
+This package started as a first working slice with placeholder priors. Follow-up
+calibration can load fitted IBL/Steinmetz priors. Unfitted fields stay labeled
+placeholders. The factory is not a whole-brain model and not a trained
+raw-voltage network.
 """
 
 from __future__ import annotations
 
-FACTORY_VERSION = "0.1.0-slice1"
+FACTORY_VERSION = "0.2.0-calibration"
 CALIBRATION_STATUS = "placeholder"
 
 from edge.simfactory.config import FactoryConfig, SeedHierarchy

@@ -2,7 +2,7 @@
 
 The Brain Factory generates seeded synthetic Neuropixels-style sessions with exact ground truth. It is a hierarchical generative simulator of population activity and the recording process. It is not a whole-brain model, not a human-brain model, and not a trained raw-voltage network.
 
-**Calibration status: placeholder.** The priors in `edge/simfactory/priors.py` are hand-set so this slice can run. They are not fit to IBL, Steinmetz, Allen, or any other real recording.
+**Default calibration status: placeholder.** The built-in priors in `edge/simfactory/priors.py` are hand-set so the generator can run without real data. Follow-up 1 adds a calibration path that fits versioned priors from IBL and Steinmetz on a calibration split only. Unfitted fields stay labeled placeholders.
 
 ## What this slice includes
 
@@ -20,7 +20,6 @@ The Brain Factory generates seeded synthetic Neuropixels-style sessions with exa
 
 ## What this slice does not include
 
-- Calibration on real IBL or Steinmetz data
 - Latent-dynamics model comparison
 - Continuous limb kinematics
 - Stress-test campaigns
@@ -66,9 +65,17 @@ Tests:
 .venv/bin/python -m unittest edge.tests.test_simfactory
 ```
 
+## Calibration
+
+```sh
+.venv/bin/python -m edge.simfactory.calibration --out .neurosig-bf-2/calibration
+```
+
+The pipeline splits by mouse, fits priors from the calibration split only, and compares synthetic sessions with validation sessions. Locked test insertions are listed in the manifest and are not loaded. See `.neurosig-bf-2/builder-report.md` for measured versus placeholder quantities.
+
 ## Assumptions that still need real-data calibration
 
-Every region firing-rate, refractory, burst, amplitude, waveform-class, noise, drift, defect, artifact, and behavior parameter in the placeholder table. Also: region composition, co-recorded correlation structure, waveform/footprint match to Neuropixels, and the mapping from latent factors to firing rates.
+Any field whose `quantity_status` is still `placeholder`, including channel covariance, gain/offset, artifact rates, excitatory fraction, pose, and factory wheel-gain mapping. Latent-factor mapping to firing rates is unchanged from slice 1.
 
 ## Limitations
 

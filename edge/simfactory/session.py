@@ -105,5 +105,7 @@ class GeneratedSession:
             "regions": sorted({neuron.region for neuron in self.neurons}),
             "placeholder_warning": (
                 "Priors are placeholders and are not calibrated on real data."
+                if self.calibration_status == "placeholder"
+                else "Priors are fitted on the calibration split; unfitted fields remain placeholders."
             ),
         }

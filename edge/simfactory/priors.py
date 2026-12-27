@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 PriorStatus = Literal["placeholder", "fitted"]
+QuantityStatus = Literal["placeholder", "fitted"]
 
 PLACEHOLDER_LABEL = "placeholder"
 PLACEHOLDER_WARNING = (
@@ -103,6 +104,8 @@ class CalibrationTable:
     behavior: BehaviorPrior
     global_fallback_region: str
     split_manifest: dict[str, Any] = field(default_factory=dict)
+    quantity_status: dict[str, str] = field(default_factory=dict)
+    extras: dict[str, Any] = field(default_factory=dict)
 
     def region(self, name: str) -> RegionPrior:
         if name in self.regions:
@@ -124,6 +127,8 @@ class CalibrationTable:
             "recording": self.recording.to_dict(),
             "behavior": self.behavior.to_dict(),
             "split_manifest": self.split_manifest,
+            "quantity_status": self.quantity_status,
+            "extras": self.extras,
         }
 
 
@@ -191,11 +196,30 @@ def placeholder_priors() -> CalibrationTable:
     )
 
 
+def _region_from_row(name: str, row: dict[str, Any], fallback: RegionPrior) -> RegionPrior:
+    merged = {**fallback.to_dict(), **row, "name": name}
+    status = merged.get("status", fallback.status)
+    if status not in {"placeholder", "fitted"}:
+        raise ValueError(f"region {name} must declare status placeholder or fitted")
+    merged["status"] = status
+    merged["label"] = "fitted" if status == "fitted" else PLACEHOLDER_LABEL
+    return RegionPrior(**{k: merged[k] for k in RegionPrior.__dataclass_fields__})
+
+
+def _waveform_from_row(name: str, row: dict[str, Any], fallback: WaveformClassPrior) -> WaveformClassPrior:
+    merged = {**fallback.to_dict(), **row, "name": name}
+    status = merged.get("status", fallback.status)
+    merged["status"] = status
+    merged["label"] = "fitted" if status == "fitted" else PLACEHOLDER_LABEL
+    return WaveformClassPrior(**{k: merged[k] for k in WaveformClassPrior.__dataclass_fields__})
+
+
 def load_priors(path: str | Path | None = None) -> CalibrationTable:
     """Load a prior table. ``None`` returns the built-in placeholder table.
 
-    A JSON file may override placeholder numbers for tests. The loader refuses
-    to treat an unlabeled table as calibrated.
+    Placeholder JSON may override numbers for tests. Fitted tables must label
+    every unfitted field through ``quantity_status`` and must not describe
+    placeholder values as calibrated.
     """
     if path is None:
         return placeholder_priors()
@@ -203,30 +227,59 @@ def load_priors(path: str | Path | None = None) -> CalibrationTable:
     status = payload.get("status")
     if status not in {"placeholder", "fitted"}:
         raise ValueError("prior table must declare status placeholder or fitted")
-    if status == "fitted":
-        raise ValueError(
-            "slice 1 does not load fitted real-data priors; calibration is a later phase"
-        )
-    if payload.get("label") != PLACEHOLDER_LABEL and status == "placeholder":
+    if status == "placeholder" and payload.get("label") != PLACEHOLDER_LABEL:
         raise ValueError("placeholder prior tables must be labeled 'placeholder'")
     base = placeholder_priors()
-    # JSON overrides are accepted only as labeled placeholders.
-    regions = dict(base.regions)
+    if status == "placeholder":
+        regions = dict(base.regions)
+        for name, row in payload.get("regions", {}).items():
+            current = regions.get(name, base.region(name))
+            merged = {**current.to_dict(), **row, "status": "placeholder", "label": PLACEHOLDER_LABEL}
+            regions[name] = RegionPrior(**{k: merged[k] for k in RegionPrior.__dataclass_fields__})
+        return CalibrationTable(
+            version=str(payload.get("version", base.version)),
+            status="placeholder",
+            source=str(payload.get("source", base.source)),
+            warning=PLACEHOLDER_WARNING,
+            regions=regions,
+            waveform_classes=base.waveform_classes,
+            recording=base.recording,
+            behavior=base.behavior,
+            global_fallback_region=base.global_fallback_region,
+            split_manifest=payload.get("split_manifest", base.split_manifest),
+        )
+
+    regions = {}
+    fallback_region = base.region("GLOBAL_FALLBACK")
     for name, row in payload.get("regions", {}).items():
-        current = regions.get(name, base.region(name))
-        merged = {**current.to_dict(), **row, "status": "placeholder", "label": PLACEHOLDER_LABEL}
-        regions[name] = RegionPrior(**{k: merged[k] for k in RegionPrior.__dataclass_fields__})
+        regions[name] = _region_from_row(name, row, regions.get(name, fallback_region))
+    if not regions:
+        raise ValueError("fitted prior table must include regions")
+    waveforms = dict(base.waveform_classes)
+    for name, row in payload.get("waveform_classes", {}).items():
+        current = waveforms.get(name, next(iter(base.waveform_classes.values())))
+        waveforms[name] = _waveform_from_row(name, row, current)
+    rec_payload = {**base.recording.to_dict(), **payload.get("recording", {})}
+    rec_status = rec_payload.get("status", "fitted")
+    rec_payload["status"] = rec_status
+    rec_payload["label"] = "fitted" if rec_status == "fitted" else PLACEHOLDER_LABEL
+    beh_payload = {**base.behavior.to_dict(), **payload.get("behavior", {})}
+    beh_status = beh_payload.get("status", "fitted")
+    beh_payload["status"] = beh_status
+    beh_payload["label"] = "fitted" if beh_status == "fitted" else PLACEHOLDER_LABEL
     return CalibrationTable(
-        version=str(payload.get("version", base.version)),
-        status="placeholder",
-        source=str(payload.get("source", base.source)),
-        warning=PLACEHOLDER_WARNING,
+        version=str(payload.get("version", "fitted")),
+        status="fitted",
+        source=str(payload.get("source", "real-data calibration")),
+        warning=str(payload.get("warning", "Fitted table; check quantity_status for placeholders.")),
         regions=regions,
-        waveform_classes=base.waveform_classes,
-        recording=base.recording,
-        behavior=base.behavior,
-        global_fallback_region=base.global_fallback_region,
-        split_manifest=payload.get("split_manifest", base.split_manifest),
+        waveform_classes=waveforms,
+        recording=RecordingPrior(**{k: rec_payload[k] for k in RecordingPrior.__dataclass_fields__}),
+        behavior=BehaviorPrior(**{k: beh_payload[k] for k in BehaviorPrior.__dataclass_fields__}),
+        global_fallback_region=str(payload.get("global_fallback_region", "GLOBAL_FALLBACK")),
+        split_manifest=payload.get("split_manifest", {}),
+        quantity_status=dict(payload.get("quantity_status", {})),
+        extras=dict(payload.get("extras", {})),
     )
 
 
@@ -234,58 +287,57 @@ def fit_priors_from_unit_table(
     unit_table: Any,
     split_manifest: dict[str, Any],
 ) -> CalibrationTable:
-    """Interface for later IBL/Steinmetz calibration.
+    """Fit versioned priors from extracted calibration-split summaries."""
+    from edge.simfactory.calibration.fit import fit_priors_from_unit_table as _fit
 
-    Slice 1 does not fit real data. The function exists so a later phase can
-    fill a versioned CalibrationTable from unit, waveform, and footprint
-    summaries without changing the generator call sites.
-    """
-    raise NotImplementedError(
-        "Real-data prior fitting is out of scope for Brain Factory slice 1. "
-        "Provide a labeled placeholder table, or wait for the calibration phase. "
-        f"Received unit_table type {type(unit_table).__name__} and split keys "
-        f"{sorted(split_manifest)}."
-    )
+    return _fit(unit_table, split_manifest)
 
 
 def list_placeholder_priors(table: CalibrationTable | None = None) -> list[dict[str, Any]]:
-    """Flatten every placeholder prior for reports."""
+    """Flatten every still-placeholder prior for reports."""
     table = table or placeholder_priors()
     rows: list[dict[str, Any]] = []
+
+    def _maybe_add(name: str, value: Any, status: str) -> None:
+        if status != "placeholder":
+            return
+        rows.append(
+            {
+                "name": name,
+                "value": value,
+                "status": "placeholder",
+                "label": PLACEHOLDER_LABEL,
+            }
+        )
+
     for region in table.regions.values():
         for key, value in region.to_dict().items():
             if key in {"name", "status", "label"}:
                 continue
-            rows.append(
-                {
-                    "name": f"region.{region.name}.{key}",
-                    "value": value,
-                    "status": "placeholder",
-                    "label": PLACEHOLDER_LABEL,
-                }
+            field_status = table.quantity_status.get(
+                f"region.{region.name}.{key}",
+                table.quantity_status.get(f"region.{key}", region.status),
             )
+            if region.status == "placeholder":
+                field_status = "placeholder"
+            _maybe_add(f"region.{region.name}.{key}", value, field_status)
     for waveform in table.waveform_classes.values():
         for key, value in waveform.to_dict().items():
             if key in {"name", "status", "label"}:
                 continue
-            rows.append(
-                {
-                    "name": f"waveform.{waveform.name}.{key}",
-                    "value": value,
-                    "status": "placeholder",
-                    "label": PLACEHOLDER_LABEL,
-                }
+            field_status = table.quantity_status.get(
+                f"waveform.{waveform.name}.{key}",
+                table.quantity_status.get(f"waveform.{key}", waveform.status),
             )
+            if waveform.status == "placeholder":
+                field_status = "placeholder"
+            _maybe_add(f"waveform.{waveform.name}.{key}", value, field_status)
     for group_name, group in (("recording", table.recording), ("behavior", table.behavior)):
         for key, value in group.to_dict().items():
             if key in {"status", "label"}:
                 continue
-            rows.append(
-                {
-                    "name": f"{group_name}.{key}",
-                    "value": value,
-                    "status": "placeholder",
-                    "label": PLACEHOLDER_LABEL,
-                }
-            )
+            field_status = table.quantity_status.get(f"{group_name}.{key}", group.status)
+            if group.status == "placeholder":
+                field_status = "placeholder"
+            _maybe_add(f"{group_name}.{key}", value, field_status)
     return rows

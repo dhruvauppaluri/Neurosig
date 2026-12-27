@@ -41,12 +41,28 @@ class NeuronRecord:
     def to_dict(self) -> dict[str, Any]:
         payload = asdict(self)
         payload["xyz_um"] = list(self.xyz_um)
-        payload["prior_status"] = "placeholder"
+        payload["prior_status"] = self.prior_status
         return payload
 
 
-def _choose_region(rng: np.random.Generator, table: CalibrationTable) -> str:
+def _choose_region(
+    rng: np.random.Generator,
+    table: CalibrationTable,
+    region_weights: dict[str, float] | None = None,
+) -> str:
     names = [name for name in table.regions if name != table.global_fallback_region]
+    if region_weights:
+        mapped = []
+        mapped_weights = []
+        for name, weight in region_weights.items():
+            if weight <= 0:
+                continue
+            mapped.append(name if name in table.regions else table.global_fallback_region)
+            mapped_weights.append(float(weight))
+        if mapped_weights:
+            weights = np.array(mapped_weights, dtype=float)
+            weights = weights / weights.sum()
+            return str(rng.choice(mapped, p=weights))
     weights = np.array([table.regions[name].composition_weight for name in names], dtype=float)
     weights = weights / weights.sum()
     return str(rng.choice(names, p=weights))
@@ -59,6 +75,7 @@ def sample_neurons(
     *,
     n_neurons: int | None,
     n_background_units: int,
+    region_weights: dict[str, float] | None = None,
 ) -> list[NeuronRecord]:
     """Place resolvable neurons near the probe plus weaker background units."""
     electrodes = array.xyz_um()
@@ -72,7 +89,7 @@ def sample_neurons(
 
     def _one(background: bool) -> NeuronRecord:
         nonlocal next_id
-        region = _choose_region(rng, table)
+        region = _choose_region(rng, table, region_weights)
         prior = table.region(region)
         cell = "excitatory" if rng.random() < prior.excitatory_fraction else "inhibitory"
         waveform_name = "narrow" if cell == "inhibitory" else str(
@@ -111,6 +128,7 @@ def sample_neurons(
             global_weight=float(rng.normal(0.30, 0.08)),
             region_weight=float(rng.normal(0.40, 0.08)),
             is_background=background,
+            prior_status=str(prior.status),
         )
         next_id += 1
         return record

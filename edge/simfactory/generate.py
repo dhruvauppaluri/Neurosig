@@ -9,7 +9,7 @@ from typing import Any
 
 import numpy as np
 
-from edge.simfactory import CALIBRATION_STATUS, FACTORY_VERSION
+from edge.simfactory import FACTORY_VERSION
 from edge.simfactory.config import FactoryConfig, SeedHierarchy
 from edge.simfactory.geometry import factory_probe
 from edge.simfactory.latent import simulate_latent
@@ -49,8 +49,8 @@ def generate_session(
     config = config or FactoryConfig()
     seeds = resolve_seeds(seed, seed_overrides)
     priors = load_priors(config.priors_path)
-    if priors.status != "placeholder":
-        raise RuntimeError("slice 1 only accepts placeholder priors")
+    if priors.status not in {"placeholder", "fitted"}:
+        raise RuntimeError("priors must be labeled placeholder or fitted")
 
     probe_kind = config.probe_kind
     if config.n_channels > 32 and probe_kind == "linear32":
@@ -78,6 +78,7 @@ def generate_session(
         priors,
         n_neurons=config.n_neurons,
         n_background_units=config.n_background_units,
+        region_weights=config.extra.get("region_weights"),
     )
     latent = simulate_latent(
         rng_for(seeds.latent),
@@ -128,8 +129,8 @@ def generate_session(
 
     provenance: dict[str, Any] = {
         "factory_version": FACTORY_VERSION,
-        "calibration_status": CALIBRATION_STATUS,
-        "placeholder_warning": PLACEHOLDER_WARNING,
+        "calibration_status": priors.status,
+        "placeholder_warning": PLACEHOLDER_WARNING if priors.status == "placeholder" else priors.warning,
         "priors": priors.to_dict(),
         "animal": animal,
         "probe": probe_meta,
@@ -148,7 +149,7 @@ def generate_session(
         "honesty": {
             "synthetic_localization": "error against simulator ground truth only",
             "real_data_localization": "not evaluated in this slice",
-            "priors": "placeholder",
+            "priors": priors.status,
         },
     }
     return GeneratedSession(
@@ -166,7 +167,7 @@ def generate_session(
         artifacts=artifacts,
         config=config,
         factory_version=FACTORY_VERSION,
-        calibration_status=CALIBRATION_STATUS,
+        calibration_status=priors.status,
         seeds=seeds,
         priors_version=priors.version,
         provenance=provenance,

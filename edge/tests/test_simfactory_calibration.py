@@ -7,15 +7,27 @@ import unittest
 
 import numpy as np
 
+from edge.simfactory.calibration.compare import compare_validation
 from edge.simfactory.calibration.extract import isi_stats, waveform_features
 from edge.simfactory.calibration.fit import fit_from_sessions
 from edge.simfactory.calibration.io_util import alf_filename_matches
 from edge.simfactory.calibration.regions import coarse_region
 from edge.simfactory.calibration.shrink import shrink_mean
-from edge.simfactory.calibration.split import assign_subject_splits, build_split_manifest
+from edge.simfactory.calibration.split import (
+    LOCKED_REGIONS_NOTE,
+    annotate_manifest_with_loaded_sessions,
+    assign_subject_splits,
+    build_split_manifest,
+)
 from edge.simfactory.config import FactoryConfig
 from edge.simfactory.generate import generate_session
 from edge.simfactory.priors import load_priors, placeholder_priors
+
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST_COPIES = (
+    ROOT / ".neurosig-bf-2" / "calibration" / "split_manifest.json",
+    ROOT / "edge" / "simfactory" / "fixtures" / "calibration_split_manifest.json",
+)
 
 
 def _unit(region: str, rate: float, insertion: str, subject: str) -> dict:
@@ -52,6 +64,7 @@ def _session(insertion: str, subject: str, region: str, rate: float) -> dict:
         },
         "correlation": {"median_corr": 0.05},
         "regions": [region],
+        "exclusion": {"mua_or_unlabeled": 0, "too_few_spikes": 0, "kept": 6},
     }
 
 
@@ -173,6 +186,83 @@ class FitGuardTests(unittest.TestCase):
         self.assertEqual(table.status, "placeholder")
         session = generate_session(FactoryConfig(duration_s=0.15, n_channels=32, n_neurons=4), 1)
         self.assertEqual(session.calibration_status, "placeholder")
+
+
+class ValidationCompositionTests(unittest.TestCase):
+    def test_unmatched_validation_region_stays_in_synthetic_composition(self) -> None:
+        records = []
+        assignment = {}
+        sessions = []
+        for i, split in enumerate(["calibration"] * 4 + ["validation"] * 2 + ["locked_test"] * 2):
+            subject = f"m{i}"
+            insertion = f"ins{i}"
+            assignment[subject] = split
+            records.append({"subject_id": subject, "insertion_id": insertion, "session_id": insertion})
+            sessions.append(_session(insertion, subject, "VISp", 4.0))
+        manifest = build_split_manifest(records, assignment)
+        cal_sessions = [session for session in sessions if assignment[session["record"]["subject_id"]] == "calibration"]
+        table, _ = fit_from_sessions(cal_sessions, manifest)
+        self.assertNotIn("ND", table.regions)
+        validation = _session("ins4", "m4", "VISp", 3.0)
+        validation["units"] = [_unit("ND", 2.5, "ins4", "m4") for _ in range(8)]
+        validation["regions"] = ["ND"]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "priors.json"
+            path.write_text(json.dumps(table.to_dict()))
+            comparison = compare_validation([validation], manifest, table, str(path), seed=21)
+        self.assertEqual(comparison["n_validation_sessions_compared"], 1)
+        row = comparison["comparisons"][0]
+        self.assertIn("ND", row["synthetic_region_weights"])
+        self.assertEqual(row["synthetic_region_weights"]["ND"], 8.0)
+        self.assertEqual(row["matched_region_weights"], {})
+        self.assertEqual(row["unmatched_validation_regions"]["ND"], 8)
+        self.assertAlmostEqual(row["fallback_share"], 1.0)
+        self.assertEqual(row["synthetic_regions"], [table.global_fallback_region])
+
+
+class ManifestContentsTests(unittest.TestCase):
+    def test_loaded_calibration_and_validation_rows_receive_regions_and_exclusions(self) -> None:
+        records = []
+        assignment = {}
+        sessions = []
+        for i, split in enumerate(["calibration"] * 4 + ["validation"] * 2 + ["locked_test"] * 2):
+            subject = f"m{i}"
+            insertion = f"ins{i}"
+            assignment[subject] = split
+            records.append({"subject_id": subject, "insertion_id": insertion, "session_id": insertion})
+            sessions.append(_session(insertion, subject, "CA1", 3.0))
+        manifest = build_split_manifest(records, assignment)
+        loaded = [
+            session
+            for session in sessions
+            if assignment[session["record"]["subject_id"]] != "locked_test"
+        ]
+        annotated = annotate_manifest_with_loaded_sessions(manifest, loaded)
+        for split in ("calibration", "validation"):
+            for row in annotated[split]:
+                self.assertIn("regions", row)
+                self.assertIn("exclusion", row)
+                self.assertEqual(row["regions"], ["CA1"])
+                self.assertEqual(row["exclusion"]["kept"], 6)
+        for row in annotated["locked_test"]:
+            self.assertEqual(row["regions_and_exclusions_note"], LOCKED_REGIONS_NOTE)
+            self.assertIsNone(row["regions"])
+            self.assertIsNone(row["exclusion"])
+
+    def test_committed_manifests_record_regions_and_exclusion_reasons(self) -> None:
+        payloads = [json.loads(path.read_text()) for path in MANIFEST_COPIES]
+        self.assertEqual(payloads[0], payloads[1])
+        manifest = payloads[0]
+        for split in ("calibration", "validation"):
+            self.assertTrue(manifest[split])
+            for row in manifest[split]:
+                self.assertIn("regions", row, msg=row.get("insertion_id"))
+                self.assertIn("exclusion", row, msg=row.get("insertion_id"))
+                self.assertIsNotNone(row["exclusion"], msg=row.get("insertion_id"))
+        for row in manifest["locked_test"]:
+            self.assertEqual(row.get("regions_and_exclusions_note"), LOCKED_REGIONS_NOTE)
+            self.assertIsNone(row.get("regions"))
+            self.assertIsNone(row.get("exclusion"))
 
 
 if __name__ == "__main__":

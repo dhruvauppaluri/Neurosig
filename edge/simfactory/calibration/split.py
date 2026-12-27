@@ -73,3 +73,63 @@ def build_split_manifest(records: list[dict[str, Any]], assignment: dict[str, st
 
 def ids_for_split(manifest: dict[str, Any], split: str) -> set[str]:
     return {row["insertion_id"] for row in manifest[split]}
+
+
+LOCKED_REGIONS_NOTE = "Locked-test regions and exclusions were not loaded."
+UNLOADED_SESSION_NOTE = (
+    "This calibration or validation session was not loaded; "
+    "regions and exclusion reasons were not taken from data."
+)
+
+
+def _session_summary_fields(session: dict[str, Any]) -> tuple[str, list[Any], dict[str, Any]]:
+    if "record" in session:
+        insertion_id = session["record"]["insertion_id"]
+    else:
+        insertion_id = session["insertion_id"]
+    return insertion_id, list(session["regions"]), dict(session["exclusion"])
+
+
+def _annotate_row(row: dict[str, Any], summaries: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    annotated = dict(row)
+    if annotated.get("split") == "locked_test":
+        annotated["regions"] = None
+        annotated["exclusion"] = None
+        annotated["regions_and_exclusions_note"] = LOCKED_REGIONS_NOTE
+        return annotated
+    summary = summaries.get(annotated["insertion_id"])
+    if summary is None:
+        annotated["regions"] = None
+        annotated["exclusion"] = {"not_loaded": True}
+        annotated["regions_and_exclusions_note"] = UNLOADED_SESSION_NOTE
+        return annotated
+    annotated["regions"] = list(summary["regions"])
+    annotated["exclusion"] = dict(summary["exclusion"])
+    annotated.pop("regions_and_exclusions_note", None)
+    return annotated
+
+
+def annotate_manifest_with_loaded_sessions(
+    manifest: dict[str, Any],
+    loaded_sessions: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Copy regions and exclusion reasons from loaded calibration/validation sessions.
+
+    Locked-test rows are annotated without loading locked data.
+    """
+    summaries = {}
+    for session in loaded_sessions:
+        insertion_id, regions, exclusion = _session_summary_fields(session)
+        summaries[insertion_id] = {"regions": regions, "exclusion": exclusion}
+
+    annotated = dict(manifest)
+    for split in ("calibration", "validation", "locked_test"):
+        annotated[split] = [_annotate_row(row, summaries) for row in manifest[split]]
+    for dataset in ("ibl", "steinmetz"):
+        if dataset not in manifest:
+            continue
+        nested = dict(manifest[dataset])
+        for split in ("calibration", "validation", "locked_test"):
+            nested[split] = [_annotate_row(row, summaries) for row in manifest[dataset][split]]
+        annotated[dataset] = nested
+    return annotated

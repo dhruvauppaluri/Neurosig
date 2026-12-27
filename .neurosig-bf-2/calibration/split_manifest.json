@@ -52,7 +52,19 @@
         "spikes_times_bytes": 140825184,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/danlab/Subjects/DY_014/2020-07-15/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "PL",
+          "RSPagl5",
+          "SPVOrdm",
+          "SSp-ll6a",
+          "moV"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 257,
+          "too_few_spikes": 0,
+          "kept": 32
+        }
       },
       {
         "source": "ibl",
@@ -70,7 +82,17 @@
         "spikes_times_bytes": 87975648,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/danlab/Subjects/DY_018/2020-10-20/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "LGvm",
+          "TMd",
+          "ZI"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 852,
+          "too_few_spikes": 0,
+          "kept": 40
+        }
       },
       {
         "source": "ibl",
@@ -88,7 +110,23 @@
         "spikes_times_bytes": 147671760,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/cortexlab/Subjects/KS023/2019-12-06/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "AHNp",
+          "AUDd6b",
+          "BSTif",
+          "MOBgl",
+          "NLOT",
+          "NOD",
+          "RC",
+          "cpt",
+          "cst"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 500,
+          "too_few_spikes": 0,
+          "kept": 95
+        }
       },
       {
         "source": "ibl",
@@ -106,7 +144,26 @@
         "spikes_times_bytes": 161894592,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/cortexlab/Subjects/KS094/2022-06-17/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "A13",
+          "AUDp5",
+          "DP6a",
+          "ENTl1",
+          "MH",
+          "PBm",
+          "PL5",
+          "PVHap",
+          "SCdg",
+          "SSp-bfd6b",
+          "VIS1",
+          "phpl"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 755,
+          "too_few_spikes": 0,
+          "kept": 109
+        }
       },
       {
         "source": "ibl",
@@ -124,7 +181,22 @@
         "spikes_times_bytes": 154711192,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/steinmetzlab/Subjects/NR_0021/2022-06-28/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "IV",
+          "LGvm",
+          "TMd",
+          "VENT",
+          "VIS",
+          "ZI",
+          "cpt",
+          "mcp"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 452,
+          "too_few_spikes": 0,
+          "kept": 45
+        }
       },
       {
         "source": "ibl",
@@ -142,7 +214,27 @@
         "spikes_times_bytes": 136800176,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/angelakilab/Subjects/NYU-11/2020-02-21/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "ACAv5",
+          "AUDpo2/3",
+          "LGd-co",
+          "LGd-ip",
+          "LGd-sh",
+          "LGvm",
+          "MOBgl",
+          "ORBvl1",
+          "SFO",
+          "TMd",
+          "VISa2/3",
+          "ZI",
+          "cpt"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 533,
+          "too_few_spikes": 0,
+          "kept": 95
+        }
       },
       {
         "source": "ibl",
@@ -160,7 +252,22 @@
         "spikes_times_bytes": 152141496,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/hausserlab/Subjects/PL033/2022-10-28/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "ACB",
+          "AUDd6a",
+          "PL",
+          "RAmb",
+          "SPFm",
+          "SUV",
+          "cpt",
+          "mfbse"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 424,
+          "too_few_spikes": 0,
+          "kept": 38
+        }
       },
       {
         "source": "ibl",
@@ -178,7 +285,17 @@
         "spikes_times_bytes": 160947544,
         "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/mrsicflogellab/Subjects/SWC_052/2020-10-19/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "ACAv6a",
+          "FN",
+          "I5"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 338,
+          "too_few_spikes": 0,
+          "kept": 6
+        }
       },
       {
         "source": "ibl",
@@ -196,7 +313,22 @@
         "spikes_times_bytes": 161416368,
         "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/mrsicflogellab/Subjects/SWC_058/2020-12-07/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "DG-po",
+          "DP2",
+          "NLOT",
+          "PoT",
+          "SI",
+          "VISa5",
+          "VISa6b",
+          "ZI"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 777,
+          "too_few_spikes": 0,
+          "kept": 83
+        }
       },
       {
         "source": "ibl",
@@ -214,7 +346,21 @@
         "spikes_times_bytes": 125999016,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/churchlandlab_ucla/Subjects/UCLA034/2022-01-27/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "AUDp1",
+          "COApl",
+          "SSs6a",
+          "hf",
+          "mct",
+          "rst",
+          "scrt"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 572,
+          "too_few_spikes": 0,
+          "kept": 61
+        }
       },
       {
         "source": "ibl",
@@ -232,7 +378,13 @@
         "spikes_times_bytes": 106534872,
         "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/churchlandlab_ucla/Subjects/UCLA035/2022-02-24/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [],
+        "exclusion": {
+          "mua_or_unlabeled": 305,
+          "too_few_spikes": 0,
+          "kept": 0
+        }
       },
       {
         "source": "ibl",
@@ -250,7 +402,19 @@
         "spikes_times_bytes": 122308264,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/mainenlab/Subjects/ZFM-01935/2021-02-04/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "ENTl5/6",
+          "GU",
+          "RPA",
+          "VIS6a",
+          "rst"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 415,
+          "too_few_spikes": 0,
+          "kept": 33
+        }
       },
       {
         "source": "ibl",
@@ -268,7 +432,21 @@
         "spikes_times_bytes": 171326248,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/mainenlab/Subjects/ZM_2241/2020-01-28/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "ECT1",
+          "IV",
+          "PD",
+          "VIS4",
+          "VISC2/3",
+          "VISC6b",
+          "fx"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 658,
+          "too_few_spikes": 0,
+          "kept": 118
+        }
       },
       {
         "source": "ibl",
@@ -286,7 +464,25 @@
         "spikes_times_bytes": 161161024,
         "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/wittenlab/Subjects/ibl_witten_13/2019-11-26/001/",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "AHNc",
+          "CEAc",
+          "ENTm5/6",
+          "GPi",
+          "IB",
+          "LAT",
+          "PRC",
+          "RR",
+          "SSp-bfd1",
+          "VISl2/3",
+          "poc"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 588,
+          "too_few_spikes": 0,
+          "kept": 54
+        }
       }
     ],
     "validation": [
@@ -306,7 +502,23 @@
         "spikes_times_bytes": 136396584,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/danlab/Subjects/DY_009/2020-03-04/001/",
-        "split": "validation"
+        "split": "validation",
+        "regions": [
+          "AHN",
+          "AMBv",
+          "APN",
+          "GPi",
+          "ILA",
+          "ND",
+          "RR",
+          "SCop",
+          "TTv3"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 587,
+          "too_few_spikes": 0,
+          "kept": 110
+        }
       },
       {
         "source": "ibl",
@@ -324,7 +536,18 @@
         "spikes_times_bytes": 129399304,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/steinmetzlab/Subjects/NR_0027/2022-08-20/001/",
-        "split": "validation"
+        "split": "validation",
+        "regions": [
+          "GPi",
+          "NDB",
+          "SSp-ll",
+          "dscp"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 348,
+          "too_few_spikes": 0,
+          "kept": 10
+        }
       },
       {
         "source": "ibl",
@@ -342,7 +565,18 @@
         "spikes_times_bytes": 79738184,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/angelakilab/Subjects/NYU-47/2021-06-24/003/",
-        "split": "validation"
+        "split": "validation",
+        "regions": [
+          "PL",
+          "RSPagl5",
+          "SSp-ll6a",
+          "rst"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 261,
+          "too_few_spikes": 0,
+          "kept": 12
+        }
       },
       {
         "source": "ibl",
@@ -360,7 +594,21 @@
         "spikes_times_bytes": 119015424,
         "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/wittenlab/Subjects/ibl_witten_19/2020-07-21/001/",
-        "split": "validation"
+        "split": "validation",
+        "regions": [
+          "LRNp",
+          "ORBl6a",
+          "PBlc",
+          "dtd",
+          "mct",
+          "sec",
+          "shp"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 439,
+          "too_few_spikes": 0,
+          "kept": 67
+        }
       },
       {
         "source": "ibl",
@@ -378,7 +626,20 @@
         "spikes_times_bytes": 155435336,
         "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/wittenlab/Subjects/ibl_witten_26/2021-01-29/001/",
-        "split": "validation"
+        "split": "validation",
+        "regions": [
+          "ACAv6a",
+          "BSTfu",
+          "FN",
+          "I5",
+          "ORBl1",
+          "PARN"
+        ],
+        "exclusion": {
+          "mua_or_unlabeled": 537,
+          "too_few_spikes": 0,
+          "kept": 121
+        }
       }
     ],
     "locked_test": [
@@ -398,7 +659,10 @@
         "spikes_times_bytes": 158094344,
         "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/zadorlab/Subjects/CSH_ZAD_011/2020-03-22/001/",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       },
       {
         "source": "ibl",
@@ -416,7 +680,10 @@
         "spikes_times_bytes": 152988624,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/cortexlab/Subjects/KS022/2019-12-09/001/",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       },
       {
         "source": "ibl",
@@ -434,7 +701,10 @@
         "spikes_times_bytes": 74323672,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/cortexlab/Subjects/KS052/2021-05-13/001/",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       },
       {
         "source": "ibl",
@@ -452,7 +722,10 @@
         "spikes_times_bytes": 122286280,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/angelakilab/Subjects/NYU-40/2021-04-14/001/",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       },
       {
         "source": "ibl",
@@ -470,7 +743,10 @@
         "spikes_times_bytes": 130253640,
         "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
         "session_root": "data/hausserlab/Subjects/PL015/2022-02-22/001/",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       }
     ],
     "locked_test_policy": "Locked test insertions are listed here and are not downloaded, loaded, or used for fitting or validation comparison."
@@ -509,7 +785,29 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "CA1",
+          "CA3",
+          "DG",
+          "ILA",
+          "LD",
+          "LP",
+          "LSr",
+          "MOs",
+          "PL",
+          "PO",
+          "SUB",
+          "TT",
+          "VISa",
+          "VISp",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 550,
+          "too_few_spikes": 0,
+          "kept": 1157
+        }
       },
       {
         "source": "steinmetz",
@@ -523,7 +821,26 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "CA1",
+          "CA3",
+          "LD",
+          "LSr",
+          "ORBm",
+          "PL",
+          "TH",
+          "TT",
+          "VISam",
+          "VISl",
+          "VPL",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 576,
+          "too_few_spikes": 0,
+          "kept": 788
+        }
       },
       {
         "source": "steinmetz",
@@ -537,7 +854,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -551,7 +873,26 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "ACA",
+          "CA1",
+          "DG",
+          "LGd",
+          "LH",
+          "MD",
+          "MOs",
+          "PL",
+          "SUB",
+          "VISam",
+          "VISp",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 521,
+          "too_few_spikes": 0,
+          "kept": 698
+        }
       },
       {
         "source": "steinmetz",
@@ -565,7 +906,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -579,7 +925,29 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "ACA",
+          "CA1",
+          "DG",
+          "LGd",
+          "MB",
+          "MOs",
+          "MRN",
+          "MS",
+          "PL",
+          "RN",
+          "SCm",
+          "SCs",
+          "VISam",
+          "ZI",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 279,
+          "too_few_spikes": 0,
+          "kept": 983
+        }
       },
       {
         "source": "steinmetz",
@@ -593,7 +961,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -607,7 +980,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -621,7 +999,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -635,7 +1018,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -649,7 +1037,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -663,7 +1056,24 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "ACA",
+          "ACB",
+          "IC",
+          "MOs",
+          "MRN",
+          "PL",
+          "RSP",
+          "SCsg",
+          "TT",
+          "VISp"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 463,
+          "too_few_spikes": 0,
+          "kept": 646
+        }
       },
       {
         "source": "steinmetz",
@@ -677,7 +1087,20 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "CA1",
+          "DG",
+          "LP",
+          "PO",
+          "VISam",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 185,
+          "too_few_spikes": 0,
+          "kept": 1270
+        }
       },
       {
         "source": "steinmetz",
@@ -691,7 +1114,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -705,7 +1133,22 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "CA3",
+          "MOs",
+          "OLF",
+          "ORB",
+          "POST",
+          "SCm",
+          "SNr",
+          "TH"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 272,
+          "too_few_spikes": 0,
+          "kept": 979
+        }
       },
       {
         "source": "steinmetz",
@@ -719,7 +1162,28 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "ACA",
+          "CA1",
+          "CL",
+          "DG",
+          "LP",
+          "LS",
+          "MD",
+          "MOs",
+          "PO",
+          "RSP",
+          "SUB",
+          "VISa",
+          "VPM",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 519,
+          "too_few_spikes": 0,
+          "kept": 942
+        }
       },
       {
         "source": "steinmetz",
@@ -733,7 +1197,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -747,7 +1216,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -761,7 +1235,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -775,7 +1254,22 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "CA",
+          "MOs",
+          "MRN",
+          "PL",
+          "SCm",
+          "SCsg",
+          "VISam",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 727,
+          "too_few_spikes": 0,
+          "kept": 682
+        }
       },
       {
         "source": "steinmetz",
@@ -789,7 +1283,27 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "ACA",
+          "CA1",
+          "DG",
+          "LGd",
+          "LH",
+          "LP",
+          "LS",
+          "MD",
+          "MOs",
+          "RSP",
+          "TH",
+          "VISam",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 630,
+          "too_few_spikes": 0,
+          "kept": 795
+        }
       },
       {
         "source": "steinmetz",
@@ -803,7 +1317,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -817,7 +1336,25 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": [
+          "ACA",
+          "CA1",
+          "DG",
+          "ILA",
+          "LP",
+          "MOs",
+          "PL",
+          "SUB",
+          "VISam",
+          "VISp",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 445,
+          "too_few_spikes": 0,
+          "kept": 1348
+        }
       },
       {
         "source": "steinmetz",
@@ -831,7 +1368,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "calibration"
+        "split": "calibration",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       }
     ],
     "validation": [
@@ -847,7 +1389,25 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "validation"
+        "split": "validation",
+        "regions": [
+          "ACA",
+          "CA1",
+          "DG",
+          "LGd",
+          "LSr",
+          "MOs",
+          "SUB",
+          "TH",
+          "VISa",
+          "VISp",
+          "VPL"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 304,
+          "too_few_spikes": 0,
+          "kept": 1769
+        }
       },
       {
         "source": "steinmetz",
@@ -861,7 +1421,22 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "validation"
+        "split": "validation",
+        "regions": [
+          "ACA",
+          "CA3",
+          "DG",
+          "LS",
+          "MOs",
+          "SUB",
+          "VISp",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 351,
+          "too_few_spikes": 0,
+          "kept": 734
+        }
       },
       {
         "source": "steinmetz",
@@ -875,7 +1450,24 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "validation"
+        "split": "validation",
+        "regions": [
+          "ACA",
+          "CA1",
+          "DG",
+          "MOs",
+          "OLF",
+          "ORB",
+          "PL",
+          "SUB",
+          "VISa",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 492,
+          "too_few_spikes": 0,
+          "kept": 1077
+        }
       },
       {
         "source": "steinmetz",
@@ -889,7 +1481,19 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "validation"
+        "split": "validation",
+        "regions": [
+          "CA1",
+          "POST",
+          "VISl",
+          "VISpm",
+          "root"
+        ],
+        "exclusion": {
+          "not_good_or_unsorted": 76,
+          "too_few_spikes": 0,
+          "kept": 1070
+        }
       },
       {
         "source": "steinmetz",
@@ -903,7 +1507,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "validation"
+        "split": "validation",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -917,7 +1526,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "validation"
+        "split": "validation",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       },
       {
         "source": "steinmetz",
@@ -931,7 +1545,12 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "validation"
+        "split": "validation",
+        "regions": null,
+        "exclusion": {
+          "not_loaded": true
+        },
+        "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
       }
     ],
     "locked_test": [
@@ -947,7 +1566,10 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       },
       {
         "source": "steinmetz",
@@ -961,7 +1583,10 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       },
       {
         "source": "steinmetz",
@@ -975,7 +1600,10 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       },
       {
         "source": "steinmetz",
@@ -989,7 +1617,10 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       },
       {
         "source": "steinmetz",
@@ -1003,7 +1634,10 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       },
       {
         "source": "steinmetz",
@@ -1017,7 +1651,10 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       },
       {
         "source": "steinmetz",
@@ -1031,7 +1668,10 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       },
       {
         "source": "steinmetz",
@@ -1045,7 +1685,10 @@
         "eid": null,
         "pid": null,
         "lab": "steinmetzlab_2019",
-        "split": "locked_test"
+        "split": "locked_test",
+        "regions": null,
+        "exclusion": null,
+        "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
       }
     ],
     "locked_test_policy": "Locked test insertions are listed here and are not downloaded, loaded, or used for fitting or validation comparison."
@@ -1067,7 +1710,19 @@
       "spikes_times_bytes": 140825184,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/danlab/Subjects/DY_014/2020-07-15/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "PL",
+        "RSPagl5",
+        "SPVOrdm",
+        "SSp-ll6a",
+        "moV"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 257,
+        "too_few_spikes": 0,
+        "kept": 32
+      }
     },
     {
       "source": "ibl",
@@ -1085,7 +1740,17 @@
       "spikes_times_bytes": 87975648,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/danlab/Subjects/DY_018/2020-10-20/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "LGvm",
+        "TMd",
+        "ZI"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 852,
+        "too_few_spikes": 0,
+        "kept": 40
+      }
     },
     {
       "source": "ibl",
@@ -1103,7 +1768,23 @@
       "spikes_times_bytes": 147671760,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/cortexlab/Subjects/KS023/2019-12-06/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "AHNp",
+        "AUDd6b",
+        "BSTif",
+        "MOBgl",
+        "NLOT",
+        "NOD",
+        "RC",
+        "cpt",
+        "cst"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 500,
+        "too_few_spikes": 0,
+        "kept": 95
+      }
     },
     {
       "source": "ibl",
@@ -1121,7 +1802,26 @@
       "spikes_times_bytes": 161894592,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/cortexlab/Subjects/KS094/2022-06-17/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "A13",
+        "AUDp5",
+        "DP6a",
+        "ENTl1",
+        "MH",
+        "PBm",
+        "PL5",
+        "PVHap",
+        "SCdg",
+        "SSp-bfd6b",
+        "VIS1",
+        "phpl"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 755,
+        "too_few_spikes": 0,
+        "kept": 109
+      }
     },
     {
       "source": "ibl",
@@ -1139,7 +1839,22 @@
       "spikes_times_bytes": 154711192,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/steinmetzlab/Subjects/NR_0021/2022-06-28/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "IV",
+        "LGvm",
+        "TMd",
+        "VENT",
+        "VIS",
+        "ZI",
+        "cpt",
+        "mcp"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 452,
+        "too_few_spikes": 0,
+        "kept": 45
+      }
     },
     {
       "source": "ibl",
@@ -1157,7 +1872,27 @@
       "spikes_times_bytes": 136800176,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/angelakilab/Subjects/NYU-11/2020-02-21/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "ACAv5",
+        "AUDpo2/3",
+        "LGd-co",
+        "LGd-ip",
+        "LGd-sh",
+        "LGvm",
+        "MOBgl",
+        "ORBvl1",
+        "SFO",
+        "TMd",
+        "VISa2/3",
+        "ZI",
+        "cpt"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 533,
+        "too_few_spikes": 0,
+        "kept": 95
+      }
     },
     {
       "source": "ibl",
@@ -1175,7 +1910,22 @@
       "spikes_times_bytes": 152141496,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/hausserlab/Subjects/PL033/2022-10-28/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "ACB",
+        "AUDd6a",
+        "PL",
+        "RAmb",
+        "SPFm",
+        "SUV",
+        "cpt",
+        "mfbse"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 424,
+        "too_few_spikes": 0,
+        "kept": 38
+      }
     },
     {
       "source": "ibl",
@@ -1193,7 +1943,17 @@
       "spikes_times_bytes": 160947544,
       "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/mrsicflogellab/Subjects/SWC_052/2020-10-19/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "ACAv6a",
+        "FN",
+        "I5"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 338,
+        "too_few_spikes": 0,
+        "kept": 6
+      }
     },
     {
       "source": "ibl",
@@ -1211,7 +1971,22 @@
       "spikes_times_bytes": 161416368,
       "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/mrsicflogellab/Subjects/SWC_058/2020-12-07/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "DG-po",
+        "DP2",
+        "NLOT",
+        "PoT",
+        "SI",
+        "VISa5",
+        "VISa6b",
+        "ZI"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 777,
+        "too_few_spikes": 0,
+        "kept": 83
+      }
     },
     {
       "source": "ibl",
@@ -1229,7 +2004,21 @@
       "spikes_times_bytes": 125999016,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/churchlandlab_ucla/Subjects/UCLA034/2022-01-27/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "AUDp1",
+        "COApl",
+        "SSs6a",
+        "hf",
+        "mct",
+        "rst",
+        "scrt"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 572,
+        "too_few_spikes": 0,
+        "kept": 61
+      }
     },
     {
       "source": "ibl",
@@ -1247,7 +2036,13 @@
       "spikes_times_bytes": 106534872,
       "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/churchlandlab_ucla/Subjects/UCLA035/2022-02-24/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [],
+      "exclusion": {
+        "mua_or_unlabeled": 305,
+        "too_few_spikes": 0,
+        "kept": 0
+      }
     },
     {
       "source": "ibl",
@@ -1265,7 +2060,19 @@
       "spikes_times_bytes": 122308264,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/mainenlab/Subjects/ZFM-01935/2021-02-04/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "ENTl5/6",
+        "GU",
+        "RPA",
+        "VIS6a",
+        "rst"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 415,
+        "too_few_spikes": 0,
+        "kept": 33
+      }
     },
     {
       "source": "ibl",
@@ -1283,7 +2090,21 @@
       "spikes_times_bytes": 171326248,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/mainenlab/Subjects/ZM_2241/2020-01-28/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "ECT1",
+        "IV",
+        "PD",
+        "VIS4",
+        "VISC2/3",
+        "VISC6b",
+        "fx"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 658,
+        "too_few_spikes": 0,
+        "kept": 118
+      }
     },
     {
       "source": "ibl",
@@ -1301,7 +2122,25 @@
       "spikes_times_bytes": 161161024,
       "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/wittenlab/Subjects/ibl_witten_13/2019-11-26/001/",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "AHNc",
+        "CEAc",
+        "ENTm5/6",
+        "GPi",
+        "IB",
+        "LAT",
+        "PRC",
+        "RR",
+        "SSp-bfd1",
+        "VISl2/3",
+        "poc"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 588,
+        "too_few_spikes": 0,
+        "kept": 54
+      }
     },
     {
       "source": "steinmetz",
@@ -1315,7 +2154,29 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "CA1",
+        "CA3",
+        "DG",
+        "ILA",
+        "LD",
+        "LP",
+        "LSr",
+        "MOs",
+        "PL",
+        "PO",
+        "SUB",
+        "TT",
+        "VISa",
+        "VISp",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 550,
+        "too_few_spikes": 0,
+        "kept": 1157
+      }
     },
     {
       "source": "steinmetz",
@@ -1329,7 +2190,26 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "CA1",
+        "CA3",
+        "LD",
+        "LSr",
+        "ORBm",
+        "PL",
+        "TH",
+        "TT",
+        "VISam",
+        "VISl",
+        "VPL",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 576,
+        "too_few_spikes": 0,
+        "kept": 788
+      }
     },
     {
       "source": "steinmetz",
@@ -1343,7 +2223,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1357,7 +2242,26 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "ACA",
+        "CA1",
+        "DG",
+        "LGd",
+        "LH",
+        "MD",
+        "MOs",
+        "PL",
+        "SUB",
+        "VISam",
+        "VISp",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 521,
+        "too_few_spikes": 0,
+        "kept": 698
+      }
     },
     {
       "source": "steinmetz",
@@ -1371,7 +2275,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1385,7 +2294,29 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "ACA",
+        "CA1",
+        "DG",
+        "LGd",
+        "MB",
+        "MOs",
+        "MRN",
+        "MS",
+        "PL",
+        "RN",
+        "SCm",
+        "SCs",
+        "VISam",
+        "ZI",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 279,
+        "too_few_spikes": 0,
+        "kept": 983
+      }
     },
     {
       "source": "steinmetz",
@@ -1399,7 +2330,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1413,7 +2349,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1427,7 +2368,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1441,7 +2387,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1455,7 +2406,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1469,7 +2425,24 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "ACA",
+        "ACB",
+        "IC",
+        "MOs",
+        "MRN",
+        "PL",
+        "RSP",
+        "SCsg",
+        "TT",
+        "VISp"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 463,
+        "too_few_spikes": 0,
+        "kept": 646
+      }
     },
     {
       "source": "steinmetz",
@@ -1483,7 +2456,20 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "CA1",
+        "DG",
+        "LP",
+        "PO",
+        "VISam",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 185,
+        "too_few_spikes": 0,
+        "kept": 1270
+      }
     },
     {
       "source": "steinmetz",
@@ -1497,7 +2483,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1511,7 +2502,22 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "CA3",
+        "MOs",
+        "OLF",
+        "ORB",
+        "POST",
+        "SCm",
+        "SNr",
+        "TH"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 272,
+        "too_few_spikes": 0,
+        "kept": 979
+      }
     },
     {
       "source": "steinmetz",
@@ -1525,7 +2531,28 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "ACA",
+        "CA1",
+        "CL",
+        "DG",
+        "LP",
+        "LS",
+        "MD",
+        "MOs",
+        "PO",
+        "RSP",
+        "SUB",
+        "VISa",
+        "VPM",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 519,
+        "too_few_spikes": 0,
+        "kept": 942
+      }
     },
     {
       "source": "steinmetz",
@@ -1539,7 +2566,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1553,7 +2585,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1567,7 +2604,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1581,7 +2623,22 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "CA",
+        "MOs",
+        "MRN",
+        "PL",
+        "SCm",
+        "SCsg",
+        "VISam",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 727,
+        "too_few_spikes": 0,
+        "kept": 682
+      }
     },
     {
       "source": "steinmetz",
@@ -1595,7 +2652,27 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "ACA",
+        "CA1",
+        "DG",
+        "LGd",
+        "LH",
+        "LP",
+        "LS",
+        "MD",
+        "MOs",
+        "RSP",
+        "TH",
+        "VISam",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 630,
+        "too_few_spikes": 0,
+        "kept": 795
+      }
     },
     {
       "source": "steinmetz",
@@ -1609,7 +2686,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1623,7 +2705,25 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": [
+        "ACA",
+        "CA1",
+        "DG",
+        "ILA",
+        "LP",
+        "MOs",
+        "PL",
+        "SUB",
+        "VISam",
+        "VISp",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 445,
+        "too_few_spikes": 0,
+        "kept": 1348
+      }
     },
     {
       "source": "steinmetz",
@@ -1637,7 +2737,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "calibration"
+      "split": "calibration",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     }
   ],
   "validation": [
@@ -1657,7 +2762,23 @@
       "spikes_times_bytes": 136396584,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/danlab/Subjects/DY_009/2020-03-04/001/",
-      "split": "validation"
+      "split": "validation",
+      "regions": [
+        "AHN",
+        "AMBv",
+        "APN",
+        "GPi",
+        "ILA",
+        "ND",
+        "RR",
+        "SCop",
+        "TTv3"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 587,
+        "too_few_spikes": 0,
+        "kept": 110
+      }
     },
     {
       "source": "ibl",
@@ -1675,7 +2796,18 @@
       "spikes_times_bytes": 129399304,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/steinmetzlab/Subjects/NR_0027/2022-08-20/001/",
-      "split": "validation"
+      "split": "validation",
+      "regions": [
+        "GPi",
+        "NDB",
+        "SSp-ll",
+        "dscp"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 348,
+        "too_few_spikes": 0,
+        "kept": 10
+      }
     },
     {
       "source": "ibl",
@@ -1693,7 +2825,18 @@
       "spikes_times_bytes": 79738184,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/angelakilab/Subjects/NYU-47/2021-06-24/003/",
-      "split": "validation"
+      "split": "validation",
+      "regions": [
+        "PL",
+        "RSPagl5",
+        "SSp-ll6a",
+        "rst"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 261,
+        "too_few_spikes": 0,
+        "kept": 12
+      }
     },
     {
       "source": "ibl",
@@ -1711,7 +2854,21 @@
       "spikes_times_bytes": 119015424,
       "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/wittenlab/Subjects/ibl_witten_19/2020-07-21/001/",
-      "split": "validation"
+      "split": "validation",
+      "regions": [
+        "LRNp",
+        "ORBl6a",
+        "PBlc",
+        "dtd",
+        "mct",
+        "sec",
+        "shp"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 439,
+        "too_few_spikes": 0,
+        "kept": 67
+      }
     },
     {
       "source": "ibl",
@@ -1729,7 +2886,20 @@
       "spikes_times_bytes": 155435336,
       "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/wittenlab/Subjects/ibl_witten_26/2021-01-29/001/",
-      "split": "validation"
+      "split": "validation",
+      "regions": [
+        "ACAv6a",
+        "BSTfu",
+        "FN",
+        "I5",
+        "ORBl1",
+        "PARN"
+      ],
+      "exclusion": {
+        "mua_or_unlabeled": 537,
+        "too_few_spikes": 0,
+        "kept": 121
+      }
     },
     {
       "source": "steinmetz",
@@ -1743,7 +2913,25 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "validation"
+      "split": "validation",
+      "regions": [
+        "ACA",
+        "CA1",
+        "DG",
+        "LGd",
+        "LSr",
+        "MOs",
+        "SUB",
+        "TH",
+        "VISa",
+        "VISp",
+        "VPL"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 304,
+        "too_few_spikes": 0,
+        "kept": 1769
+      }
     },
     {
       "source": "steinmetz",
@@ -1757,7 +2945,22 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "validation"
+      "split": "validation",
+      "regions": [
+        "ACA",
+        "CA3",
+        "DG",
+        "LS",
+        "MOs",
+        "SUB",
+        "VISp",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 351,
+        "too_few_spikes": 0,
+        "kept": 734
+      }
     },
     {
       "source": "steinmetz",
@@ -1771,7 +2974,24 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "validation"
+      "split": "validation",
+      "regions": [
+        "ACA",
+        "CA1",
+        "DG",
+        "MOs",
+        "OLF",
+        "ORB",
+        "PL",
+        "SUB",
+        "VISa",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 492,
+        "too_few_spikes": 0,
+        "kept": 1077
+      }
     },
     {
       "source": "steinmetz",
@@ -1785,7 +3005,19 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "validation"
+      "split": "validation",
+      "regions": [
+        "CA1",
+        "POST",
+        "VISl",
+        "VISpm",
+        "root"
+      ],
+      "exclusion": {
+        "not_good_or_unsorted": 76,
+        "too_few_spikes": 0,
+        "kept": 1070
+      }
     },
     {
       "source": "steinmetz",
@@ -1799,7 +3031,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "validation"
+      "split": "validation",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1813,7 +3050,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "validation"
+      "split": "validation",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     },
     {
       "source": "steinmetz",
@@ -1827,7 +3069,12 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "validation"
+      "split": "validation",
+      "regions": null,
+      "exclusion": {
+        "not_loaded": true
+      },
+      "regions_and_exclusions_note": "This calibration or validation session was not loaded; regions and exclusion reasons were not taken from data."
     }
   ],
   "locked_test": [
@@ -1847,7 +3094,10 @@
       "spikes_times_bytes": 158094344,
       "rel_path_spikes_times": "alf/probe01/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/zadorlab/Subjects/CSH_ZAD_011/2020-03-22/001/",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "ibl",
@@ -1865,7 +3115,10 @@
       "spikes_times_bytes": 152988624,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/cortexlab/Subjects/KS022/2019-12-09/001/",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "ibl",
@@ -1883,7 +3136,10 @@
       "spikes_times_bytes": 74323672,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/cortexlab/Subjects/KS052/2021-05-13/001/",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "ibl",
@@ -1901,7 +3157,10 @@
       "spikes_times_bytes": 122286280,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/angelakilab/Subjects/NYU-40/2021-04-14/001/",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "ibl",
@@ -1919,7 +3178,10 @@
       "spikes_times_bytes": 130253640,
       "rel_path_spikes_times": "alf/probe00/pykilosort/#2024-05-06#/spikes.times.npy",
       "session_root": "data/hausserlab/Subjects/PL015/2022-02-22/001/",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "steinmetz",
@@ -1933,7 +3195,10 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "steinmetz",
@@ -1947,7 +3212,10 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "steinmetz",
@@ -1961,7 +3229,10 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "steinmetz",
@@ -1975,7 +3246,10 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "steinmetz",
@@ -1989,7 +3263,10 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "steinmetz",
@@ -2003,7 +3280,10 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "steinmetz",
@@ -2017,7 +3297,10 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     },
     {
       "source": "steinmetz",
@@ -2031,7 +3314,10 @@
       "eid": null,
       "pid": null,
       "lab": "steinmetzlab_2019",
-      "split": "locked_test"
+      "split": "locked_test",
+      "regions": null,
+      "exclusion": null,
+      "regions_and_exclusions_note": "Locked-test regions and exclusions were not loaded."
     }
   ],
   "locked_test_policy": "Locked test insertions are listed here and are not downloaded, loaded, or used for fitting or validation comparison.",

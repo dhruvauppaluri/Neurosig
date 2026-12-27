@@ -4,7 +4,7 @@ Builder: R2D2 through Grok Build.
 Worktree: `/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2`  
 Base: `6ce4e38daf66e759d1db52332c09bd5e3168f35c`  
 Branch: `r2d2/neurosig-brain-factory-2`  
-This report records follow-up prompt 1 calibration only. It is not a review, and the work is not marked verified.
+This report records follow-up prompt 1 calibration and correction 1. It is not a review, and the work is not marked verified.
 
 Priors were fit from the calibration split only. Locked test insertions were listed and not downloaded, loaded, or scored. Unfitted quantities remain labeled placeholders.
 
@@ -50,12 +50,14 @@ Steinmetz:
 
 The manifest lists every Steinmetz session for those mice. Fitting and validation used at most two downloaded sessions per calibration/validation mouse. Loaded sessions: 25 calibration, 9 validation. Locked test loaded: false.
 
+Both manifest copies, `.neurosig-bf-2/calibration/split_manifest.json` and `edge/simfactory/fixtures/calibration_split_manifest.json`, record session IDs, subject IDs, quality filters, split assignment, regions, and exclusion reasons. Loaded calibration and validation rows copy `regions` and `exclusion` from the session summaries. Steinmetz calibration or validation sessions that were listed but not loaded keep `regions: null` and `exclusion: {not_loaded: true}`. Locked-test rows were not loaded. Those rows record `regions: null`, `exclusion: null`, and the note `Locked-test regions and exclusions were not loaded.`
+
 Quality filters:
 
 - IBL: `clusters.metrics` `label >= 1` and at least 20 spikes
 - Steinmetz: `phy_annotations >= 2` and at least 20 spikes
 
-UCLA035 kept 0 units: all 305 clusters had `label < 1`. That insertion contributed recording summaries only.
+UCLA035 kept 0 units: all 305 clusters had `label < 1`. That insertion contributed recording summaries only. Its manifest row records `regions: []` and `exclusion.kept: 0`.
 
 ## Directly measured quantities
 
@@ -184,30 +186,32 @@ Do not describe those placeholder values as calibrated. The recording and behavi
 
 Validation comparison used 9 held-out sessions. Locked test was not touched. Synthetic sessions were 4.0 s, at most 48 neurons, 384-channel stylized geometry, with coarse region weights from the validation insertion.
 
-Median Wasserstein distance:
+Correction 1 keeps every validation region in those synthetic weights, including names absent from the fitted table. `population._choose_region` maps an absent name to `GLOBAL_FALLBACK`. The comparison reports `fallback_share`: the fraction of validation units whose coarse region is represented by that global fallback.
 
-- firing rate: 2.020 Hz
-- CV: 2.290
+Median Wasserstein distance after correction 1:
+
+- firing rate: 1.618 Hz
+- CV: 2.336
 
 Per validation session:
 
-| Session | real median Hz | synthetic median Hz | rate W | real median CV | synthetic median CV |
-|---|---:|---:|---:|---:|---:|
-| IBL DY_009 | 5.990 | 8.125 | 4.439 | 2.695 | 0.789 |
-| IBL NR_0027 | 1.411 | 5.375 | 2.534 | 4.052 | 0.776 |
-| IBL NYU-47 | 4.664 | 3.000 | 7.551 | 3.666 | 0.721 |
-| IBL ibl_witten_19 | 3.048 | 3.000 | 1.283 | 2.077 | 0.865 |
-| IBL ibl_witten_26 | 20.286 | 5.625 | 28.089 | 2.544 | 0.813 |
-| Steinmetz Forssmann 2017-11-01 | 1.415 | 3.625 | 2.020 | 1.873 | 0.822 |
-| Steinmetz Cori 2016-12-14 | 1.903 | 1.500 | 1.345 | 1.885 | 0.833 |
-| Steinmetz Forssmann 2017-11-02 | 0.955 | 1.750 | 1.471 | 1.612 | 0.872 |
-| Steinmetz Cori 2016-12-17 | 1.739 | 2.500 | 0.889 | 1.654 | 0.740 |
+| Session | real median Hz | synthetic median Hz | rate W | real median CV | synthetic median CV | fallback share |
+|---|---:|---:|---:|---:|---:|---:|
+| IBL DY_009 | 5.990 | 5.000 | 4.830 | 2.695 | 0.828 | 0.627 (69/110) |
+| IBL NR_0027 | 1.411 | 2.625 | 1.618 | 4.052 | 0.754 | 0.700 (7/10) |
+| IBL NYU-47 | 4.664 | 3.000 | 7.551 | 3.666 | 0.721 | 0.000 (0/12) |
+| IBL ibl_witten_19 | 3.048 | 4.375 | 0.916 | 2.077 | 0.876 | 0.716 (48/67) |
+| IBL ibl_witten_26 | 20.286 | 5.750 | 27.704 | 2.544 | 0.847 | 0.347 (42/121) |
+| Steinmetz Forssmann 2017-11-01 | 1.415 | 3.625 | 2.020 | 1.873 | 0.822 | 0.000 (0/1769) |
+| Steinmetz Cori 2016-12-14 | 1.903 | 1.500 | 1.345 | 1.885 | 0.833 | 0.000 (0/734) |
+| Steinmetz Forssmann 2017-11-02 | 0.955 | 1.750 | 1.471 | 1.612 | 0.872 | 0.000 (0/1077) |
+| Steinmetz Cori 2016-12-17 | 1.739 | 3.500 | 1.164 | 1.654 | 0.811 | 0.282 (302/1070) |
 
 Observed mismatches:
 
-- Synthetic CV stayed near 0.72–0.87. Real validation CV medians were 1.61–4.05. The slice-1 point process does not reproduce real ISI irregularity.
-- ibl_witten_26 validation median rate was 20.3 Hz. The synthetic median was 5.6 Hz. A global/region baseline prior did not capture that insertion.
-- Some validation regions were absent from the calibration region table, including ND, APN, AHN, VISpm, PARN. Those units could not be matched by name.
+- Synthetic CV stayed near 0.72–0.88. Real validation CV medians were 1.61–4.05. The slice-1 point process does not reproduce real ISI irregularity.
+- ibl_witten_26 validation median rate was 20.3 Hz. The synthetic median was 5.8 Hz. A global/region baseline prior did not capture that insertion.
+- Some validation regions were absent from the calibration region table, including ND, APN, AHN, VISpm, PARN. Those names stay in the synthetic composition and are drawn from `GLOBAL_FALLBACK`. The fallback share is the remaining name-match gap.
 - Synthetic sessions used 4 s and at most 48 neurons. Real sessions lasted much longer and, for Steinmetz, contained hundreds to thousands of kept units.
 - Pairwise correlation was measured on real data (calibration median 0.008) and was not used as a fitted factory coupling prior. Slice 1 still has no sparse neuron-to-neuron coupling.
 - IBL `root` accounted for 1,398 calibration units. That label is outside brain tissue, not a physiological area prior.
@@ -237,6 +241,19 @@ Added:
 - `.neurosig-bf-2/calibration/fitted_priors.json`
 - `.neurosig-bf-2/calibration/calibration_run.json`
 
+Correction 1 also changed:
+
+- `edge/simfactory/calibration/compare.py`
+- `edge/simfactory/calibration/pipeline.py`
+- `edge/simfactory/calibration/split.py`
+- `edge/tests/test_simfactory_calibration.py`
+- `.neurosig-bf-2/builder-report.md`
+- `.neurosig-bf-2/calibration/split_manifest.json`
+- `edge/simfactory/fixtures/calibration_split_manifest.json`
+- `.neurosig-bf-2/calibration/calibration_run.json`
+
+The fitted prior files were unchanged.
+
 Not committed: `data/`, virtualenvs, caches, `__pycache__`, downloaded ALF/NWB files.
 
 Existing reports under `reports/` and `.neurosig-bf-1/builder-report.md` were left unchanged.
@@ -253,6 +270,19 @@ PYTHONUNBUFFERED=1 .venv/bin/python -m edge.simfactory.calibration --out .neuros
 ```
 
 An earlier download attempt failed because ALF matching split `spikes.times.npy` on the first dot. That matcher was fixed, then the successful commands above were run. A `--no-download` refit after the waveform-duration and `CA1` region fixes also exited 0; the committed JSON is from the final full pipeline run.
+
+Correction 1:
+
+```text
+PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m edge.simfactory.calibration --no-download --out .neurosig-bf-2/calibration
+# exit 0
+# calibration complete: 25 calibration sessions, 9 validation sessions, locked test loaded=False
+
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest edge.tests.test_simfactory edge.tests.test_simfactory_calibration
+# exit 0, 28 tests, OK
+```
+
+The correction rerun used the already downloaded cache under `data/neuropixels/bf2_calibration/`. Locked test loaded: false. No new dataset was downloaded.
 
 No large dependency install was done in this continuation. `pyarrow` 21.0.0 was already present in `.venv`.
 

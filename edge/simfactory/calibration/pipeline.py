@@ -16,7 +16,11 @@ from edge.simfactory.calibration.load_steinmetz import (
     download_steinmetz_session,
     load_steinmetz_session,
 )
-from edge.simfactory.calibration.split import assign_subject_splits, build_split_manifest
+from edge.simfactory.calibration.split import (
+    annotate_manifest_with_loaded_sessions,
+    assign_subject_splits,
+    build_split_manifest,
+)
 from edge.simfactory.priors import list_placeholder_priors
 
 
@@ -121,14 +125,6 @@ def run_calibration(
     if any(session["record"]["insertion_id"] in locked_ids for session in loaded):
         raise RuntimeError("locked test data were loaded")
 
-    table, fit_report = fit_from_sessions(cal_sessions, manifest)
-    priors_path = output_dir / "fitted_priors.json"
-    write_json(priors_path, table.to_dict())
-    fixture_path = ROOT / "edge" / "simfactory" / "fixtures" / "fitted_priors_bf2.json"
-    write_json(fixture_path, table.to_dict())
-    write_json(ROOT / "edge" / "simfactory" / "fixtures" / "calibration_split_manifest.json", manifest)
-
-    comparison = compare_validation(val_sessions, manifest, table, str(priors_path))
     session_summaries = []
     for session in loaded:
         session_summaries.append(
@@ -147,6 +143,17 @@ def run_calibration(
                 "behavior": session["behavior"],
             }
         )
+    manifest = annotate_manifest_with_loaded_sessions(manifest, session_summaries)
+    write_json(output_dir / "split_manifest.json", manifest)
+    write_json(ROOT / "edge" / "simfactory" / "fixtures" / "calibration_split_manifest.json", manifest)
+
+    table, fit_report = fit_from_sessions(cal_sessions, manifest)
+    priors_path = output_dir / "fitted_priors.json"
+    write_json(priors_path, table.to_dict())
+    fixture_path = ROOT / "edge" / "simfactory" / "fixtures" / "fitted_priors_bf2.json"
+    write_json(fixture_path, table.to_dict())
+
+    comparison = compare_validation(val_sessions, manifest, table, str(priors_path))
 
     report = {
         "status": "builder calibration run; not verified",

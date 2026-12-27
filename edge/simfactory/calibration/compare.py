@@ -68,16 +68,19 @@ def compare_validation(
         real_rates = [float(u["firing_rate_hz"]) for u in session["units"] if u.get("firing_rate_hz") is not None]
         real_cv = [float(u["cv"]) for u in session["units"] if u.get("cv") is not None]
         region_counts = Counter(coarse_region(str(unit["region"])) for unit in session["units"])
+        # Keep every validation region, including names absent from the fitted
+        # table. population._choose_region maps those names to GLOBAL_FALLBACK.
         region_weights = {
-            name: float(count)
-            for name, count in region_counts.items()
-            if name in priors.regions and name != priors.global_fallback_region
+            name: float(count) for name, count in region_counts.items() if count > 0
         }
         unmatched = {
             name: int(count)
             for name, count in region_counts.items()
             if name not in priors.regions or name == priors.global_fallback_region
         }
+        n_units = len(session["units"])
+        fallback_units = int(sum(unmatched.values()))
+        fallback_share = None if n_units == 0 else float(fallback_units / n_units)
         recorded_channels = int(session.get("n_channels") or 384)
         # Factory geometry is a single stylized probe. Steinmetz files can
         # concatenate more than one probe, so comparison uses at most 384 sites.
@@ -101,8 +104,15 @@ def compare_validation(
                 "validation_regions": session["regions"],
                 "validation_n_units": len(session["units"]),
                 "validation_n_channels": recorded_channels,
-                "matched_region_weights": region_weights,
+                "matched_region_weights": {
+                    name: weight
+                    for name, weight in region_weights.items()
+                    if name in priors.regions and name != priors.global_fallback_region
+                },
+                "synthetic_region_weights": region_weights,
                 "unmatched_validation_regions": unmatched,
+                "fallback_share": fallback_share,
+                "fallback_units": fallback_units,
                 "synthetic_n_neurons": synth["n_neurons"],
                 "synthetic_n_channels": n_channels,
                 "synthetic_regions": synth["regions"],

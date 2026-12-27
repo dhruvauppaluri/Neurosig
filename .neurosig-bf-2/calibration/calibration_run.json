@@ -5,178 +5,7 @@
   "n_calibration_sessions": 25,
   "n_validation_sessions": 9,
   "locked_test_loaded": false,
-  "download_log": [
-    {
-      "insertion_id": "af775340-53d0-43cd-9cda-48e32b95adca",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/af775340-53d0-43cd-9cda-48e32b95adca",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "19e0bf1e-018e-40cb-9acd-af8f0f66bd4a",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/19e0bf1e-018e-40cb-9acd-af8f0f66bd4a",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "e8129a86-b5a9-4d2e-9e9c-09689c9bf0b3",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/e8129a86-b5a9-4d2e-9e9c-09689c9bf0b3",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "b2ea68e2-c732-4d17-8166-1a8595fff225",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/b2ea68e2-c732-4d17-8166-1a8595fff225",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "07c79864-6fff-4e72-9fce-1c982e3457f9",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/07c79864-6fff-4e72-9fce-1c982e3457f9",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "6be21156-33b0-4f70-9a0f-65b3e3cd6d4a",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/6be21156-33b0-4f70-9a0f-65b3e3cd6d4a",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "c44adf4f-3d1c-491f-88e4-c516cc910bd8",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/c44adf4f-3d1c-491f-88e4-c516cc910bd8",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "caf2170c-5463-46ce-8cd0-66f2e1e3376d",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/caf2170c-5463-46ce-8cd0-66f2e1e3376d",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "143dd7cf-6a47-47a1-906d-927ad7fe9117",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/143dd7cf-6a47-47a1-906d-927ad7fe9117",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "c872ca65-8319-4901-856e-7dc507e2dd9c",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/c872ca65-8319-4901-856e-7dc507e2dd9c",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "6e61f777-90b9-4656-af30-9ed54d426c5a",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/6e61f777-90b9-4656-af30-9ed54d426c5a",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "05ccc92c-fcb0-4e92-84d3-de033890c7a8",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/05ccc92c-fcb0-4e92-84d3-de033890c7a8",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "a6f9e4d5-5f20-4a98-9118-22187f4d230b",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/a6f9e4d5-5f20-4a98-9118-22187f4d230b",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "eb82b081-4edc-4d6a-89ee-3453d1c4c8f0",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/eb82b081-4edc-4d6a-89ee-3453d1c4c8f0",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "07abb39b-063b-4ef8-b3ab-963c6a1b5cc5",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/07abb39b-063b-4ef8-b3ab-963c6a1b5cc5",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "4d2e7e49-5b08-4914-afa6-fd311d957082",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/4d2e7e49-5b08-4914-afa6-fd311d957082",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "7dcd74a9-fc7a-4c3c-85b9-769d869629ec",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/7dcd74a9-fc7a-4c3c-85b9-769d869629ec",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "20469b30-1cd8-4078-9883-a840a0f6d787",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/20469b30-1cd8-4078-9883-a840a0f6d787",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "5b489aee-75e8-42af-aca6-3026d9a54c2d",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/ibl/5b489aee-75e8-42af-aca6-3026d9a54c2d",
-      "source": "ibl"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Cori_ses-20161214T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Cori_ses-20161214T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Cori_ses-20161217T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Cori_ses-20161217T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Forssmann_ses-20171101T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Forssmann_ses-20171101T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Forssmann_ses-20171102T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Forssmann_ses-20171102T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Hench_ses-20170615T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Hench_ses-20170615T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Hench_ses-20170616T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Hench_ses-20170616T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Lederberg_ses-20171205T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Lederberg_ses-20171205T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Lederberg_ses-20171206T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Lederberg_ses-20171206T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Muller_ses-20170107T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Muller_ses-20170107T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Muller_ses-20170108T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Muller_ses-20170108T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Richards_ses-20171029T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Richards_ses-20171029T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Richards_ses-20171030T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Richards_ses-20171030T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Tatum_ses-20171206T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Tatum_ses-20171206T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Tatum_ses-20171207T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Tatum_ses-20171207T120000.nwb",
-      "source": "steinmetz"
-    },
-    {
-      "insertion_id": "steinmetz:sub-Theiler_ses-20171011T120000",
-      "path": "/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/data/neuropixels/bf2_calibration/steinmetz/sub-Theiler_ses-20171011T120000.nwb",
-      "source": "steinmetz"
-    }
-  ],
+  "download_log": [],
   "fit": {
     "version": "bf2-ibl-steinmetz-v1",
     "n_units": 11097,
@@ -7571,6 +7400,17 @@
           "RR": 6.0,
           "GPi": 34.0
         },
+        "synthetic_region_weights": {
+          "ILA": 1.0,
+          "RR": 6.0,
+          "GPi": 34.0,
+          "ND": 16.0,
+          "APN": 8.0,
+          "AMBv": 3.0,
+          "AHN": 23.0,
+          "SCop": 3.0,
+          "TTv3": 16.0
+        },
         "unmatched_validation_regions": {
           "ND": 16,
           "APN": 8,
@@ -7579,9 +7419,12 @@
           "SCop": 3,
           "TTv3": 16
         },
+        "fallback_share": 0.6272727272727273,
+        "fallback_units": 69,
         "synthetic_n_neurons": 48,
         "synthetic_n_channels": 384,
         "synthetic_regions": [
+          "GLOBAL_FALLBACK",
           "GPi",
           "ILA",
           "RR"
@@ -7596,11 +7439,11 @@
         },
         "synthetic_firing_rate": {
           "n": 48,
-          "mean": 7.1875,
-          "std": 5.5444463579934355,
-          "median": 8.125,
-          "p10": 0.42500000000000004,
-          "p90": 16.225
+          "mean": 6.046875,
+          "std": 5.3567170279666945,
+          "median": 5.0,
+          "p10": 0.5,
+          "p90": 13.575000000000001
         },
         "real_cv": {
           "n": 110,
@@ -7611,15 +7454,15 @@
           "p90": 9.77815651798724
         },
         "synthetic_cv": {
-          "n": 39,
-          "mean": 0.7965590250573982,
-          "std": 0.16682949198121028,
-          "median": 0.7894611174247964,
-          "p10": 0.5955371438618045,
-          "p90": 1.033372409602475
+          "n": 41,
+          "mean": 0.8532160776926347,
+          "std": 0.1995716045203418,
+          "median": 0.828378218079933,
+          "p10": 0.6146984594963611,
+          "p90": 1.061067577490106
         },
-        "wasserstein_firing_rate_hz": 4.439200366380471,
-        "wasserstein_cv": 4.743832326533998,
+        "wasserstein_firing_rate_hz": 4.830220255121974,
+        "wasserstein_cv": 4.688193327819967,
         "real_median_corr": 0.01897097557780073,
         "note": "Synthetic sessions use a stylized Neuropixels-like probe with the validation channel count and coarse region weights from that validation insertion. They are not a replay of the real probe trajectory, CCF coordinates, or trial structure."
       },
@@ -7639,13 +7482,22 @@
           "SSp-ll": 1.0,
           "GPi": 2.0
         },
+        "synthetic_region_weights": {
+          "dscp": 1.0,
+          "SSp-ll": 1.0,
+          "GPi": 2.0,
+          "NDB": 6.0
+        },
         "unmatched_validation_regions": {
           "dscp": 1,
           "NDB": 6
         },
+        "fallback_share": 0.7,
+        "fallback_units": 7,
         "synthetic_n_neurons": 10,
         "synthetic_n_channels": 384,
         "synthetic_regions": [
+          "GLOBAL_FALLBACK",
           "GPi",
           "SSp-ll"
         ],
@@ -7659,11 +7511,11 @@
         },
         "synthetic_firing_rate": {
           "n": 10,
-          "mean": 5.325,
-          "std": 3.8096095600468036,
-          "median": 5.375,
-          "p10": 1.375,
-          "p90": 8.324999999999998
+          "mean": 2.95,
+          "std": 1.9742087022399633,
+          "median": 2.625,
+          "p10": 0.925,
+          "p90": 5.1499999999999995
         },
         "real_cv": {
           "n": 10,
@@ -7675,14 +7527,14 @@
         },
         "synthetic_cv": {
           "n": 9,
-          "mean": 0.8224316219055731,
-          "std": 0.17356931130317024,
-          "median": 0.7760084217763203,
-          "p10": 0.6771259831561228,
-          "p90": 1.0030966587987993
+          "mean": 0.7477547294003345,
+          "std": 0.1153021343640263,
+          "median": 0.7538414083354357,
+          "p10": 0.6106836065021064,
+          "p90": 0.8842902239771806
         },
-        "wasserstein_firing_rate_hz": 2.5342491575325865,
-        "wasserstein_cv": 6.636808013088053,
+        "wasserstein_firing_rate_hz": 1.61767721775988,
+        "wasserstein_cv": 6.711484905593291,
         "real_median_corr": 0.0012304544220864742,
         "note": "Synthetic sessions use a stylized Neuropixels-like probe with the validation channel count and coarse region weights from that validation insertion. They are not a replay of the real probe trajectory, CCF coordinates, or trial structure."
       },
@@ -7704,7 +7556,15 @@
           "RSPagl": 1.0,
           "SSp-ll": 1.0
         },
+        "synthetic_region_weights": {
+          "PL": 9.0,
+          "rst": 1.0,
+          "RSPagl": 1.0,
+          "SSp-ll": 1.0
+        },
         "unmatched_validation_regions": {},
+        "fallback_share": 0.0,
+        "fallback_units": 0,
         "synthetic_n_neurons": 12,
         "synthetic_n_channels": 384,
         "synthetic_regions": [
@@ -7767,6 +7627,15 @@
         "matched_region_weights": {
           "mct": 19.0
         },
+        "synthetic_region_weights": {
+          "mct": 19.0,
+          "shp": 1.0,
+          "PBlc": 8.0,
+          "sec": 4.0,
+          "dtd": 8.0,
+          "LRNp": 17.0,
+          "ORBl": 10.0
+        },
         "unmatched_validation_regions": {
           "shp": 1,
           "PBlc": 8,
@@ -7775,9 +7644,12 @@
           "LRNp": 17,
           "ORBl": 10
         },
+        "fallback_share": 0.7164179104477612,
+        "fallback_units": 48,
         "synthetic_n_neurons": 48,
         "synthetic_n_channels": 384,
         "synthetic_regions": [
+          "GLOBAL_FALLBACK",
           "mct"
         ],
         "real_firing_rate": {
@@ -7790,11 +7662,11 @@
         },
         "synthetic_firing_rate": {
           "n": 48,
-          "mean": 3.328125,
-          "std": 2.7047201459131283,
-          "median": 3.0,
+          "mean": 4.875,
+          "std": 4.313254764869178,
+          "median": 4.375,
           "p10": 0.5,
-          "p90": 7.325000000000001
+          "p90": 10.125000000000005
         },
         "real_cv": {
           "n": 67,
@@ -7805,15 +7677,15 @@
           "p90": 4.298186443886335
         },
         "synthetic_cv": {
-          "n": 39,
-          "mean": 0.844040323636994,
-          "std": 0.3500649538451057,
-          "median": 0.8650443357343613,
-          "p10": 0.42952634077221663,
-          "p90": 1.1860181725509307
+          "n": 40,
+          "mean": 0.8564042139031784,
+          "std": 0.28484784788029444,
+          "median": 0.8758000527126121,
+          "p10": 0.5607765185006715,
+          "p90": 1.2090724480917439
         },
-        "wasserstein_firing_rate_hz": 1.2830022321145782,
-        "wasserstein_cv": 1.8200457015986988,
+        "wasserstein_firing_rate_hz": 0.9161178637977282,
+        "wasserstein_cv": 1.8076818113325144,
         "real_median_corr": 0.008726232805631326,
         "note": "Synthetic sessions use a stylized Neuropixels-like probe with the validation channel count and coarse region weights from that validation insertion. They are not a replay of the real probe trajectory, CCF coordinates, or trial structure."
       },
@@ -7836,16 +7708,27 @@
           "FN": 16.0,
           "ACAv": 35.0
         },
+        "synthetic_region_weights": {
+          "PARN": 24.0,
+          "BSTfu": 13.0,
+          "ORBl": 5.0,
+          "I5": 28.0,
+          "FN": 16.0,
+          "ACAv": 35.0
+        },
         "unmatched_validation_regions": {
           "PARN": 24,
           "BSTfu": 13,
           "ORBl": 5
         },
+        "fallback_share": 0.34710743801652894,
+        "fallback_units": 42,
         "synthetic_n_neurons": 48,
         "synthetic_n_channels": 384,
         "synthetic_regions": [
           "ACAv",
           "FN",
+          "GLOBAL_FALLBACK",
           "I5"
         ],
         "real_firing_rate": {
@@ -7858,11 +7741,11 @@
         },
         "synthetic_firing_rate": {
           "n": 48,
-          "mean": 6.088541666666667,
-          "std": 4.822767613787462,
-          "median": 5.625,
+          "mean": 6.473958333333333,
+          "std": 5.926028300213437,
+          "median": 5.75,
           "p10": 0.5,
-          "p90": 13.075000000000001
+          "p90": 13.125000000000005
         },
         "real_cv": {
           "n": 121,
@@ -7873,15 +7756,15 @@
           "p90": 4.311950102752883
         },
         "synthetic_cv": {
-          "n": 40,
-          "mean": 0.8705789364224621,
-          "std": 0.20275126514990938,
-          "median": 0.8130735457125251,
-          "p10": 0.6897700355679806,
-          "p90": 1.1601041200119042
+          "n": 42,
+          "mean": 0.8245652365076265,
+          "std": 0.2628046426453955,
+          "median": 0.8470537706748549,
+          "p10": 0.5375829112380486,
+          "p90": 1.1197703236212437
         },
-        "wasserstein_firing_rate_hz": 28.089005895374935,
-        "wasserstein_cv": 2.2896319215002245,
+        "wasserstein_firing_rate_hz": 27.70358922870827,
+        "wasserstein_cv": 2.3356456214150603,
         "real_median_corr": 0.019618896632044285,
         "note": "Synthetic sessions use a stylized Neuropixels-like probe with the validation channel count and coarse region weights from that validation insertion. They are not a replay of the real probe trajectory, CCF coordinates, or trial structure."
       },
@@ -7917,7 +7800,22 @@
           "LSr": 435.0,
           "MOs": 92.0
         },
+        "synthetic_region_weights": {
+          "SUB": 108.0,
+          "VPL": 72.0,
+          "DG": 144.0,
+          "TH": 256.0,
+          "LGd": 140.0,
+          "VISp": 39.0,
+          "CA1": 98.0,
+          "VISa": 81.0,
+          "ACA": 304.0,
+          "LSr": 435.0,
+          "MOs": 92.0
+        },
         "unmatched_validation_regions": {},
+        "fallback_share": 0.0,
+        "fallback_units": 0,
         "synthetic_n_neurons": 48,
         "synthetic_n_channels": 384,
         "synthetic_regions": [
@@ -7996,7 +7894,19 @@
           "SUB": 75.0,
           "DG": 34.0
         },
+        "synthetic_region_weights": {
+          "ACA": 109.0,
+          "MOs": 113.0,
+          "LS": 139.0,
+          "root": 18.0,
+          "VISp": 178.0,
+          "CA3": 68.0,
+          "SUB": 75.0,
+          "DG": 34.0
+        },
         "unmatched_validation_regions": {},
+        "fallback_share": 0.0,
+        "fallback_units": 0,
         "synthetic_n_neurons": 48,
         "synthetic_n_channels": 384,
         "synthetic_regions": [
@@ -8076,7 +7986,21 @@
           "PL": 14.0,
           "MOs": 29.0
         },
+        "synthetic_region_weights": {
+          "root": 524.0,
+          "VISa": 99.0,
+          "CA1": 28.0,
+          "SUB": 101.0,
+          "DG": 16.0,
+          "OLF": 181.0,
+          "ORB": 32.0,
+          "ACA": 53.0,
+          "PL": 14.0,
+          "MOs": 29.0
+        },
         "unmatched_validation_regions": {},
+        "fallback_share": 0.0,
+        "fallback_units": 0,
         "synthetic_n_neurons": 48,
         "synthetic_n_channels": 384,
         "synthetic_regions": [
@@ -8145,13 +8069,23 @@
           "root": 156.0,
           "POST": 191.0
         },
+        "synthetic_region_weights": {
+          "VISl": 231.0,
+          "CA1": 190.0,
+          "root": 156.0,
+          "VISpm": 302.0,
+          "POST": 191.0
+        },
         "unmatched_validation_regions": {
           "VISpm": 302
         },
+        "fallback_share": 0.2822429906542056,
+        "fallback_units": 302,
         "synthetic_n_neurons": 48,
         "synthetic_n_channels": 384,
         "synthetic_regions": [
           "CA1",
+          "GLOBAL_FALLBACK",
           "POST",
           "VISl",
           "root"
@@ -8166,11 +8100,11 @@
         },
         "synthetic_firing_rate": {
           "n": 48,
-          "mean": 2.9739583333333335,
-          "std": 2.3297440306316677,
-          "median": 2.5,
+          "mean": 3.75,
+          "std": 3.146178237163305,
+          "median": 3.5,
           "p10": 0.42500000000000004,
-          "p90": 6.575000000000001
+          "p90": 7.950000000000006
         },
         "real_cv": {
           "n": 1070,
@@ -8181,21 +8115,21 @@
           "p90": 4.9765977464349165
         },
         "synthetic_cv": {
-          "n": 40,
-          "mean": 0.7485424847253315,
-          "std": 0.32198576850042976,
-          "median": 0.7400368023776316,
-          "p10": 0.39109797541627145,
-          "p90": 1.0433326171227204
+          "n": 42,
+          "mean": 0.792351531980799,
+          "std": 0.26784051442100254,
+          "median": 0.8112565540294442,
+          "p10": 0.43359056947006924,
+          "p90": 1.0922646892325374
         },
-        "wasserstein_firing_rate_hz": 0.8893627480146165,
-        "wasserstein_cv": 1.9810114611962242,
+        "wasserstein_firing_rate_hz": 1.1639493079657999,
+        "wasserstein_cv": 1.9372024139407567,
         "real_median_corr": 0.001277841452076844,
         "note": "Synthetic sessions use a stylized Neuropixels-like probe with the validation channel count and coarse region weights from that validation insertion. They are not a replay of the real probe trajectory, CCF coordinates, or trial structure."
       }
     ],
-    "median_wasserstein_firing_rate_hz": 2.0197168678789827,
-    "median_wasserstein_cv": 2.2896319215002245,
+    "median_wasserstein_firing_rate_hz": 1.61767721775988,
+    "median_wasserstein_cv": 2.3356456214150603,
     "priors_version": "bf2-ibl-steinmetz-v1"
   },
   "sessions": [

@@ -645,7 +645,7 @@ def _runtime_text(records, log_path: Path | None) -> str:
     if log_path and log_path.exists():
         match = re.findall(r"done in ([0-9.]+) s", log_path.read_text())
         wall = float(match[-1]) if match else None
-    text = f"sum of per-run compute {cpu / 60:.1f} min (3 workers)"
+    text = f"sum of per-run compute {cpu / 60:.1f} min"
     if wall is not None:
         text += f"; wall clock {wall / 60:.1f} min in the last sweep invocation"
     return text

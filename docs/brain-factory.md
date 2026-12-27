@@ -23,10 +23,10 @@ bash scripts/setup.sh                                   # .venv
 |---|---|---|
 | Probe | `probe.py` | a trajectory from the priors; NP1 384 sites, a 32-site bank, or a linear 32 |
 | Neurons | `population.py` | Poisson count per region from density; region, waveform class, position, rate, amplitude, shape, tuning |
-| Behaviour | `behavior.py` | passive, IBL-like wheel task, reach (kinematics in `kinematics.py`) |
-| Latent state | `latent.py` | OU global factor, OU region factors with a shared part, damped oscillation, arousal |
-| Spikes | `spikes.py` | conditional-intensity point process with refractoriness, burst, adaptation, optional coupling |
-| Voltage | `waveforms.py`, `recording.py` | templates with spatial decay and propagation, unresolved background units, spatially correlated noise, common-mode noise, drift, dead and noisy sites, artifacts, 10-bit ADC |
+| Behaviour | `behavior.py`, `motor.py` | passive, IBL-like wheel task, reach and paw with 2-D direction tuning and a preparatory signal |
+| Latent state | `latent.py` | two shared OU factors that every region loads on (`task_shared2`), damped oscillation, arousal; the older global-plus-region model can still be selected |
+| Spikes | `spikes.py` | conditional-intensity point process with refractoriness, burst, adaptation, fast and slow private rate fluctuations, optional coupling |
+| Voltage | `waveforms.py`, `footprint.py`, `recording.py` | templates with spatial decay, an irregular gain field, widening with distance and propagation, unresolved background units, spatially correlated noise, common-mode noise, drift, dead and noisy sites, artifacts, 10-bit ADC |
 | Scores | `evaluate.py`, `report.py` | adapters around the existing detectors, localizers and decoders |
 
 Randomness comes from named streams (`seeds.py`), so a change to one stream leaves the others untouched: a new noise
@@ -36,7 +36,8 @@ rendered in fixed 1 s blocks and is identical for any chunking.
 ## Frames and units
 
 Probe frame in micrometres: x lateral, y axial from the lowest site, z away from the shank. CCF as (ap, dv, ml) in
-micrometres. Amplitude is the trough on the closest site at zero drift, in microvolts. `neuron_snr` is the largest
+micrometres. Amplitude is the trough on the closest site at zero drift, in microvolts; with an irregular footprint another
+site can be larger, and `neuron_snr` and the true channel follow the largest one. `neuron_snr` is the largest
 amplitude over noise SD on live sites; background units and common-mode noise are not in that denominator.
 
 ## Priors
@@ -45,9 +46,10 @@ A priors file is versioned JSON under `simfactory/priors/`. Every group carries 
 `inferred`, `assumed` or `placeholder`, and `evidence_detail` gives the reason per key.
 
 * `placeholder`: round numbers for development. Not calibrated on anything.
-* `ibl_v1`: fitted on calibration mice of the public IBL Brain-Wide Map. Mice are split by a hash of the subject name
-  into 97 calibration, 21 validation and 21 locked mice (`reports/simfactory/split_manifest.json`). The locked mice have
-  not been read. Mice that earlier phases used are forced into calibration.
+* `ibl_v2` (default in the viewer): starts from `ibl_v1` and replaces what the realism report showed to be wrong. Same
+  calibration mice.
+* `ibl_v1`: frozen, still reproducible. Fitted on calibration mice of the public IBL Brain-Wide Map. Mice are split by a hash of the subject name
+  into 97 calibration, 21 validation and 21 locked mice (`reports/simfactory/split_manifest.json`). Mice that earlier phases used are forced into calibration.
 
 Pipeline, in order (the first three need `data/calib-venv` with pandas and pyarrow):
 
@@ -58,7 +60,12 @@ python -m simfactory.calibrate.raw_noise   # one raw 1 s AP chunk per insertion,
 python -m simfactory.calibrate.extract     # estimators on tables and windows
 python -m simfactory.calibrate.fit         # direct estimates with shrinkage
 python -m simfactory.calibrate.refine      # match simulated and real estimator outputs, writes ibl_v1.json
+python -m simfactory.dynamics.shared_study      # two shared factors: size, spread, time course
+python -m simfactory.calibrate.history_fit      # spike timing: quantiles of 7 statistics in 3 rate ranges
+python -m simfactory.calibrate.footprint_study  # how irregular real footprints are
+python -m simfactory.calibrate.refine_v2        # writes ibl_v2.json, about 25 min on 4 cores
 python -m simfactory.calibrate.realism     # compare with validation mice
+python -m simfactory.calibrate.final_check --rehearse    # the one-time locked evaluation, on validation mice
 ```
 
 `refine` exists because an estimator output is not a simulator parameter. A correlation with PC1 is not a log-rate
@@ -105,13 +112,18 @@ binned data. Smoothness was only checked with software rendering, not on a GPU.
 
 * Positions perpendicular to the shank are assumed (half-normal, SD 30 um). A planar probe cannot measure them, and the
   3-D localization errors depend on this choice. Read axial error first.
-* The spatial decay is one length per neuron, isotropic, with a single propagation delay. Real footprints are not.
-  Length constants come from sorter templates after spatial filtering, which makes footprints look steeper than raw.
+* Footprint irregularity is a random gain field with the measured strength and grain. It is not cell morphology, and it
+  is faded out between 120 and 200 um. Length constants come from sorter templates after spatial filtering, which makes footprints look steeper than raw.
 * Resolved units follow the yield of the IBL sorter and its quality filter. Neurons that sorter misses are only
   represented by the unresolved background, whose density, amplitude and rate are placeholders.
-* Regions that were never recorded together are tied by an assumed shared factor (correlation 0.3).
+* All regions share the same two factors. Regions that were never recorded together are tied by this assumption.
+* The time constants and loadings of the factors are matched to what an estimator returns, and several parameters trade
+  off. They reproduce the statistics in the report. They are not measurements of a mechanism.
+* The first seconds of a session change when its duration changes, because rates are normalised over the whole session.
+* Switching on synaptic coupling raises mean rates above their targets. It is off by default.
 * Drift is a slow random walk plus an optional ramp, with a depth gradient. There are no sudden jumps.
-* The wheel and reach tasks are statistical sketches. The reach mode has no counterpart in the mouse data.
+* The wheel and reach tasks are statistical sketches. The reach and paw tuning is assumed, with no counterpart in the
+  mouse data, so decoding it says nothing about mice.
 * NLB monkey data is a reference for kinematic decoding only and never enters the mouse priors.
 * Synthetic localization error is accuracy against simulator truth. On real data without truth the same methods can only
   show consistency.

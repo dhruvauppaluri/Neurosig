@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from viz.factory.api import router as factory_router
 from viz.sim.engine import NeuralEventEngine
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,6 +106,8 @@ async def event_stream(socket: WebSocket) -> None:
     except WebSocketDisconnect:
         return
 
+
+app.include_router(factory_router)
 
 if WEB_DIST.exists():
     app.mount("/assets", StaticFiles(directory=WEB_DIST / "assets"), name="assets")

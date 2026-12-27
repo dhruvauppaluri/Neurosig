@@ -58,6 +58,10 @@ Metrics = { t0, t1, reference:"simulator ground truth", detector:{name, note, n_
   decoder:{ available, reason|null, claim, results:{name:{score, chance, unit}} } }
 ```
 
+`localization.null_control.median_um` is the distance from an estimate made in a spike-free window (same channel,
+same method) to the truth of the paired detection, so it is directly comparable with `median_um`.
+`localization.spread_um` is the scatter of estimates within a neuron; it is consistency, not accuracy.
+
 ## WebSocket `/api/factory/v1/stream?session=<id>`
 
 Client to server: `{type:"play"}`, `{type:"pause"}`, `{type:"seek",t}`, `{type:"speed",value}` (0.01–4, simulated seconds per wall second),

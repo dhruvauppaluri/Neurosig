@@ -153,6 +153,14 @@ class FactoryApiTests(unittest.TestCase):
         self.assertIn("placeholder", [p["name"] for p in body["priors"]])
         assert_valid(self, body["defaults"], "Controls")
 
+    def test_placeholder_priors_are_labelled_as_placeholders(self) -> None:
+        response = self.client.post(f"{BASE}/sessions", json={"duration_s": 1.0, "seed": 3, "priors": "placeholder"})
+        session_id = response.json()["session_id"]
+        wait_ready(self.client, session_id)
+        manifest = self.client.get(f"{BASE}/sessions/{session_id}/manifest").json()
+        self.assertEqual(manifest["priors"]["status"], "placeholder")
+        self.assertIn("not fitted to any recording", manifest["labels"]["priors"])
+
     def test_post_then_poll_reaches_ready(self) -> None:
         response = self.client.post(f"{BASE}/sessions", json={"duration_s": 2.0, "seed": 11})
         self.assertEqual(response.status_code, 200)
@@ -168,7 +176,8 @@ class FactoryApiTests(unittest.TestCase):
         self.assertEqual(manifest["schema_version"], 1)
         self.assertEqual(manifest["labels"]["metrics"], "Metrics are against simulator ground truth.")
         self.assertIn("Allen CCFv3", manifest["labels"]["anatomy"])
-        self.assertIn("placeholder", manifest["labels"]["priors"])
+        self.assertEqual(manifest["priors"]["status"], "ibl-calibrated")
+        self.assertIn("not a validation", manifest["labels"]["priors"])
         self.assertIsNone(manifest["trace"]["sha256"])
         # viewer mapping: ml 5739 um is x = 0; the probe tip is inside the 0.6 mm box around the origin
         sites = manifest["probe"]["sites"]

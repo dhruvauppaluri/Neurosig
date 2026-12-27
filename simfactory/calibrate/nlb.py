@@ -310,7 +310,7 @@ IBL_TRIALS = REPO / "data" / "simfactory" / "raw" / "trials.pqt"
 SYNTH_SEEDS = (1, 2, 3, 4, 5)
 SYNTH_MODES = ("reach", "ibl_wheel", "paw")
 SYNTH_PRIORS = ("placeholder", "ibl_v1")     # placeholder = first set; ibl_v1 = IBL-calibrated refit (digest below)
-IBL_V1_DIGEST = "87c02dc601915414"
+IBL_V1_DIGEST = "c6b68ad00b9d21ce"
 SYNTH_DENSITY = 5.0
 ARM_LOOK_S = 0.2                 # direction = hand displacement from move onset to move onset + 0.2 s
 

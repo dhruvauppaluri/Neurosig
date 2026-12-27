@@ -47,6 +47,24 @@ Optional AllenSDK: `.venv/bin/python -m viz.sim.download_allen`. Full sessions s
 
 [`schema/neural_event.v1.json`](schema/neural_event.v1.json). Batches: `WS /api/v1/events`. Control: `POST /api/v1/session/control` (includes `localization_method`). Snippets: `GET /api/v1/snippet/{event_id}`. Offline aggregates: `GET /api/v1/research`.
 
+## Brain Factory dashboard
+
+The factory dashboard reads sessions from `edge.simfactory.generate.generate_session` and scores them with the frozen detector smoke path, localizer smoke path, and factory `ridge_decode`. It does not replace the synthetic, neuropixels, or hybrid viewer.
+
+Factory coordinates are `probe_um`. The 3D view uses a simplified mouse surface and region envelopes. It does not present `brain.glb` as a mouse brain, and it does not claim Allen CCF registration.
+
+Runnable without the React build:
+
+```sh
+python -m viz.sim.factory_server
+```
+
+Open http://127.0.0.1:8766/
+
+Factory schema: [`schema/factory_dashboard.v1.json`](schema/factory_dashboard.v1.json). Existing `neural_event.v1` is unchanged.
+
+If the React app is built, `/?view=factory` opens the factory panel and `/factory/` opens the same dashboard.
+
 ## Anatomy transform
 
 Source GLB is metres, +X left, +Y superior, +Z anterior. `web/src/anatomyTransform.ts` maps to viewer millimetres (+X right, +Y anterior, +Z superior): `[-840*x, 840*z + 7, 840*(y - 1.628)]`. Scale 0.84 is a visual fit, not registration. GLB and a local Draco decoder are under `web/public/` for offline playback.

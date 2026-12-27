@@ -21,7 +21,6 @@ The Brain Factory generates seeded synthetic Neuropixels-style sessions with exa
 ## What this slice does not include
 
 - Stress-test campaigns
-- Dashboard
 - Sparse neuron-to-neuron coupling (interface reserved; omitted here)
 - RTL, FPGA, formal, localization, or decoding rewrites
 
@@ -100,6 +99,16 @@ Follow-up 4 adds a stress-test suite under `edge/simfactory/stress/`. The defaul
 ```
 
 The suite sweeps declared factors one at a time, plus three declared combinations, on seeds 21, 5, and 11. It reuses `detect_real` with `frozen_real_detector`, `AmplitudeLocalizer` with baseline subtraction and a spike-free null control, and factory `ridge_decode`. Synthetic scores are simulator-dependent. Synthetic localization error is error against simulator ground truth only. Breaking-point thresholds are evaluation rules declared before the run. See `.neurosig-bf-5/builder-report.md`.
+
+## Dashboard
+
+Follow-up 5 adds a Brain Factory dashboard under `viz/`. The Python generator remains the source of truth. The dashboard calls `generate_session`, the frozen detector and localizer smoke paths, and factory `ridge_decode`.
+
+```sh
+python -m viz.sim.factory_server
+```
+
+Open http://127.0.0.1:8766/. Coordinates are probe micrometers. Anatomy is a simplified mouse surface with region envelopes, not registered Allen meshes, and not the stylized human-looking `brain.glb`. Reaching-latent mode is unavailable because the mouse generator does not produce that trace. Synthetic-versus-real validation is not implemented, and the locked real test split is not loaded.
 
 ## Assumptions that still need real-data calibration
 

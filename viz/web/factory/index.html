@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroSig Brain Factory dashboard</title>
+    <link rel="stylesheet" href="factory.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">NeuroSig Brain Factory</div>
+        <div class="metrics" id="metrics">Connecting…</div>
+      </header>
+      <aside class="left">
+        <h2>Session</h2>
+        <label>Seed <input id="seed" type="number" value="1" /></label>
+        <button id="generate">Generate New Session</button>
+        <label>Behavior mode
+          <select id="behavior">
+            <option value="passive">Passive (placeholder)</option>
+            <option value="ibl_wheel">IBL wheel decision (kinematics)</option>
+            <option value="paw_movement">Paw movement (kinematics)</option>
+            <option value="reaching_latent">Reaching-latent (unavailable)</option>
+          </select>
+        </label>
+        <p class="note" id="behavior-note"></p>
+        <label>Calibration
+          <select id="calibration">
+            <option value="placeholder">placeholder</option>
+            <option value="fitted">fitted (calibration split)</option>
+          </select>
+        </label>
+        <p class="note">Validation mode is later and is not implemented. The locked real test split is not loaded.</p>
+        <p class="note" id="factory-status"></p>
+        <h2>Generator and stress</h2>
+        <label>Neuron density <input id="n-neurons" type="range" min="4" max="48" value="10" /></label>
+        <label>Firing-rate scale <input id="rate" type="range" min="0.2" max="4" step="0.1" value="1" /></label>
+        <label>SNR scale <input id="snr" type="range" min="0.2" max="4" step="0.1" value="1" /></label>
+        <label>Overlap pair fraction <input id="overlap" type="range" min="0" max="0.8" step="0.05" value="0" /></label>
+        <label>Drift speed µm/s <input id="drift" type="range" min="0" max="80" step="1" value="0" /></label>
+        <label>Dead-channel fraction <input id="dead" type="range" min="0" max="0.4" step="0.01" value="0" /></label>
+        <label>Noise µV <input id="noise" type="range" min="1" max="30" step="0.5" value="7.5" /></label>
+        <h2>Region composition</h2>
+        <label>VISp <input id="w-VISp" type="range" min="0" max="1" step="0.05" value="0.40" /></label>
+        <label>CA1 <input id="w-CA1" type="range" min="0" max="1" step="0.05" value="0.25" /></label>
+        <label>MOs <input id="w-MOs" type="range" min="0" max="1" step="0.05" value="0.20" /></label>
+        <label>TH <input id="w-TH" type="range" min="0" max="1" step="0.05" value="0.15" /></label>
+        <h2>Playback</h2>
+        <div class="row">
+          <button id="play">Play</button>
+          <button id="pause">Pause</button>
+          <button id="step">Step</button>
+        </div>
+        <label>Speed <input id="speed" type="range" min="0.1" max="4" step="0.1" value="1" /></label>
+        <label>Scrub <input id="scrub" type="range" min="0" max="1000" value="0" /></label>
+        <label class="toggle"><input id="live" type="checkbox" checked /> Live generation / autoplay</label>
+        <label class="toggle"><input id="trail" type="checkbox" checked /> Drift trail</label>
+        <h2>Views</h2>
+        <div class="row">
+          <button data-view="truth">Truth</button>
+          <button data-view="detector">Detector sees</button>
+          <button data-view="compare" class="active">Compare</button>
+        </div>
+        <label>Region isolation
+          <select id="isolate">
+            <option value="">All regions</option>
+            <option value="VISp">VISp</option>
+            <option value="CA1">CA1</option>
+            <option value="MOs">MOs</option>
+            <option value="TH">TH</option>
+          </select>
+        </label>
+        <h2>Camera</h2>
+        <div class="row">
+          <button data-cam="oblique">Oblique</button>
+          <button data-cam="sagittal">Sagittal</button>
+          <button data-cam="probe">Probe</button>
+        </div>
+        <p class="note" id="honesty"></p>
+      </aside>
+      <main class="stage">
+        <canvas id="brain"></canvas>
+        <div class="stage-caption" id="caption">Simplified mouse brain · probe_um · not Allen CCF registration</div>
+      </main>
+      <aside class="right">
+        <h2>Inspector</h2>
+        <div id="inspect" class="inspect">Click a neuron or an event.</div>
+        <h2>Selected channel</h2>
+        <label>Channel <input id="channel" type="number" min="0" max="31" value="0" /></label>
+        <canvas id="preview" width="280" height="70"></canvas>
+        <canvas id="heatmap" width="280" height="90"></canvas>
+      </aside>
+      <footer class="bottom">
+        <div class="clock" id="clock">t = 0.000 s</div>
+        <canvas id="raster" width="1200" height="70"></canvas>
+        <canvas id="rates" width="1200" height="54"></canvas>
+        <canvas id="latent" width="1200" height="54"></canvas>
+        <canvas id="behavior" width="1200" height="54"></canvas>
+        <canvas id="events" width="1200" height="36"></canvas>
+      </footer>
+    </div>
+    <script src="factory.js"></script>
+  </body>
+</html>

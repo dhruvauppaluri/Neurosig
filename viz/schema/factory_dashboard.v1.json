@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neurosig.dev/schema/factory_dashboard.v1.json",
+  "title": "NeuroSig Brain Factory dashboard v1",
+  "type": "object",
+  "required": ["schema_version", "type", "seq", "t_s"],
+  "properties": {
+    "schema_version": { "const": "factory_dashboard.v1" },
+    "type": {
+      "type": "string",
+      "enum": ["manifest", "batch", "state", "error"]
+    },
+    "seq": { "type": "integer", "minimum": 0 },
+    "t_s": { "type": "number" },
+    "coordinate_frame": { "const": "probe_um" },
+    "units": { "const": "micrometer" },
+    "session_id": { "type": "string" },
+    "payload": { "type": "object" }
+  },
+  "additionalProperties": true
+}

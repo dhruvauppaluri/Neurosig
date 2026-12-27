@@ -13,10 +13,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from viz.sim.engine import NeuralEventEngine
+from viz.sim.factory_engine import ENGINE as FACTORY_ENGINE
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB_DIST = ROOT / "web" / "dist"
 WEB_INDEX = WEB_DIST / "index.html"
+FACTORY_WEB = ROOT / "web" / "factory"
 REPORTS = ROOT.parent / "reports"
 
 engine = NeuralEventEngine()
@@ -93,6 +95,73 @@ def get_snippet(event_id: str) -> dict:
     return payload
 
 
+@app.get("/api/factory/v1/session")
+def factory_session() -> dict:
+    return FACTORY_ENGINE.snapshot()
+
+
+@app.get("/api/factory/v1/manifest")
+def factory_manifest() -> dict:
+    return FACTORY_ENGINE.manifest()
+
+
+@app.post("/api/factory/v1/control")
+def factory_control(body: dict) -> dict:
+    try:
+        return FACTORY_ENGINE.control(body)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/factory/v1/window")
+def factory_window(t0: float = 0.0, t1: float = 0.0) -> dict:
+    try:
+        return FACTORY_ENGINE.window(t0, t1)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/factory/v1/neuron/{neuron_id}")
+def factory_neuron(neuron_id: int) -> dict:
+    try:
+        return FACTORY_ENGINE.inspect_neuron(neuron_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/factory/v1/event/{event_id:path}")
+def factory_event(event_id: str) -> dict:
+    try:
+        return FACTORY_ENGINE.inspect_event(event_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/factory/v1/snippet/{event_id:path}")
+def factory_snippet(event_id: str) -> dict:
+    payload = FACTORY_ENGINE.get_snippet(event_id)
+    if payload is None:
+        raise HTTPException(status_code=404, detail="snippet not found")
+    return payload
+
+
+@app.websocket("/api/factory/v1/stream")
+async def factory_stream(socket: WebSocket) -> None:
+    await socket.accept()
+    try:
+        await socket.send_json(FACTORY_ENGINE.manifest())
+        while True:
+            batch = FACTORY_ENGINE.step_wall()
+            await socket.send_json(batch)
+            await asyncio.sleep(1.0 / 30.0)
+    except WebSocketDisconnect:
+        return
+
+
 @app.websocket("/api/v1/events")
 async def event_stream(socket: WebSocket) -> None:
     await socket.accept()
@@ -104,6 +173,20 @@ async def event_stream(socket: WebSocket) -> None:
             await asyncio.sleep(1.0 / 30.0)
     except WebSocketDisconnect:
         return
+
+
+if FACTORY_WEB.exists():
+    @app.get("/factory")
+    @app.get("/factory/")
+    def factory_index() -> FileResponse:
+        return FileResponse(FACTORY_WEB / "index.html")
+
+    @app.get("/factory/{path:path}")
+    def factory_static(path: str) -> FileResponse:
+        candidate = FACTORY_WEB / path
+        if candidate.exists() and candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(FACTORY_WEB / "index.html")
 
 
 if WEB_DIST.exists():
@@ -119,6 +202,10 @@ if WEB_DIST.exists():
         if candidate.exists() and candidate.is_file():
             return FileResponse(candidate)
         return FileResponse(WEB_INDEX)
+elif FACTORY_WEB.exists():
+    @app.get("/")
+    def factory_root() -> FileResponse:
+        return FileResponse(FACTORY_WEB / "index.html")
 
 
 def main() -> None:

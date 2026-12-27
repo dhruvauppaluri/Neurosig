@@ -13,7 +13,9 @@ from collections.abc import Callable
 import numpy as np
 
 from simfactory.config import FactoryConfig
-from simfactory.contracts import NEURON_COLUMNS, HashUnits, NeuronTable, ProbePlacement
+from simfactory.contracts import NEURON_COLUMNS, OPTIONAL_COLUMNS, HashUnits, NeuronTable, ProbePlacement
+from simfactory.footprint import field_columns
+from simfactory.motor import motor_columns
 from simfactory.prior_set import PriorSet
 from simfactory.seeds import SeedTree
 
@@ -33,6 +35,8 @@ SHAPE_COLUMNS = ("trough_ms", "peak_to_trough_ms", "repol_ratio", "repol_ms", "p
 SHAPE_REL_BOUNDS = (0.3, 3.0)           # shape draws are clipped to [0.3 mean, 3 mean]
 SHAPE_NOT_SHRUNK = ("decay_um",)        # template_similarity leaves the length constant alone
 STIM_IPSI_RATIO = 0.3
+SHARED_LOADINGS = ("shared1_loading", "shared2_loading")
+PRIVATE_SCALE_MAX = 2.5
 LATENT_LOADINGS = ("global_loading", "region_loading", "osc_loading", "arousal_gain")
 TASK_GAINS = ("stim_gain", "stim_ipsi_gain", "choice_gain", "movement_gain", "movement_dir_gain", "lick_gain",
               "reward_gain")
@@ -41,6 +45,7 @@ KEPT_LATENT = {
     "global_ar1": ("global_loading",),
     "region_ar1": ("global_loading", "region_loading"),
     "task_glm": LATENT_LOADINGS,
+    "task_shared2": ("osc_loading", "arousal_gain"),
 }
 HASH_X_HALF_WIDTH_UM = 150.0
 HASH_Z_RANGE_UM = (40.0, 200.0)
@@ -73,11 +78,24 @@ def _broad_log10_shift(narrow_fraction: float) -> float:
     return -narrow_fraction * np.log10(NARROW_RATE_FACTOR) / (1.0 - narrow_fraction)
 
 
-def _gamma_gain(gen: np.random.Generator, mean: float, narrow: np.ndarray) -> np.ndarray:
+def _gamma_gain(gen: np.random.Generator, mean: float, narrow: np.ndarray,
+                shape: float = GAIN_GAMMA_SHAPE) -> np.ndarray:
     if mean <= 0.0:
         return np.zeros(narrow.size)
-    gain = gen.gamma(GAIN_GAMMA_SHAPE, mean / GAIN_GAMMA_SHAPE, size=narrow.size)
+    gain = gen.gamma(shape, mean / shape, size=narrow.size)
     return np.where(narrow, NARROW_GAIN_FACTOR * gain, gain)
+
+
+def burst_gain_ceiling(rate_hz: np.ndarray, tau_ms: np.ndarray, limit: float) -> np.ndarray:
+    """Largest burst gain at which one spike triggers on average ``limit`` further spikes within its burst.
+
+    After a spike the rate is r exp(g exp(-t / tau)), so the surplus is r tau Ein(g), Ein(g) = int_0^g (e^u - 1) / u du.
+    Without a ceiling the tail of the gain distribution gives neurons that fire hundreds of spikes per burst.
+    """
+    gain = np.linspace(0.0, 12.0, 2401)
+    slope = np.r_[1.0, np.expm1(gain[1:]) / gain[1:]]
+    ein = np.r_[0.0, np.cumsum(0.5 * (slope[1:] + slope[:-1]) * np.diff(gain))]
+    return np.interp(limit / np.maximum(rate_hz * tau_ms / 1000.0, 1e-12), ein, gain)
 
 
 def _firing_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
@@ -87,20 +105,32 @@ def _firing_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str]
     shift = np.where(narrow, np.log10(NARROW_RATE_FACTOR), _broad_log10_shift(narrow_fraction))
     log10_rate = rng("base_rate_hz").normal(priors.region_value(region, "log10_rate_mean"),
                                             priors.region_value(region, "log10_rate_sd"), n)
+    centre = priors.region_value(region, "log10_rate_mean")
+    log10_rate = np.where(log10_rate < centre, centre + priors.history_spread("log10_rate_lower_ratio", 1.0)
+                          * (log10_rate - centre), log10_rate)     # real rates have a longer tail towards silence
     amplitude = np.clip(np.exp(rng("amplitude_uv").normal(priors.region_value(region, "ln_amplitude_mean"),
                                                           priors.region_value(region, "ln_amplitude_sd"), n)),
                         *AMPLITUDE_CLIP_UV) * config.population.amplitude_scale
-    refractory = priors.session("refractory_ms") * np.exp(rng("refractory_ms").normal(0.0, REFRACTORY_LN_SD, n))
-    return {
+    refractory = priors.session("refractory_ms") * np.exp(
+        rng("refractory_ms").normal(0.0, priors.history_spread("refractory_ln_sd", REFRACTORY_LN_SD), n))
+    out = {
         "base_rate_hz": np.clip(10.0 ** (log10_rate + shift), *RATE_CLIP_HZ),
         "refractory_ms": np.clip(refractory, *REFRACTORY_CLIP_MS),
-        "burst_gain": _gamma_gain(rng("burst_gain"), priors.region_value(region, "burst_gain_mean"), narrow),
+        "burst_gain": _gamma_gain(rng("burst_gain"), priors.region_value(region, "burst_gain_mean"), narrow,
+                                  priors.history_spread("burst_gamma_shape", GAIN_GAMMA_SHAPE)),
         "burst_tau_ms": priors.session("burst_tau_ms") * np.exp(rng("burst_tau_ms").normal(0.0, TAU_LN_SD, n)),
-        "adapt_gain": _gamma_gain(rng("adapt_gain"), priors.region_value(region, "adapt_gain_mean"), narrow),
-        "adapt_tau_ms": priors.session("adapt_tau_ms") * np.exp(rng("adapt_tau_ms").normal(0.0, TAU_LN_SD, n)),
+        "adapt_gain": _gamma_gain(rng("adapt_gain"), priors.region_value(region, "adapt_gain_mean"), narrow,
+                                  priors.history_spread("adapt_gamma_shape", GAIN_GAMMA_SHAPE)),
+        "adapt_tau_ms": priors.session("adapt_tau_ms") * np.exp(rng("adapt_tau_ms").normal(
+            0.0, priors.history_spread("adapt_tau_ln_sd", TAU_LN_SD), n)),
         "amplitude_uv": amplitude,
         "amplitude_cv": np.full(n, config.population.amplitude_jitter_cv),
     }
+    limit = priors.history_spread("burst_offspring_max", 0.0)
+    if limit > 0.0:
+        out["burst_gain"] = np.minimum(out["burst_gain"], burst_gain_ceiling(
+            out["base_rate_hz"] * config.population.rate_scale, out["burst_tau_ms"], limit))
+    return out
 
 
 def _shape_columns(priors: PriorSet, rng: Callable[[str], np.random.Generator],
@@ -117,6 +147,9 @@ def _shape_columns(priors: PriorSet, rng: Callable[[str], np.random.Generator],
         else:
             bound_a, bound_b = SHAPE_REL_BOUNDS[0] * mean, SHAPE_REL_BOUNDS[1] * mean
             out[key] = np.clip(draw, np.minimum(bound_a, bound_b), np.maximum(bound_a, bound_b))
+    block = priors.payload.get("footprint_field")
+    if block is not None:   # optional: footprint irregularity; absent from the table when the priors lack it
+        out.update(field_columns(block, rng, narrow.size))
     return out
 
 
@@ -148,6 +181,35 @@ def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str
     }
 
 
+def _shared_columns(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, rng: Callable[[str], np.random.Generator],
+                    region: str, n: int) -> dict[str, np.ndarray]:
+    """Loadings on the two shared factors. A region has no factor of its own, only a tendency to load alike."""
+    shared = priors.shared
+    if (config.dynamics.mode or priors.latent_mode) != "task_shared2":
+        return {}
+    if shared is None:
+        raise ValueError(f"priors {priors.name!r} do not describe shared factors; use another dynamics.mode")
+    out = {}
+    for k, name in enumerate(SHARED_LOADINGS):
+        fraction = shared["region_fraction"][k]
+        regional = seeds.rng("neurons", "region_mean", region, name).normal()
+        unit = np.sqrt(fraction) * regional + np.sqrt(1.0 - fraction) * rng(name).standard_normal(n)
+        out[name] = shared["loading_sd"][k] * (shared["loading_mean_ratio"][k] + unit) * config.dynamics.shared_gain
+    return out
+
+
+def _private_columns(priors: PriorSet, rng: Callable[[str], np.random.Generator], n: int) -> dict[str, np.ndarray]:
+    private = priors.private
+    if private is None:
+        return {}
+    scale = np.minimum(private["scale"] * np.exp(private["ln_sd"] * rng("private_scale").standard_normal(n)),
+                       PRIVATE_SCALE_MAX)
+    return {"private_loading": scale * np.sqrt(1.0 - private["fast_fraction"]),
+            "private_fast_loading": scale * np.sqrt(private["fast_fraction"]),
+            "private_fast_tau_s": np.full(n, float(private["fast_tau_s"])),
+            "private_slow_tau_s": np.full(n, float(private["slow_tau_s"]))}
+
+
 def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, index: int, region: str,
                   y_lo_um: float, y_hi_um: float, n: int) -> dict[str, np.ndarray]:
     def rng(column: str) -> np.random.Generator:
@@ -165,6 +227,9 @@ def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, inde
     block.update(_firing_columns(config, priors, rng, region, narrow))
     block.update(_shape_columns(priors, rng, narrow))
     block.update(_loading_columns(config, priors, rng, region, n))
+    block.update(_shared_columns(config, priors, seeds, rng, region, n))
+    block.update(_private_columns(priors, rng, n))
+    block.update(motor_columns(config, rng, n))
     return block
 
 
@@ -190,7 +255,7 @@ def _apply_dynamics_mode(columns: dict[str, np.ndarray], mode: str) -> None:
     for name in LATENT_LOADINGS:
         if name not in keep:
             columns[name] = np.zeros_like(columns[name])
-    if mode != "task_glm":
+    if not mode.startswith("task"):
         for name in TASK_GAINS:
             columns[name] = np.zeros_like(columns[name])
 
@@ -218,8 +283,8 @@ def sample_neurons(config: FactoryConfig, priors: PriorSet, placement: ProbePlac
         if key not in SHAPE_NOT_SHRUNK:
             merged[key] = (1.0 - similarity) * merged[key] + similarity * merged[key].mean()
 
-    columns = {name: merged[name] for name in NEURON_COLUMNS}
-    _apply_dynamics_mode(columns, config.dynamics.mode)
+    columns = {name: merged[name] for name in (*NEURON_COLUMNS, *OPTIONAL_COLUMNS) if name in merged}
+    _apply_dynamics_mode(columns, config.dynamics.mode or priors.latent_mode)
     narrow = merged["narrow"]
     xyz = merged["xyz"]
     return NeuronTable(

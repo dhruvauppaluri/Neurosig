@@ -349,8 +349,8 @@ def recommendation(subsystem: str, factor: str, direction: str) -> str:
                     "true spikes, so precision and F1 fall. Recall does not. Report false positives per second for "
                     "sparse populations.")
         if factor in ("density", "rate"):
-            return ("replace the probe-wide 0.5 ms merge with one that only merges within 100 um. Software only; tested "
-                    "in the merge section.")
+            return ("unresolved. Spikes within 0.5 ms on the same 32-site block are merged. Merging only within 100 um helps "
+                    "here but not on real recordings (real_merge.md), so it is not recommended.")
         if factor in ("snr", "noise"):
             return ("a matched-filter score before the threshold; in hardware, lower front-end noise. The threshold is "
                     "relative to noise, so false positives stay constant and recall is what falls.")
@@ -392,12 +392,13 @@ def reading(out: dict[str, Any]) -> list[str]:
         "## Reading", "",
         f"* **Signal to noise decides detection.** Halving spike amplitude takes F1 from {get('snr', '1 baseline', 'f1'):.2f} "
         f"to {get('snr', '0.5', 'f1'):.2f}; doubling it gives {get('snr', '2', 'f1'):.2f}.",
-        f"* **The probe-wide 0.5 ms merge is the detector's main avoidable loss.** {100 * pooled:.0f}% of missed spikes "
+        f"* **Near-coincident spikes are merged away.** {100 * pooled:.0f}% of missed spikes "
         "with SNR of 7 or more had another detection inside the merge window. With four times the density and four times "
         f"the rate, merging only within 100 um raises recall at SNR 7 from {merge['recall_snr_ge_7']['median']:.2f} to "
         f"{merge['nms_recall_snr_ge_7']['median']:.2f} and F1 from {merge['f1']['median']:.2f} to "
-        f"{merge['nms_f1']['median']:.2f}. At normal load the gain is about 0.02. This is an experiment, the frozen "
-        "detector is unchanged, and real recordings have to confirm it.",
+        f"{merge['nms_f1']['median']:.2f}. At normal load the gain is about 0.02. **Real recordings do not confirm "
+        "it:** on six validation mice the same change moved F1 by -0.006 (95% interval -0.011 to +0.001) and nearly "
+        "doubled duplicate detections (real_merge.md). The frozen detector stays as it is.",
         f"* **Noisy sites hurt localization more than dead ones.** Median axial error is "
         f"{get('noisy', 'priors baseline', axial):.0f} um at baseline, {get('noisy', '0.2', axial):.0f} um with 20% noisy "
         f"sites and {get('dead', '0.2', axial):.0f} um with 20% dead sites.",

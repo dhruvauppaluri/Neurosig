@@ -24,7 +24,7 @@ from scipy import signal
 from simfactory import FACTORY_VERSION
 from simfactory import evaluate
 from simfactory.config import FactoryConfig
-from simfactory.contracts import CHANNEL_STATUS_NAMES, VirtualSession, NEURON_COLUMNS
+from simfactory.contracts import CHANNEL_STATUS_NAMES, VirtualSession
 from simfactory.generate import generate_session
 from simfactory.prior_set import PRIORS_DIR, PriorSet, load_priors
 from simfactory.recording import Recorder, drift_at
@@ -631,7 +631,7 @@ class FactorySession:
         final_s = min(t_s, self.final_until_s())
         n_det = int(np.count_nonzero(dets["tp"] & (dets["neuron"] == neuron)
                                      & (dets["sample"] < round(final_s * self.fs))))
-        columns = {name: _scalar(session.neurons[name][neuron]) for name in NEURON_COLUMNS}
+        columns = {name: _scalar(session.neurons[name][neuron]) for name in session.neurons.columns}
         return {"id": neuron, "region": str(session.neurons.region[neuron]),
                 "cls": str(session.neurons.cell_class[neuron]),
                 "xyz_um": session.neurons.xyz_um[neuron].tolist(),

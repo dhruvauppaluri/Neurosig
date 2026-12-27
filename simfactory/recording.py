@@ -17,6 +17,7 @@ from scipy.signal import firwin2, lfilter, oaconvolve
 from scripts.quantize_adc import round_half_away_from_zero
 from simfactory.contracts import (CHANNEL_DEAD, CHANNEL_GOOD, CHANNEL_NOISY, Artifacts, ChannelState,
                                   DriftTrace, VirtualSession)
+from simfactory.footprint import field_coefficients, field_ratio, width_scale
 from simfactory.prior_set import PriorSet
 from simfactory.waveforms import (ALWAYS_INCLUDE_RADIUS_UM, HASH_RADIUS_UM, MAX_FOOTPRINT_RADIUS_UM, MIN_SPIKE_UV,
                                   TemplateShape, closest_site_index, decay_gain,
@@ -210,6 +211,11 @@ class Recorder:
         self.neuron_decay = neurons["decay_um"]
         self.neuron_amp = neurons["amplitude_uv"]
         self.neuron_prop = neurons["propagation_ms_per_mm"]
+        # Optional footprint irregularity (simfactory/footprint.py). All zero unless the priors carry it.
+        self.neuron_field_sd = neurons["footprint_field_sd"]
+        self.neuron_field_length = neurons["footprint_length_um"]
+        self.neuron_width = neurons["footprint_width_per_100um"]
+        self._field_coefficients: dict[int, tuple[np.ndarray, np.ndarray]] = {}
         self.hash_units = session.hash_units
         hash_prop = float(np.median(self.neuron_prop)) if len(neurons) else 0.0
         self.hash_prop = hash_prop
@@ -376,9 +382,14 @@ class Recorder:
         decay = np.array([self.neuron_decay[neuron]])
         footprint = decay_gain(current[None, :], self.site_xyz, decay, self.rec.decay_model)[0]
         footprint = footprint / reference_gain(rest[None, :], self.site_xyz, decay, self.rec.decay_model)[0]
+        field_sd, width = float(self.neuron_field_sd[neuron]), float(self.neuron_width[neuron])
+        if field_sd != 0.0:
+            freq, phase = self._field(neuron)
+            reference = int(closest_site_index(rest[None, :], self.site_xyz)[0])
+            footprint = footprint * field_ratio(self.site_xyz, current, reference, rest, freq, phase, field_sd)
         amplitude = self.neuron_amp[neuron] * footprint
         result = self._select_and_render(current, amplitude, neuron_shape(self.session.neurons, neuron),
-                                         self.neuron_prop[neuron], use_radius=False)
+                                         self.neuron_prop[neuron], use_radius=False, width_per_100um=width)
         self._templates.put(key, result)
         return result
 
@@ -399,8 +410,15 @@ class Recorder:
         self._templates.put(key, result)
         return result
 
+    def _field(self, neuron: int) -> tuple[np.ndarray, np.ndarray]:
+        if neuron not in self._field_coefficients:
+            self._field_coefficients[neuron] = field_coefficients(
+                self.session.seeds, neuron, float(self.neuron_field_length[neuron]))
+        return self._field_coefficients[neuron]
+
     def _select_and_render(self, position: np.ndarray, amplitude: np.ndarray, shape: TemplateShape,
-                           ms_per_mm: float, use_radius: bool) -> tuple[np.ndarray, np.ndarray]:
+                           ms_per_mm: float, use_radius: bool,
+                           width_per_100um: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
         distance = np.linalg.norm(self.site_xyz - position, axis=1)
         closest = int(np.argmin(distance))
         dy_closest = np.abs(self.site_y - self.site_y[closest])
@@ -412,7 +430,11 @@ class Recorder:
         keep[closest] = True
         sites = np.flatnonzero(keep)
         delays = site_delays_ms(self.site_y[sites], float(position[1]), ms_per_mm)
-        kernel = template_kernel(shape, delays, self.fs)
+        if width_per_100um != 0.0:
+            in_plane = np.linalg.norm(self.site_xyz[sites, :2] - position[:2], axis=1)
+            kernel = template_kernel(shape, delays, self.fs, width_scale=width_scale(in_plane, width_per_100um))
+        else:
+            kernel = template_kernel(shape, delays, self.fs)
         return sites, kernel * amplitude[sites].astype(np.float32)[None, :]
 
     # ----- artifacts and noise ----------------------------------------------------------------------------

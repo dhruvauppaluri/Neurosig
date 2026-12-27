@@ -23,6 +23,8 @@ HASH_RADIUS_UM = 100.0
 HASH_REPOL_RATIO = 0.3
 HASH_PEAK_TO_TROUGH_FACTOR = 1.5   # assumption: hash units carry no shape prior of their own
 _NORM_GRID_POINTS = 20_001
+WIDTH_NORM_GRID_POINTS = 241        # per-column normalisation grid for width-scaled kernels, over +-WIDTH_NORM_HALF_MS
+WIDTH_NORM_HALF_MS = 0.3             # the trough of a widened template lies within this of t = 0
 
 
 @dataclass(frozen=True)
@@ -126,11 +128,26 @@ def _unit_scale(shape: TemplateShape) -> float:
     return 1.0 / abs(minimum)
 
 
-def template_kernel(shape: TemplateShape, delays_ms: np.ndarray, fs: float) -> np.ndarray:
+def _raw_shape_width(t_ms: np.ndarray, shape: TemplateShape, scale: np.ndarray) -> np.ndarray:
+    """``_raw_shape`` with the trough and prepeak widths multiplied per column by ``scale`` (broadcast over columns)."""
+    tau = shape.trough_ms * scale
+    repol = shape.repol_ms
+    return (
+        -np.exp(-(t_ms**2) / (2.0 * tau**2))
+        + shape.repol_ratio * np.exp(-((t_ms - shape.peak_to_trough_ms) ** 2) / (2.0 * repol**2))
+        + shape.prepeak_ratio * np.exp(-((t_ms + 2.2 * tau) ** 2) / (2.0 * (1.3 * tau) ** 2))
+    )
+
+
+def template_kernel(shape: TemplateShape, delays_ms: np.ndarray, fs: float,
+                    width_scale: np.ndarray | None = None) -> np.ndarray:
     """Return float32 [n_kernel, C'] kernels with the trough of column c at time delays_ms[c].
 
     Row 0 is t = -KERNEL_PRE_MS relative to the spike sample. Column c is tapered to zero over the last
     TAPER_MS of its own window, which ends at KERNEL_POST_MS + delay. The shared length covers the largest delay.
+
+    ``width_scale`` [C'] (optional) widens column c by that factor; each column is then normalised so that its own
+    trough equals the unit scale. Without it the function is exactly the uniform-width kernel.
     """
     delays = np.atleast_1d(np.asarray(delays_ms, dtype=np.float64))
     if np.any(delays < 0):
@@ -141,7 +158,15 @@ def template_kernel(shape: TemplateShape, delays_ms: np.ndarray, fs: float) -> n
     end_ms = KERNEL_POST_MS + delays[None, :]
     ramp = np.clip((t_ms[:, None] - (end_ms - TAPER_MS)) / TAPER_MS, 0.0, 1.0)
     taper = 0.5 * (1.0 + np.cos(np.pi * ramp))
-    kernel = _unit_scale(shape) * _raw_shape(rel, shape) * taper
+    if width_scale is None:
+        kernel = _unit_scale(shape) * _raw_shape(rel, shape) * taper
+        return kernel.astype(np.float32)
+    scale = np.broadcast_to(np.asarray(width_scale, dtype=np.float64), delays.shape)
+    fine = np.linspace(-WIDTH_NORM_HALF_MS, WIDTH_NORM_HALF_MS, WIDTH_NORM_GRID_POINTS)
+    minimum = np.min(_raw_shape_width(fine[:, None], shape, scale[None, :]), axis=0)
+    if not np.all(minimum < 0):
+        raise ValueError("template has no negative trough")
+    kernel = (1.0 / np.abs(minimum))[None, :] * _raw_shape_width(rel, shape, scale[None, :]) * taper
     return kernel.astype(np.float32)
 
 

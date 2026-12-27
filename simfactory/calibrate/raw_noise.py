@@ -87,8 +87,10 @@ def measure(trace_uv: np.ndarray, fs: float, xyz_um: np.ndarray) -> dict[str, An
     return out
 
 
-def fetch_one(row: dict[str, Any], session_path: str) -> dict[str, Any]:
-    if row["split"] not in (splits.CALIBRATION, splits.VALIDATION):
+def fetch_one(row: dict[str, Any], session_path: str,
+              allowed: tuple[str, ...] = (splits.CALIBRATION, splits.VALIDATION)) -> dict[str, Any]:
+    """Read and measure one chunk. Only final_check.py passes ``allowed``."""
+    if row["split"] not in allowed:
         raise LockedInsertionError(f"{row['pid']} is in the {row['split']} split; it is never fetched")
     keys = list_keys(f"data/{session_path}/raw_ephys_data/{row['probe']}/")
     find = lambda part, end: next(k for k in keys if part in k and k.endswith(end))  # noqa: E731

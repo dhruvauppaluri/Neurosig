@@ -1,0 +1,60 @@
+{
+ "ibl_v1_before": {
+  "residual_median": 0.0019004238706748938,
+  "sigma_relative_slope_median": 1.4871314698943697e-15,
+  "sigma_slope_ms_per_100um_median": 8.456861517893887e-17,
+  "pair_corr_25_45": -0.08847289816247517,
+  "pair_corr_45_70": -0.045341592828506264,
+  "prop_above": 0.7906255274575391,
+  "prop_below": -0.8653549732729611,
+  "amp_median_uv": 115.26515682663266,
+  "amp_ln_spread": 0.5054314571418215,
+  "narrow_fraction_threshold": 0.259185036740147,
+  "ptt_median_all": 0.5,
+  "trough_ms_median_all": 0.07346470010126126,
+  "ptt_median_broad": 0.5333333333333333,
+  "ptt_median_narrow": 0.23333333333333334,
+  "trough_ms_median_broad": 0.07808926504403976,
+  "trough_ms_median_narrow": 0.049702611230515066,
+  "n_neurons": 5988
+ },
+ "ibl_v1_after": {
+  "residual_median": 0.11210489668176873,
+  "sigma_relative_slope_median": 0.24758893960095685,
+  "sigma_slope_ms_per_100um_median": 0.020260504162759554,
+  "pair_corr_25_45": 0.023468312063029753,
+  "pair_corr_45_70": -0.1330032303818451,
+  "prop_above": 0.7363377750828068,
+  "prop_below": -0.714376484153098,
+  "amp_median_uv": 106.74342169388908,
+  "amp_ln_spread": 0.5715867374165984,
+  "narrow_fraction_threshold": 0.2648630594522378,
+  "ptt_median_all": 0.5,
+  "trough_ms_median_all": 0.07326156991960711,
+  "ptt_median_broad": 0.5333333333333333,
+  "ptt_median_narrow": 0.23333333333333334,
+  "trough_ms_median_broad": 0.07808926504403976,
+  "trough_ms_median_narrow": 0.04969128571608355,
+  "n_neurons": 5988
+ },
+ "calibration_real": {
+  "amp_median_uv": 106.4963944372721,
+  "amp_ln_spread": 0.57406779573589,
+  "narrow_fraction_threshold": 0.26737967914438504,
+  "ptt_median_all": 0.5,
+  "trough_ms_median_all": 0.07344509692256262,
+  "ptt_median_broad": 0.5333333333333333,
+  "ptt_median_narrow": 0.23333333333333334,
+  "trough_ms_median_broad": 0.07944368383100942,
+  "trough_ms_median_narrow": 0.050585582087515034,
+  "footprint": {
+   "residual_median": 0.11326845586423069,
+   "sigma_relative_slope_median": 0.25121427858795686,
+   "sigma_slope_ms_per_100um_median": 0.019584022756888097,
+   "pair_corr_25_45": 0.06540828582574518,
+   "pair_corr_45_70": -0.04285021055357675,
+   "prop_above": 0.4453440673068742,
+   "prop_below": -0.3026067836523374
+  }
+ }
+}

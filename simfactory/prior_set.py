@@ -19,7 +19,7 @@ from typing import Any
 
 import numpy as np
 
-from simfactory.config import DECAY_MODELS
+from simfactory.config import DECAY_MODELS, LATENT_MODES
 
 PRIORS_DIR = Path(__file__).resolve().parent / "priors"
 EVIDENCE = ("measured", "inferred", "assumed", "placeholder")
@@ -50,6 +50,9 @@ SESSION_KEYS = ("ln_noise_uv_mean", "ln_noise_uv_sd", "dead_fraction_mean", "noi
 DYNAMICS_KEYS = ("global_tau_s", "region_tau_s", "arousal_tau_s", "osc_hz", "osc_bandwidth_hz", "osc_loading_sd",
                  "lick_gain_sd", "reward_gain_sd", "arousal_gain_sd", "movement_dir_gain_sd", "movement_lag_s_mean",
                  "movement_lag_s_sd")
+# Optional blocks of "dynamics".
+SHARED_KEYS = ("tau_s", "loading_sd", "loading_mean_ratio", "region_fraction")
+PRIVATE_KEYS = ("scale", "ln_sd", "fast_fraction", "fast_tau_s", "slow_tau_s")
 BEHAVIOR_KEYS = ("trial_interval_s", "reaction_time_median_s", "reaction_time_ln_sd", "wheel_speed_peak_rad_s",
                  "movement_duration_s", "lick_rate_hz", "accuracy_by_contrast", "contrasts", "spontaneous_move_rate_hz")
 
@@ -123,6 +126,25 @@ class PriorSet:
         return float(self.payload["dynamics"].get("private_loading_sd", 0.0))
 
     @property
+    def latent_mode(self) -> str:
+        """Shared-variability model the loadings were fitted with."""
+        return str(self.payload.get("latent_mode", "task_glm"))
+
+    @property
+    def shared(self) -> dict[str, list[float]] | None:
+        """Two shared factors: tau_s, loading_sd, loading_mean_ratio and region_fraction, one value per factor."""
+        return self.payload["dynamics"].get("shared")
+
+    @property
+    def private(self) -> dict[str, float] | None:
+        """Neuron-private fluctuations with a lognormal spread over neurons and a fast and a slow part."""
+        return self.payload["dynamics"].get("private")
+
+    def history_spread(self, key: str, default: float) -> float:
+        """Optional spread parameters of the spike-history columns (session block)."""
+        return float(self.payload["session"].get(key, default))
+
+    @property
     def decay_model(self) -> str:
         """Spatial decay that ``decay_um`` was defined with. A length constant means nothing without it."""
         return str(self.payload.get("decay_model", "offset_reciprocal"))
@@ -156,6 +178,16 @@ def validate_priors(payload: dict[str, Any]) -> None:
             raise ValueError(f"priors section {section!r} lacks {missing}")
     if payload.get("decay_model", "offset_reciprocal") not in DECAY_MODELS:
         raise ValueError(f"decay_model must be one of {DECAY_MODELS}")
+    mode, shared, private = payload.get("latent_mode", "task_glm"), payload["dynamics"].get("shared"), \
+        payload["dynamics"].get("private")
+    if mode not in LATENT_MODES:
+        raise ValueError(f"latent_mode must be one of {LATENT_MODES}")
+    if mode == "task_shared2" and shared is None:
+        raise ValueError("latent_mode task_shared2 needs dynamics.shared")
+    if shared is not None and any(len(shared.get(k, ())) != 2 for k in SHARED_KEYS):
+        raise ValueError(f"dynamics.shared needs two values for each of {SHARED_KEYS}")
+    if private is not None and any(private.get(k) is None for k in PRIVATE_KEYS):
+        raise ValueError(f"dynamics.private needs {PRIVATE_KEYS}")
     for name in ("broad", "narrow"):
         missing = [k for k in SHAPE_KEYS if k not in payload["cell_classes"].get(name, {})]
         if missing:

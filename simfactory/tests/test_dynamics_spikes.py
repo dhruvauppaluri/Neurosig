@@ -13,6 +13,7 @@ import numpy as np
 from simfactory.behavior import sample_behavior
 from simfactory.config import FactoryConfig, small_config
 from simfactory.contracts import BEHAVIOR_SERIES, NEURON_COLUMNS, TRIAL_COLUMNS, NeuronTable
+from simfactory.motor import MOTOR_MODES, MOTOR_SERIES
 from simfactory.latent import contralateral_is_left, grid_times, log_rate_drive, ou_process, sample_latent
 from simfactory.prior_set import load_priors
 from simfactory.seeds import SeedTree
@@ -120,13 +121,14 @@ class TestLatent(unittest.TestCase):
         drive = log_rate_drive(config, neurons, latent, silent)
         np.testing.assert_array_equal(drive, np.zeros_like(drive))
 
-    def test_shared_gain_scales_only_the_global_and_region_terms(self) -> None:
-        neurons = zero_columns(make_neurons(10), global_loading=1.0, region_loading=1.0)
-        config = config_for(5.0, mode="task_glm", behavior="passive")
+    def test_drive_uses_the_loadings_in_the_table_and_no_further_gain(self) -> None:
+        # The knobs are applied once, when the table is drawn. Applying them here again made shared_gain act squared.
+        neurons = make_neurons(10)
+        config = config_for(5.0, mode="task_glm")
         _, behavior, latent = build_latent(config, neurons)
-        base = log_rate_drive(config, neurons, latent, behavior).astype(np.float64)
-        doubled = log_rate_drive(config.with_updates({"dynamics.shared_gain": 2.0}), neurons, latent, behavior)
-        np.testing.assert_allclose(doubled, 2.0 * base, rtol=1e-5, atol=1e-5)
+        base = log_rate_drive(config, neurons, latent, behavior)
+        knobs = config.with_updates({"dynamics.shared_gain": 2.0, "behavior.movement_gain": 3.0})
+        np.testing.assert_array_equal(base, log_rate_drive(knobs, neurons, latent, behavior))
 
     def test_contralateral_helper_matches_the_right_hemisphere_convention(self) -> None:
         self.assertTrue(bool(contralateral_is_left(6000.0)))
@@ -157,8 +159,10 @@ class TestBehavior(unittest.TestCase):
                     behavior = sample_behavior(config, PRIORS, SeedTree(7))
                     self.assertEqual(behavior.mode, mode)
                     self.assertEqual(behavior.series.n, grid_times(config)[1])
-                    self.assertEqual(set(behavior.series.values), set(BEHAVIOR_SERIES))
-                    self.assertEqual(set(behavior.series.units), set(BEHAVIOR_SERIES))
+                    # reach and paw add the motor series (simfactory/motor.py); wheel and passive do not have them.
+                    expected = set(BEHAVIOR_SERIES) | (set(MOTOR_SERIES) if mode in MOTOR_MODES else set())
+                    self.assertEqual(set(behavior.series.values), expected)
+                    self.assertEqual(set(behavior.series.units), expected)
                     for name, values in behavior.series.values.items():
                         self.assertTrue(np.isfinite(values).all(), name)
                     self.assertEqual(set(behavior.trials), set(TRIAL_COLUMNS))
@@ -265,12 +269,11 @@ class TestSpikes(unittest.TestCase):
         ratio = (counts / config.duration_s) / neurons["base_rate_hz"]
         self.assertAlmostEqual(float(np.median(ratio)), 1.0, delta=0.1)
 
-    def test_shared_gain_raises_pairwise_count_correlation(self) -> None:
-        neurons = make_neurons(40, base_hz=8.0, loading_sd=0.4)
-
+    def test_shared_loadings_raise_pairwise_count_correlation(self) -> None:
         def mean_pair_corr(shared: float) -> float:
+            neurons = make_neurons(40, base_hz=8.0, loading_sd=0.4 * shared)
             cfg = config_for(30.0, mode="task_glm", behavior="passive",
-                             **{"dynamics.shared_gain": shared, "dynamics.coupling_probability": 0.0})
+                             **{"dynamics.coupling_probability": 0.0})
             seeds, behavior, latent = build_latent(cfg, neurons, seed=5)
             spikes = generate_spikes(cfg, neurons, latent, behavior, seeds)
             edges = np.arange(0.0, cfg.duration_s + 0.1, 0.1)

@@ -429,11 +429,13 @@ def load_ibl_session(pid: str, raw_dir: Path = IBL_RAW_DIR, clusters: Path = IBL
                               "behaviour": "wheel velocity (rad/s, 1-D)", "eid": eid, "split": split})
 
 
-def synthetic_input(seed: int, mode: str, priors: str = "placeholder") -> SummaryInput:
+def synthetic_input(seed: int, mode: str, priors: str = "placeholder",
+                    movement_gain: float = 1.0) -> SummaryInput:
     from simfactory.config import BehaviorConfig, FactoryConfig, PopulationConfig, ProbeConfig
     from simfactory.generate import generate_session
 
-    cfg = FactoryConfig(duration_s=300.0, probe=ProbeConfig(kind="np1_32"), behavior=BehaviorConfig(mode=mode),
+    cfg = FactoryConfig(duration_s=300.0, probe=ProbeConfig(kind="np1_32"),
+                        behavior=BehaviorConfig(mode=mode, movement_gain=float(movement_gain)),
                         population=PopulationConfig(density_scale=SYNTH_DENSITY), priors=priors)
     session = generate_session(cfg, seed)
     beh = session.behavior
@@ -444,8 +446,10 @@ def synthetic_input(seed: int, mode: str, priors: str = "placeholder") -> Summar
                              np.gradient(vals["paw_y_mm"], beh.series.dt_s)], axis=1)
         pos = np.stack([vals["paw_x_mm"], vals["paw_y_mm"]], axis=1)
     elif mode == "paw":
-        velocity = np.stack([np.gradient(vals["paw_x_mm"], beh.series.dt_s),
-                             np.gradient(vals["paw_y_mm"], beh.series.dt_s)], axis=1)
+        # Task hand velocity without grooming (grooming is a 2 mm, 5-8 Hz y oscillation with no motor command;
+        # including it made the signed y target unpredictable). Normalised by a common scale, which leaves R2,
+        # peak-velocity gain and the direction sectors unchanged.
+        velocity = np.stack([vals["hand_vx_norm"], vals["hand_vy_norm"]], axis=1)
         pos = np.stack([vals["paw_x_mm"], vals["paw_y_mm"]], axis=1)
     else:
         velocity = vals["wheel_velocity_rad_s"]
@@ -795,5 +799,289 @@ def _all_inputs() -> list[SummaryInput]:
     return inputs
 
 
+# ----------------------------------------------------------------------------- simulator motor modes (reach / paw / wheel)
+
+MOTOR_REPORT_JSON = REPO / "reports" / "simfactory" / "reach.json"
+MOTOR_REPORT_MD = REPO / "reports" / "simfactory" / "reach.md"
+MOTOR_CALIBRATION_SEEDS = (1, 2, 3, 4, 5)     # used to look at the sketch while it was being set up
+MOTOR_HELDOUT_SEEDS = (6, 7, 8, 9, 10)        # read once, after the parameters were frozen
+MOTOR_MODES = ("reach", "paw", "ibl_wheel")
+MOTOR_PRIORS = ("placeholder", "ibl_v1")
+MOTOR_GAINS = (1.0, 0.0)                      # 0.0 is the negative control: no movement drive at all
+MOTOR_MATCHED_UNITS = 60                      # same matched size as kinematics.json
+MOTOR_MD_BEGIN = "<!-- BEGIN GENERATED TABLES -->"
+MOTOR_MD_END = "<!-- END GENERATED TABLES -->"
+MOTOR_SHOWN = ("decode_r2", "decode_null_r2_median", "decode_minus_null", "decode_p_value", "peak_velocity_gain",
+               "frac_prep_modulated", "frac_move_modulated", "prep_move_tuning_corr",
+               "prep_move_tuning_corr_shuffled", "best_lag_s")
+
+
+def _shuffled_tuning_corr(times: np.ndarray, ids: np.ndarray, n: int, trials: dict[str, np.ndarray], seed: int,
+                          shuffles: int = 5) -> float:
+    """Prep-move tuning correlation with direction labels permuted across trials (the estimator's own null).
+
+    Trial counts per sector and trial-level shared variability are kept, so any correlation that survives is not
+    tuning. NaN when the trials carry no direction.
+    """
+    from simfactory import kinematics as kin
+
+    if "direction_rad" not in trials or not np.isfinite(trials["direction_rad"]).any():
+        return float("nan")
+    rng = np.random.default_rng(seed)
+    values = []
+    for _ in range(shuffles):
+        shuffled = dict(trials)
+        shuffled["direction_rad"] = rng.permutation(trials["direction_rad"])
+        values.append(kin.epoch_modulation(times, ids, n, shuffled, seed=seed, permutations=100)["prep_move_tuning_corr"])
+    return float(np.nanmean(values)) if np.isfinite(values).any() else float("nan")
+
+
+def motor_evaluation(seeds: tuple[int, ...], modes: tuple[str, ...] = MOTOR_MODES,
+                     priors: tuple[str, ...] = MOTOR_PRIORS, gains: tuple[float, ...] = MOTOR_GAINS,
+                     n_draws: int = N_SUBSAMPLE_DRAWS, permutations: int = PERMUTATIONS,
+                     n_match: int = MOTOR_MATCHED_UNITS) -> list[dict[str, Any]]:
+    """One row per (priors, mode, movement_gain, seed): the same structure summary as ``run_comparison``.
+
+    Each row averages ``n_draws`` seeded subsamples of ``n_match`` units over 240 s. ``decode_minus_null`` is the
+    decoded R2 minus the circular-shift null median, computed per draw and then averaged.
+    """
+    from simfactory import kinematics as kin
+
+    rows: list[dict[str, Any]] = []
+    for prior in priors:
+        for mode in modes:
+            for gain in gains:
+                for seed in seeds:
+                    inp = _clip_to(synthetic_input(seed, mode, prior, movement_gain=gain), MATCHED_DURATION_S)
+                    draws = []
+                    for d in range(n_draws):
+                        draw_seed = 1000 * d + seed
+                        times, ids, n = kin.subsample_units(inp.times_s, inp.unit_ids, inp.n_units, n_match,
+                                                            draw_seed)
+                        res = kin.structure_summary(times, ids, n, MATCHED_DURATION_S, inp.behaviour_time_s,
+                                                    inp.velocity, inp.trials, bin_s=kin.DEFAULT_BIN_S,
+                                                    seed=draw_seed, permutations=permutations)
+                        m = _metrics(res)
+                        m["decode_minus_null"] = m["decode_r2"] - m["decode_null_r2_median"]
+                        m["prep_move_tuning_corr_shuffled"] = _shuffled_tuning_corr(times, ids, n, inp.trials,
+                                                                                   draw_seed)
+                        draws.append(m)
+                    summary = {k: float(np.nanmean([x[k] for x in draws])) for k in draws[0]}
+                    rows.append({"priors": prior, "mode": mode, "movement_gain": gain, "seed": seed,
+                                 "n_units_full": int(inp.n_units), "n_units_matched": n_match,
+                                 "n_trials_prep": int(inp.trials["move_onset_s"].size), "draws": draws,
+                                 "mean": summary})
+                    print(f"{prior} {mode} gain {gain:g} seed {seed}: decode-null {summary['decode_minus_null']:+.3f}",
+                          flush=True)
+    return rows
+
+
+def motor_summary(rows: list[dict[str, Any]]) -> dict[str, dict[str, dict[str, float]]]:
+    """Mean and SD over seeds per (priors, mode, gain) for every metric in ``MOTOR_SHOWN``."""
+    out: dict[str, dict[str, dict[str, float]]] = {}
+    keys = sorted({(r["priors"], r["mode"], r["movement_gain"]) for r in rows}, key=lambda k: (k[0], k[1], -k[2]))
+    for prior, mode, gain in keys:
+        members = [r for r in rows if (r["priors"], r["mode"], r["movement_gain"]) == (prior, mode, gain)]
+        cell = {}
+        for metric in MOTOR_SHOWN:
+            values = [r["mean"][metric] for r in members]
+            cell[metric] = {"mean": float(np.nanmean(values)), "sd": float(np.nanstd(values, ddof=1))
+                            if len(values) > 1 else 0.0, "n_seeds": len(values)}
+        out.setdefault(prior, {}).setdefault(f"{mode}|gain {gain:g}", cell)
+    return out
+
+
+def write_motor_outputs(rows: list[dict[str, Any]], seeds_label: str, path_json: Path = MOTOR_REPORT_JSON,
+                        path_md: Path = MOTOR_REPORT_MD, extra: dict[str, Any] | None = None) -> None:
+    result = {"seeds": seeds_label, "rows": rows, "summary": motor_summary(rows),
+              "matched": {"n_units": MOTOR_MATCHED_UNITS, "duration_s": MATCHED_DURATION_S,
+                          "bin_s": 0.05, "subsample_draws": N_SUBSAMPLE_DRAWS, "permutations": PERMUTATIONS},
+              "extra": extra or {}}
+    path_json.parent.mkdir(parents=True, exist_ok=True)
+    path_json.write_text(json.dumps(_clean(result), indent=2, sort_keys=True) + "\n")
+    tables = f"{MOTOR_MD_BEGIN}\n\n{render_motor_tables(result)}\n{MOTOR_MD_END}"
+    if path_md.exists() and MOTOR_MD_BEGIN in path_md.read_text():
+        head, rest = path_md.read_text().split(MOTOR_MD_BEGIN, 1)
+        _, tail = rest.split(MOTOR_MD_END, 1)
+        path_md.write_text(head + tables + tail)
+    else:
+        path_md.write_text(tables)
+
+
+def render_motor_tables(result: dict[str, Any]) -> str:
+    def f(x: Any, digits: int = 3) -> str:
+        if x is None or (isinstance(x, float) and not math.isfinite(x)):
+            return "n/a"
+        return f"{x:.{digits}f}"
+
+    def cell(c: dict[str, float], metric: str, digits: int = 3) -> str:
+        s = c[metric]
+        return f"{f(s['mean'], digits)} ± {f(s['sd'], digits)}"
+
+    lines = ["### Mean ± SD over seeds (each seed is the mean of 5 subsamples of 60 units, 240 s)", "",
+             "| priors | mode | movement_gain | decode R2 | shift-null R2 (median) | decode minus null | p | "
+             "peak gain | prep frac | move frac | prep-move r | prep-move r, direction-shuffled | best lag (s) |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for prior, cells in result["summary"].items():
+        for key, c in cells.items():
+            mode, gain = key.split("|")
+            lines.append(f"| {prior} | {mode} | {gain.replace('gain ', '')} | {cell(c, 'decode_r2')} | "
+                         f"{cell(c, 'decode_null_r2_median')} | {cell(c, 'decode_minus_null')} | "
+                         f"{f(c['decode_p_value']['mean'])} | {cell(c, 'peak_velocity_gain')} | "
+                         f"{cell(c, 'frac_prep_modulated')} | {cell(c, 'frac_move_modulated')} | "
+                         f"{cell(c, 'prep_move_tuning_corr')} | {cell(c, 'prep_move_tuning_corr_shuffled')} | "
+                         f"{cell(c, 'best_lag_s', 3)} |")
+    if result.get("extra", {}).get("tables_md"):
+        lines += ["", result["extra"]["tables_md"].rstrip("\n")]
+    lines += ["", "### Per seed (mean over draws)", "",
+              "| priors | mode | gain | seed | decode R2 | null median | decode minus null | prep frac | move frac | "
+              "prep-move r |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in result["rows"]:
+        m = r["mean"]
+        lines.append(f"| {r['priors']} | {r['mode']} | {r['movement_gain']:g} | {r['seed']} | "
+                     f"{f(m['decode_r2'])} | {f(m['decode_null_r2_median'])} | {f(m['decode_minus_null'])} | "
+                     f"{f(m['frac_prep_modulated'])} | {f(m['frac_move_modulated'])} | "
+                     f"{f(m['prep_move_tuning_corr'])} |")
+    return "\n".join(lines) + "\n"
+
+
+def _normalise_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Rows loaded from JSON: NaN came back as null, and rows made before a metric existed lack its key."""
+    out = []
+    for r in rows:
+        mean = {k: (float("nan") if v is None else float(v)) for k, v in r["mean"].items()}
+        mean.setdefault("prep_move_tuning_corr_shuffled", float("nan"))
+        mean["decode_minus_null"] = mean["decode_r2"] - mean["decode_null_r2_median"]
+        out.append({**r, "mean": mean})
+    return out
+
+
+def motor_report(after_json: Path, before_json: Path, attrib_json: Path, out_json: Path = MOTOR_REPORT_JSON,
+                 out_md: Path = MOTOR_REPORT_MD) -> None:
+    """Compose reach.json and the generated tables from saved row files (see the report for the commands)."""
+    after_json, before_json, attrib_json = after_json.resolve(), before_json.resolve(), attrib_json.resolve()
+    after = _normalise_rows(json.loads(after_json.read_text()))
+    before = _normalise_rows(json.loads(before_json.read_text()))
+    attrib = _normalise_rows(json.loads(attrib_json.read_text()))
+    extra = {
+        "before_rows_file": str(before_json.relative_to(REPO)), "before": {
+            "note": "pre-edit simulator and pre-edit definitions (paw target included grooming; reach choice = side)",
+            "summary": motor_summary(before)},
+        "attribution": {
+            "note": "pre-edit spikes (motor columns removed) with the new task-velocity paw target; isolates the "
+                    "change of decoding target from the new motor drive",
+            "rows_file": str(attrib_json.relative_to(REPO)), "summary": motor_summary(attrib)},
+        "reference_mc_maze": _mc_maze_reference(),
+        "calibration_seeds": list(MOTOR_CALIBRATION_SEEDS), "heldout_seeds": list(MOTOR_HELDOUT_SEEDS),
+        "after_rows_file": str(after_json.relative_to(REPO)),
+        "parameters": _motor_parameters(),
+    }
+    extra["tables_md"] = _before_after_tables(before, after, attrib)
+    seeds_label = "1-10 (calibration 1-5, held out 6-10); priors ibl_v1"
+    write_motor_outputs(after, seeds_label, out_json, out_md, extra=extra)
+
+
+def _before_after_tables(before: list[dict[str, Any]], after: list[dict[str, Any]],
+                         attrib: list[dict[str, Any]]) -> str:
+    """Markdown: before/after by seed set (calibration 1-5, held out 6-10), and the paw attribution."""
+    def pick(rows: list[dict[str, Any]], mode: str, gain: float, seeds: tuple[int, ...]) -> dict[str, float]:
+        sel = [r["mean"] for r in rows if r["priors"] == "ibl_v1" and r["mode"] == mode
+               and r["movement_gain"] == gain and r["seed"] in seeds]
+        keys = ("decode_minus_null", "frac_prep_modulated", "frac_move_modulated", "prep_move_tuning_corr",
+                "prep_move_tuning_corr_shuffled", "peak_velocity_gain")
+        return {k: float(np.nanmean([m[k] for m in sel])) if sel else float("nan") for k in keys}
+
+    def f(x: float) -> str:
+        return "n/a" if not math.isfinite(x) else f"{x:+.3f}" if abs(x) < 10 else f"{x:.3f}"
+
+    lines = ["### Before and after, by seed set (priors ibl_v1; mean over seeds in the set)", "",
+             "| mode | movement_gain | seeds | decode minus null: before | after | prep frac: before | after | "
+             "prep-move r: before | after | prep-move r, shuffled (after) | peak gain: before | after |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for seed_name, seeds in (("calibration 1-5", MOTOR_CALIBRATION_SEEDS), ("held out 6-10", MOTOR_HELDOUT_SEEDS)):
+        for mode in ("reach", "paw", "ibl_wheel"):
+            for gain in (1.0, 0.0):
+                b, a = pick(before, mode, gain, seeds), pick(after, mode, gain, seeds)
+                lines.append(f"| {mode} | {gain:g} | {seed_name} | {f(b['decode_minus_null'])} | "
+                             f"{f(a['decode_minus_null'])} | {f(b['frac_prep_modulated'])} | "
+                             f"{f(a['frac_prep_modulated'])} | {f(b['prep_move_tuning_corr'])} | "
+                             f"{f(a['prep_move_tuning_corr'])} | {f(a['prep_move_tuning_corr_shuffled'])} | "
+                             f"{f(b['peak_velocity_gain'])} | {f(a['peak_velocity_gain'])} |")
+    lines += ["", "### Paw attribution (priors ibl_v1, gain 1; mean over seeds)", "",
+              "| seeds | pre-edit spikes, grooming in target (before) | pre-edit spikes, task target | "
+              "motor drive, task target (after) |", "|---|---|---|---|"]
+    for seed_name, seeds in (("calibration 1-5", MOTOR_CALIBRATION_SEEDS), ("held out 6-10", MOTOR_HELDOUT_SEEDS)):
+        b = pick(before, "paw", 1.0, seeds)["decode_minus_null"]
+        t = pick(attrib, "paw", 1.0, seeds)["decode_minus_null"]
+        a = pick(after, "paw", 1.0, seeds)["decode_minus_null"]
+        lines.append(f"| {seed_name} | {f(b)} | {f(t)} | {f(a)} |")
+    return "\n".join(lines) + "\n"
+
+
+def _mc_maze_reference() -> dict[str, Any]:
+    """MC_Maze numbers from kinematics.json, for order-of-magnitude comparison only (monkey never enters priors)."""
+    data = json.loads(REPORT_JSON.read_text())
+    row = next(r for r in data["inputs"] if r["name"].startswith("MC_Maze"))
+    s = row["draw_summary"]
+    return {"source": "reports/simfactory/kinematics.json, MC_Maze_Small (same estimator, 60 units, 240 s)",
+            "decode_r2": s["decode_r2"]["mean"], "decode_null_r2_median": s["decode_null_r2_median"]["mean"],
+            "decode_minus_null": s["decode_r2"]["mean"] - s["decode_null_r2_median"]["mean"],
+            "frac_prep_modulated": s["frac_prep_modulated"]["mean"],
+            "frac_move_modulated": s["frac_move_modulated"]["mean"],
+            "prep_move_tuning_corr": s["prep_move_tuning_corr"]["mean"],
+            "peak_velocity_gain": s["peak_velocity_gain"]["mean"]}
+
+
+def _motor_parameters() -> dict[str, Any]:
+    from simfactory import motor as mt
+
+    names = ("STRONG_FRACTION", "MOVE_GAIN_STRONG", "MOVE_GAIN_WEAK", "PREP_GAIN_STRONG", "PREP_GAIN_WEAK",
+             "PREP_UNTUNED_LAPLACE_SCALE", "PREP_MOVE_CORR", "PREP_MOVE_JITTER_RAD", "PREP_RAMP_S")
+    return {name: getattr(mt, name) for name in names}
+
+
+def motor_main(argv: list[str]) -> int:
+    """``python -m simfactory.calibrate.nlb motor --seeds 1,2,3,4,5 [--out-json P --out-md P]``."""
+    import argparse
+
+    parser = argparse.ArgumentParser(prog="nlb motor", description="reach / paw / wheel structure with controls")
+    parser.add_argument("--seeds", default=",".join(str(s) for s in MOTOR_CALIBRATION_SEEDS))
+    parser.add_argument("--modes", default=",".join(MOTOR_MODES))
+    parser.add_argument("--priors", default=",".join(MOTOR_PRIORS))
+    parser.add_argument("--gains", default=",".join(f"{g:g}" for g in MOTOR_GAINS))
+    parser.add_argument("--draws", type=int, default=N_SUBSAMPLE_DRAWS)
+    parser.add_argument("--permutations", type=int, default=PERMUTATIONS)
+    parser.add_argument("--out-json", type=Path, default=None, help="JSON report path (default reports/simfactory/reach.json when --out-md is also unset)")
+    parser.add_argument("--out-md", type=Path, default=None)
+    parser.add_argument("--raw-rows", type=Path, default=None, help="write rows only (no report) to this JSON")
+    args = parser.parse_args(argv)
+    seeds = tuple(int(s) for s in args.seeds.split(","))
+    rows = motor_evaluation(seeds, tuple(args.modes.split(",")), tuple(args.priors.split(",")),
+                            tuple(float(g) for g in args.gains.split(",")), n_draws=args.draws,
+                            permutations=args.permutations)
+    if args.raw_rows is not None:
+        args.raw_rows.write_text(json.dumps(_clean(rows), indent=1, sort_keys=True) + "\n")
+        print(f"wrote rows to {args.raw_rows}")
+    if args.out_json is not None or args.out_md is not None:
+        write_motor_outputs(rows, args.seeds, args.out_json or MOTOR_REPORT_JSON, args.out_md or MOTOR_REPORT_MD)
+        print(f"wrote {args.out_json or MOTOR_REPORT_JSON} and {args.out_md or MOTOR_REPORT_MD}")
+    return 0
+
+
 if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) > 1 and sys.argv[1] == "motor":
+        raise SystemExit(motor_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "motor-report":
+        import argparse
+
+        ap = argparse.ArgumentParser(prog="nlb motor-report")
+        ap.add_argument("--after", type=Path, required=True)
+        ap.add_argument("--before", type=Path, required=True)
+        ap.add_argument("--attrib", type=Path, required=True)
+        a = ap.parse_args(sys.argv[2:])
+        motor_report(a.after, a.before, a.attrib)
+        print(f"wrote {MOTOR_REPORT_JSON} and {MOTOR_REPORT_MD}")
+        raise SystemExit(0)
     raise SystemExit(main())

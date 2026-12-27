@@ -14,6 +14,7 @@ from scipy.integrate import cumulative_trapezoid
 from simfactory.config import FactoryConfig
 from simfactory.contracts import BEHAVIOR_SERIES, TRIAL_COLUMNS, Behavior, StateSeries
 from simfactory.latent import grid_times, lowpass, ou_process, zscore
+from simfactory.motor import MOTOR_MODES, MOTOR_SERIES, prep_ramp
 from simfactory.prior_set import PriorSet
 from simfactory.seeds import SeedTree
 
@@ -121,7 +122,7 @@ def _reach_trials(duration: float, beh: dict, rng: np.random.Generator) -> list[
         side = 0.0 if abs(dx) < 1e-9 else math.copysign(1.0, dx)
         trials.append({"start_s": start, "stim_on_s": stim_on, "go_cue_s": go_cue, "first_move_s": first_move,
                        "response_s": response, "feedback_s": response, "end_s": end, "side": side,
-                       "contrast": 1.0, "choice": side, "correct": math.nan, "prob_left": math.nan,
+                       "contrast": 1.0, "choice": 0.0, "correct": math.nan, "prob_left": math.nan,   # a reach has no choice (0 = none)
                        "target_xy": (dx, dy)})
         start = max(end + MIN_TRIAL_GAP_S, start + interval * float(rng.lognormal(0.0, 0.2)))
     return trials
@@ -227,6 +228,40 @@ def _licks(t: np.ndarray, onsets: list[float], rate_hz: float,
     return rate_series, lick_times
 
 
+def _target_unit(mode: str, tr: Trial) -> tuple[float, float]:
+    """Unit vector of the movement target: reach target direction, or the paw's side (x) in paw mode."""
+    if mode == "reach":
+        dx, dy = tr["target_xy"]
+        return dx / REACH_TARGET_MM, dy / REACH_TARGET_MM
+    return float(tr["choice"]), 0.0
+
+
+def _motor_series(mode: str, trials: list[Trial], t: np.ndarray, vx_norm: np.ndarray,
+                  vy_norm: np.ndarray) -> tuple[dict[str, np.ndarray], dict[str, str]]:
+    """Reach/paw-only series: normalised hand velocity and the preparatory signal (unit target x ramp).
+
+    The preparatory signal is non-zero only in [stim_on, first movement): ``prep_ramp`` from ``simfactory.motor``
+    rises from 0 at target_on and holds, and it collapses to 0 at movement onset. No random draws are used here.
+    """
+    n = t.size
+    px, py = np.zeros(n), np.zeros(n)
+    for tr in trials:
+        ux, uy = _target_unit(mode, tr)
+        on, mv = float(tr["stim_on_s"]), float(tr["first_move_s"])
+        sl = _window(t, on, mv)
+        local = t[sl]
+        idx = np.arange(n)[sl]
+        inside = (local >= on) & (local < mv)
+        ramp = prep_ramp(local[inside] - on)
+        px[idx[inside]] += ux * ramp
+        py[idx[inside]] += uy * ramp
+    values = {"hand_vx_norm": vx_norm, "hand_vy_norm": vy_norm, "prep_x": px, "prep_y": py}
+    units = {"hand_vx_norm": "peak = 1, signed", "hand_vy_norm": "peak = 1, signed",
+             "prep_x": "unit target x times ramp (0 to 1)", "prep_y": "unit target y times ramp (0 to 1)"}
+    assert set(values) == set(MOTOR_SERIES) == set(units)
+    return values, units
+
+
 def sample_behavior(config: FactoryConfig, priors: PriorSet, seeds: SeedTree) -> Behavior:
     mode = config.behavior.mode
     dt, n, t = grid_times(config)
@@ -292,6 +327,9 @@ def sample_behavior(config: FactoryConfig, priors: PriorSet, seeds: SeedTree) ->
     paw_y = PAW_RADIUS_MM * (np.cos(angle) - 1.0)
     for onset, dur, target, return_onset in reaches:
         _add_reach(paw_x, paw_y, t, onset, dur, target, return_onset)
+    # Hand velocity without grooming: the motor command and the decoding target in reach and paw mode.
+    # Grooming stays in the paw trajectory and in the unsigned speed series, which is its only neural correlate.
+    task_vx, task_vy = np.gradient(paw_x, dt), np.gradient(paw_y, dt)
     for onset, dur, freq, amp in grooms:
         sl = _window(t, onset, onset + dur)
         local = t[sl]
@@ -300,6 +338,8 @@ def sample_behavior(config: FactoryConfig, priors: PriorSet, seeds: SeedTree) ->
         paw_y[sl][inside] += amp * env * np.sin(2.0 * math.pi * freq * (local[inside] - onset))
 
     paw_speed = np.hypot(np.gradient(paw_x, dt), np.gradient(paw_y, dt))
+    motor_values: dict[str, np.ndarray] = {}      # reach and paw only; absent (not zero) in wheel and passive
+    motor_units: dict[str, str] = {}
     if mode in WHEEL_MODES:
         speed_norm = np.abs(velocity) / peak
         velocity_norm = velocity / peak
@@ -308,6 +348,8 @@ def sample_behavior(config: FactoryConfig, priors: PriorSet, seeds: SeedTree) ->
         nominal = MINJERK_PEAK * reach_mm / move_s
         speed_norm = paw_speed / nominal
         velocity_norm = np.gradient(paw_x, dt) / nominal
+        if mode in MOTOR_MODES:
+            motor_values, motor_units = _motor_series(mode, trials, t, task_vx / nominal, task_vy / nominal)
 
     pupil_raw = (ou_process(n, dt, PUPIL_TAU_S, seeds.rng("behavior", "pupil"))
                  + PUPIL_MOVE_WEIGHT * lowpass(speed_norm, dt, PUPIL_MOVE_TAU_S))
@@ -353,7 +395,10 @@ def sample_behavior(config: FactoryConfig, priors: PriorSet, seeds: SeedTree) ->
              "paw_speed_mm_s": "mm/s", "lick_rate_hz": "Hz", "pupil": "z", "stim_left": "a.u.",
              "stim_right": "a.u.", "choice_drive": "a.u.", "reward_drive": "a.u.",
              "movement_speed_norm": "peak = 1", "movement_velocity_norm": "peak = 1, signed"}
-    assert set(values) == set(BEHAVIOR_SERIES) == set(units)
+    values.update(motor_values)
+    units.update(motor_units)
+    expected = set(BEHAVIOR_SERIES) | (set(MOTOR_SERIES) if mode in MOTOR_MODES else set())
+    assert set(values) == expected == set(units)
     series = StateSeries(dt_s=dt, values=values, units=units)
 
     columns = {key: np.array([tr[key] for tr in trials], dtype=np.float64) for key in TRIAL_COLUMNS}

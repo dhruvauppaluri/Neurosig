@@ -1,0 +1,52 @@
+{
+ "recorded_from": "committed HEAD of simfactory/ (aa22190) before the footprint change; FactoryConfig defaults except duration and probe",
+ "command": "python -m simfactory.tests.test_footprint (ChecksumTests)",
+ "placeholder/np1_384_seed7_2s": {
+  "duration_s": 2.0,
+  "seed": 7,
+  "probe": "np1_384",
+  "truth_sha256": "65ef10379485d938bd06d541dd1039cc3bed9d27b42d32dc6f68e5515acc0f4b",
+  "trace_sha256": "979400940af6fa79750240746544287405502f650b7f6edeca4a3e30f9a9ed1f",
+  "n_spikes": 8030
+ },
+ "placeholder/np1_32_seed8_2s": {
+  "duration_s": 2.0,
+  "seed": 8,
+  "probe": "np1_32",
+  "truth_sha256": "86edaf43b8dbdb176444582ec545601eff3f6a417f4072611280a51811591c0a",
+  "trace_sha256": "555326d721b9c904b32bdc0dbff91025341cd0b64a51ad15e2999d807392d7cd",
+  "n_spikes": 852
+ },
+ "placeholder/np1_384_seed11_3s_drift": {
+  "duration_s": 3.0,
+  "seed": 11,
+  "probe": "np1_384",
+  "truth_sha256": "e57f494e85ec53e10927db7d5d31b5ba6aecad2a8cc9be7151c21752c38887b5",
+  "trace_sha256": "80bcf9dd3abb5cfbbee020ef94ed8f768bcd9836cf0b0cacbb383f400d4601ac",
+  "n_spikes": 5011
+ },
+ "ibl_v1/np1_384_seed7_2s": {
+  "duration_s": 2.0,
+  "seed": 7,
+  "probe": "np1_384",
+  "truth_sha256": "9d4a9b856f26bf5bd1e37e327b535b8a3aca60b92283891598d74ea97702f25c",
+  "trace_sha256": "a5a04716861cb567b4bb093562822d4cfe2c6da5687eac28da3c9eec54ff6288",
+  "n_spikes": 8414
+ },
+ "ibl_v1/np1_32_seed8_2s": {
+  "duration_s": 2.0,
+  "seed": 8,
+  "probe": "np1_32",
+  "truth_sha256": "db0e9670864e34aae855530ca923adcd1afaa4a71c009ebb9b701e546c15c0de",
+  "trace_sha256": "c5fa72c2504e56369a462c2ba747e8609848b9dec27cf1e8557c05829cbf5b56",
+  "n_spikes": 602
+ },
+ "ibl_v1/np1_384_seed11_3s_drift": {
+  "duration_s": 3.0,
+  "seed": 11,
+  "probe": "np1_384",
+  "truth_sha256": "e245452f782993fbbc356c3726808c72bf76b9158c45cbc5054251a2eb6dda52",
+  "trace_sha256": "1aabc78752fc7e4ba645fd3b0666d3ec3b3441ad87751a522baa18f731411dc1",
+  "n_spikes": 17526
+ }
+}

@@ -22,26 +22,28 @@ import numpy as np
 from scipy.signal import lfilter
 
 from simfactory.calibrate import extract, splits
-from simfactory.spikes import _Population, _simulate
+from simfactory.population import burst_gain_ceiling
+from simfactory.spikes import _Population, _simulate, response_curve, solve_baseline
 
 OUT_PATH = splits.REPO / "reports" / "simfactory" / "history_fit.json"
 RAW = splits.REPO / "data" / "simfactory" / "raw" / "ibl"
-WINDOW_S, WARMUP_S, STEP_S, GRID_S = 75.0, 15.0, 0.001, 0.005
+WINDOW_S, STEP_S, GRID_S = 75.0, 0.001, 0.005
 WINDOW_START_S = 700.0
 N_UNITS = 360
 RATE_EDGES_HZ = (0.7, 3.0, 9.0, 80.0)
 QUANTILES = (10, 25, 50, 75, 90)
 FEATURES = ("lv", "ln_cv", "burst_frac", "ln_fano100", "ln_fano1s", "ln_fano5s", "ln_isi_p02_ms")
-REFRACTORY_CLIP_MS, SCALE_MAX, CORRECTION_LIMIT = (1.0, 4.0), 2.5, 4.0
+BURST_OFFSPRING_MAX = 0.5               # further spikes that one spike triggers on average, see population.py
+REFRACTORY_CLIP_MS, SCALE_MAX = (1.0, 4.0), 2.5
 # name: (start, step, lower, upper); positive quantities are searched on a log scale
-PARAMETERS = {
-    "refractory_ms": (2.0, 0.25, 1.0, 4.0), "refractory_ln_sd": (0.3, 0.3, 0.05, 1.0),
-    "burst_gain_mean": (1.2, 0.3, 0.05, 5.0), "burst_gamma_shape": (0.7, 0.3, 0.15, 5.0),
-    "burst_tau_ms": (5.0, 0.3, 1.5, 30.0),
-    "adapt_gain_mean": (1.5, 0.4, 0.05, 8.0), "adapt_gamma_shape": (1.0, 0.3, 0.15, 5.0),
-    "adapt_tau_ms": (12.0, 0.4, 2.0, 300.0), "adapt_tau_ln_sd": (0.5, 0.3, 0.05, 1.5),
-    "scale": (0.6, 0.3, 0.05, 2.0), "ln_sd": (0.6, 0.3, 0.05, 1.5),
-    "fast_fraction": (0.7, 0.15, 0.05, 0.98), "fast_tau_s": (0.3, 0.3, 0.03, 2.0), "slow_tau_s": (5.0, 0.4, 2.0, 60.0),
+PARAMETERS = {     # starting values: optimum of an earlier search without the burst ceiling and with a cruder rate solver
+    "refractory_ms": (2.3, 0.2, 1.0, 4.0), "refractory_ln_sd": (0.25, 0.3, 0.05, 1.0),
+    "burst_gain_mean": (1.3, 0.3, 0.05, 5.0), "burst_gamma_shape": (0.5, 0.3, 0.15, 5.0),
+    "burst_tau_ms": (9.0, 0.3, 1.5, 30.0),
+    "adapt_gain_mean": (3.7, 0.3, 0.05, 8.0), "adapt_gamma_shape": (2.8, 0.3, 0.15, 5.0),
+    "adapt_tau_ms": (12.5, 0.3, 2.0, 300.0), "adapt_tau_ln_sd": (0.58, 0.3, 0.05, 1.5),
+    "scale": (1.2, 0.3, 0.05, 2.0), "ln_sd": (1.1, 0.2, 0.05, 1.5),
+    "fast_fraction": (0.9, 0.1, 0.05, 0.98), "fast_tau_s": (0.13, 0.3, 0.03, 2.0), "slow_tau_s": (6.5, 0.4, 2.0, 60.0),
 }
 NAMES = tuple(PARAMETERS)
 
@@ -95,7 +97,7 @@ def _ou(rng: np.random.Generator, n: int, m: int, tau_s: float) -> np.ndarray:
     return lfilter([1.0], [1.0, -phi], noise, axis=0)
 
 
-def _draw(p: dict[str, float], narrow: np.ndarray, seed: int) -> dict[str, np.ndarray]:
+def _draw(p: dict[str, float], rates_hz: np.ndarray, narrow: np.ndarray, seed: int) -> dict[str, np.ndarray]:
     """Per-unit history columns and private drive for one parameter vector."""
     m, rng = narrow.size, np.random.default_rng([seed, 0])
     halve = np.where(narrow, 0.5, 1.0)                              # population.NARROW_GAIN_FACTOR
@@ -103,9 +105,10 @@ def _draw(p: dict[str, float], narrow: np.ndarray, seed: int) -> dict[str, np.nd
     burst = halve * rng.gamma(p["burst_gamma_shape"], p["burst_gain_mean"] / p["burst_gamma_shape"], m)
     adapt = halve * rng.gamma(p["adapt_gamma_shape"], p["adapt_gain_mean"] / p["adapt_gamma_shape"], m)
     burst_tau = p["burst_tau_ms"] * np.exp(0.2 * rng.standard_normal(m))
+    burst = np.minimum(burst, burst_gain_ceiling(rates_hz, burst_tau, BURST_OFFSPRING_MAX))
     adapt_tau = p["adapt_tau_ms"] * np.exp(p["adapt_tau_ln_sd"] * rng.standard_normal(m))
     scale = np.minimum(p["scale"] * np.exp(p["ln_sd"] * rng.standard_normal(m)), SCALE_MAX)
-    n_grid = int(round((WARMUP_S + WINDOW_S) / GRID_S)) + 1
+    n_grid = int(round(WINDOW_S / GRID_S)) + 1
     drive = scale * (math.sqrt(p["fast_fraction"]) * _ou(rng, n_grid, m, p["fast_tau_s"])
                      + math.sqrt(1.0 - p["fast_fraction"]) * _ou(rng, n_grid, m, p["slow_tau_s"]))
     return {"refractory": refractory, "burst": burst, "adapt": adapt, "burst_tau": burst_tau, "adapt_tau": adapt_tau,
@@ -118,7 +121,7 @@ def simulate(params: list[dict[str, float]], rates_hz: np.ndarray, narrow: np.nd
 
     One list of trains per parameter vector. Vectors are stepped together because the cost is per time step.
     """
-    draws = [_draw(p, narrow, seed) for p in params]
+    draws = [_draw(p, rates_hz, narrow, seed) for p in params]
     unit_columns = {k: np.concatenate([d[k] for d in draws], axis=-1) for k in draws[0]}
     drive, rates = unit_columns["drive"], np.tile(rates_hz, len(params))
     m, ratio = rates.size, int(round(GRID_S / STEP_S))
@@ -133,12 +136,12 @@ def simulate(params: list[dict[str, float]], rates_hz: np.ndarray, narrow: np.nd
                                        lambda k: np.random.default_rng([seed, stream, k]))
         return (step + jitter) * STEP_S, unit
 
-    log_mu, warm = np.log(rates), int(round(WARMUP_S / GRID_S))
-    _, unit = run(log_mu, 0, WARMUP_S, 1)
-    expected = rates * WARMUP_S * np.mean(np.exp(drive[:warm]), axis=0)
-    realised = np.bincount(unit, minlength=m)
-    log_mu = log_mu - np.clip(np.log((realised + 2.0) / (expected + 2.0)), -CORRECTION_LIMIT, CORRECTION_LIMIT)
-    times, unit = run(log_mu, warm, WINDOW_S, 2)
+    table_like = {"burst_gain": unit_columns["burst"], "burst_tau_ms": unit_columns["burst_tau"],
+                  "adapt_gain": unit_columns["adapt"], "adapt_tau_ms": unit_columns["adapt_tau"],
+                  "refractory_ms": unit_columns["refractory"]}
+    curve = response_curve(table_like, STEP_S, lambda k: np.random.default_rng([seed, 1, k]))
+    log_mu = solve_baseline(rates, drive, curve)
+    times, unit = run(log_mu, 0, WINDOW_S, 2)
     order = np.lexsort((times, unit))
     trains = np.split(times[order], np.cumsum(np.bincount(unit, minlength=m))[:-1])
     size = rates_hz.size
@@ -189,9 +192,9 @@ def search(target: np.ndarray, spread: np.ndarray, rates: np.ndarray, narrow: np
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--generations", type=int, default=30)
+    parser.add_argument("--generations", type=int, default=16)
     parser.add_argument("--population", type=int, default=16)
-    parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     started = time.time()
     rates, features = table(real_trains(), WINDOW_S)
@@ -211,7 +214,7 @@ def main() -> None:
     out: dict[str, Any] = {
         "version": "history-fit-1", "command": "python -m simfactory.calibrate.history_fit", "split": "calibration",
         "n_real_units": int(rates.size), "window_s": WINDOW_S, "rate_edges_hz": RATE_EDGES_HZ, "quantiles": QUANTILES,
-        "features": FEATURES, "parameters": decode(x), "search_seed": 11, "loss_history": history,
+        "features": FEATURES, "parameters": {**decode(x), "burst_offspring_max": BURST_OFFSPRING_MAX}, "search_seed": 11, "loss_history": history,
         "loss_fresh_seeds": [c[0] for c in checks], "loss_start": losses(np.zeros((1, len(NAMES))), target, spread,
                                                                         unit_rates, narrow, 1)[0][0],
         "loss_real_half_vs_all": [float(f) for f in floor], "target": target.tolist(),

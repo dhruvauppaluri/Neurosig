@@ -49,6 +49,26 @@ NEURON_COLUMNS: dict[str, str] = {
     "arousal_gain": "log-rate per unit arousal",
 }
 
+# Columns that only some priors or modes use. A table stores them only when used; reading an absent one gives zeros,
+# so sessions of older priors keep their columns and checksums.
+OPTIONAL_COLUMNS: dict[str, str] = {
+    "shared1_loading": "log-rate per unit of shared factor 1",
+    "shared2_loading": "log-rate per unit of shared factor 2",
+    "private_fast_loading": "log-rate SD of a fast fluctuation private to the neuron (>= 0)",
+    "private_fast_tau_s": "time constant of the fast private fluctuation",
+    "private_slow_tau_s": "time constant of the slow private fluctuation",
+    # spatial irregularity of footprints (simfactory/footprint.py). Present only when priors carry footprint_field.
+    "footprint_field_sd": "SD of the log-gain field that multiplies the exponential footprint (0 = none)",
+    "footprint_length_um": "correlation length of the log-gain field, um",
+    "footprint_width_per_100um": "fractional widening of trough sigma per 100 um from the peak (0 = none)",
+    # reach / paw motor tuning (simfactory/motor.py). Already multiplied by movement_gain; zero outside those modes.
+    "move_vx": "log-rate per unit normalised hand velocity, x (already scaled by movement_gain)",
+    "move_vy": "log-rate per unit normalised hand velocity, y (already scaled by movement_gain)",
+    "prep_x": "log-rate per unit of the x component of the preparatory signal (already scaled by movement_gain)",
+    "prep_y": "log-rate per unit of the y component of the preparatory signal (already scaled by movement_gain)",
+    "prep_untuned_gain": "log-rate per unit of the untuned preparatory ramp (already scaled by movement_gain)",
+}
+
 CHANNEL_GOOD, CHANNEL_DEAD, CHANNEL_NOISY = 0, 1, 2
 CHANNEL_STATUS_NAMES = ("good", "dead", "noisy")
 
@@ -88,13 +108,13 @@ class NeuronTable:
     cell_class: tuple[str, ...]           # [N] "broad" | "narrow" (waveform class, not a verified cell type)
     xyz_um: np.ndarray                    # float64 [N, 3] probe frame at zero drift
     ccf_um: np.ndarray                    # float64 [N, 3]
-    columns: dict[str, np.ndarray]        # each float64 [N]; keys == NEURON_COLUMNS
+    columns: dict[str, np.ndarray]        # each float64 [N]; NEURON_COLUMNS plus any OPTIONAL_COLUMNS in use
 
     def __post_init__(self) -> None:
         n = len(self.neuron_id)
-        if set(self.columns) != set(NEURON_COLUMNS):
-            missing = set(NEURON_COLUMNS) - set(self.columns)
-            extra = set(self.columns) - set(NEURON_COLUMNS)
+        missing = set(NEURON_COLUMNS) - set(self.columns)
+        extra = set(self.columns) - set(NEURON_COLUMNS) - set(OPTIONAL_COLUMNS)
+        if missing or extra:
             raise ValueError(f"neuron columns differ from the contract: missing {missing}, extra {extra}")
         if not (len(self.region) == len(self.cell_class) == n and self.xyz_um.shape == self.ccf_um.shape == (n, 3)):
             raise ValueError("neuron table lengths differ")
@@ -106,6 +126,8 @@ class NeuronTable:
         return len(self.neuron_id)
 
     def __getitem__(self, name: str) -> np.ndarray:
+        if name in OPTIONAL_COLUMNS and name not in self.columns:
+            return np.zeros(len(self))
         return self.columns[name]
 
 

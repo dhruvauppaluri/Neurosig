@@ -24,8 +24,8 @@ from simfactory.evaluate import (
     localization_report,
     match_detections,
 )
+from simfactory.footprint import site_amplitudes
 from simfactory.recording import Recorder, drift_at
-from simfactory.waveforms import decay_gain, reference_gain
 
 
 def closest_channel(xyz_um: np.ndarray, site_xyz_um: np.ndarray) -> np.ndarray:
@@ -44,13 +44,19 @@ def spike_positions_um(session: VirtualSession) -> np.ndarray:
 
 
 def spike_channels(session: VirtualSession, positions_um: np.ndarray) -> np.ndarray:
-    """Closest site of each spike; evaluated on 1 um drift steps so that long sessions stay cheap."""
+    """Site with the largest trough for each spike; evaluated on 1 um drift steps so that long sessions stay cheap."""
     sites = session.placement.array.xyz_um()
     if not len(positions_um):
         return np.zeros(0, dtype=np.int64)
     rounded = np.column_stack([session.spikes.neuron_id, np.rint(positions_um[:, 1])]).astype(np.int64)
     _, first, inverse = np.unique(rounded, axis=0, return_index=True, return_inverse=True)
-    return closest_channel(positions_um[first], sites)[np.asarray(inverse).ravel()]
+    neurons = session.neurons
+    if not np.any(neurons["footprint_field_sd"]):          # monotone footprints: the closest site is the largest
+        return closest_channel(positions_um[first], sites)[np.asarray(inverse).ravel()]
+    model = session.config.recording.decay_model
+    largest = [int(np.argmax(site_amplitudes(neurons, session.seeds, sites, model, int(i), y - neurons.xyz_um[i, 1])))
+               for i, y in rounded[first]]
+    return np.asarray(largest, dtype=np.int64)[np.asarray(inverse).ravel()]
 
 
 def neuron_snr(session: VirtualSession) -> np.ndarray:
@@ -61,9 +67,9 @@ def neuron_snr(session: VirtualSession) -> np.ndarray:
     """
     neurons, sites = session.neurons, session.placement.array.xyz_um()
     model = session.config.recording.decay_model
-    gain = decay_gain(neurons.xyz_um, sites, neurons["decay_um"], model)
-    reference = reference_gain(neurons.xyz_um, sites, neurons["decay_um"], model)
-    amplitude = neurons["amplitude_uv"][:, None] * gain / reference[:, None]
+    if not len(neurons):
+        return np.zeros(0)
+    amplitude = np.stack([site_amplitudes(neurons, session.seeds, sites, model, i) for i in range(len(neurons))])
     live = session.channels.status != CHANNEL_DEAD
     return np.max(amplitude[:, live] / session.channels.noise_uv[None, live], axis=1)
 

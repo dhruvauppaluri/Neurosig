@@ -14,7 +14,7 @@ from typing import Any
 PROBES = ("linear32", "np1_32", "np1_384")
 DECAY_MODELS = ("offset_reciprocal", "line_source", "exponential")
 BEHAVIOR_MODES = ("passive", "ibl_wheel", "paw", "reach")
-LATENT_MODES = ("independent", "global_ar1", "region_ar1", "task_glm")
+LATENT_MODES = ("independent", "global_ar1", "region_ar1", "task_glm", "task_shared2")
 
 
 def _require(ok: bool, message: str) -> None:
@@ -56,15 +56,15 @@ class PopulationConfig:
 
 @dataclass(frozen=True)
 class DynamicsConfig:
-    mode: str = "task_glm"
+    mode: str | None = None           # one of LATENT_MODES; None: the mode the priors were fitted with
     grid_dt_s: float = 0.005          # latent and behaviour time grid
     spike_dt_s: float = 0.001         # point-process step
-    shared_gain: float = 1.0          # scales global and region factor loadings
+    shared_gain: float = 1.0          # scales the loadings on all shared factors; arousal is not one of them
     coupling_probability: float = 0.0  # sparse neuron-to-neuron coupling; 0 disables it
     coupling_gain: float = 0.3        # log-rate jump right after a presynaptic spike
 
     def __post_init__(self) -> None:
-        _require(self.mode in LATENT_MODES, f"dynamics mode must be one of {LATENT_MODES}")
+        _require(self.mode is None or self.mode in LATENT_MODES, f"dynamics mode must be one of {LATENT_MODES}")
         _require(0 < self.spike_dt_s <= self.grid_dt_s, "need 0 < spike_dt_s <= grid_dt_s")
         _require(0 <= self.coupling_probability < 1, "coupling_probability must be in [0, 1)")
 

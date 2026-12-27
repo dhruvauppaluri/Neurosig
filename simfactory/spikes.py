@@ -6,8 +6,10 @@ Per step h = spike_dt_s and neuron i:
                    + burst_gain_i * B_i(t) - adapt_gain_i * A_i(t) + coupling_gain * (W @ C)(t)
 
 with the rate clipped at 400 Hz and P(spike in step) = 1 - exp(-lambda h). ``normaliser_i`` is the log time-mean of
-exp(drive_i). ``correction_i`` is found by short constant-drive pre-simulations so that the realised mean rate
-matches the target despite refractoriness, burst and adaptation. Spikes are jittered uniformly inside their step;
+exp(drive_i). ``correction_i`` is found by short pre-simulations so that the realised mean rate matches the target
+despite refractoriness, burst and adaptation: for older priors at constant drive, for priors with a two-part private
+fluctuation by measuring the response to constant rates and solving for the baseline over the drive itself. Coupling is not part of the pre-simulation, so switching it on
+changes mean rates. Spikes are jittered uniformly inside their step;
 the integer refractory window guarantees consecutive same-neuron spikes differ by at least refractory_ms.
 """
 
@@ -31,8 +33,11 @@ CALIBRATION_S = 3.0
 CALIBRATION_REPLICATES = 4
 CALIBRATION_ITERATIONS = 3
 CORRECTION_LIMIT = 4.0
+RESPONSE_LEVELS_HZ = (1.0, 3.0, 8.0, 16.0, 30.0, 55.0, 100.0, 180.0, 300.0, 400.0)
+RESPONSE_S = 4.0
+RESPONSE_POINTS = 4000
 COUPLING_TAU_S = 0.01
-PRIVATE_TAU_S = 5.0                  # assumed time constant of neuron-private rate fluctuations
+PRIVATE_TAU_S = 5.0                  # used when the priors give no time constant for private fluctuations
 POSITIVE_SYNAPSE_FRACTION = 0.8
 ATTENUATION_DEPTH = 0.25
 ATTENUATION_TAU_S = 0.01
@@ -134,16 +139,64 @@ def _calibrate_correction(target_hz: np.ndarray, neurons: NeuronTable, h: float,
     return correction
 
 
-def _refractory_steps(neurons: NeuronTable, h: float) -> np.ndarray:
+def response_curve(neurons: NeuronTable | dict[str, np.ndarray], h: float,
+                   rng_block: Callable[[int], np.random.Generator]) -> np.ndarray:
+    """Coefficients [3, N] of ln(realised / nominal rate) against ln(1 + r / 10 Hz), from runs at constant rates.
+
+    The curve passes through zero at r = 0, where refractoriness, bursts and adaptation have nothing to act on.
+    """
+    n, levels = neurons["burst_gain"].size, len(RESPONSE_LEVELS_HZ)
+    nominal = np.repeat(np.asarray(RESPONSE_LEVELS_HZ), n)
+    pop = _Population(np.log(nominal), _tile(neurons["burst_gain"], levels),
+                      _tile(np.exp(-h / (neurons["burst_tau_ms"] / 1000.0)), levels), _tile(neurons["adapt_gain"], levels),
+                      _tile(np.exp(-h / (neurons["adapt_tau_ms"] / 1000.0)), levels),
+                      _tile(_refractory_steps(neurons, h), levels), None, 0.0)
+    _, neuron, _ = _simulate(pop, h, int(round(RESPONSE_S / h)), lambda start, length: np.zeros((length, n * levels)),
+                             rng_block)
+    counts = np.bincount(neuron, minlength=n * levels).reshape(levels, n)
+    gain = np.log((counts + 1.0) / (np.asarray(RESPONSE_LEVELS_HZ)[:, None] * RESPONSE_S + 1.0))
+    basis = _response_basis(np.asarray(RESPONSE_LEVELS_HZ))                          # [levels, 3]
+    normal = np.einsum("li,ln,lj->nij", basis, counts + 1.0, basis) + 1e-3 * np.eye(3)
+    return np.linalg.solve(normal, np.einsum("li,ln,ln->ni", basis, counts + 1.0, gain)[:, :, None])[:, :, 0].T
+
+
+def _response_basis(rate_hz: np.ndarray) -> np.ndarray:
+    u = np.log1p(rate_hz / 10.0)
+    return np.stack([u, u ** 2, u ** 3], axis=-1)
+
+
+def solve_baseline(target_hz: np.ndarray, drive: np.ndarray, curve: np.ndarray) -> np.ndarray:
+    """Log baseline per neuron such that the time mean of the response to baseline + drive [T, N] equals the target.
+
+    Uses that the drive changes slowly (0.1 s and more) compared with the spike history (about 0.01 s).
+    """
+    points = drive[np.linspace(0, drive.shape[0] - 1, min(drive.shape[0], RESPONSE_POINTS)).astype(np.int64)]
+    base = np.log(target_hz)
+    shift = np.log(np.mean(np.exp(points - points.max(axis=0)), axis=0)) + points.max(axis=0)
+    low, high = base - shift - CORRECTION_LIMIT, base - shift + CORRECTION_LIMIT
+    for _ in range(40):
+        middle = 0.5 * (low + high)
+        log_rate = np.minimum(middle + points, LOG_MAX_RATE)
+        u = np.log1p(np.exp(log_rate) / 10.0)
+        mean = np.exp(log_rate + u * (curve[0] + u * (curve[1] + u * curve[2]))).mean(axis=0)
+        low, high = np.where(mean < target_hz, middle, low), np.where(mean < target_hz, high, middle)
+    return 0.5 * (low + high)
+
+
+def _refractory_steps(neurons: NeuronTable | dict[str, np.ndarray], h: float) -> np.ndarray:
     return (np.ceil(neurons["refractory_ms"] / 1000.0 / h - 1e-9) + 1).astype(np.int64)
 
 
 def private_drive(neurons: NeuronTable, n_steps: int, dt: float, seeds: SeedTree) -> np.ndarray:
-    """Slow log-rate fluctuation of each neuron that no other neuron shares, [T, N]. Not a latent factor."""
+    """Log-rate fluctuation of each neuron that no other neuron shares, [T, N]. Not a latent factor."""
     out = np.zeros((n_steps, len(neurons)))
+    slow_tau = np.where(neurons["private_slow_tau_s"] > 0, neurons["private_slow_tau_s"], PRIVATE_TAU_S)
     for i in np.flatnonzero(neurons["private_loading"] > 0):
-        out[:, i] = neurons["private_loading"][i] * ou_process(n_steps, dt, PRIVATE_TAU_S,
+        out[:, i] = neurons["private_loading"][i] * ou_process(n_steps, dt, slow_tau[i],
                                                                seeds.rng("spikes", "private", int(i)))
+    for i in np.flatnonzero(neurons["private_fast_loading"] > 0):
+        out[:, i] += neurons["private_fast_loading"][i] * ou_process(n_steps, dt, neurons["private_fast_tau_s"][i],
+                                                                     seeds.rng("spikes", "private_fast", int(i)))
     return out
 
 
@@ -161,9 +214,13 @@ def generate_spikes(config: FactoryConfig, neurons: NeuronTable, latent: StateSe
     drive_max = drive.max(axis=0)
     normaliser = drive_max + np.log(np.mean(np.exp(drive - drive_max), axis=0))
     target = float(config.population.rate_scale) * np.asarray(neurons["base_rate_hz"], dtype=np.float64)
-    correction = _calibrate_correction(target, neurons, h, seeds)
+    if "private_slow_tau_s" in neurons.columns:
+        log_mu = solve_baseline(target, drive, response_curve(
+            neurons, h, lambda k: seeds.rng("spikes", "response", k)))
+    else:
+        log_mu = np.log(target) - normaliser - _calibrate_correction(target, neurons, h, seeds)
     coupling = coupling_matrix(config, n, seeds) if config.dynamics.coupling_probability > 0 else None
-    pop = _Population(np.log(target) - normaliser - correction, neurons["burst_gain"],
+    pop = _Population(log_mu, neurons["burst_gain"],
                       np.exp(-h / (neurons["burst_tau_ms"] / 1000.0)), neurons["adapt_gain"],
                       np.exp(-h / (neurons["adapt_tau_ms"] / 1000.0)), _refractory_steps(neurons, h),
                       coupling, float(config.dynamics.coupling_gain))

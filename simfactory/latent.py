@@ -5,6 +5,10 @@ damped rotation) and ``region:<acronym>`` (OU, sharing a common factor so that r
 a correlation of ``REGION_SHARED_CORRELATION``). That shared factor is a modelling assumption that bridges regions
 which were never recorded together; it is not measured.
 
+With priors that describe two shared factors (mode ``task_shared2``) the series ``shared1`` and ``shared2`` replace
+``global`` and the region factors: held-out IBL neurons are predicted better that way (reports/simfactory/dynamics.md),
+and regions differ only in how strongly their neurons load.
+
 Each series draws from its own rng path keyed by name, so adding a region leaves the other series unchanged.
 """
 
@@ -18,6 +22,7 @@ from scipy.signal import lfilter
 
 from simfactory.config import FactoryConfig
 from simfactory.contracts import Behavior, NeuronTable, StateSeries
+from simfactory.motor import motor_drive
 from simfactory.prior_set import PriorSet
 from simfactory.seeds import SeedTree
 
@@ -31,6 +36,7 @@ MODE_SHARED = {                  # shared factors that each dynamics mode keeps 
     "global_ar1": ("global",),
     "region_ar1": ("global", "region"),
     "task_glm": ("global", "region", "osc", "arousal"),
+    "task_shared2": ("shared", "osc", "arousal"),
 }
 
 
@@ -84,16 +90,22 @@ def sample_latent(config: FactoryConfig, priors: PriorSet, regions: Sequence[str
     if behavior.series.n != n:
         raise ValueError(f"behaviour has {behavior.series.n} samples, latent grid needs {n}")
     tau = priors.dynamics
-    values: dict[str, np.ndarray] = {
-        "global": ou_process(n, dt, tau("global_tau_s"), seeds.rng("latent", "global")),
+    two_factors = (config.dynamics.mode or priors.latent_mode) == "task_shared2"
+    values: dict[str, np.ndarray] = {}
+    if two_factors:
+        for k, tau_s in enumerate(priors.shared["tau_s"], start=1):
+            values[f"shared{k}"] = ou_process(n, dt, tau_s, seeds.rng("latent", f"shared{k}"))
+    else:
+        values["global"] = ou_process(n, dt, tau("global_tau_s"), seeds.rng("latent", "global"))
+    values |= {
         "osc": osc_process(n, dt, tau("osc_hz"), tau("osc_bandwidth_hz"), seeds.rng("latent", "osc")),
     }
     arousal_ou = ou_process(n, dt, tau("arousal_tau_s"), seeds.rng("latent", "arousal"))
     values["arousal"] = (AROUSAL_OU_WEIGHT * arousal_ou
                          + AROUSAL_PUPIL_WEIGHT * zscore(behavior.series.values["pupil"]))
-    common = ou_process(n, dt, tau("region_tau_s"), seeds.rng("latent", "region_common"))
+    common = None if two_factors else ou_process(n, dt, tau("region_tau_s"), seeds.rng("latent", "region_common"))
     rho = REGION_SHARED_CORRELATION
-    for acronym in sorted(set(regions)):
+    for acronym in () if two_factors else sorted(set(regions)):
         own = ou_process(n, dt, tau("region_tau_s"), seeds.rng("latent", "region", acronym))
         values[f"region:{acronym}"] = math.sqrt(rho) * common + math.sqrt(1.0 - rho) * own
     units = {name: "z (unit variance)" for name in values}
@@ -118,13 +130,17 @@ def _shift_per_neuron(x: np.ndarray, lag_s: np.ndarray, dt: float) -> np.ndarray
 
 def log_rate_drive(config: FactoryConfig, neurons: NeuronTable, latent: StateSeries, behavior: Behavior,
                    ids: np.ndarray | None = None) -> np.ndarray:
-    """Sum of loading * series for each neuron, float32 [T, N]. Excludes the rate baseline and the normaliser."""
+    """Sum of loading * series for each neuron, float32 [T, N]. Excludes the rate baseline and the normaliser.
+
+    The knobs ``shared_gain`` and ``movement_gain`` are already inside the neuron table's loadings.
+    """
     dt = latent.dt_s
     sel = np.arange(len(neurons)) if ids is None else np.asarray(ids, dtype=np.int64)
     t_len, n_sel = latent.n, sel.size
-    keep = MODE_SHARED[config.dynamics.mode]
-    shared = float(config.dynamics.shared_gain)
-    col = {name: neurons[name][sel] for name in ("global_loading", "region_loading", "osc_loading", "stim_gain",
+    mode = config.dynamics.mode or ("task_shared2" if "shared1" in latent.values else "task_glm")
+    keep = MODE_SHARED[mode]
+    col = {name: neurons[name][sel] for name in ("shared1_loading", "shared2_loading", "global_loading",
+                                                  "region_loading", "osc_loading", "stim_gain",
                                                   "stim_ipsi_gain", "choice_gain", "movement_gain",
                                                   "movement_dir_gain", "movement_lag_s", "lick_gain", "reward_gain",
                                                   "arousal_gain")}
@@ -132,12 +148,15 @@ def log_rate_drive(config: FactoryConfig, neurons: NeuronTable, latent: StateSer
     drive = np.zeros((t_len, n_sel))
 
     if "global" in keep:
-        drive += shared * np.outer(latent.values["global"], col["global_loading"])
+        drive += np.outer(latent.values["global"], col["global_loading"])
+    if "shared" in keep:
+        for name in ("shared1", "shared2"):
+            drive += np.outer(latent.values[name], col[f"{name}_loading"])
     if "region" in keep:
         names = sorted({neurons.region[i] for i in sel})
         region_series = np.stack([latent.values[f"region:{name}"] for name in names], axis=1)
         index = np.array([names.index(neurons.region[i]) for i in sel], dtype=np.int64)
-        drive += shared * region_series[:, index] * col["region_loading"][None, :]
+        drive += region_series[:, index] * col["region_loading"][None, :]
     if "osc" in keep:
         drive += np.outer(latent.values["osc"], col["osc_loading"])
     if "arousal" in keep:
@@ -151,11 +170,11 @@ def log_rate_drive(config: FactoryConfig, neurons: NeuronTable, latent: StateSer
     drive += col["stim_gain"][None, :] * contra + col["stim_ipsi_gain"][None, :] * ipsi
 
     drive += col["choice_gain"][None, :] * series["choice_drive"][:, None]
-    move_gain = float(config.behavior.movement_gain)
     lag = col["movement_lag_s"]
     speed = _shift_per_neuron(series["movement_speed_norm"], lag, dt)
     velocity = _shift_per_neuron(series["movement_velocity_norm"], lag, dt)
-    drive += move_gain * (col["movement_gain"][None, :] * speed + col["movement_dir_gain"][None, :] * velocity)
+    drive += col["movement_gain"][None, :] * speed + col["movement_dir_gain"][None, :] * velocity
     drive += col["lick_gain"][None, :] * (series["lick_rate_hz"] / LICK_NORM_HZ)[:, None]
     drive += col["reward_gain"][None, :] * series["reward_drive"][:, None]
+    drive += motor_drive(neurons, behavior.series, ids)     # reach / paw only; exactly zero in other modes
     return drive.astype(np.float32)

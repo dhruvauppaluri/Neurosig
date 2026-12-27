@@ -33,6 +33,8 @@ GAIN_GAMMA_SHAPE = 2.0
 SHAPE_COLUMNS = ("trough_ms", "peak_to_trough_ms", "repol_ratio", "repol_ms", "prepeak_ratio", "decay_um",
                  "propagation_ms_per_mm")
 SHAPE_REL_BOUNDS = (0.3, 3.0)           # shape draws are clipped to [0.3 mean, 3 mean]
+UNIT_LIBRARY_COLUMNS = ("narrow", "trough_ms", "peak_to_trough_ms", "repol_ratio", "repol_ms", "prepeak_ratio",
+                        "propagation_ms_per_mm", "amplitude_z", "decay_z")
 SHAPE_NOT_SHRUNK = ("decay_um",)        # template_similarity leaves the length constant alone
 STIM_IPSI_RATIO = 0.3
 SHARED_LOADINGS = ("shared1_loading", "shared2_loading")
@@ -46,6 +48,7 @@ KEPT_LATENT = {
     "region_ar1": ("global_loading", "region_loading"),
     "task_glm": LATENT_LOADINGS,
     "task_shared2": ("osc_loading", "arousal_gain"),
+    "task_local": ("osc_loading", "arousal_gain"),
 }
 HASH_X_HALF_WIDTH_UM = 150.0
 HASH_Z_RANGE_UM = (40.0, 200.0)
@@ -153,6 +156,29 @@ def _shape_columns(priors: PriorSet, rng: Callable[[str], np.random.Generator],
     return out
 
 
+def _library_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator], region: str,
+                     narrow: np.ndarray) -> dict[str, np.ndarray]:
+    """Shape, amplitude and decay of whole real units (calibrate/unit_library.py) instead of independent draws."""
+    library = priors.unit_library
+    if library is None:
+        return {}
+    table = {name: library[:, k] for k, name in enumerate(UNIT_LIBRARY_COLUMNS)}
+    u = rng("unit_library").uniform(size=narrow.size)
+    row = np.empty(narrow.size, dtype=np.int64)
+    for flag in (False, True):
+        pool = np.flatnonzero(table["narrow"] == flag)
+        mask = narrow == flag
+        row[mask] = pool[(u[mask] * pool.size).astype(np.int64)]
+    out = {key: table[key][row] for key in SHAPE_COLUMNS if key != "decay_um"}
+    out["amplitude_uv"] = config.population.amplitude_scale * np.clip(np.exp(
+        priors.region_value(region, "ln_amplitude_mean") + priors.region_value(region, "ln_amplitude_sd")
+        * table["amplitude_z"][row]), *AMPLITUDE_CLIP_UV)
+    decay = [priors.shape("narrow" if flag else "broad", "decay_um") for flag in narrow]
+    mean, sd = np.array(decay, dtype=np.float64).reshape(-1, 2).T
+    out["decay_um"] = np.clip(mean + sd * table["decay_z"][row], SHAPE_REL_BOUNDS[0] * mean, SHAPE_REL_BOUNDS[1] * mean)
+    return out
+
+
 def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
                      region: str, n: int) -> dict[str, np.ndarray]:
     shared = config.dynamics.shared_gain
@@ -198,6 +224,17 @@ def _shared_columns(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, rn
     return out
 
 
+def _field_loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
+                           n: int) -> dict[str, np.ndarray]:
+    """Normal loadings on the fast and the slow field. A minority is negative, as in the data."""
+    if (config.dynamics.mode or priors.latent_mode) != "task_local" or priors.local is None:
+        return {}
+    p = priors.local
+    return {f"{name}_loading": config.dynamics.shared_gain * p["loading_mean"][k]
+            * (1.0 + p["loading_cv"][k] * rng(f"{name}_loading").standard_normal(n))
+            for k, name in enumerate(("fast", "slow"))}
+
+
 def _private_columns(priors: PriorSet, rng: Callable[[str], np.random.Generator], n: int) -> dict[str, np.ndarray]:
     private = priors.private
     if private is None:
@@ -226,8 +263,10 @@ def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, inde
     }
     block.update(_firing_columns(config, priors, rng, region, narrow))
     block.update(_shape_columns(priors, rng, narrow))
+    block.update(_library_columns(config, priors, rng, region, narrow))
     block.update(_loading_columns(config, priors, rng, region, n))
     block.update(_shared_columns(config, priors, seeds, rng, region, n))
+    block.update(_field_loading_columns(config, priors, rng, n))
     block.update(_private_columns(priors, rng, n))
     block.update(motor_columns(config, rng, n))
     return block

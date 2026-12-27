@@ -54,6 +54,8 @@ NEURON_COLUMNS: dict[str, str] = {
 OPTIONAL_COLUMNS: dict[str, str] = {
     "shared1_loading": "log-rate per unit of shared factor 1",
     "shared2_loading": "log-rate per unit of shared factor 2",
+    "fast_loading": "log-rate per unit of the fast field at the neuron's depth (mode task_local)",
+    "slow_loading": "log-rate per unit of the slow field at the neuron's depth (mode task_local)",
     "private_fast_loading": "log-rate SD of a fast fluctuation private to the neuron (>= 0)",
     "private_fast_tau_s": "time constant of the fast private fluctuation",
     "private_slow_tau_s": "time constant of the slow private fluctuation",
@@ -138,6 +140,8 @@ class StateSeries:
     dt_s: float
     values: dict[str, np.ndarray]
     units: dict[str, str]
+    fields: dict[str, np.ndarray] = field(default_factory=dict)   # float32 [T, K] at depths field_depth_um [K]
+    field_depth_um: np.ndarray | None = None
 
     @property
     def n(self) -> int:

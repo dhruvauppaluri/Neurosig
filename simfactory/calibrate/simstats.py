@@ -13,7 +13,7 @@ import numpy as np
 
 from simfactory.calibrate import extract
 from simfactory.config import FactoryConfig
-from simfactory.contracts import VirtualSession
+from simfactory.contracts import Behavior, NeuronTable, VirtualSession
 from simfactory.generate import generate_session
 from simfactory.prior_set import load_priors
 
@@ -33,10 +33,11 @@ def _boxcar(centres: np.ndarray, starts: np.ndarray, width_s: float, weights: np
     return out
 
 
-def _design(session: VirtualSession, centres: np.ndarray, wheel_speed: np.ndarray, wheel_t: np.ndarray) -> np.ndarray:
+def _design(behavior: Behavior, neurons: NeuronTable, centres: np.ndarray) -> np.ndarray:
     """The GLM-lite design of extract.py, built from simulated behaviour."""
-    trials = session.behavior.trials
-    contra_sign = -1.0 if session.neurons.ccf_um[:, 2].mean() > extract.MIDLINE_CCF_UM else 1.0
+    trials = behavior.trials
+    wheel_t, wheel_speed = behavior.series.t_s, behavior.series.values["wheel_velocity_rad_s"]
+    contra_sign = -1.0 if neurons.ccf_um[:, 2].mean() > extract.MIDLINE_CCF_UM else 1.0
     on, first = trials["stim_on_s"], trials["first_move_s"]
     contra = np.isfinite(on) & (trials["side"] == contra_sign) & (trials["contrast"] > 0)
     moved = np.isfinite(first) & np.isin(trials["choice"], (-1.0, 1.0))
@@ -54,6 +55,21 @@ def session_statistics(session: VirtualSession, n_units: int, rng: np.random.Gen
     order = np.argsort(session.spikes.neuron_id, kind="stable")
     ids, times = session.spikes.neuron_id[order], session.spikes.times_s[order]
     trains = [np.sort(times[slice(*np.searchsorted(ids, [i, i + 1]))]) for i in chosen]
+    regions = np.array([session.neurons.region[i] for i in chosen], dtype=object)
+    units, scalars = train_statistics(trains, regions, session.neurons, session.behavior, duration)
+    series = session.behavior.series
+    bouts = extract.wheel_bouts(series.values["wheel_velocity_rad_s"], series.t_s)
+    step = max(1, int(round(DRIFT_REPORT_DT_S / float(np.median(np.diff(session.drift.t_s))))))
+    scalars["drift_rms_um"] = extract.drift_rms_um(session.drift.displacement_um[::step], session.drift.t_s[::step])
+    scalars["wheel_peak_speed_rad_s_median"] = float(np.median([b[2] for b in bouts])) if bouts else float("nan")
+    scalars["wheel_movement_duration_s_median"] = \
+        float(np.median([b[1] - b[0] for b in bouts])) if bouts else float("nan")
+    return {"units": units, "session": scalars, "regions": regions}
+
+
+def train_statistics(trains: list[np.ndarray], regions: np.ndarray, neurons: NeuronTable, behavior: Behavior,
+                     duration: float) -> tuple[dict[str, np.ndarray], dict[str, Any]]:
+    """Everything that needs only spike trains and behaviour: per-unit arrays and population scalars."""
     n_bins = int(round(duration / extract.BIN_S))
     counts = np.column_stack([extract.bin_counts(t, 0.0, duration, extract.BIN_S)[:n_bins] for t in trains])
     units: dict[str, np.ndarray] = {
@@ -67,22 +83,13 @@ def session_statistics(session: VirtualSession, n_units: int, rng: np.random.Gen
         "fano1s": np.array([extract.fano_factor(c) for c in
                             counts[: n_bins // 10 * 10].reshape(-1, 10, len(trains)).sum(axis=1).T]),
     }
-    regions = np.array([session.neurons.region[i] for i in chosen], dtype=object)
     loading_global, loading_region, scalars = extract.population_block(counts, regions)
     units["loading_global"], units["loading_region"] = loading_global, loading_region
 
-    series = session.behavior.series
-    wheel_t, velocity = series.t_s, series.values["wheel_velocity_rad_s"]
     centres = (np.arange(n_bins) + 0.5) * extract.BIN_S
-    coef = extract.glm_lite_gains(counts, _design(session, centres, velocity, wheel_t))
+    coef = extract.glm_lite_gains(counts, _design(behavior, neurons, centres))
     units["glm_move"], units["glm_stim"], units["glm_choice"] = coef[1], coef[2], coef[3]
-    bouts = extract.wheel_bouts(velocity, wheel_t)
-    step = max(1, int(round(DRIFT_REPORT_DT_S / float(np.median(np.diff(session.drift.t_s))))))
-    scalars["drift_rms_um"] = extract.drift_rms_um(session.drift.displacement_um[::step], session.drift.t_s[::step])
-    scalars["wheel_peak_speed_rad_s_median"] = float(np.median([b[2] for b in bouts])) if bouts else float("nan")
-    scalars["wheel_movement_duration_s_median"] = \
-        float(np.median([b[1] - b[0] for b in bouts])) if bouts else float("nan")
-    return {"units": units, "session": scalars, "regions": regions}
+    return units, scalars
 
 
 def _one(args: tuple[str, int, float, int]) -> dict[str, Any]:

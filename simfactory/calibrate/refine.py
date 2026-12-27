@@ -258,12 +258,13 @@ def noise_shape(stats: list[dict[str, Any]]) -> dict[str, Any]:
             "corr_near": corr(NEAR_UM), "corr_far": corr(FAR_UM)}
 
 
-def match_noise(payload: dict[str, Any], iterations: int = 6) -> dict[str, Any]:
+def match_noise(payload: dict[str, Any], iterations: int = 6,
+                stats: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Level, spectrum and spatial spread of the generator noise, given that hash and spikes add their own share.
 
     CAR noise is matched. The correlated part has covariance f exp(-d / L): the level at two distances fixes f and L.
     """
-    target = noise_shape([r["stats"] for r in _insertions("calibration")])
+    target = noise_shape(stats or [r["stats"] for r in _insertions("calibration")])
     session = payload["session"]
     session.update({"noise_shared_fraction": 0.4, "noise_spatial_um": 60.0, "noise_band_db": target["band_db"]})
     history = []

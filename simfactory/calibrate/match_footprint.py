@@ -246,14 +246,16 @@ def _template_job(args: tuple[dict[str, Any], int]) -> dict[str, list[float]]:
     return out
 
 
-def match_templates(payload: dict[str, Any], window: dict[str, np.ndarray], workers: int = 4) -> dict[str, Any]:
+def match_templates(payload: dict[str, Any], window: dict[str, np.ndarray], workers: int = 4,
+                    units: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Joint matching of amplitude, footprint length, irregularity and widening on the templates themselves.
 
     The irregular field makes a site other than the nearest one the largest in many units, so the measured trough and
     length differ from ``amplitude_uv`` and ``decay_um``. The parameters are therefore moved until the measured medians
     and log spreads agree. Regional amplitude differences and the class means keep their proportions.
     """
-    real_units = [m for m in (fs.unit_metrics(u, anisotropy=False) for u in fs.load_units()) if m is not None]
+    real_units = [m for m in (fs.unit_metrics(u, anisotropy=False) for u in units or fs.load_units())
+                  if m is not None]
     slope = [m["sigma_slope_ms_per_100um"] / m["trough_ms"] for m in real_units
              if m.get("sigma_slope_ms_per_100um") is not None and m.get("trough_ms")]
     length = np.asarray(window["L_exp_um"], dtype=float)
@@ -338,11 +340,12 @@ def match_class_mix(payload: dict[str, Any], window: dict[str, np.ndarray]) -> d
 
 # ---------------------------------------------------------------- orchestration
 
-def match_all(payload: dict[str, Any], window: dict[str, np.ndarray]) -> dict[str, Any]:
-    units = fs.load_units()
+def match_all(payload: dict[str, Any], window: dict[str, np.ndarray],
+              units: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    units = units or fs.load_units()
     report = {"class_mix": match_class_mix(payload, window)}
     report["footprint"] = match_footprints(payload, window, units=units)
-    report["templates"] = match_templates(payload, window)
+    report["templates"] = match_templates(payload, window, units=units)
     return report
 
 

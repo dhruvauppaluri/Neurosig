@@ -9,6 +9,11 @@ With priors that describe two shared factors (mode ``task_shared2``) the series 
 ``global`` and the region factors: held-out IBL neurons are predicted better that way (reports/simfactory/dynamics.md),
 and regions differ only in how strongly their neurons load.
 
+With mode ``task_local`` shared drive is a fast and a slow field over depth and time. Each is a sum of a part that is the
+same along the whole probe (series ``fast`` and ``slow``) and a part whose correlation falls off exponentially with
+distance. In real recordings correlation depends on distance and not on region membership
+(reports/simfactory/covariance.json).
+
 Each series draws from its own rng path keyed by name, so adding a region leaves the other series unchanged.
 """
 
@@ -27,6 +32,8 @@ from simfactory.prior_set import PriorSet
 from simfactory.seeds import SeedTree
 
 REGION_SHARED_CORRELATION = 0.3
+FIELDS = ("fast", "slow")
+KNOT_UM = 40.0                   # depth grid of the fields; a neuron takes the nearest knot
 AROUSAL_OU_WEIGHT = 0.8
 AROUSAL_PUPIL_WEIGHT = 0.6
 MIDLINE_CCF_ML = 5739.0          # CCF ml > midline is the right hemisphere (AGENTS / contracts)
@@ -37,6 +44,7 @@ MODE_SHARED = {                  # shared factors that each dynamics mode keeps 
     "region_ar1": ("global", "region"),
     "task_glm": ("global", "region", "osc", "arousal"),
     "task_shared2": ("shared", "osc", "arousal"),
+    "task_local": ("local", "osc", "arousal"),
 }
 
 
@@ -55,6 +63,20 @@ def ou_process(n: int, dt: float, tau_s: float, rng: np.random.Generator) -> np.
     y0 = rng.standard_normal()
     out, _ = lfilter([scale], [1.0, -phi], innovations, zi=[phi * y0])
     return out
+
+
+def field_process(n: int, dt: float, tau_s: float, knots: int, length_um: float, rng: np.random.Generator) -> np.ndarray:
+    """Unit-variance Gaussian field [n, knots] with correlation exp(-|lag| / tau) exp(-|distance| / length)."""
+    space, time_ = math.exp(-KNOT_UM / length_um), math.exp(-dt / tau_s)
+    x = rng.standard_normal((n, knots), dtype=np.float32)
+    x[:, 1:] *= math.sqrt(1.0 - space * space)
+    x = lfilter([1.0], [1.0, -space], x, axis=1)
+    x[1:] *= math.sqrt(1.0 - time_ * time_)
+    return lfilter([1.0], [1.0, -time_], x, axis=0).astype(np.float32)
+
+
+def nearest_knot(y_um: np.ndarray, depth_um: np.ndarray) -> np.ndarray:
+    return np.clip(np.rint((np.asarray(y_um) - depth_um[0]) / KNOT_UM), 0, depth_um.size - 1).astype(np.int64)
 
 
 def osc_process(n: int, dt: float, freq_hz: float, bandwidth_hz: float, rng: np.random.Generator) -> np.ndarray:
@@ -85,14 +107,27 @@ def zscore(x: np.ndarray) -> np.ndarray:
 
 
 def sample_latent(config: FactoryConfig, priors: PriorSet, regions: Sequence[str], behavior: Behavior,
-                  seeds: SeedTree) -> StateSeries:
+                  seeds: SeedTree, span_um: tuple[float, float] = (0.0, 3840.0)) -> StateSeries:
     dt, n, _ = grid_times(config)
     if behavior.series.n != n:
         raise ValueError(f"behaviour has {behavior.series.n} samples, latent grid needs {n}")
     tau = priors.dynamics
-    two_factors = (config.dynamics.mode or priors.latent_mode) == "task_shared2"
+    mode = config.dynamics.mode or priors.latent_mode
+    two_factors, local = mode == "task_shared2", mode == "task_local"
     values: dict[str, np.ndarray] = {}
-    if two_factors:
+    fields: dict[str, np.ndarray] = {}
+    depth = None
+    if local:
+        p = priors.local
+        if p is None:
+            raise ValueError(f"priors {priors.name!r} do not describe local fields; use another dynamics.mode")
+        depth = np.arange(math.floor(span_um[0] / KNOT_UM), math.ceil(span_um[1] / KNOT_UM) + 1) * KNOT_UM
+        for k, name in enumerate(FIELDS):
+            wide, tau_s = p["wide_fraction"][k], p["tau_s"][k]
+            values[name] = field_process(n, dt, tau_s, 1, KNOT_UM, seeds.rng("latent", name))[:, 0].astype(np.float64)
+            own = field_process(n, dt, tau_s, depth.size, p["length_um"][k], seeds.rng("latent", "field", name))
+            fields[name] = (math.sqrt(wide) * values[name][:, None] + math.sqrt(1.0 - wide) * own).astype(np.float32)
+    elif two_factors:
         for k, tau_s in enumerate(priors.shared["tau_s"], start=1):
             values[f"shared{k}"] = ou_process(n, dt, tau_s, seeds.rng("latent", f"shared{k}"))
     else:
@@ -103,13 +138,14 @@ def sample_latent(config: FactoryConfig, priors: PriorSet, regions: Sequence[str
     arousal_ou = ou_process(n, dt, tau("arousal_tau_s"), seeds.rng("latent", "arousal"))
     values["arousal"] = (AROUSAL_OU_WEIGHT * arousal_ou
                          + AROUSAL_PUPIL_WEIGHT * zscore(behavior.series.values["pupil"]))
-    common = None if two_factors else ou_process(n, dt, tau("region_tau_s"), seeds.rng("latent", "region_common"))
+    regional = not (two_factors or local)
+    common = None if not regional else ou_process(n, dt, tau("region_tau_s"), seeds.rng("latent", "region_common"))
     rho = REGION_SHARED_CORRELATION
-    for acronym in () if two_factors else sorted(set(regions)):
+    for acronym in sorted(set(regions)) if regional else ():
         own = ou_process(n, dt, tau("region_tau_s"), seeds.rng("latent", "region", acronym))
         values[f"region:{acronym}"] = math.sqrt(rho) * common + math.sqrt(1.0 - rho) * own
     units = {name: "z (unit variance)" for name in values}
-    return StateSeries(dt_s=dt, values=values, units=units)
+    return StateSeries(dt_s=dt, values=values, units=units, fields=fields, field_depth_um=depth)
 
 
 def contralateral_is_left(ccf_ml: np.ndarray | float) -> np.ndarray:
@@ -137,7 +173,8 @@ def log_rate_drive(config: FactoryConfig, neurons: NeuronTable, latent: StateSer
     dt = latent.dt_s
     sel = np.arange(len(neurons)) if ids is None else np.asarray(ids, dtype=np.int64)
     t_len, n_sel = latent.n, sel.size
-    mode = config.dynamics.mode or ("task_shared2" if "shared1" in latent.values else "task_glm")
+    mode = config.dynamics.mode or ("task_shared2" if "shared1" in latent.values else
+                                    "task_local" if latent.fields else "task_glm")
     keep = MODE_SHARED[mode]
     col = {name: neurons[name][sel] for name in ("shared1_loading", "shared2_loading", "global_loading",
                                                   "region_loading", "osc_loading", "stim_gain",
@@ -152,6 +189,10 @@ def log_rate_drive(config: FactoryConfig, neurons: NeuronTable, latent: StateSer
     if "shared" in keep:
         for name in ("shared1", "shared2"):
             drive += np.outer(latent.values[name], col[f"{name}_loading"])
+    if "local" in keep:
+        knot = nearest_knot(neurons.xyz_um[sel, 1], latent.field_depth_um)
+        for name in FIELDS:
+            drive += latent.fields[name][:, knot] * neurons[f"{name}_loading"][sel][None, :]
     if "region" in keep:
         names = sorted({neurons.region[i] for i in sel})
         region_series = np.stack([latent.values[f"region:{name}"] for name in names], axis=1)

@@ -12,6 +12,7 @@ placeholder calibrated.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cached_property
 import hashlib
 import json
 from pathlib import Path
@@ -52,6 +53,7 @@ DYNAMICS_KEYS = ("global_tau_s", "region_tau_s", "arousal_tau_s", "osc_hz", "osc
                  "movement_lag_s_sd")
 # Optional blocks of "dynamics".
 SHARED_KEYS = ("tau_s", "loading_sd", "loading_mean_ratio", "region_fraction")
+LOCAL_KEYS = ("tau_s", "loading_mean", "loading_cv", "wide_fraction", "length_um")
 PRIVATE_KEYS = ("scale", "ln_sd", "fast_fraction", "fast_tau_s", "slow_tau_s")
 BEHAVIOR_KEYS = ("trial_interval_s", "reaction_time_median_s", "reaction_time_ln_sd", "wheel_speed_peak_rad_s",
                  "movement_duration_s", "lick_rate_hz", "accuracy_by_contrast", "contrasts", "spontaneous_move_rate_hz")
@@ -136,6 +138,17 @@ class PriorSet:
         return self.payload["dynamics"].get("shared")
 
     @property
+    def local(self) -> dict[str, list[float]] | None:
+        """Fast and slow field over depth: LOCAL_KEYS, two values each (fast, slow)."""
+        return self.payload["dynamics"].get("local")
+
+    @cached_property
+    def unit_library(self) -> np.ndarray | None:
+        """Rows of real units, columns as in population.UNIT_LIBRARY_COLUMNS, or None."""
+        block = self.payload.get("unit_library")
+        return None if block is None else np.asarray(block["rows"], dtype=np.float64)
+
+    @property
     def private(self) -> dict[str, float] | None:
         """Neuron-private fluctuations with a lognormal spread over neurons and a fast and a slow part."""
         return self.payload["dynamics"].get("private")
@@ -184,6 +197,11 @@ def validate_priors(payload: dict[str, Any]) -> None:
         raise ValueError(f"latent_mode must be one of {LATENT_MODES}")
     if mode == "task_shared2" and shared is None:
         raise ValueError("latent_mode task_shared2 needs dynamics.shared")
+    local = payload["dynamics"].get("local")
+    if mode == "task_local" and local is None:
+        raise ValueError("latent_mode task_local needs dynamics.local")
+    if local is not None and any(len(local.get(k, ())) != 2 for k in LOCAL_KEYS):
+        raise ValueError(f"dynamics.local needs two values for each of {LOCAL_KEYS}")
     if shared is not None and any(len(shared.get(k, ())) != 2 for k in SHARED_KEYS):
         raise ValueError(f"dynamics.shared needs two values for each of {SHARED_KEYS}")
     if private is not None and any(private.get(k) is None for k in PRIVATE_KEYS):

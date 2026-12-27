@@ -43,6 +43,11 @@ def load_units(split: str = "calibration") -> list[dict[str, Any]]:
     windows = json.loads((REPORT_DIR / "calibration_extract.json").read_text())["splits"]["calibration"]
     probe = {r["pid"]: r["probe"] for r in windows["window_insertions"]}
     table = np.load(extract.EXTRACT_DIR / "window_units_calibration.npz", allow_pickle=True)
+    return units_of(table, pids, probe)
+
+
+def units_of(table: Any, pids: list[str], probe: dict[str, str]) -> list[dict[str, Any]]:
+    """Mean templates of the units in ``table`` (window_units_*.npz) for the given insertions."""
     units: list[dict[str, Any]] = []
     for pid in pids:
         base = RAW_IBL / pid / f"alf__{probe[pid]}__pykilosort__"

@@ -14,7 +14,7 @@ from typing import Any
 PROBES = ("linear32", "np1_32", "np1_384")
 DECAY_MODELS = ("offset_reciprocal", "line_source", "exponential")
 BEHAVIOR_MODES = ("passive", "ibl_wheel", "paw", "reach")
-LATENT_MODES = ("independent", "global_ar1", "region_ar1", "task_glm", "task_shared2")
+LATENT_MODES = ("independent", "global_ar1", "region_ar1", "task_glm", "task_shared2", "task_local")
 
 
 def _require(ok: bool, message: str) -> None:

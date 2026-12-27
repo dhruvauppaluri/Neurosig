@@ -63,6 +63,9 @@ def truth_arrays(session: VirtualSession) -> dict[str, np.ndarray]:
     }
     out.update({f"neuron_{name}": values for name, values in neurons.columns.items()})
     out.update({f"latent_{name}": values for name, values in session.latent.values.items()})
+    if session.latent.fields:
+        out["latent_field_depth_um"] = session.latent.field_depth_um
+        out.update({f"latent_field_{name}": values for name, values in session.latent.fields.items()})
     out.update({f"behavior_{name}": values for name, values in behavior.series.values.items()})
     out.update({f"trial_{name}": values for name, values in behavior.trials.items()})
     return out

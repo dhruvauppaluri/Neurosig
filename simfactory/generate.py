@@ -9,7 +9,7 @@ from simfactory.behavior import sample_behavior
 from simfactory.config import FactoryConfig
 from simfactory.contracts import VirtualSession
 from simfactory.latent import sample_latent
-from simfactory.population import sample_hash_units, sample_neurons
+from simfactory.population import recorded_span_um, sample_hash_units, sample_neurons
 from simfactory.prior_set import PriorSet, load_priors
 from simfactory.probe import place_probe
 from simfactory.recording import sample_artifacts, sample_channels, sample_drift
@@ -35,7 +35,7 @@ def generate_session(
     placement = place_probe(config, priors, seeds)
     neurons = sample_neurons(config, priors, placement, seeds)
     behavior = sample_behavior(config, priors, seeds)
-    latent = sample_latent(config, priors, sorted(set(neurons.region)), behavior, seeds)
+    latent = sample_latent(config, priors, sorted(set(neurons.region)), behavior, seeds, recorded_span_um(placement))
     return VirtualSession(
         config=config,
         seeds=seeds,

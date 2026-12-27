@@ -200,15 +200,10 @@ def private_drive(neurons: NeuronTable, n_steps: int, dt: float, seeds: SeedTree
     return out
 
 
-def generate_spikes(config: FactoryConfig, neurons: NeuronTable, latent: StateSeries, behavior: Behavior,
-                    seeds: SeedTree) -> SpikeTrains:
-    n = len(neurons)
-    h = float(config.dynamics.spike_dt_s)
-    fs = float(config.probe.sample_rate_hz)
-    empty = SpikeTrains(np.zeros(0), np.zeros(0, np.int64), np.zeros(0, np.int32), np.zeros(0))
-    if n == 0:
-        return empty
-
+def prepare(config: FactoryConfig, neurons: NeuronTable, latent: StateSeries, behavior: Behavior,
+            seeds: SeedTree) -> tuple[_Population, np.ndarray]:
+    """Everything the point process needs: parameters with solved baselines, and the log-rate drive [T, N]."""
+    n, h = len(neurons), float(config.dynamics.spike_dt_s)
     drive = log_rate_drive(config, neurons, latent, behavior).astype(np.float64)
     drive += private_drive(neurons, latent.n, latent.dt_s, seeds)
     drive_max = drive.max(axis=0)
@@ -224,7 +219,19 @@ def generate_spikes(config: FactoryConfig, neurons: NeuronTable, latent: StateSe
                       np.exp(-h / (neurons["burst_tau_ms"] / 1000.0)), neurons["adapt_gain"],
                       np.exp(-h / (neurons["adapt_tau_ms"] / 1000.0)), _refractory_steps(neurons, h),
                       coupling, float(config.dynamics.coupling_gain))
+    return pop, drive
 
+
+def generate_spikes(config: FactoryConfig, neurons: NeuronTable, latent: StateSeries, behavior: Behavior,
+                    seeds: SeedTree) -> SpikeTrains:
+    n = len(neurons)
+    h = float(config.dynamics.spike_dt_s)
+    fs = float(config.probe.sample_rate_hz)
+    empty = SpikeTrains(np.zeros(0), np.zeros(0, np.int64), np.zeros(0, np.int32), np.zeros(0))
+    if n == 0:
+        return empty
+
+    pop, drive = prepare(config, neurons, latent, behavior, seeds)
     dt = latent.dt_s
     grid_n = drive.shape[0]
 

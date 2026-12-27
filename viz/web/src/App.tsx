@@ -74,6 +74,7 @@ export function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand">Neurosig · live neural view</div>
+        <a href="/factory" style={{ fontSize: 12, color: "var(--accent)" }}>Brain Factory</a>
         <div className="banner">{session.disclaimer}</div>
         <div>{error ?? `t = ${session.t_s.toFixed(3)} s`}</div>
       </header>

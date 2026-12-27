@@ -604,7 +604,9 @@ class FactorySession:
         return {"t0": t0, "t1": t1,
                 "spikes": {"t": self._spike_time[sel].tolist(), "n": self._spike_neuron[sel].tolist()},
                 "detections": {"t": (dets["sample"][dsel] / self.fs).tolist(), "ch": dets["channel"][dsel].tolist(),
-                               "cls": ["tp" if v else "fp" for v in dets["tp"][dsel]], "k": dsel.tolist()},
+                               "cls": ["tp" if v else "fp" for v in dets["tp"][dsel]], "k": dsel.tolist(),
+                               "n": dets["neuron"][dsel].tolist(),
+                               "est_um": [row if np.isfinite(row).all() else None for row in dets["est"][dsel]]},
                 "missed": {"s": msel.tolist(), "n": self._spike_neuron[msel].tolist(),
                            "t": self._spike_time[msel].tolist()},
                 "missed_total": int(len(missed)),
@@ -723,25 +725,30 @@ class FactorySession:
         margin = int(round(0.1 * self.fs))
         sos = signal.butter(2, [300.0, 6000.0], btype="bandpass", fs=self.fs, output="sos")
         values = np.zeros((self.n_channels, bins))
-        for b in range(bins):
-            lo, hi = int(s_edges[b]), int(s_edges[b + 1])
-            if hi <= lo:
-                continue
-            if view == "filtered":
-                w0, w1 = max(0, lo - margin), min(self.n_samples, hi + margin)
+        # Contiguous blocks of about half a second: each block is rendered and filtered once, not once per bin.
+        block_samples = max(1, int(round(0.5 * self.fs)))
+        b0 = 0
+        while b0 < bins:
+            b1 = max(b0 + 1, int(np.searchsorted(s_edges, s_edges[b0] + block_samples, side="right")) - 1)
+            b1 = min(b1, bins)
+            lo, hi = int(s_edges[b0]), min(int(s_edges[b1]), self.n_samples)
+            if hi > lo:
+                w0 = max(0, lo - margin) if view == "filtered" else lo
                 with self._render_lock:
-                    block = self._trace_uv_locked(w0, w1).astype(np.float64)
-                block = signal.sosfilt(sos, block, axis=0)[lo - w0:hi - w0]
-            else:
-                with self._render_lock:
-                    block = self._trace_uv_locked(lo, hi).astype(np.float64)
-            extreme = np.take_along_axis(block, np.argmax(np.abs(block), axis=0)[None, :], axis=0)[0]
-            values[:, b] = extreme
+                    block = self._trace_uv_locked(w0, hi).astype(np.float64)
+                if view == "filtered":
+                    block = signal.sosfilt(sos, block, axis=0)
+                block = block[lo - w0:]
+                for b in range(b0, b1):
+                    part = block[int(s_edges[b]) - lo:int(s_edges[b + 1]) - lo]
+                    if len(part):
+                        values[:, b] = np.take_along_axis(part, np.argmax(np.abs(part), axis=0)[None, :], axis=0)[0]
+            b0 = b1
         return {"t0": t0, "t1": t1, "channels": self.channel_ids.tolist(),
                 "y_um": self.site_xyz[:, 1].tolist(), "bins": bins, "view": view,
                 "values_uv": _finite_or_none(values),
                 "kind": "signed extreme per bin",
-                "filter": "butterworth 2nd order 300-6000 Hz, causal over the bin with 100 ms context"
+                "filter": "butterworth 2nd order 300-6000 Hz, causal, with 100 ms context before each block"
                 if view == "filtered" else "none"}
 
     def metrics(self, t1: float | None) -> dict[str, Any]:

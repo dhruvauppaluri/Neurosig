@@ -1,6 +1,6 @@
 """Acceptance checks for the generator, with measured runtime and memory.
 
-    .venv/bin/python -m simfactory.acceptance --priors ibl_v1
+    .venv/bin/python -m simfactory.acceptance --priors ibl_v2
 writes reports/simfactory/acceptance.{json,md}.
 """
 
@@ -132,7 +132,7 @@ def markdown(r: dict[str, Any]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--priors", default="ibl_v1")
+    parser.add_argument("--priors", default="ibl_v2")
     priors = parser.parse_args().priors
     report = jsonable({
         "command": f"python -m simfactory.acceptance --priors {priors}", "priors": priors,

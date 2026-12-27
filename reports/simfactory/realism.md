@@ -28,11 +28,11 @@ and their medians are shown back-transformed. The verdict is for `ibl_v2`.
 | contralateral-stimulus coefficient | 1.96e-05 | 0.00399 | 0.00716 | 0.00255 | 0.547 | 0.293 | 0.187 | 0.276 | within mouse-to-mouse range |
 | choice coefficient | 0 | 0.00058 | -0.00132 | 0.00157 | 0.33 | 0.315 | 0.302 | 0.291 | within mouse-to-mouse range |
 | trough amplitude (uV) | 98.2 | 91.5 | 121 | 112 | 0.0922 | 0.388 | 0.285 | 0.216 | within mouse-to-mouse range |
-| trough sigma (ms) | 0.0791 | 0.135 | 0.0701 | 0.0789 | 1.87 | 0.484 | 0.2 | 0.283 | within mouse-to-mouse range |
-| trough-to-peak (ms) | 0.567 | 0.567 | 0.433 | 0.433 | 0.217 | 0.564 | 0.555 | 0.36 | mismatch |
-| repolarisation ratio | 0.334 | 0.402 | 0.343 | 0.34 | 0.462 | 0.289 | 0.279 | 0.147 | close |
-| footprint length, exponential fit (um) | 20.2 | 129 | 19.9 | 19.6 | 5.1 | 0.209 | 0.226 | 0.175 | within mouse-to-mouse range |
-| exponential footprint residual | 0.0945 | 0.0429 | 0.0162 | 0.112 | 1.07 | 1.57 | 0.305 | 0.43 | within mouse-to-mouse range |
+| trough sigma (ms) | 0.0791 | 0.135 | 0.0701 | 0.0792 | 1.87 | 0.484 | 0.206 | 0.283 | within mouse-to-mouse range |
+| trough-to-peak (ms) | 0.567 | 0.567 | 0.433 | 0.467 | 0.217 | 0.564 | 0.454 | 0.36 | within mouse-to-mouse range |
+| repolarisation ratio | 0.334 | 0.402 | 0.343 | 0.338 | 0.462 | 0.289 | 0.273 | 0.147 | close |
+| footprint length, exponential fit (um) | 20.2 | 129 | 19.9 | 19.6 | 5.1 | 0.209 | 0.227 | 0.175 | within mouse-to-mouse range |
+| exponential footprint residual | 0.0945 | 0.0429 | 0.0162 | 0.112 | 1.07 | 1.57 | 0.306 | 0.43 | within mouse-to-mouse range |
 
 ## Spread over units
 
@@ -53,11 +53,11 @@ and their medians are shown back-transformed. The verdict is for `ibl_v2`.
 | contralateral-stimulus coefficient | -0.112 / 1.96e-05 / 0.267 | -0.128 / -0.000186 / 0.197 | -0.058 / 0.00399 / 0.0787 | -0.0954 / 0.00716 / 0.149 | -0.119 / 0.00255 / 0.203 |
 | choice coefficient | -0.0713 / 0 / 0.126 | -0.0983 / -2.19e-05 / 0.094 | -0.0694 / 0.00058 / 0.0681 | -0.0931 / -0.00132 / 0.0816 | -0.0937 / 0.00157 / 0.0754 |
 | trough amplitude (uV) | 51.2 / 98.2 / 173 | 47.8 / 106 / 224 | 51.2 / 91.5 / 162 | 60.6 / 121 / 252 | 52.8 / 112 / 254 |
-| trough sigma (ms) | 0.055 / 0.0791 / 0.11 | 0.045 / 0.0734 / 0.105 | 0.0708 / 0.135 / 0.177 | 0.0417 / 0.0701 / 0.0965 | 0.0462 / 0.0789 / 0.112 |
-| trough-to-peak (ms) | 0.297 / 0.567 / 0.7 | 0.2 / 0.5 / 0.7 | 0.267 / 0.567 / 0.7 | 0.2 / 0.433 / 0.667 | 0.2 / 0.433 / 0.667 |
-| repolarisation ratio | 0.212 / 0.334 / 0.522 | 0.199 / 0.326 / 0.558 | 0.241 / 0.402 / 0.669 | 0.154 / 0.343 / 0.612 | 0.152 / 0.34 / 0.609 |
-| footprint length, exponential fit (um) | 12.9 / 20.2 / 27.7 | 11.6 / 19.7 / 30.1 | 99.4 / 129 / 175 | 11.3 / 19.9 / 28.5 | 9.5 / 19.6 / 29.3 |
-| exponential footprint residual | 0.0548 / 0.0945 / 0.187 | 0.0642 / 0.114 / 0.233 | 0.0274 / 0.0429 / 0.0708 | 0.00651 / 0.0162 / 0.0269 | 0.0513 / 0.112 / 0.217 |
+| trough sigma (ms) | 0.055 / 0.0791 / 0.11 | 0.045 / 0.0734 / 0.105 | 0.0708 / 0.135 / 0.177 | 0.0417 / 0.0701 / 0.0965 | 0.0462 / 0.0792 / 0.113 |
+| trough-to-peak (ms) | 0.297 / 0.567 / 0.7 | 0.2 / 0.5 / 0.7 | 0.267 / 0.567 / 0.7 | 0.2 / 0.433 / 0.667 | 0.2 / 0.467 / 0.7 |
+| repolarisation ratio | 0.212 / 0.334 / 0.522 | 0.199 / 0.326 / 0.558 | 0.241 / 0.402 / 0.669 | 0.154 / 0.343 / 0.612 | 0.152 / 0.338 / 0.606 |
+| footprint length, exponential fit (um) | 12.9 / 20.2 / 27.7 | 11.6 / 19.7 / 30.1 | 99.4 / 129 / 175 | 11.3 / 19.9 / 28.5 | 9.49 / 19.6 / 29.3 |
+| exponential footprint residual | 0.0548 / 0.0945 / 0.187 | 0.0642 / 0.114 / 0.233 | 0.0274 / 0.0429 / 0.0708 | 0.00651 / 0.0162 / 0.0269 | 0.0512 / 0.112 / 0.217 |
 
 ## Per-session statistics
 
@@ -80,7 +80,7 @@ Median [min, max] over sessions.
 |---|---|---|---|---|---|
 | MAD noise after CAR (uV) | 12.5 [11.9, 14.6] | 12.9 [11.4, 33.4] | 11.4 [9.52, 15] | 16.3 [12, 26.8] | 16.4 [12, 26.8] |
 | MAD noise, no CAR (uV) | 13.4 [13.1, 17.5] | 16.9 [13.5, 47] | 11.4 [9.43, 15.1] | 18.6 [12.9, 40.2] | 18.7 [12.9, 40.3] |
-| channel correlation near 30 um, CAR | 0.343 [0.269, 0.546] | 0.417 [0.312, 0.739] | 0.643 [0.412, 0.731] | 0.427 [0.404, 0.477] | 0.433 [0.404, 0.471] |
+| channel correlation near 30 um, CAR | 0.343 [0.269, 0.546] | 0.417 [0.312, 0.739] | 0.643 [0.412, 0.731] | 0.427 [0.404, 0.477] | 0.433 [0.403, 0.471] |
 | channel correlation near 100 um, CAR | 0.112 [0.0881, 0.281] | 0.116 [0.0826, 0.282] | 0.385 [0.21, 0.465] | 0.112 [0.109, 0.12] | 0.117 [0.113, 0.122] |
 | channel correlation near 300 um, no CAR | 0.21 [0.135, 0.513] | 0.354 [0.0715, 0.962] | 0.00558 [0.00208, 0.0242] | 0.145 [0.0264, 0.578] | 0.145 [0.0269, 0.559] |
-| noise PSD ratio, lowest to highest band | 11.1 [5.32, 25.1] | 14.4 [11.6, 88.4] | 16.7 [6.18, 23.9] | 15.7 [14.5, 18.6] | 16.5 [14.9, 19.7] |
+| noise PSD ratio, lowest to highest band | 11.1 [5.32, 25.1] | 14.4 [11.6, 88.4] | 16.7 [6.18, 23.9] | 15.7 [14.5, 18.6] | 16.6 [14.9, 20] |

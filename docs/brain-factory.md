@@ -91,6 +91,16 @@ Follow-up 3 adds an optional kinematics behavior path. The default generator sta
 
 The kinematics generator writes preparatory and movement latent states that drive spikes before the delayed wheel and paw traces. IBL wheel fits stay in rad/s. Steinmetz wheel conversion is applied and recorded separately. Monkey MC_Maze and Area2_Bump reaching data, when loaded, stay separate from mouse waveform and noise priors. See `.neurosig-bf-4/builder-report.md`.
 
+## Adversarial stress tests
+
+Follow-up 4 adds a stress-test suite under `edge/simfactory/stress/`. The default generator path does not read stress controls. Enable them with `FactoryConfig.extra["stress"]` and `"enabled": true`.
+
+```sh
+/workspace/exec-infra/worktrees/r2d2-neurosig-bf-2/.venv/bin/python -m edge.simfactory.stress --out .neurosig-bf-5
+```
+
+The suite sweeps declared factors one at a time, plus three declared combinations, on seeds 21, 5, and 11. It reuses `detect_real` with `frozen_real_detector`, `AmplitudeLocalizer` with baseline subtraction and a spike-free null control, and factory `ridge_decode`. Synthetic scores are simulator-dependent. Synthetic localization error is error against simulator ground truth only. Breaking-point thresholds are evaluation rules declared before the run. See `.neurosig-bf-5/builder-report.md`.
+
 ## Assumptions that still need real-data calibration
 
 Any field whose `quantity_status` is still `placeholder`, including channel covariance, gain/offset, artifact rates, excitatory fraction, pose, and factory wheel-gain mapping. Latent-factor mapping to firing rates is unchanged from slice 1.

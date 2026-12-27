@@ -43,6 +43,11 @@ def sample_channel_state(
     n_channels: int,
     prior: RecordingPrior,
     enabled: bool,
+    *,
+    dead_channel_fraction: float | None = None,
+    noisy_channel_fraction: float | None = None,
+    gain_std: float | None = None,
+    offset_uv_std: float | None = None,
 ) -> ChannelState:
     dead = np.zeros(n_channels, dtype=bool)
     noisy = np.zeros(n_channels, dtype=bool)
@@ -50,16 +55,26 @@ def sample_channel_state(
     offset = np.zeros(n_channels, dtype=np.float64)
     if not enabled:
         return ChannelState(dead, noisy, gain, offset)
-    n_dead = int(round(prior.dead_channel_fraction * n_channels))
-    n_noisy = int(round(prior.noisy_channel_fraction * n_channels))
+    dead_fraction = (
+        prior.dead_channel_fraction if dead_channel_fraction is None else float(dead_channel_fraction)
+    )
+    noisy_fraction = (
+        prior.noisy_channel_fraction
+        if noisy_channel_fraction is None
+        else float(noisy_channel_fraction)
+    )
+    gain_scale = prior.gain_std if gain_std is None else float(gain_std)
+    offset_scale = prior.offset_uv_std if offset_uv_std is None else float(offset_uv_std)
+    n_dead = int(round(dead_fraction * n_channels))
+    n_noisy = int(round(noisy_fraction * n_channels))
     if n_dead:
         dead[rng.choice(n_channels, size=min(n_dead, n_channels), replace=False)] = True
     live = np.flatnonzero(~dead)
     if n_noisy and live.size:
         pick = rng.choice(live, size=min(n_noisy, live.size), replace=False)
         noisy[pick] = True
-    gain = 1.0 + rng.normal(0.0, prior.gain_std, size=n_channels)
-    offset = rng.normal(0.0, prior.offset_uv_std, size=n_channels)
+    gain = 1.0 + rng.normal(0.0, gain_scale, size=n_channels)
+    offset = rng.normal(0.0, offset_scale, size=n_channels)
     gain[dead] = 0.0
     return ChannelState(dead, noisy, gain, offset)
 
@@ -95,15 +110,27 @@ def drift_trajectory_um(
     sample_rate_hz: float,
     prior: RecordingPrior,
     enabled: bool,
+    speed_um_per_s: float | None = None,
+    direction: float | None = None,
+    wobble_um: float | None = None,
 ) -> np.ndarray:
     """Axial neuron-versus-probe drift in micrometers, one value per sample."""
     t = np.arange(n_samples, dtype=np.float64) / float(sample_rate_hz)
     if not enabled:
         return np.zeros(n_samples, dtype=np.float64)
-    direction = 1.0 if rng.random() < 0.5 else -1.0
-    speed = direction * prior.drift_um_per_s * float(rng.uniform(0.5, 1.5))
+    sampled_direction = 1.0 if rng.random() < 0.5 else -1.0
+    sampled_speed = sampled_direction * prior.drift_um_per_s * float(rng.uniform(0.5, 1.5))
     wobble_phase = float(rng.uniform(0.0, 2.0 * np.pi))
-    wobble = prior.drift_wobble_um * np.sin(2.0 * np.pi * 0.7 * t + wobble_phase)
+    if direction is None and speed_um_per_s is None:
+        speed = sampled_speed
+    else:
+        sign = sampled_direction if direction is None else (1.0 if float(direction) >= 0 else -1.0)
+        magnitude = (
+            abs(sampled_speed) if speed_um_per_s is None else abs(float(speed_um_per_s))
+        )
+        speed = sign * magnitude
+    wobble_amp = prior.drift_wobble_um if wobble_um is None else float(wobble_um)
+    wobble = wobble_amp * np.sin(2.0 * np.pi * 0.7 * t + wobble_phase)
     return speed * t + wobble
 
 

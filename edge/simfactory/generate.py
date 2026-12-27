@@ -25,6 +25,14 @@ from edge.simfactory.render import (
 from edge.simfactory.seeds import derive_seeds, rng_for
 from edge.simfactory.session import GeneratedSession
 from edge.simfactory.spikes import COUPLING_NOTE, default_latent_drive, generate_spikes
+from edge.simfactory.stress.controls import (
+    apply_overlap_stress,
+    apply_population_stress,
+    channel_overrides,
+    drift_overrides,
+    recording_prior_for_stress,
+    stress_settings,
+)
 
 
 def _drive_for_model(model: str):
@@ -106,6 +114,9 @@ def generate_session(
         n_background_units=config.n_background_units,
         region_weights=config.extra.get("region_weights"),
     )
+    stress = stress_settings(config.extra)
+    if stress is not None:
+        neurons = apply_population_stress(neurons, stress)
     dynamics_model = str(config.extra.get("dynamics_model") or "existing_generator")
     dynamics_fit = config.extra.get("dynamics_fit")
     behavior_model = str(config.extra.get("behavior_model") or "placeholder")
@@ -149,23 +160,39 @@ def generate_session(
         sample_rate_hz=config.sample_rate_hz,
         drive_fn=drive_fn,
     )
+    if stress is not None:
+        spikes = apply_overlap_stress(
+            spikes,
+            stress,
+            duration_s=config.duration_s,
+            sample_rate_hz=config.sample_rate_hz,
+            spike_seed=seeds.spikes,
+        )
+    recording_prior = priors.recording
+    if stress is not None:
+        recording_prior = recording_prior_for_stress(recording_prior, stress)
     artifact_rng = rng_for(seeds.artifacts)
     channels = sample_channel_state(
-        artifact_rng, array.n_channels, priors.recording, config.channel_defects
+        artifact_rng,
+        array.n_channels,
+        recording_prior,
+        config.channel_defects,
+        **channel_overrides(stress),
     )
     artifacts = sample_artifacts(
         artifact_rng,
         n_samples=config.n_samples,
         sample_rate_hz=config.sample_rate_hz,
-        prior=priors.recording,
+        prior=recording_prior,
         enabled=config.common_mode_artifacts,
     )
     drift = drift_trajectory_um(
         rng_for(seeds.probe),
         n_samples=config.n_samples,
         sample_rate_hz=config.sample_rate_hz,
-        prior=priors.recording,
+        prior=recording_prior,
         enabled=config.drift,
+        **drift_overrides(stress),
     )
     # Probe seed is reused for drift after geometry metadata so a probe-only
     # override changes insertion metadata and drift together.
@@ -178,7 +205,7 @@ def generate_session(
         channels=channels,
         artifacts=artifacts,
         noise_seed=seeds.noise,
-        recording_prior=priors.recording,
+        recording_prior=recording_prior,
         out=trace_out,
     )
 
@@ -192,6 +219,7 @@ def generate_session(
         "coupling": COUPLING_NOTE,
         "dynamics_model": dynamics_model,
         "behavior_model": behavior_model,
+        "stress": None if stress is None else dict(stress),
         "amplitude_model": config.amplitude_model,
         "forward_model": (
             "Quasi-static gains from edge.forward.predicted_amplitude_patterns; "

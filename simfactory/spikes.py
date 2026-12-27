@@ -24,7 +24,7 @@ import scipy.sparse as sp
 
 from simfactory.config import FactoryConfig
 from simfactory.contracts import Behavior, NeuronTable, SpikeTrains, StateSeries
-from simfactory.latent import log_rate_drive, ou_process
+from simfactory.latent import log_rate_drive, nearest_knot, ou_process
 from simfactory.seeds import SeedTree
 
 LOG_MAX_RATE = math.log(400.0)
@@ -35,6 +35,7 @@ CALIBRATION_ITERATIONS = 3
 CORRECTION_LIMIT = 4.0
 RESPONSE_LEVELS_HZ = (1.0, 3.0, 8.0, 16.0, 30.0, 55.0, 100.0, 180.0, 300.0, 400.0)
 RESPONSE_S = 4.0
+RESPONSE_FAST_S = 8.0
 RESPONSE_POINTS = 4000
 COUPLING_TAU_S = 0.01
 PRIVATE_TAU_S = 5.0                  # used when the priors give no time constant for private fluctuations
@@ -139,9 +140,30 @@ def _calibrate_correction(target_hz: np.ndarray, neurons: NeuronTable, h: float,
     return correction
 
 
+def interpolate(drive: np.ndarray, b0: int, length: int, h: float, dt: float) -> np.ndarray:
+    """Drive [T, N] on the grid ``dt`` at point-process steps b0 .. b0 + length - 1."""
+    grid_pos = np.arange(b0, b0 + length) * h / dt
+    i0 = np.minimum(np.floor(grid_pos).astype(np.int64), drive.shape[0] - 2)
+    frac = np.clip(grid_pos - i0, 0.0, 1.0)[:, None]
+    return drive[i0] * (1.0 - frac) + drive[i0 + 1] * frac
+
+
+def log_mean_exp(drive: np.ndarray, h: float, dt: float) -> np.ndarray:
+    """Log of the mean rate factor over all point-process steps. Interpolation makes a fast drive smoother than its grid."""
+    fractions, total = np.arange(0.0, 1.0 - 1e-9, h / dt), 0.0
+    for f in fractions:
+        total = total + np.mean(np.exp(drive[:-1] * (1.0 - f) + drive[1:] * f), axis=0)
+    return np.log(total / fractions.size)
+
+
 def response_curve(neurons: NeuronTable | dict[str, np.ndarray], h: float,
-                   rng_block: Callable[[int], np.random.Generator]) -> np.ndarray:
+                   rng_block: Callable[[int], np.random.Generator], fast: np.ndarray | None = None,
+                   grid_dt_s: float = 0.005) -> np.ndarray:
     """Coefficients [3, N] of ln(realised / nominal rate) against ln(1 + r / 10 Hz), from runs at constant rates.
+
+    ``fast`` [T, N] is a log-rate drive with time constants near those of the spike history. It is then part of the runs,
+    normalised so that the nominal rate stays the mean rate, and the curve applies to the remaining slow drive. Spikes then
+    cluster at any mean rate, so the curve gets a fourth coefficient, its value at r = 0.
 
     The curve passes through zero at r = 0, where refractoriness, bursts and adaptation have nothing to act on.
     """
@@ -151,12 +173,20 @@ def response_curve(neurons: NeuronTable | dict[str, np.ndarray], h: float,
                       _tile(np.exp(-h / (neurons["burst_tau_ms"] / 1000.0)), levels), _tile(neurons["adapt_gain"], levels),
                       _tile(np.exp(-h / (neurons["adapt_tau_ms"] / 1000.0)), levels),
                       _tile(_refractory_steps(neurons, h), levels), None, 0.0)
-    _, neuron, _ = _simulate(pop, h, int(round(RESPONSE_S / h)), lambda start, length: np.zeros((length, n * levels)),
-                             rng_block)
+    seconds = RESPONSE_S
+    block = lambda start, length: np.zeros((length, n * levels))  # noqa: E731
+    if fast is not None:
+        seconds = min(RESPONSE_FAST_S, (fast.shape[0] - 1) * grid_dt_s)
+        part = fast[: int(math.ceil(seconds / grid_dt_s)) + 1]
+        part = part - log_mean_exp(part, h, grid_dt_s)
+        block = lambda start, length: np.tile(interpolate(part, start, length, h, grid_dt_s), (1, levels))  # noqa: E731
+    _, neuron, _ = _simulate(pop, h, int(round(seconds / h)), block, rng_block)
     counts = np.bincount(neuron, minlength=n * levels).reshape(levels, n)
-    gain = np.log((counts + 1.0) / (np.asarray(RESPONSE_LEVELS_HZ)[:, None] * RESPONSE_S + 1.0))
-    basis = _response_basis(np.asarray(RESPONSE_LEVELS_HZ))                          # [levels, 3]
-    normal = np.einsum("li,ln,lj->nij", basis, counts + 1.0, basis) + 1e-3 * np.eye(3)
+    gain = np.log((counts + 1.0) / (np.asarray(RESPONSE_LEVELS_HZ)[:, None] * seconds + 1.0))
+    basis = _response_basis(np.asarray(RESPONSE_LEVELS_HZ))                          # [levels, 3 or 4]
+    if fast is not None:
+        basis = np.column_stack([basis, np.ones(levels)])
+    normal = np.einsum("li,ln,lj->nij", basis, counts + 1.0, basis) + 1e-3 * np.eye(basis.shape[1])
     return np.linalg.solve(normal, np.einsum("li,ln,ln->ni", basis, counts + 1.0, gain)[:, :, None])[:, :, 0].T
 
 
@@ -172,13 +202,14 @@ def solve_baseline(target_hz: np.ndarray, drive: np.ndarray, curve: np.ndarray) 
     """
     points = drive[np.linspace(0, drive.shape[0] - 1, min(drive.shape[0], RESPONSE_POINTS)).astype(np.int64)]
     base = np.log(target_hz)
+    offset = curve[3] if curve.shape[0] == 4 else 0.0
     shift = np.log(np.mean(np.exp(points - points.max(axis=0)), axis=0)) + points.max(axis=0)
     low, high = base - shift - CORRECTION_LIMIT, base - shift + CORRECTION_LIMIT
     for _ in range(40):
         middle = 0.5 * (low + high)
         log_rate = np.minimum(middle + points, LOG_MAX_RATE)
         u = np.log1p(np.exp(log_rate) / 10.0)
-        mean = np.exp(log_rate + u * (curve[0] + u * (curve[1] + u * curve[2]))).mean(axis=0)
+        mean = np.exp(log_rate + offset + u * (curve[0] + u * (curve[1] + u * curve[2]))).mean(axis=0)
         low, high = np.where(mean < target_hz, middle, low), np.where(mean < target_hz, high, middle)
     return 0.5 * (low + high)
 
@@ -187,11 +218,14 @@ def _refractory_steps(neurons: NeuronTable | dict[str, np.ndarray], h: float) ->
     return (np.ceil(neurons["refractory_ms"] / 1000.0 / h - 1e-9) + 1).astype(np.int64)
 
 
-def private_drive(neurons: NeuronTable, n_steps: int, dt: float, seeds: SeedTree) -> np.ndarray:
-    """Log-rate fluctuation of each neuron that no other neuron shares, [T, N]. Not a latent factor."""
+def private_drive(neurons: NeuronTable, n_steps: int, dt: float, seeds: SeedTree, slow: bool = True) -> np.ndarray:
+    """Log-rate fluctuation of each neuron that no other neuron shares, [T, N]. Not a latent factor.
+
+    ``slow=False`` gives the fast part alone.
+    """
     out = np.zeros((n_steps, len(neurons)))
     slow_tau = np.where(neurons["private_slow_tau_s"] > 0, neurons["private_slow_tau_s"], PRIVATE_TAU_S)
-    for i in np.flatnonzero(neurons["private_loading"] > 0):
+    for i in np.flatnonzero(neurons["private_loading"] > 0) if slow else ():
         out[:, i] = neurons["private_loading"][i] * ou_process(n_steps, dt, slow_tau[i],
                                                                seeds.rng("spikes", "private", int(i)))
     for i in np.flatnonzero(neurons["private_fast_loading"] > 0):
@@ -209,7 +243,12 @@ def prepare(config: FactoryConfig, neurons: NeuronTable, latent: StateSeries, be
     drive_max = drive.max(axis=0)
     normaliser = drive_max + np.log(np.mean(np.exp(drive - drive_max), axis=0))
     target = float(config.population.rate_scale) * np.asarray(neurons["base_rate_hz"], dtype=np.float64)
-    if "private_slow_tau_s" in neurons.columns:
+    if latent.fields:
+        fast = latent.fields["fast"][:, nearest_knot(neurons.xyz_um[:, 1], latent.field_depth_um)] \
+            * neurons["fast_loading"] + private_drive(neurons, latent.n, latent.dt_s, seeds, slow=False)
+        curve = response_curve(neurons, h, lambda k: seeds.rng("spikes", "response", k), fast, latent.dt_s)
+        log_mu = solve_baseline(target, drive - fast, curve) - log_mean_exp(fast, h, latent.dt_s)
+    elif "private_slow_tau_s" in neurons.columns:
         log_mu = solve_baseline(target, drive, response_curve(
             neurons, h, lambda k: seeds.rng("spikes", "response", k)))
     else:
@@ -232,17 +271,8 @@ def generate_spikes(config: FactoryConfig, neurons: NeuronTable, latent: StateSe
         return empty
 
     pop, drive = prepare(config, neurons, latent, behavior, seeds)
-    dt = latent.dt_s
-    grid_n = drive.shape[0]
-
-    def drive_block(b0: int, length: int) -> np.ndarray:
-        grid_pos = np.arange(b0, b0 + length) * h / dt
-        i0 = np.minimum(np.floor(grid_pos).astype(np.int64), grid_n - 2)
-        frac = np.clip(grid_pos - i0, 0.0, 1.0)[:, None]
-        return drive[i0] * (1.0 - frac) + drive[i0 + 1] * frac
-
     n_steps = int(math.ceil(round(config.duration_s / h, 9)))
-    step, neuron, jitter = _simulate(pop, h, n_steps, drive_block,
+    step, neuron, jitter = _simulate(pop, h, n_steps, lambda b0, length: interpolate(drive, b0, length, h, latent.dt_s),
                                      lambda k: seeds.rng("spikes", "block", k))
     times = (step + jitter) * h
     sample = np.rint(times * fs).astype(np.int64)

@@ -61,6 +61,26 @@ class FieldTests(unittest.TestCase):
         self.assertIn("latent_field_fast", truth_arrays(a))
         self.assertNotIn("global", a.latent.values)
 
+    def test_state_factor_has_loadings_of_both_signs(self) -> None:
+        s = session(payload(state_tau_s=3.0, state_loading_sd=0.4))
+        self.assertIn("state", s.latent.values)
+        self.assertLess(s.neurons["state_loading"].min(), 0.0)
+        self.assertGreater(s.neurons["state_loading"].max(), 0.0)
+        np.testing.assert_array_equal(s.latent.fields["slow"], session(payload()).latent.fields["slow"])
+
+    def test_private_fluctuations_can_shrink_with_rate(self) -> None:
+        body, plain = payload(), payload()
+        body["dynamics"]["private"]["rate_slope"] = 0.5
+        a, b = (session(p).neurons for p in (body, plain))
+        free = (a["private_loading"] < 0.5) & (b["private_loading"] < 0.5)      # away from the common upper limit
+        np.testing.assert_allclose((a["private_loading"] / b["private_loading"])[free],
+                                   (a["base_rate_hz"][free] / 3.0) ** -0.5, rtol=1e-9)
+
+    def test_rate_floor_can_be_lowered(self) -> None:
+        body = payload()
+        body["session"]["rate_floor_hz"] = 0.005
+        self.assertLess(session(body, **{"probe.kind": "np1_384"}).neurons["base_rate_hz"].min(), 0.05)
+
     def test_shared_gain_zero_removes_the_fields(self) -> None:
         s = session(payload(), **{"dynamics.shared_gain": 0.0})
         self.assertFalse(np.any(s.neurons["fast_loading"]) or np.any(s.neurons["slow_loading"]))
@@ -93,6 +113,21 @@ class CovarianceTests(unittest.TestCase):
         cov = C.pooled([out])[1, 0]
         self.assertAlmostEqual(cov[0], np.exp(0.16) - 1.0, delta=0.05)
         self.assertLess(abs(cov[-1]), 0.05)
+
+    def test_signed_sharing_sees_loadings_that_cancel_in_the_mean(self) -> None:
+        rng = np.random.default_rng(7)
+        n, dt = 60000, 0.005
+        shared = field_process(n, dt, 2.0, 1, KNOT_UM, rng)[:, 0]
+        def trains(gain: float) -> list[np.ndarray]:
+            out = []
+            for k in range(20):
+                hit = np.flatnonzero(rng.random(n) < 8.0 * np.exp((-1) ** k * gain * shared) * dt)
+                out.append((hit + rng.random(hit.size)) * dt)
+            return out
+        y = np.linspace(0, 3000, 20)
+        with_state, without = (C.signed_sharing(trains(g), y, 300.0, 1.0) for g in (0.4, 0.0))
+        self.assertGreater(with_state[1] / with_state[3], 0.05)
+        self.assertLess(abs(without[1] / without[3]), 0.005)
 
     def test_independent_trains_give_zero(self) -> None:
         rng = np.random.default_rng(6)

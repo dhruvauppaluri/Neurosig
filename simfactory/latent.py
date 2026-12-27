@@ -11,7 +11,8 @@ and regions differ only in how strongly their neurons load.
 
 With mode ``task_local`` shared drive is a fast and a slow field over depth and time. Each is a sum of a part that is the
 same along the whole probe (series ``fast`` and ``slow``) and a part whose correlation falls off exponentially with
-distance. In real recordings correlation depends on distance and not on region membership
+distance. An optional third factor, ``state``, is slow and probe-wide with loadings of either sign: it leaves the mean
+correlation at zero but gives units a common slow component. In real recordings correlation depends on distance and not on region membership
 (reports/simfactory/covariance.json).
 
 Each series draws from its own rng path keyed by name, so adding a region leaves the other series unchanged.
@@ -127,6 +128,8 @@ def sample_latent(config: FactoryConfig, priors: PriorSet, regions: Sequence[str
             values[name] = field_process(n, dt, tau_s, 1, KNOT_UM, seeds.rng("latent", name))[:, 0].astype(np.float64)
             own = field_process(n, dt, tau_s, depth.size, p["length_um"][k], seeds.rng("latent", "field", name))
             fields[name] = (math.sqrt(wide) * values[name][:, None] + math.sqrt(1.0 - wide) * own).astype(np.float32)
+        if p.get("state_loading_sd"):
+            values["state"] = ou_process(n, dt, p["state_tau_s"], seeds.rng("latent", "state"))
     elif two_factors:
         for k, tau_s in enumerate(priors.shared["tau_s"], start=1):
             values[f"shared{k}"] = ou_process(n, dt, tau_s, seeds.rng("latent", f"shared{k}"))
@@ -193,6 +196,8 @@ def log_rate_drive(config: FactoryConfig, neurons: NeuronTable, latent: StateSer
         knot = nearest_knot(neurons.xyz_um[sel, 1], latent.field_depth_um)
         for name in FIELDS:
             drive += latent.fields[name][:, knot] * neurons[f"{name}_loading"][sel][None, :]
+        if "state" in latent.values:
+            drive += np.outer(latent.values["state"], neurons["state_loading"][sel])
     if "region" in keep:
         names = sorted({neurons.region[i] for i in sel})
         region_series = np.stack([latent.values[f"region:{name}"] for name in names], axis=1)

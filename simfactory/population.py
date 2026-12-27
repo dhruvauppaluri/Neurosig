@@ -39,6 +39,7 @@ SHAPE_NOT_SHRUNK = ("decay_um",)        # template_similarity leaves the length 
 STIM_IPSI_RATIO = 0.3
 SHARED_LOADINGS = ("shared1_loading", "shared2_loading")
 PRIVATE_SCALE_MAX = 2.5
+PRIVATE_RATE_HZ = 3.0                   # rate at which private.scale applies when private.rate_slope is set
 LATENT_LOADINGS = ("global_loading", "region_loading", "osc_loading", "arousal_gain")
 TASK_GAINS = ("stim_gain", "stim_ipsi_gain", "choice_gain", "movement_gain", "movement_dir_gain", "lick_gain",
               "reward_gain")
@@ -123,7 +124,8 @@ def _firing_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str]
     refractory = priors.session("refractory_ms") * np.exp(
         rng("refractory_ms").normal(0.0, priors.history_spread("refractory_ln_sd", REFRACTORY_LN_SD), n))
     out = {
-        "base_rate_hz": np.clip(10.0 ** (log10_rate + shift + session_shift), *RATE_CLIP_HZ),
+        "base_rate_hz": np.clip(10.0 ** (log10_rate + shift + session_shift),
+                                priors.history_spread("rate_floor_hz", RATE_CLIP_HZ[0]), RATE_CLIP_HZ[1]),
         "refractory_ms": np.clip(refractory, *REFRACTORY_CLIP_MS),
         "burst_gain": _gamma_gain(rng("burst_gain"), priors.region_value(region, "burst_gain_mean"), narrow,
                                   priors.history_spread("burst_gamma_shape", GAIN_GAMMA_SHAPE)),
@@ -236,17 +238,23 @@ def _field_loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callabl
     if (config.dynamics.mode or priors.latent_mode) != "task_local" or priors.local is None:
         return {}
     p = priors.local
-    return {f"{name}_loading": config.dynamics.shared_gain * p["loading_mean"][k]
-            * (1.0 + p["loading_cv"][k] * rng(f"{name}_loading").standard_normal(n))
-            for k, name in enumerate(("fast", "slow"))}
+    out = {f"{name}_loading": config.dynamics.shared_gain * p["loading_mean"][k]
+           * (1.0 + p["loading_cv"][k] * rng(f"{name}_loading").standard_normal(n))
+           for k, name in enumerate(("fast", "slow"))}
+    if p.get("state_loading_sd"):
+        out["state_loading"] = config.dynamics.shared_gain * p["state_loading_sd"] * rng("state_loading").standard_normal(n)
+    return out
 
 
-def _private_columns(priors: PriorSet, rng: Callable[[str], np.random.Generator], n: int) -> dict[str, np.ndarray]:
+def _private_columns(priors: PriorSet, rng: Callable[[str], np.random.Generator], n: int,
+                     rate_hz: np.ndarray) -> dict[str, np.ndarray]:
     private = priors.private
     if private is None:
         return {}
-    scale = np.minimum(private["scale"] * np.exp(private["ln_sd"] * rng("private_scale").standard_normal(n)),
-                       PRIVATE_SCALE_MAX)
+    scale = private["scale"] * np.exp(private["ln_sd"] * rng("private_scale").standard_normal(n))
+    if private.get("rate_slope"):          # units with low rates fluctuate more
+        scale = scale * (rate_hz / PRIVATE_RATE_HZ) ** -private["rate_slope"]
+    scale = np.minimum(scale, PRIVATE_SCALE_MAX)
     return {"private_loading": scale * np.sqrt(1.0 - private["fast_fraction"]),
             "private_fast_loading": scale * np.sqrt(private["fast_fraction"]),
             "private_fast_tau_s": np.full(n, float(private["fast_tau_s"])),
@@ -273,7 +281,7 @@ def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, inde
     block.update(_loading_columns(config, priors, rng, region, n))
     block.update(_shared_columns(config, priors, seeds, rng, region, n))
     block.update(_field_loading_columns(config, priors, rng, n))
-    block.update(_private_columns(priors, rng, n))
+    block.update(_private_columns(priors, rng, n, block["base_rate_hz"]))
     block.update(motor_columns(config, rng, n))
     return block
 

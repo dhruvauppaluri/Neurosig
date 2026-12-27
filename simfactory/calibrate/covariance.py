@@ -47,6 +47,32 @@ def covariance_sums(trains: list[np.ndarray], y_um: np.ndarray, region: np.ndarr
     return {"pair": pair, "weight": weight, "auto": auto, "rate": rate}
 
 
+def signed_sharing(trains: list[np.ndarray], y_um: np.ndarray, duration_s: float, bin_s: float,
+                   block_s: float = 50.0) -> np.ndarray:
+    """Mean squared correlation of pairs nearer and farther than 200 um, free of sampling noise.
+
+    Loadings of either sign cancel in a mean correlation, not in a mean square. The square is estimated as the product
+    of the correlations in odd and in even blocks, so independent units give zero on average. Rates are centred
+    within blocks. Returns weighted sums and weights: [near sum, far sum, near pairs, far pairs].
+    """
+    keep = [i for i, t in enumerate(trains) if t.size >= MIN_RATE_HZ * duration_s]
+    per, blocks = int(round(block_s / bin_s)), int(duration_s // block_s)
+    if len(keep) < 2 or blocks < 2:
+        return np.zeros(4)
+    x = np.stack([np.histogram(trains[i], per * blocks, (0.0, per * blocks * bin_s))[0] for i in keep]).astype(float)
+    x = np.sqrt(x).reshape(len(keep), blocks, per)
+    x -= x.mean(axis=2, keepdims=True)
+    r = []
+    for part in (x[:, ::2], x[:, 1::2]):
+        flat = part.reshape(len(keep), -1)
+        flat = flat / np.maximum(np.linalg.norm(flat, axis=1, keepdims=True), 1e-9)
+        r.append(flat @ flat.T)
+    i, j = np.triu_indices(len(keep), 1)
+    y = np.asarray(y_um)[keep]
+    near, value = np.abs(y[i] - y[j]) < 200.0, (r[0] * r[1])[i, j]
+    return np.array([value[near].sum(), value[~near].sum(), near.sum(), (~near).sum()], float)
+
+
 def pooled(parts: list[dict[str, np.ndarray]]) -> np.ndarray:
     """Mean covariance [same region?, distance bin, lag] over sessions."""
     total = np.sum([p["weight"] for p in parts], axis=0)

@@ -56,6 +56,7 @@ OPTIONAL_COLUMNS: dict[str, str] = {
     "shared2_loading": "log-rate per unit of shared factor 2",
     "fast_loading": "log-rate per unit of the fast field at the neuron's depth (mode task_local)",
     "slow_loading": "log-rate per unit of the slow field at the neuron's depth (mode task_local)",
+    "state_loading": "log-rate per unit of the slow probe-wide state, either sign (mode task_local)",
     "private_fast_loading": "log-rate SD of a fast fluctuation private to the neuron (>= 0)",
     "private_fast_tau_s": "time constant of the fast private fluctuation",
     "private_slow_tau_s": "time constant of the slow private fluctuation",

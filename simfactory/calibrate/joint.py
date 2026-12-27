@@ -27,29 +27,32 @@ from simfactory.population import recorded_span_um, sample_neurons
 from simfactory.prior_set import PriorSet
 from simfactory.probe import place_probe
 from simfactory.seeds import SeedTree
-from simfactory.spikes import _Population, _simulate, prepare
+from simfactory.spikes import _Population, _simulate, interpolate, prepare
 
 RAW = splits.REPO / "data" / "simfactory" / "raw" / "ibl"
 DURATION_S = 300.0
-STACK = 8                                 # parameter vectors stepped together; limits memory
+STACK = 16                                # parameter vectors stepped together; limits memory
 RATE_EDGES_HZ = (0.5, 2.0, 8.0, 100.0)
 QUANTILES = (10, 25, 50, 75, 90)
 HISTORY = ("lv", "ln_cv", "burst_frac", "ln_fano100", "ln_fano1s", "ln_refr")
 OVERALL = ("log10_rate", "loading_global", "loading_region", "glm_move", "glm_stim", "glm_choice")
 SESSION = ("pc1_var_fraction", "pair_corr_mean", "ln_tau_global_s")
+SIGNED_BINS_S = (0.1, 1.0, 3.0)
 AUTO_LAGS = tuple(k for k, lag in enumerate(covariance.LAG_BINS) if lag * covariance.BIN_S >= 0.06)
 
 
 # ---------------------------------------------------------------- per session
 
-def reduce_session(units: dict[str, np.ndarray], scalars: dict[str, Any], sums: dict[str, np.ndarray]) -> dict[str, Any]:
+def reduce_session(units: dict[str, np.ndarray], scalars: dict[str, Any], trains: list[np.ndarray], y_um: np.ndarray,
+                   regions: np.ndarray, duration_s: float) -> dict[str, Any]:
     """What the moment vector needs from one session."""
     ln = lambda x, lo: np.log(np.maximum(np.asarray(x, float), lo))  # noqa: E731
     table = {"rate_hz": units["rate_hz"], "log10_rate": ln(units["rate_hz"], 0.01) / math.log(10.0), "lv": units["lv"],
              "ln_cv": ln(units["isi_cv"], 1e-3), "burst_frac": units["burst_frac"],
              "ln_fano100": ln(units["fano100"], 0.05), "ln_fano1s": ln(units["fano1s"], 0.05),
              "ln_refr": ln(units["refr_ms"], 0.1), **{k: units[k] for k in OVERALL[1:]}}
-    return {"units": {k: np.asarray(v, float) for k, v in table.items()}, "cov": sums,
+    return {"units": {k: np.asarray(v, float) for k, v in table.items()}, "cov": covariance.covariance_sums(trains, y_um, regions, duration_s),
+            "signed": np.stack([covariance.signed_sharing(trains, y_um, duration_s, b) for b in SIGNED_BINS_S]),
             "session": {"pc1_var_fraction": float(scalars["pc1_var_fraction"]),
                         "pair_corr_mean": float(scalars["pair_corr_mean"]),
                         "ln_tau_global_s": float(ln(scalars["tau_global_s"], 1e-2))}}
@@ -69,7 +72,7 @@ def real_session(args: tuple[dict[str, Any], dict[str, np.ndarray]]) -> dict[str
     inside = (t >= 0.0) & (t < DURATION_S)
     t, c = t[inside], c[inside]
     trains = [np.sort(t[c == k]) for k in units["cluster_id"]]
-    return reduce_session(units, row["session"], covariance.covariance_sums(trains, y, units["region"].astype(str), DURATION_S))
+    return reduce_session(units, row["session"], trains, y, units["region"].astype(str), DURATION_S)
 
 
 def real_sessions(units: Any, rows: list[dict[str, Any]], workers: int = 4) -> list[dict[str, Any]]:
@@ -116,15 +119,9 @@ def simulate(bodies: list[dict[str, Any]], seed: int, n_units: int, duration_s: 
     stack = _Population(**{k: np.concatenate([getattr(p, k) for p in pops]) for k in names}, coupling=None, coupling_gain=0.0)
     drive = np.concatenate(drives, axis=1)
     del drives
-    h, ratio = float(config.dynamics.spike_dt_s), float(config.dynamics.spike_dt_s) / float(config.dynamics.grid_dt_s)
-
-    def drive_block(b0: int, length: int) -> np.ndarray:
-        position = np.arange(b0, b0 + length) * ratio
-        i0 = np.minimum(np.floor(position).astype(np.int64), drive.shape[0] - 2)
-        frac = np.clip(position - i0, 0.0, 1.0)[:, None]
-        return drive[i0] * (1.0 - frac) + drive[i0 + 1] * frac
-
-    step, unit, jitter = _simulate(stack, h, int(math.ceil(round(duration_s / h, 9))), drive_block,
+    h, dt = float(config.dynamics.spike_dt_s), float(config.dynamics.grid_dt_s)
+    step, unit, jitter = _simulate(stack, h, int(math.ceil(round(duration_s / h, 9))),
+                                   lambda b0, length: interpolate(drive, b0, length, h, dt),
                                    lambda k: _Tiled(seeds.rng("spikes", "block", k), len(bodies)))
     times = (step + jitter) * h
     order = np.lexsort((times, unit))
@@ -133,8 +130,7 @@ def simulate(bodies: list[dict[str, Any]], seed: int, n_units: int, duration_s: 
     for k, (neurons, behavior) in enumerate(made):
         own, regions = trains[k * size: (k + 1) * size], np.array(neurons.region, dtype=object)
         units, scalars = train_statistics(own, regions, neurons, behavior, duration_s)
-        out.append(reduce_session(units, scalars, covariance.covariance_sums(
-            own, neurons.xyz_um[:, 1], regions.astype(str), duration_s)))
+        out.append(reduce_session(units, scalars, own, neurons.xyz_um[:, 1], regions.astype(str), duration_s))
     return out
 
 
@@ -162,6 +158,7 @@ def names() -> list[str]:
     out += [f"{f}|all|q{q}" for f in (*OVERALL, *HISTORY) for q in QUANTILES]
     out += [f"cov|{d:g}um|{lag}" for d in covariance.DISTANCE_EDGES_UM[:-1] for lag in covariance.LAG_BINS]
     out += [f"auto|{lo:g}Hz|{covariance.LAG_BINS[k]}" for lo in RATE_EDGES_HZ[:-1] for k in AUTO_LAGS]
+    out += [f"signed|{where}|{b:g}s" for where in ("near", "far") for b in SIGNED_BINS_S]
     return out + [f"session|{k}" for k in SESSION]
 
 
@@ -178,6 +175,9 @@ def moments(sessions: list[dict[str, Any]]) -> np.ndarray:
     arate = np.concatenate([s["cov"]["rate"] for s in sessions])
     for lo, hi in zip(RATE_EDGES_HZ, RATE_EDGES_HZ[1:]):
         out.append(np.median(auto[(arate >= lo) & (arate < hi)][:, AUTO_LAGS], axis=0))
+    signed = np.sum([s["signed"] for s in sessions], axis=0)
+    root = lambda v: np.sign(v) * np.sqrt(np.abs(v))  # noqa: E731
+    out += [root(signed[:, k] / np.maximum(signed[:, k + 2], 1.0)) for k in (0, 1)]
     out.append(np.array([np.nanmedian([s["session"][k] for s in sessions]) for k in SESSION]))
     return np.concatenate(out)
 
@@ -198,7 +198,7 @@ def tolerance(target: np.ndarray, se: np.ndarray) -> np.ndarray:
     for start in range(0, len(label)):
         family = label[start].rsplit("|", 1)[0]
         members = [k for k in range(len(label)) if label[k].rsplit("|", 1)[0] == family]
-        if label[start].startswith(("cov", "auto")):
+        if label[start].startswith(("cov", "auto", "signed")):
             floor[start] = max(0.1 * np.nanmax(np.abs(target[members])), 0.004)
         elif not label[start].startswith("session"):
             floor[start] = max(0.05 * (np.nanmax(target[members]) - np.nanmin(target[members])), 0.003)

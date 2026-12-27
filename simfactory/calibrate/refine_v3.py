@@ -43,13 +43,15 @@ UNITS_PATH = extended.EXTRACT_DIR / "window_units_calibration.npz"
 SHAPES_PATH = extended.EXTRACT_DIR / "ibl_v3_shapes.json"
 STATE_PATH = extended.EXTRACT_DIR / "ibl_v3_fit_state.json"
 FOOTPRINT_UNITS = 2500                   # templates used for the footprint statistics, drawn at random
-SEED_RANGES = {"fit": (5001, 5201, 12), "check": (6001, 6201, 16)}     # candidates (from, to) and number used
+# candidates (from, to) and number used. A Jacobian needs fewer animals than the residual, whose noise is what gets fitted.
+SEED_RANGES = {"jacobian": (5001, 5201, 12), "fit": (5201, 5601, 36), "check": (6001, 6401, 36)}
+RATE_FLOOR_HZ = 0.005                    # ibl_v2 has 0.05; a tenth of the real units fire below 0.04 Hz in 300 s
 MAX_UNITS = 250
 ITERATIONS = 4
-RIDGE = (0.03, 0.1, 0.3, 1.0, 3.0, 10.0)
+RIDGE = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0)
 MAX_STEP = 3.0                           # in units of the parameter steps below
 HUBER = 2.0
-WEIGHT = {"cov": 1.5}                    # weight of a family of moments, 1 if not listed
+WEIGHT = {"cov": 1.5, "signed": 1.5}                    # weight of a family of moments, 1 if not listed
 
 # name: (where, key, index, start or None for the value in the base, step, lower, upper, scale)
 #   where "all" multiplies (or for a linear scale shifts) the key in the global, division and region tables.
@@ -66,6 +68,7 @@ PARAMETERS: dict[str, tuple[str, str, int | None, float | None, float, float, fl
     "private_scale": ("private", "scale", None, 0.8, 0.2, 0.05, 2.5, "log"),
     "private_ln_sd": ("private", "ln_sd", None, 0.7, 0.2, 0.05, 1.5, "log"),
     "private_fast_fraction": ("private", "fast_fraction", None, 0.8, 0.4, 0.02, 0.98, "logit"),
+    "private_rate_slope": ("private", "rate_slope", None, 0.2, 0.1, 0.0, 1.0, "linear"),
     "private_fast_tau_s": ("private", "fast_tau_s", None, 0.08, 0.25, 0.01, 2.0, "log"),
     "private_slow_tau_s": ("private", "slow_tau_s", None, 2.0, 0.4, 0.3, 60.0, "log"),
     "fast_tau_s": ("local", "tau_s", 0, 0.025, 0.3, 0.008, 0.2, "log"),
@@ -78,9 +81,11 @@ PARAMETERS: dict[str, tuple[str, str, int | None, float | None, float, float, fl
     "slow_wide": ("local", "wide_fraction", 1, 0.3, 0.5, 0.005, 0.95, "logit"),
     "fast_length_um": ("local", "length_um", 0, 120.0, 0.3, 20.0, 2000.0, "log"),
     "slow_length_um": ("local", "length_um", 1, 400.0, 0.3, 40.0, 4000.0, "log"),
+    "state_tau_s": ("local", "state_tau_s", None, 4.0, 0.3, 0.5, 30.0, "log"),
+    "state_loading_sd": ("local", "state_loading_sd", None, 0.25, 0.3, 0.01, 2.0, "log"),
     "rate_shift": ("all", "log10_rate_mean", None, 0.0, 0.05, -1.0, 1.0, "linear"),
     "rate_sd": ("all", "log10_rate_sd", None, 1.0, 0.1, 0.3, 3.0, "log"),
-    "rate_lower_ratio": ("session", "log10_rate_lower_ratio", None, None, 0.15, 0.5, 4.0, "log"),
+    "rate_lower_ratio": ("session", "log10_rate_lower_ratio", None, None, 0.15, 0.5, 8.0, "log"),
     "move_mean": ("all", "movement_gain_mean", None, 1.0, 0.4, 0.05, 20.0, "log"),
     "move_sd": ("all", "movement_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
     "stim_sd": ("all", "stim_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
@@ -292,43 +297,47 @@ def fit(iterations: int = ITERATIONS) -> None:
     known = np.isfinite(target)
     base = json.loads(SHAPES_PATH.read_text())["payload"] if SHAPES_PATH.exists() else copy.deepcopy(load_priors(BASE).payload)
     base["session"]["log10_rate_session_sd"] = round(between_mice_rate_sd(window), 4)
-    fit_seeds, check_seeds = (balanced_seeds(*SEED_RANGES[k]) for k in ("fit", "check"))
+    base["session"]["rate_floor_hz"] = RATE_FLOOR_HZ
+    seeds = {k: balanced_seeds(*v) for k, v in SEED_RANGES.items()}
     x = start_values(base)
     history: list[dict[str, Any]] = []
     if STATE_PATH.exists():
         state = json.loads(STATE_PATH.read_text())
-        if state["names"] == list(NAMES):
-            x, history = np.array(state["x"]), state["history"]
-            print("resuming after", len(history), "steps", flush=True)
-    units, w = unit_counts(rows, len(fit_seeds)), moment_weights(known)
+        old, history = dict(zip(state["names"], state["x"])), state["history"]
+        x = np.array([old.get(name, start) for name, start in zip(NAMES, x)])
+        print("resuming after", len(history), "steps; new parameters", [n for n in NAMES if n not in old], flush=True)
+    units, w = {k: unit_counts(rows, len(v)) for k, v in seeds.items()}, moment_weights(known)
     lo, hi = limits()
+    now: np.ndarray | None = None
     with ProcessPoolExecutor(4) as pool:
-        run = lambda points: [joint.moments(s) for s in joint.simulate_all(  # noqa: E731
-            [install(base, p) for p in points], fit_seeds, units, pool)]
+        run = lambda points, kind: [joint.moments(s) for s in joint.simulate_all(  # noqa: E731
+            [install(base, p) for p in points], seeds[kind], units[kind], pool)]
         for _ in range(iterations):
+            began = time.time()
             sign = np.where(x + 1.0 > hi, -1.0, 1.0)
             points = [x, *(np.clip(x + sign[k] * np.eye(x.size)[k], lo, hi) for k in range(x.size))]
-            got = run(points)
-            residual = [np.where(known & np.isfinite(g), (g - target) / tol, 0.0) for g in got]
+            in_tolerances = lambda g: np.where(known & np.isfinite(g), (g - target) / tol, 0.0)  # noqa: E731
+            residual = [in_tolerances(g) for g in run(points, "jacobian")]
+            now = run([x], "fit")[0] if now is None else now
             jac = np.stack([(residual[k + 1] - residual[0]) * sign[k] for k in range(x.size)], axis=1)
-            candidates = step_candidates(x, residual[0], jac, w)
-            tried = run(candidates)
-            losses = [loss(g, target, tol) for g in (got[0], *tried)]
+            candidates = step_candidates(x, in_tolerances(now), jac, w)
+            tried = run(candidates, "fit")
+            losses = [loss(g, target, tol) for g in (now, *tried)]
             best = int(np.argmin(losses))
-            x = [x, *candidates][best]
+            x, now = [x, *candidates][best], [now, *tried][best]
             history.append({"loss_before": losses[0], "loss_candidates": losses[1:], "chosen_ridge": None if best == 0 else
-                            RIDGE[best - 1], "parameters": values_of(x), "seconds": round(time.time() - started)})
+                            RIDGE[best - 1], "parameters": values_of(x), "seconds": round(time.time() - began)})
             STATE_PATH.write_text(json.dumps({"names": NAMES, "x": x.tolist(), "history": history}) + "\n")
             print(json.dumps(history[-1]), flush=True)
-            if best == 0:
+            if losses[0] - losses[best] < 0.02:
                 break
         body = install(base, x)
-        check = joint.moments(joint.simulate_all([body], check_seeds, unit_counts(rows, len(check_seeds)), pool)[0])
+        check = run([x], "check")[0]
     half = np.random.default_rng(4).permutation(len(real))
     floor = [loss(joint.moments([real[i] for i in h]), target, tol) for h in (half[::2], half[1::2])]
     REPORT_PATH.write_text(json.dumps({
         "version": "refine-v3-1", "command": "python -m simfactory.calibrate.refine_v3 fit", "split": "calibration",
-        "n_mice": len(rows), "fit_seeds": fit_seeds, "check_seeds": check_seeds, "history": history,
+        "n_mice": len(rows), "seeds": seeds, "history": history,
         "parameters": values_of(x), "at_limit": [n for n, v, a, b in zip(NAMES, x, lo, hi) if min(v - a, b - v) < 1e-6],
         "loss_fresh_seeds": loss(check, target, tol), "loss_half_of_the_real_mice": floor,
         "moments": {n: [float(t), float(e), float(g)] for n, t, e, g in zip(joint.names(), target, tol, check)},
@@ -344,6 +353,8 @@ def write(body: dict[str, Any]) -> None:
         v1._note(body, key if where in ("session", "global", "all") else f"{where}.{key}", "inferred", fitted)
     v1._note(body, "unit_library", "measured", "template parameters that reproduce the features of real calibration units")
     v1._note(body, "ln_drift_um_mean", "inferred", "drift RMS of 75 calibration mice, same estimator on both sides")
+    v1._note(body, "rate_floor_hz", "assumed", "low enough not to shape the distribution; a tenth of the real units fire "
+             "below 0.04 Hz in the 300 s window")
     v1._note(body, "log10_rate_session_sd", "measured", "SD over calibration mice of the mean log10 rate after removing "
              "region means, less unit sampling error")
     for key in ("shared.loading_sd", "shared.loading_mean_ratio", "shared.region_fraction", "shared.tau_s"):

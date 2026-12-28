@@ -1,0 +1,84 @@
+{
+ "name": "dynamics-calibration-estimates",
+ "status": "estimated from calibration insertions (not a complete priors file: load_priors would reject it)",
+ "splits": "calibration only (12 insertions); validation insertions were not used",
+ "method": "alternating penalised Poisson fits (see reports/simfactory/dynamics.md); gain SDs from split-half covariance across units; time constants from fitted AR(1) coefficients",
+ "evidence": "inferred",
+ "mapping_note": "REGION_KEYS (global block): global_loading_sd, region_loading_sd (SD of loadings on the global and region factors, log-rate per unit latent), stim_gain_sd, choice_gain_sd, movement_gain_mean/sd (log-rate per unit normalised speed; the simulator's movement series is not kernel-filtered), burst_gain_mean and adapt_gain_mean (history coefficients on 20 ms bins, not per-spike log-rate). DYNAMICS_KEYS: global_tau_s, region_tau_s (fitted AR time constants, seconds), movement_dir_gain_sd (signed speed gain), reward_gain_sd (feedback gain, correct minus error). Values are in the simulator's log-rate units only where the mapping is direct; see the approximations above.",
+ "global": {
+  "global_loading_sd": {
+   "value": 0.20276979490037475,
+   "sd_over_insertions": 0.07352475681668251,
+   "n_insertions": 12
+  },
+  "region_loading_sd": {
+   "value": 0.16031401190638866,
+   "sd_over_insertions": 0.07802807236565822,
+   "n_insertions": 12
+  },
+  "stim_gain_sd": {
+   "value": 0.17229347595797653,
+   "sd_over_insertions": 0.09922597037209982,
+   "n_insertions": 12
+  },
+  "choice_gain_sd": {
+   "value": 0.2136571751093348,
+   "sd_over_insertions": 0.14649222354276709,
+   "n_insertions": 12
+  },
+  "movement_gain_mean": {
+   "value": 0.18083251855066465,
+   "sd_over_insertions": 0.25277516940813466,
+   "n_insertions": 12
+  },
+  "movement_gain_sd": {
+   "value": 0.8043025335535544,
+   "sd_over_insertions": 0.327467601135122,
+   "n_insertions": 12
+  },
+  "burst_gain_mean": {
+   "value": 0.1375224623463295,
+   "sd_over_insertions": 0.21551891759105796,
+   "n_insertions": 12
+  },
+  "adapt_gain_mean": {
+   "value": -0.06524204052498384,
+   "sd_over_insertions": 0.03954422734950273,
+   "n_insertions": 12
+  }
+ },
+ "dynamics": {
+  "global_tau_s": {
+   "value": 10.850218540880988,
+   "sd_over_insertions": 4.25941669621822,
+   "n_insertions": 12
+  },
+  "region_tau_s": {
+   "value": 17.08956681608805,
+   "sd_over_insertions": 2.10549620531636,
+   "n_insertions": 12
+  },
+  "movement_dir_gain_sd": {
+   "value": 0.23818280433000205,
+   "sd_over_insertions": 0.11348810697828503,
+   "n_insertions": 12
+  },
+  "reward_gain_sd": {
+   "value": 0.44784538637819965,
+   "sd_over_insertions": 0.2296579988288956,
+   "n_insertions": 12
+  }
+ },
+ "not_estimated": [
+  "arousal_tau_s",
+  "osc_hz",
+  "osc_bandwidth_hz",
+  "osc_loading_sd",
+  "lick_gain_sd",
+  "arousal_gain_sd",
+  "movement_lag_s_mean",
+  "movement_lag_s_sd",
+  "stim_ipsi_gain (not in REGION_KEYS)",
+  "per-region rate, amplitude, narrow_fraction and units_per_mm keys (not dynamics)"
+ ]
+}

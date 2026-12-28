@@ -1,0 +1,18 @@
+{
+ "ibl_v2/np1_32": {
+  "truth": "5181698eb4c66f9caf08e65a2ac885d4a1f54eb3762f39826bc3f11179d5dff5",
+  "trace": "f15fe630e2a479e4afaba033f81d2a7cb9c5bf7841adb03910c3cf05e100f1f9"
+ },
+ "ibl_v2/np1_384": {
+  "truth": "3d91a43535fe4376e90d8158120ad44efaab1f81f8e1fb1b6c0639a7939121f9",
+  "trace": "cc9ddd3b2bd1dd3786b49992b6b4e4995018008e821b356ca24a1d565c8939f4"
+ },
+ "ibl_v3/np1_32": {
+  "truth": "12d78e11e202ea637d6b323c808ce602c4ea1212bce81582474c3a3ff48f7f27",
+  "trace": "555afc45abcfced1c0a1a2a0d84f6915acc7567ffbf57aafbc533e45e2baa5c0"
+ },
+ "ibl_v3/np1_384": {
+  "truth": "9632bf19fe938b828fb09bc122d90f84b53bb09c30bee421652c75dc191fde92",
+  "trace": "5df652a282692cb879eaa2bc0992ddac11bef54306856d1255c9f01092372d74"
+ }
+}

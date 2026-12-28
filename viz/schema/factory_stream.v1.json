@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neurosig.dev/schema/factory_stream.v1.json",
+  "title": "Neurosig Brain Factory stream v1",
+  "description": "Controls, Status, Manifest, WebSocket frame and Metrics for /api/factory/v1. Contract: docs/brain-factory-stream.md. Floats that are not finite are sent as null.",
+  "$defs": {
+    "num": { "type": "number" },
+    "numOrNull": { "type": ["number", "null"] },
+    "int": { "type": "integer" },
+    "str": { "type": "string" },
+    "strOrNull": { "type": ["string", "null"] },
+    "vec3": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+    "vec3OrNull": { "type": ["array", "null"], "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+    "numList": { "type": "array", "items": { "type": ["number", "null"] } },
+    "numMap": { "type": "object", "additionalProperties": { "type": ["number", "null"] } },
+
+    "Controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "duration_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+        "priors": { "type": "string", "minLength": 1 },
+        "probe": { "type": "string", "enum": ["linear32", "np1_32", "np1_384"] },
+        "trajectory": { "type": ["string", "null"] },
+        "density_scale": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+        "rate_scale": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+        "amplitude_scale": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+        "noise_scale": { "type": "number", "minimum": 0, "maximum": 20 },
+        "hash_scale": { "type": "number", "minimum": 0, "maximum": 20 },
+        "shared_gain": { "type": "number", "minimum": 0, "maximum": 10 },
+        "movement_gain": { "type": "number", "minimum": 0, "maximum": 10 },
+        "drift_um": { "type": ["number", "null"], "minimum": 0, "maximum": 500 },
+        "drift_speed_um_per_s": { "type": "number", "minimum": -100, "maximum": 100 },
+        "dead_fraction": { "type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 1 },
+        "behavior_mode": { "type": "string", "enum": ["passive", "ibl_wheel", "paw", "reach"] },
+        "decay_model": { "type": ["string", "null"], "enum": ["offset_reciprocal", "line_source", "exponential", null] },
+        "detector": { "type": "string", "enum": ["mearec_golden", "real_v2", "real_v2_fixed"] },
+        "localizer": { "type": "string" }
+      }
+    },
+
+    "Status": {
+      "type": "object",
+      "required": ["session_id", "state", "message", "processed_until_s", "final_until_s", "duration_s", "error"],
+      "properties": {
+        "session_id": { "type": "string" },
+        "state": { "type": "string", "enum": ["sampling", "processing", "ready", "failed"] },
+        "message": { "type": "string" },
+        "processed_until_s": { "type": "number", "minimum": 0 },
+        "final_until_s": { "type": "number", "minimum": 0 },
+        "duration_s": { "type": "number", "exclusiveMinimum": 0 },
+        "error": { "type": ["string", "null"] }
+      }
+    },
+
+    "Manifest": {
+      "type": "object",
+      "required": ["schema_version", "session_id", "seed", "duration_s", "sample_rate_hz", "controls",
+                   "factory_version", "truth_sha256", "priors", "probe", "neurons", "regions", "drift", "labels"],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "session_id": { "type": "string" },
+        "seed": { "type": "integer" },
+        "duration_s": { "type": "number", "exclusiveMinimum": 0 },
+        "sample_rate_hz": { "type": "number", "exclusiveMinimum": 0 },
+        "controls": { "$ref": "#/$defs/Controls" },
+        "factory_version": { "type": "string" },
+        "config_digest": { "type": "string" },
+        "truth_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "priors": {
+          "type": "object",
+          "required": ["name", "status", "version", "digest", "evidence"],
+          "properties": {
+            "name": { "type": "string" },
+            "status": { "type": "string", "enum": ["placeholder", "ibl-calibrated"] },
+            "version": { "type": "string" },
+            "digest": { "type": "string" },
+            "evidence": { "type": "object", "additionalProperties": { "type": "string",
+              "enum": ["measured", "inferred", "assumed", "placeholder"] } }
+          }
+        },
+        "probe": {
+          "type": "object",
+          "required": ["kind", "trajectory", "provenance", "sites", "segments", "tip_mm", "top_mm", "up_mm"],
+          "properties": {
+            "kind": { "type": "string", "enum": ["linear32", "np1_32", "np1_384"] },
+            "trajectory": { "type": "string" },
+            "provenance": { "type": "string" },
+            "sites": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["ch", "xyz_um", "pos_mm", "region", "status"],
+                "properties": {
+                  "ch": { "type": "integer", "minimum": 0 },
+                  "xyz_um": { "$ref": "#/$defs/vec3" },
+                  "pos_mm": { "$ref": "#/$defs/vec3" },
+                  "region": { "type": "string" },
+                  "status": { "type": "string", "enum": ["good", "dead", "noisy"] }
+                }
+              }
+            },
+            "segments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["region", "y_lo_um", "y_hi_um"],
+                "properties": {
+                  "region": { "type": "string" },
+                  "y_lo_um": { "type": "number" },
+                  "y_hi_um": { "type": "number" }
+                }
+              }
+            },
+            "tip_mm": { "$ref": "#/$defs/vec3" },
+            "top_mm": { "$ref": "#/$defs/vec3" },
+            "up_mm": { "$ref": "#/$defs/vec3" }
+          }
+        },
+        "neurons": {
+          "type": "object",
+          "required": ["id", "region", "cls", "xyz_um", "pos_mm", "base_rate_hz", "amplitude_uv", "snr"],
+          "properties": {
+            "id": { "type": "array", "items": { "type": "integer" } },
+            "region": { "type": "array", "items": { "type": "string" } },
+            "cls": { "type": "array", "items": { "type": "string", "enum": ["broad", "narrow"] } },
+            "xyz_um": { "type": "array", "items": { "$ref": "#/$defs/vec3" } },
+            "pos_mm": { "type": "array", "items": { "$ref": "#/$defs/vec3" } },
+            "base_rate_hz": { "type": "array", "items": { "type": "number" } },
+            "amplitude_uv": { "type": "array", "items": { "type": "number" } },
+            "snr": { "type": "array", "items": { "type": ["number", "null"] } }
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "n_neurons", "color"],
+            "properties": {
+              "name": { "type": "string" },
+              "n_neurons": { "type": "integer", "minimum": 0 },
+              "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            }
+          }
+        },
+        "drift": {
+          "type": "object",
+          "required": ["t_s", "mid_um"],
+          "properties": {
+            "t_s": { "type": "array", "items": { "type": "number" } },
+            "mid_um": { "type": "array", "items": { "type": "number" } }
+          }
+        },
+        "labels": {
+          "type": "object",
+          "required": ["anatomy", "priors", "metrics", "flashes"],
+          "properties": {
+            "anatomy": { "type": "string" },
+            "priors": { "type": "string" },
+            "metrics": { "type": "string" },
+            "flashes": { "type": "string" }
+          }
+        },
+        "trace": {
+          "type": "object",
+          "properties": {
+            "sha256": { "type": ["string", "null"] },
+            "sample_rate_hz": { "type": "number" },
+            "adc": { "type": "boolean" },
+            "unit": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "Frame": {
+      "type": "object",
+      "description": "Simulation interval [t0, t1). Spikes are capped at max_spikes_per_frame; totals are exact.",
+      "required": ["type", "v", "seq", "t0", "t1", "wall_ms", "spikes", "detections", "missed", "spikes_total",
+                   "spikes_dropped", "region_rates_hz", "rate_window_s", "latent", "behavior", "drift_um",
+                   "processed_until_s", "playing", "speed"],
+      "properties": {
+        "type": { "const": "frame" },
+        "v": { "const": 1 },
+        "seq": { "type": "integer", "minimum": 1 },
+        "t0": { "type": "number", "minimum": 0 },
+        "t1": { "type": "number", "minimum": 0 },
+        "wall_ms": { "type": "integer", "minimum": 0 },
+        "spikes": {
+          "type": "object", "required": ["i", "n", "t"],
+          "properties": {
+            "i": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+            "n": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+            "t": { "type": "array", "items": { "type": "number" } }
+          }
+        },
+        "detections": {
+          "type": "object", "required": ["k", "t", "ch", "cls", "n", "est_mm"],
+          "properties": {
+            "k": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+            "t": { "type": "array", "items": { "type": "number" } },
+            "ch": { "type": "array", "items": { "type": "integer" } },
+            "cls": { "type": "array", "items": { "type": "string", "enum": ["tp", "fp"] } },
+            "n": { "type": "array", "items": { "type": "integer" } },
+            "est_mm": { "type": "array", "items": { "$ref": "#/$defs/vec3OrNull" } }
+          }
+        },
+        "missed": {
+          "type": "object", "required": ["s", "n", "t"],
+          "properties": {
+            "s": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+            "n": { "type": "array", "items": { "type": "integer" } },
+            "t": { "type": "array", "items": { "type": "number" } }
+          }
+        },
+        "spikes_total": { "type": "integer", "minimum": 0 },
+        "spikes_dropped": { "type": "integer", "minimum": 0 },
+        "detections_total": { "type": "integer", "minimum": 0 },
+        "detections_dropped": { "type": "integer", "minimum": 0 },
+        "missed_total": { "type": "integer", "minimum": 0 },
+        "missed_dropped": { "type": "integer", "minimum": 0 },
+        "region_rates_hz": { "$ref": "#/$defs/numMap" },
+        "rate_window_s": { "type": "number", "minimum": 0 },
+        "latent": { "$ref": "#/$defs/numMap" },
+        "behavior": { "$ref": "#/$defs/numMap" },
+        "drift_um": { "type": "number" },
+        "processed_until_s": { "type": "number", "minimum": 0 },
+        "playing": { "type": "boolean" },
+        "speed": { "type": "number", "minimum": 0.01, "maximum": 4 }
+      }
+    },
+
+    "Metrics": {
+      "type": "object",
+      "required": ["t0", "t1", "reference", "detector", "localization", "decoder"],
+      "properties": {
+        "t0": { "type": "number", "const": 0 },
+        "t1": { "type": "number", "minimum": 0 },
+        "reference": { "const": "simulator ground truth" },
+        "detector": {
+          "type": "object",
+          "required": ["name", "note", "n_true", "n_detected", "tp", "fp", "fn", "precision", "recall", "f1",
+                       "chance_f1", "recall_by_snr"],
+          "properties": {
+            "name": { "type": "string" },
+            "note": { "type": "string" },
+            "n_true": { "type": "integer", "minimum": 0 },
+            "n_detected": { "type": "integer", "minimum": 0 },
+            "tp": { "type": "integer", "minimum": 0 },
+            "fp": { "type": "integer", "minimum": 0 },
+            "fn": { "type": "integer", "minimum": 0 },
+            "precision": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+            "recall": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+            "f1": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+            "chance_f1": { "type": ["number", "null"] },
+            "recall_by_snr": {
+              "type": "array",
+              "items": {
+                "type": "object", "required": ["lo", "hi", "n", "recall"],
+                "properties": {
+                  "lo": { "type": "number" },
+                  "hi": { "type": ["number", "null"] },
+                  "n": { "type": "integer", "minimum": 0 },
+                  "recall": { "type": ["number", "null"] }
+                }
+              }
+            },
+            "median_abs_timing_error_ms": { "type": ["number", "null"] }
+          }
+        },
+        "localization": {
+          "type": "object",
+          "required": ["method", "baseline_subtracted", "n", "median_um", "p90_um", "null_control", "spread_um",
+                       "without_baseline", "peak_channel_baseline", "claim"],
+          "properties": {
+            "method": { "type": "string" },
+            "baseline_subtracted": { "const": true },
+            "n": { "type": "integer", "minimum": 0 },
+            "per_chunk_cap": { "type": "integer", "minimum": 1 },
+            "median_um": { "$ref": "#/$defs/numOrNull" },
+            "p90_um": { "$ref": "#/$defs/numOrNull" },
+            "null_control": {
+              "type": "object", "required": ["n", "median_um", "spread_um"],
+              "properties": {
+                "n": { "type": "integer", "minimum": 0 },
+                "median_um": { "$ref": "#/$defs/numOrNull" },
+                "spread_um": { "$ref": "#/$defs/numOrNull" }
+              }
+            },
+            "spread_um": { "$ref": "#/$defs/numOrNull" },
+            "without_baseline": { "type": "object", "required": ["median_um"],
+                                  "properties": { "median_um": { "$ref": "#/$defs/numOrNull" } } },
+            "peak_channel_baseline": { "type": "object", "required": ["median_um"],
+                                       "properties": { "median_um": { "$ref": "#/$defs/numOrNull" } } },
+            "claim": { "type": "string" },
+            "t1": { "type": "number" }
+          }
+        },
+        "decoder": {
+          "type": "object",
+          "required": ["available", "reason", "claim", "results"],
+          "properties": {
+            "available": { "type": "boolean" },
+            "reason": { "type": ["string", "null"] },
+            "claim": { "type": "string" },
+            "results": {
+              "type": "object",
+              "additionalProperties": { "type": "object" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

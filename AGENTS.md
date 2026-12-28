@@ -21,6 +21,19 @@ Use `.venv/bin/python` after `bash scripts/setup.sh`. Locks in `requirements*.tx
 - Claim C5G IBL playback as the CAR/4σ detector. That board path is the no-CAR 32 kHz adaptation.
 - Report area, power, or clock as measured unless the tool actually ran. The 100 MHz figure on the generic pipeline is an assumption; C5G is a 50 MHz fit of a different schedule.
 
+## Brain Factory (`simfactory/`, `docs/brain-factory.md`, `reports/simfactory/`)
+
+Seeded generator of synthetic mouse Neuropixels sessions with exact ground truth, plus the `/factory` dashboard.
+
+- `placeholder` priors are never calibrated values. `ibl_v1`, `ibl_v2` (both frozen) and `ibl_v3` (default, frozen) are fitted on calibration mice only; do not tune on the validation split (`reports/simfactory/split_manifest.json`).
+- The locked split was used once, on `ibl_v2` digest `b29afa664fea9ec8` (`reports/simfactory/final_check.json`, 10 insertions). Do not run it again or tune on it; a new claim needs new mice.
+- `ibl_v3` (digest `840e08c472e116e8`, 74 calibration mice, `calibrate/refine_v3.py`) was tested once on nine unopened validation mice (`reports/simfactory/final_check_v3.json`): 0.183 against 0.200 for `ibl_v2`, difference not established; covariance and spike timing better, wheel and stimulus coefficients worse. Those mice are used up too.
+- Do not change how sessions of any existing priors are generated: `test_footprint.py`, `test_motor.py` and `test_frozen_priors.py` hold their checksums.
+- `calibrate/real_merge.py` has no `--help`; any call without `--prepare` runs the whole evaluation.
+- Synthetic scores are accuracy against simulator truth. Report the spike-free null and the peak-channel baseline next to any localization error.
+- Randomness goes through named streams in `seeds.py`; adding a draw to an existing stream changes every session after it.
+- Monkey NLB data is a kinematics reference only and must not enter the mouse priors.
+
 ## Tests
 
 ```sh

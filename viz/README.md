@@ -43,6 +43,14 @@ cd viz/web && npm test && npm run build && cd ../..
 
 Optional AllenSDK: `.venv/bin/python -m viz.sim.download_allen`. Full sessions stay under gitignored `data/neuropixels/`.
 
+## Brain Factory dashboard
+
+`/factory` generates simulated mouse sessions from a seed and plays them back with the detector and localizer output.
+It is a separate route; the modes above are unchanged. Every score there is against simulator truth. See
+[docs/brain-factory.md](../docs/brain-factory.md) and the stream contract in
+[docs/brain-factory-stream.md](../docs/brain-factory-stream.md). Tests: `viz/tests/test_factory.py` and
+`viz/web/tests/factory.test.mjs`.
+
 ## Event schema
 
 [`schema/neural_event.v1.json`](schema/neural_event.v1.json). Batches: `WS /api/v1/events`. Control: `POST /api/v1/session/control` (includes `localization_method`). Snippets: `GET /api/v1/snippet/{event_id}`. Offline aggregates: `GET /api/v1/research`.

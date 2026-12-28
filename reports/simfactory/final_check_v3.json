@@ -1,0 +1,10 @@
+{
+ "status": "opened",
+ "attempts": [
+  {
+   "commit": "86a32fa70c0ba27ed817b754666acbf120d39336",
+   "started": "2026-12-28T04:08:32Z",
+   "resume_reason": null
+  }
+ ]
+}

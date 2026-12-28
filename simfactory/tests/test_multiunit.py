@@ -97,7 +97,7 @@ class GainShapeTest(unittest.TestCase):
         a, b = (_session(copy.deepcopy(p)).neurons for p in (base, changed))
         np.testing.assert_allclose(a["movement_gain"], b["movement_gain"], rtol=1e-9)
         np.testing.assert_allclose(a["choice_gain"], b["choice_gain"], rtol=1e-9)
-        self.assertGreater(np.abs(b["stim_gain"]).max(), np.abs(a["stim_gain"]).max())
+        self.assertGreater(b["stim_gain"].std(), 1.05 * a["stim_gain"].std())    # the maximum is held by the peak rate
 
 
 if __name__ == "__main__":

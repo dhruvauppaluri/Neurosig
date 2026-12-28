@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
         cmd.add_argument("--seed", type=int, default=7)
         cmd.add_argument("--duration", type=float, default=5.0)
         cmd.add_argument("--probe", default="np1_32" if name == "demo" else "np1_384")
-        cmd.add_argument("--priors", default="placeholder")
+        cmd.add_argument("--priors", default="ibl_v3")
         cmd.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                          help="config override with a dotted key, e.g. recording.drift_um=20")
         cmd.add_argument("--out", type=Path, required=name == "generate", default=Path("data/simfactory/demo"))

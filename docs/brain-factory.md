@@ -46,7 +46,7 @@ A priors file is versioned JSON under `simfactory/priors/`. Every group carries 
 `inferred`, `assumed` or `placeholder`, and `evidence_detail` gives the reason per key.
 
 * `placeholder`: round numbers for development. Not calibrated on anything.
-* `ibl_v3` (default): fitted on 74 calibration mice instead of 12. Probe paths and unit densities are those of these mice.
+* `ibl_v3` (default of the viewer and of `python -m simfactory`): fitted on 74 calibration mice instead of 12. Probe paths and unit densities are those of these mice.
   Rate, waveform, amplitude and footprint length come from whole real units. Shared activity falls off with distance along
   the probe. History, private fluctuations, shared activity and task gains are fitted together on whole sessions.
 * `ibl_v2`: frozen. Starts from `ibl_v1` and replaces what the realism report showed to be wrong. Same calibration mice as

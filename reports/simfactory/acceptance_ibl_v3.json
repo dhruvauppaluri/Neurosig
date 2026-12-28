@@ -1,0 +1,707 @@
+{
+ "command": "python -m simfactory.acceptance --priors ibl_v3",
+ "priors": "ibl_v3",
+ "priors_digest": "840e08c472e116e8",
+ "determinism": {
+  "digests": {
+   "seed_7": [
+    "2063becce4ed9e272515f0ce86692c5bced733c228ab21f7e72045d68b13c733",
+    "ac149348fdb3e731503750e016a8ac06f761bfdd8e2afefecaf2ba6c96368eab"
+   ],
+   "seed_7_again": [
+    "2063becce4ed9e272515f0ce86692c5bced733c228ab21f7e72045d68b13c733",
+    "ac149348fdb3e731503750e016a8ac06f761bfdd8e2afefecaf2ba6c96368eab"
+   ],
+   "seed_8": [
+    "726ebad0751102c8d3a739017ad3c58c9aed30b543e43a6cd55f176b2d582b4d",
+    "b02314f588e7d244981809033c8608366af7c598bacc42df34df96050898ae51"
+   ],
+   "seed_7_new_noise": [
+    "2063becce4ed9e272515f0ce86692c5bced733c228ab21f7e72045d68b13c733",
+    "b6ced4d0130d2304a66dacf7cdf75a5ad52ce3b13aa5320e7f59b2277c24dcb4"
+   ]
+  },
+  "two_seeds_differ": {
+   "neurons": true,
+   "latents": true,
+   "spikes": true,
+   "trace": true
+  },
+  "same_seed_identical": true,
+  "noise_seed_changes_trace": true,
+  "truth_arrays_changed_by_noise_seed": [],
+  "noise_seed_alters_noise_only": true
+ },
+ "runtime": [
+  {
+   "session": {
+    "priors": "ibl_v3",
+    "priors_status": "ibl-calibrated",
+    "trajectory": "ibl_f68d9f26",
+    "channels": 32,
+    "duration_s": 10.0,
+    "neurons": 19,
+    "spikes": 3791,
+    "neurons_by_region": {
+     "APN": 2,
+     "MRN": 17
+    },
+    "median_rate_hz": 1.8,
+    "median_amplitude_uv": 125.7,
+    "median_noise_uv": 16.1,
+    "trials": 2
+   },
+   "truth_sha256": "39d072d2d9e6b2c66ecf976f2f7607e1e1cf52737dfe50afc2f7b3fa6b770407",
+   "trace_sha256": "fd21af9f7b0b8faebf33e12e00d96e4434e8b0cc1de8ba1a6cfa584e5bf469fc",
+   "out": "/tmp/tmpg0ad2t2z/s",
+   "seconds": {
+    "sample_truth": 0.42,
+    "render_and_save": 0.81
+   },
+   "peak_rss_mb": 218.0
+  },
+  {
+   "session": {
+    "priors": "ibl_v3",
+    "priors_status": "ibl-calibrated",
+    "trajectory": "ibl_f68d9f26",
+    "channels": 384,
+    "duration_s": 10.0,
+    "neurons": 290,
+    "spikes": 65978,
+    "neurons_by_region": {
+     "APN": 85,
+     "CA1": 59,
+     "DG": 16,
+     "MRN": 33,
+     "VISam": 61,
+     "root": 36
+    },
+    "median_rate_hz": 6.6,
+    "median_amplitude_uv": 113.0,
+    "median_noise_uv": 16.1,
+    "trials": 2
+   },
+   "truth_sha256": "2ddca640c0f407c37c08c67ea2ffb99d0b5dad94ac7f08b4044e1d75dd02336e",
+   "trace_sha256": "cd485af310d438f68142fd49650f7c359ddc11e2d5dcfdd3ba6cf3c590a09bf0",
+   "out": "/tmp/tmpak_62348/s",
+   "seconds": {
+    "sample_truth": 1.61,
+    "render_and_save": 13.7
+   },
+   "peak_rss_mb": 1079.4
+  },
+  {
+   "session": {
+    "priors": "ibl_v3",
+    "priors_status": "ibl-calibrated",
+    "trajectory": "ibl_f68d9f26",
+    "channels": 384,
+    "duration_s": 60.0,
+    "neurons": 290,
+    "spikes": 393921,
+    "neurons_by_region": {
+     "APN": 85,
+     "CA1": 59,
+     "DG": 16,
+     "MRN": 33,
+     "VISam": 61,
+     "root": 36
+    },
+    "median_rate_hz": 6.99,
+    "median_amplitude_uv": 113.0,
+    "median_noise_uv": 16.1,
+    "trials": 14
+   },
+   "truth_sha256": "a191aeeb93d172d5dbcf1304b89ef3798ec4ea40e0a0836e12fcb8641246a062",
+   "trace_sha256": "330c6f089b98c3a2fc74f7e527b2fc495482faa4d3781807aa5290b39db18c0a",
+   "out": "/tmp/tmpxpqekgua/s",
+   "seconds": {
+    "sample_truth": 5.89,
+    "render_and_save": 77.6
+   },
+   "peak_rss_mb": 2261.2
+  }
+ ],
+ "smoke": [
+  {
+   "seed": 3,
+   "probe": "np1_32",
+   "neurons": 17,
+   "spikes": 2792,
+   "precision": 0.89767,
+   "recall": 0.87034,
+   "f1": 0.8838,
+   "chance_f1": 0.13227,
+   "median_error_um": 45.217,
+   "null_error_um": 142.82,
+   "no_baseline_um": 47.598,
+   "peak_channel_um": 40.129,
+   "axial_um": 10.551,
+   "null_axial_um": 105.28,
+   "peak_channel_axial_um": 5.2389
+  },
+  {
+   "seed": 7,
+   "probe": "np1_32",
+   "neurons": 19,
+   "spikes": 3791,
+   "precision": 0.94046,
+   "recall": 0.83329,
+   "f1": 0.88364,
+   "chance_f1": 0.16643,
+   "median_error_um": 68.001,
+   "null_error_um": 131.75,
+   "no_baseline_um": 67.805,
+   "peak_channel_um": 64.795,
+   "axial_um": 14.738,
+   "null_axial_um": 91.222,
+   "peak_channel_axial_um": 14.007
+  },
+  {
+   "seed": 11,
+   "probe": "np1_32",
+   "neurons": 43,
+   "spikes": 3218,
+   "precision": 0.91858,
+   "recall": 0.72219,
+   "f1": 0.80863,
+   "chance_f1": 0.13918,
+   "median_error_um": 46.414,
+   "null_error_um": 119.79,
+   "no_baseline_um": 46.471,
+   "peak_channel_um": 43.453,
+   "axial_um": 14.577,
+   "null_axial_um": 97.308,
+   "peak_channel_axial_um": 8.5732
+  },
+  {
+   "seed": 12,
+   "probe": "np1_32",
+   "neurons": 23,
+   "spikes": 286,
+   "precision": 0.29221,
+   "recall": 0.62937,
+   "f1": 0.39911,
+   "chance_f1": 0.020695,
+   "median_error_um": 47.454,
+   "null_error_um": 115.48,
+   "no_baseline_um": 47.661,
+   "peak_channel_um": 44.19,
+   "axial_um": 10.755,
+   "null_axial_um": 95.124,
+   "peak_channel_axial_um": 10.506
+  },
+  {
+   "seed": 3,
+   "probe": "np1_384",
+   "neurons": 358,
+   "spikes": 41372,
+   "precision": 0.91581,
+   "recall": 0.80615,
+   "f1": 0.85749,
+   "chance_f1": 0.19454,
+   "median_error_um": 47.552,
+   "null_error_um": 127.66,
+   "no_baseline_um": 47.548,
+   "peak_channel_um": 40.919,
+   "axial_um": 10.149,
+   "null_axial_um": 72.416,
+   "peak_channel_axial_um": 9.9852
+  },
+  {
+   "seed": 7,
+   "probe": "np1_384",
+   "neurons": 290,
+   "spikes": 65978,
+   "precision": 0.9598,
+   "recall": 0.69958,
+   "f1": 0.80929,
+   "chance_f1": 0.27037,
+   "median_error_um": 44.671,
+   "null_error_um": 109.52,
+   "no_baseline_um": 44.227,
+   "peak_channel_um": 38.331,
+   "axial_um": 12.392,
+   "null_axial_um": 76.244,
+   "peak_channel_axial_um": 11.476
+  },
+  {
+   "seed": 11,
+   "probe": "np1_384",
+   "neurons": 504,
+   "spikes": 40392,
+   "precision": 0.91677,
+   "recall": 0.7374,
+   "f1": 0.81736,
+   "chance_f1": 0.18844,
+   "median_error_um": 44.919,
+   "null_error_um": 104.17,
+   "no_baseline_um": 45.451,
+   "peak_channel_um": 40.469,
+   "axial_um": 10.504,
+   "null_axial_um": 80.065,
+   "peak_channel_axial_um": 10.087
+  },
+  {
+   "seed": 12,
+   "probe": "np1_384",
+   "neurons": 393,
+   "spikes": 22472,
+   "precision": 0.79248,
+   "recall": 0.69233,
+   "f1": 0.73903,
+   "chance_f1": 0.1366,
+   "median_error_um": 44.345,
+   "null_error_um": 106.21,
+   "no_baseline_um": 43.822,
+   "peak_channel_um": 38.452,
+   "axial_um": 9.6293,
+   "null_axial_um": 83.401,
+   "peak_channel_axial_um": 10.125
+  }
+ ],
+ "evidence": {
+  "by_group": {
+   "measured": [
+    "amplitudes",
+    "behavior",
+    "channel_quality",
+    "density",
+    "drift",
+    "rates",
+    "waveform_shapes"
+   ],
+   "placeholder": [
+    "background",
+    "latent_dynamics"
+   ],
+   "inferred": [
+    "footprints",
+    "history",
+    "loadings",
+    "noise",
+    "trajectories",
+    "tuning"
+   ]
+  },
+  "detail": {
+   "accuracy_by_contrast": {
+    "evidence": "measured",
+    "reason": "from trials.pqt (bwm_include) or fetched wheel/licks, calibration sessions"
+   },
+   "adapt_gain_mean": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "adapt_gamma_shape": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "adapt_suppression_max": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "adapt_tau_ln_sd": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "adapt_tau_ms": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "arousal_gain_sd": {
+    "evidence": "placeholder",
+    "reason": "not estimated; placeholder kept"
+   },
+   "arousal_tau_s": {
+    "evidence": "placeholder",
+    "reason": "not estimated; placeholder kept"
+   },
+   "broad.decay_um": {
+    "evidence": "inferred",
+    "reason": "median and half the 16-84 % range over 639 broad units (exponential footprint fit)"
+   },
+   "broad.peak_to_trough_ms": {
+    "evidence": "inferred",
+    "reason": "matched so that the feature estimator returns the calibration median on generated templates; spread is the measured one"
+   },
+   "broad.prepeak_ratio": {
+    "evidence": "measured",
+    "reason": "median and half the 16-84 % range over 822 broad units"
+   },
+   "broad.propagation_ms_per_mm": {
+    "evidence": "inferred",
+    "reason": "median and half the 16-84 % range over 755 broad units"
+   },
+   "broad.repol_ms": {
+    "evidence": "measured",
+    "reason": "median and half the 16-84 % range over 818 broad units"
+   },
+   "broad.repol_ratio": {
+    "evidence": "inferred",
+    "reason": "matched so that the feature estimator returns the calibration median on generated templates; spread is the measured one"
+   },
+   "broad.trough_ms": {
+    "evidence": "inferred",
+    "reason": "matched so that the feature estimator returns the calibration median on generated templates; spread is the measured one"
+   },
+   "burst_gain_mean": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "burst_gamma_shape": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "burst_tau_ms": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "choice_gain_sd": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "contrasts": {
+    "evidence": "measured",
+    "reason": "contrast levels of the BWM trials"
+   },
+   "dead_fraction_mean": {
+    "evidence": "measured",
+    "reason": "channels.labels == 1 over 12 fetched sessions"
+   },
+   "decay_um": {
+    "evidence": "inferred",
+    "reason": "matched on sampled neurons to calibration templates with the same estimator (match_footprint.py)"
+   },
+   "footprint_field": {
+    "evidence": "inferred",
+    "reason": "matched on sampled neurons to calibration templates with the same estimator (match_footprint.py)"
+   },
+   "global_loading_sd": {
+    "evidence": "inferred",
+    "reason": "value of ibl_v1; unused in latent mode task_shared2 (kept so that the older modes can still be run)"
+   },
+   "global_tau_s": {
+    "evidence": "inferred",
+    "reason": "value of ibl_v1; unused in latent mode task_shared2 (kept so that the older modes can still be run)"
+   },
+   "hash_amplitude_uv": {
+    "evidence": "placeholder",
+    "reason": "not estimable from the public tables; placeholder kept"
+   },
+   "hash_rate_hz": {
+    "evidence": "placeholder",
+    "reason": "not estimable from the public tables; placeholder kept"
+   },
+   "hash_units_per_mm": {
+    "evidence": "placeholder",
+    "reason": "not estimable from the public tables; placeholder kept"
+   },
+   "lick_gain_sd": {
+    "evidence": "placeholder",
+    "reason": "not estimated; placeholder kept"
+   },
+   "lick_rate_hz": {
+    "evidence": "measured",
+    "reason": "1 / median within-bout interval after merging detections closer than 50 ms, median of 8 calibration sessions"
+   },
+   "ln_amplitude_mean": {
+    "evidence": "inferred",
+    "reason": "matched on sampled neurons to calibration templates with the same estimator (match_footprint.py)"
+   },
+   "ln_amplitude_sd": {
+    "evidence": "inferred",
+    "reason": "matched on sampled neurons to calibration templates with the same estimator (match_footprint.py)"
+   },
+   "ln_common_noise_uv_mean": {
+    "evidence": "measured",
+    "reason": "sqrt(raw^2 - CAR^2) of MAD noise in one raw 1 s chunk of 12 insertions"
+   },
+   "ln_common_noise_uv_sd": {
+    "evidence": "measured",
+    "reason": "sqrt(raw^2 - CAR^2) of MAD noise in one raw 1 s chunk of 12 insertions"
+   },
+   "ln_density_scale_sd": {
+    "evidence": "measured",
+    "reason": "0: the density of every recording is part of its trajectory"
+   },
+   "ln_drift_um_mean": {
+    "evidence": "inferred",
+    "reason": "drift RMS of 74 calibration mice, same estimator on both sides"
+   },
+   "ln_drift_um_sd": {
+    "evidence": "measured",
+    "reason": "SD of the same across fetched sessions"
+   },
+   "ln_noise_uv_mean": {
+    "evidence": "inferred",
+    "reason": "raw AP chunks: generator noise such that total CAR noise (noise, hash and spikes) matches; the hash share itself is a placeholder"
+   },
+   "ln_noise_uv_sd": {
+    "evidence": "inferred",
+    "reason": "raw AP chunks: generator noise such that total CAR noise (noise, hash and spikes) matches; the hash share itself is a placeholder"
+   },
+   "local.length_um": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "local.loading_cv": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "local.loading_mean": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "local.loading_rate_slope": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "local.state_loading_sd": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "local.state_tau_s": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "local.tau_s": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "local.wide_fraction": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "log10_rate_lower_ratio": {
+    "evidence": "inferred",
+    "reason": "matched by simulation to the calibration windows (refine_v2.py), using the same estimator on both sides"
+   },
+   "log10_rate_mean": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "log10_rate_sd": {
+    "evidence": "inferred",
+    "reason": "matched by simulation to the calibration windows (refine_v2.py), using the same estimator on both sides"
+   },
+   "log10_rate_session_sd": {
+    "evidence": "measured",
+    "reason": "SD over calibration mice of the mean log10 rate after removing region means, less unit sampling error"
+   },
+   "movement_dir_gain_sd": {
+    "evidence": "placeholder",
+    "reason": "not estimated; placeholder kept"
+   },
+   "movement_duration_s": {
+    "evidence": "inferred",
+    "reason": "matched so that wheel_bouts returns the calibration medians"
+   },
+   "movement_gain_mean": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "movement_gain_sd": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "movement_lag_s_mean": {
+    "evidence": "placeholder",
+    "reason": "not estimated; placeholder kept"
+   },
+   "movement_lag_s_sd": {
+    "evidence": "placeholder",
+    "reason": "not estimated; placeholder kept"
+   },
+   "narrow.decay_um": {
+    "evidence": "inferred",
+    "reason": "median and half the 16-84 % range over 188 narrow units (exponential footprint fit)"
+   },
+   "narrow.peak_to_trough_ms": {
+    "evidence": "inferred",
+    "reason": "matched so that the feature estimator returns the calibration median on generated templates; spread is the measured one"
+   },
+   "narrow.prepeak_ratio": {
+    "evidence": "measured",
+    "reason": "median and half the 16-84 % range over 300 narrow units"
+   },
+   "narrow.propagation_ms_per_mm": {
+    "evidence": "inferred",
+    "reason": "median and half the 16-84 % range over 223 narrow units"
+   },
+   "narrow.repol_ms": {
+    "evidence": "measured",
+    "reason": "median and half the 16-84 % range over 300 narrow units"
+   },
+   "narrow.repol_ratio": {
+    "evidence": "inferred",
+    "reason": "matched so that the feature estimator returns the calibration median on generated templates; spread is the measured one"
+   },
+   "narrow.trough_ms": {
+    "evidence": "inferred",
+    "reason": "matched so that the feature estimator returns the calibration median on generated templates; spread is the measured one"
+   },
+   "narrow_fraction": {
+    "evidence": "measured",
+    "reason": "share of units with trough-to-peak below 0.35 ms per region, shrunk towards the division, 74 calibration mice"
+   },
+   "noise_band_db": {
+    "evidence": "inferred",
+    "reason": "raw AP chunks: spectrum and channel correlation at 30 and 120 um after CAR match"
+   },
+   "noise_shared_fraction": {
+    "evidence": "inferred",
+    "reason": "raw AP chunks: spectrum and channel correlation at 30 and 120 um after CAR match"
+   },
+   "noise_spatial_um": {
+    "evidence": "inferred",
+    "reason": "raw AP chunks: spectrum and channel correlation at 30 and 120 um after CAR match"
+   },
+   "noisy_fraction_mean": {
+    "evidence": "measured",
+    "reason": "channels.labels == 2 over 12 fetched sessions"
+   },
+   "osc_bandwidth_hz": {
+    "evidence": "placeholder",
+    "reason": "not estimated; placeholder kept"
+   },
+   "osc_hz": {
+    "evidence": "placeholder",
+    "reason": "not estimated; placeholder kept"
+   },
+   "osc_loading_sd": {
+    "evidence": "placeholder",
+    "reason": "not estimated; placeholder kept"
+   },
+   "peak_to_trough_ms": {
+    "evidence": "inferred",
+    "reason": "matched on sampled neurons to calibration templates with the same estimator (match_footprint.py)"
+   },
+   "private.fast_fraction": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "private.fast_tau_s": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "private.ln_sd": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "private.rate_slope": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "private.scale": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "private.slow_tau_s": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "private_loading_sd": {
+    "evidence": "inferred",
+    "reason": "value of ibl_v1; unused in latent mode task_shared2 (kept so that the older modes can still be run)"
+   },
+   "rate_floor_hz": {
+    "evidence": "assumed",
+    "reason": "low enough not to shape the distribution; a tenth of the real units fire below 0.04 Hz in the 300 s window"
+   },
+   "reaction_time_ln_sd": {
+    "evidence": "measured",
+    "reason": "from trials.pqt (bwm_include) or fetched wheel/licks, calibration sessions"
+   },
+   "reaction_time_median_s": {
+    "evidence": "measured",
+    "reason": "from trials.pqt (bwm_include) or fetched wheel/licks, calibration sessions"
+   },
+   "refractory_ln_sd": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "refractory_ms": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "region_loading_mean_ratio": {
+    "evidence": "inferred",
+    "reason": "value of ibl_v1; unused in latent mode task_shared2 (kept so that the older modes can still be run)"
+   },
+   "region_loading_sd": {
+    "evidence": "inferred",
+    "reason": "value of ibl_v1; unused in latent mode task_shared2 (kept so that the older modes can still be run)"
+   },
+   "region_tau_s": {
+    "evidence": "inferred",
+    "reason": "value of ibl_v1; unused in latent mode task_shared2 (kept so that the older modes can still be run)"
+   },
+   "reward_gain_sd": {
+    "evidence": "placeholder",
+    "reason": "not estimated; placeholder kept"
+   },
+   "shared.loading_mean_ratio": {
+    "evidence": "inferred",
+    "reason": "value of ibl_v2; unused in latent mode task_local"
+   },
+   "shared.loading_sd": {
+    "evidence": "inferred",
+    "reason": "value of ibl_v2; unused in latent mode task_local"
+   },
+   "shared.region_fraction": {
+    "evidence": "inferred",
+    "reason": "value of ibl_v2; unused in latent mode task_local"
+   },
+   "shared.tau_s": {
+    "evidence": "inferred",
+    "reason": "value of ibl_v2; unused in latent mode task_local"
+   },
+   "spontaneous_move_rate_hz": {
+    "evidence": "measured",
+    "reason": "from trials.pqt (bwm_include) or fetched wheel/licks, calibration sessions"
+   },
+   "stim_gain_sd": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "trajectories": {
+    "evidence": "measured",
+    "reason": "paths of 74 calibration insertions and the units found per stretch; tip and axis from a line fit of CCF position against axial depth"
+   },
+   "trial_interval_s": {
+    "evidence": "measured",
+    "reason": "from trials.pqt (bwm_include) or fetched wheel/licks, calibration sessions"
+   },
+   "tuning.movement_rate_slope": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "tuning.peak_rate_hz": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "tuning.rate_slope": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "tuning.tail": {
+    "evidence": "inferred",
+    "reason": "fitted by simulation to 74 calibration windows (refine_v3.py), same estimators on both sides; parameters trade off, so the statistics are constrained and not each value"
+   },
+   "unit_library": {
+    "evidence": "measured",
+    "reason": "template parameters that reproduce the features of real calibration units"
+   },
+   "units_per_mm": {
+    "evidence": "measured",
+    "reason": "mean units (label >= 0.66) per mm over insertion-region cells with span >= 60 um; n = cells"
+   },
+   "wheel_speed_peak_rad_s": {
+    "evidence": "inferred",
+    "reason": "matched so that wheel_bouts returns the calibration medians"
+   }
+  }
+ }
+}

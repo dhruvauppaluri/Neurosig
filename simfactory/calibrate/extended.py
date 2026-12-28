@@ -10,6 +10,7 @@ The older extracts are not touched, so ``ibl_v1`` and ``ibl_v2`` can still be re
     .venv/bin/python -m simfactory.calibrate.extended select                    # writes the selection once
     data/calib-venv/bin/python -m simfactory.calibrate.extended fetch           # about 2 GB, calibration only
     OPENBLAS_NUM_THREADS=1 data/calib-venv/bin/python -m simfactory.calibrate.extended extract
+    data/calib-venv/bin/python -m simfactory.calibrate.extended trajectories
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ from simfactory.calibrate import extract, fetch, raw_noise, splits
 SELECTION_PATH = splits.REPO / "reports" / "simfactory" / "extended_selection.json"
 REPORT_PATH = splits.REPO / "reports" / "simfactory" / "extended_extract.json"
 EXTRACT_DIR = splits.REPO / "data" / "simfactory" / "extract_extended"
+TRAJECTORIES_PATH = EXTRACT_DIR / "trajectories.json"
 FETCHED_PATH = splits.REPO / "data" / "simfactory" / "fetch_results_extended.json"
 BUDGET_BYTES = 4500 * 1024 * 1024          # ledger total including earlier downloads
 WINDOW = (fetch.WINDOW_START_S, fetch.WINDOW_START_S + fetch.WINDOW_DURATION_S)
@@ -137,6 +139,27 @@ def write_extract() -> None:
           len(report["failed"]), report["noise_failed"])
 
 
+def write_trajectories() -> None:
+    """Path of every calibration insertion with the units found on each stretch, from the public clusters table."""
+    pids = [r["pid"] for r in json.loads(REPORT_PATH.read_text())["window_insertions"]]
+    frame = extract.load_clusters(extract.load_manifest(), set(pids))
+    out = []
+    for pid in pids:
+        item = extract.fit_trajectory(frame, pid)
+        if item is None:
+            continue
+        depth = frame.loc[(frame["pid"] == pid) & (frame["label"] >= 0.66), "axial_um"].to_numpy(float)
+        spans = item["segments"]
+        first = max(0.0, float(depth.min()) - extract.SITE_PITCH_UM)
+        spans[0]["y_lo_um"] = first if first < spans[0]["y_hi_um"] else spans[0]["y_lo_um"]
+        for s in spans:
+            n = int(((depth >= s["y_lo_um"]) & (depth < s["y_hi_um"])).sum())
+            s["units_per_mm"] = round(1000.0 * n / (s["y_hi_um"] - s["y_lo_um"]), 3)
+        out.append({**item, "source": f"IBL pid {pid}"})
+    TRAJECTORIES_PATH.write_text(json.dumps({"trajectories": out}) + "\n")
+    print(f"{len(out)} trajectories of {len(pids)} insertions")
+
+
 def main() -> None:
     command = sys.argv[1] if len(sys.argv) == 2 else ""
     if command == "select":
@@ -146,6 +169,8 @@ def main() -> None:
         FETCHED_PATH.write_text(json.dumps(download(rows_of("calibration")), indent=1, default=str) + "\n")
     elif command == "extract":
         write_extract()
+    elif command == "trajectories":
+        write_trajectories()
     else:
         raise SystemExit(__doc__)
 

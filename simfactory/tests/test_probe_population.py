@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import unittest
 from dataclasses import replace
 
@@ -9,7 +10,7 @@ import numpy as np
 
 from simfactory.config import BehaviorConfig, FactoryConfig, PopulationConfig, ProbeConfig
 from simfactory.contracts import NEURON_COLUMNS, HashUnits, NeuronTable, ProbePlacement
-from simfactory.prior_set import load_priors
+from simfactory.prior_set import PriorSet, load_priors
 from simfactory.probe import np1_sites, place_probe, probe_array
 from simfactory.population import SHAPE_COLUMNS, sample_hash_units, sample_neurons
 from simfactory.seeds import SeedTree
@@ -352,6 +353,43 @@ class HashUnitTests(unittest.TestCase):
         self.assertTrue(np.array_equal(a.sample, b.sample))
         self.assertTrue(np.array_equal(a.unit, b.unit))
         self.assertTrue(np.array_equal(a.amplitude_uv, b.amplitude_uv))
+
+
+class MeasuredDensityTests(unittest.TestCase):
+    """Trajectories that carry the units found on each stretch."""
+
+    def priors(self) -> PriorSet:
+        body = copy.deepcopy(PRIORS.payload)
+        body["session"]["ln_density_scale_sd"] = 0.0
+        body["trajectories"] = [{**body["trajectories"][0], "segments": [
+            {"region": "VISp", "y_lo_um": 1000.0, "y_hi_um": 2000.0, "units_per_mm": 300.0},
+            {"region": "CA1", "y_lo_um": 2000.0, "y_hi_um": 3000.0, "units_per_mm": 100.0}]}]
+        return PriorSet(body, source="test")
+
+    def table(self, seed: int, **updates: object) -> tuple:
+        config = FactoryConfig(duration_s=1.0).with_updates({"probe.kind": "np1_384", **{k.replace("__", "."): v for k, v in updates.items()}})
+        seeds, priors = SeedTree(seed, {}), self.priors()
+        placement = place_probe(config, priors, seeds)
+        return placement, sample_neurons(config, priors, placement, seeds).xyz_um[:, 1]
+
+    def test_units_follow_the_profile_and_empty_stretches_stay_empty(self) -> None:
+        for scale, updates in ((1.0, {}), (0.6, {"population__neurons_per_mm": 62.03})):
+            low = high = 0
+            for seed in range(20):
+                placement, y = self.table(seed, **updates)
+                self.assertGreaterEqual(y.min(), 1000.0)
+                self.assertLessEqual(y.max(), 3000.0)
+                self.assertLessEqual(placement.segments[0].y_lo_um, 0.0)
+                low, high = low + (y < 2000).sum() / 20, high + (y >= 2000).sum() / 20
+            self.assertAlmostEqual(low / high, 3.0, delta=0.3)
+            self.assertAlmostEqual(low + high, 400.0 * scale, delta=25.0)
+
+    def test_small_probes_land_where_units_are(self) -> None:
+        for kind in ("np1_32", "linear32"):
+            for seed in range(20):
+                config = FactoryConfig(duration_s=1.0).with_updates({"probe.kind": kind})
+                seeds, priors = SeedTree(seed, {}), self.priors()
+                self.assertGreater(len(sample_neurons(config, priors, place_probe(config, priors, seeds), seeds)), 1)
 
 
 if __name__ == "__main__":

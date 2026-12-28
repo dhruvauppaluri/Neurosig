@@ -321,13 +321,24 @@ def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, inde
     return block
 
 
+def _densities(config: FactoryConfig, priors: PriorSet, overlaps: list[tuple[int, str, float, float]],
+               measured: list[float | None]) -> list[float]:
+    """Units per mm of every stretch. A configured density sets the mean; a measured profile keeps its shape."""
+    if None in measured:
+        return [_units_per_mm(config, priors, region) for _, region, *_ in overlaps]
+    if config.population.neurons_per_mm is None:
+        return measured
+    length = np.array([hi - lo for *_, lo, hi in overlaps])
+    mean = float(np.dot(measured, length) / length.sum())
+    return [config.population.neurons_per_mm * (d / mean if mean > 0 else 1.0) for d in measured]
+
+
 def _segment_counts(config: FactoryConfig, priors: PriorSet, seeds: SeedTree,
-                    overlaps: list[tuple[int, str, float, float]]) -> np.ndarray:
+                    overlaps: list[tuple[int, str, float, float]], measured: list[float | None]) -> np.ndarray:
     density = session_density_factor(priors, seeds) * config.population.density_scale
     counts = np.array([
-        seeds.rng("neurons", index, "count").poisson(
-            _units_per_mm(config, priors, region) * density * (hi - lo) / 1000.0)
-        for index, region, lo, hi in overlaps
+        seeds.rng("neurons", index, "count").poisson(per_mm * density * (hi - lo) / 1000.0)
+        for (index, _, lo, hi), per_mm in zip(overlaps, _densities(config, priors, overlaps, measured))
     ], dtype=np.int64)
     if counts.sum() == 0:
         counts[seeds.rng("neurons", "fallback").integers(len(overlaps))] = 1
@@ -354,7 +365,8 @@ def sample_neurons(config: FactoryConfig, priors: PriorSet, placement: ProbePlac
     overlaps = [(index, seg.region, max(seg.y_lo_um, lo), min(seg.y_hi_um, hi))
                 for index, seg in enumerate(placement.segments)
                 if min(seg.y_hi_um, hi) > max(seg.y_lo_um, lo)]
-    counts = _segment_counts(config, priors, seeds, overlaps)
+    counts = _segment_counts(config, priors, seeds, overlaps,
+                             [placement.segments[index].units_per_mm for index, *_ in overlaps])
     blocks = [_draw_segment(config, priors, seeds, index, region, a, b, int(n))
               for (index, region, a, b), n in zip(overlaps, counts) if n > 0]
     merged = {key: np.concatenate([block[key] for block in blocks]) for key in blocks[0]}

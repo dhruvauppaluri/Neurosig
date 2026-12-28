@@ -107,37 +107,46 @@ def _choose_trajectory(config: FactoryConfig, priors: PriorSet, seeds: SeedTree)
     raise ValueError(f"no trajectory {config.probe.trajectory!r} in priors {priors.name!r}; available {names}")
 
 
-def _sample_bank(total_um: float, seeds: SeedTree) -> int:
+MIN_COVERED_UM = 100.0                  # a bank of 32 sites reaches at least this far into the stretch with units
+
+
+def _sample_bank(total_um: float, seeds: SeedTree, bottom_um: float = 0.0) -> int:
     """Bank start (a multiple of 32 on the 384-site map) whose top site lies inside the trajectory."""
     sites = np1_sites()
     starts = np.arange(0, NP1_N_SITES - BANK_SIZE + 1, BANK_SIZE)
     tops = sites[starts + BANK_SIZE - 1, 1]
-    inside = starts[tops <= total_um]
+    inside = starts[(tops <= total_um) & (tops >= bottom_um + MIN_COVERED_UM)]
     candidates = inside if inside.size else starts[:1]  # no bank fits: use bank 0 and extend the tissue
     return int(candidates[seeds.rng("probe", "bank").integers(candidates.size)])
 
 
-def _sample_linear_shift(total_um: float, seeds: SeedTree) -> float:
+def _sample_linear_shift(total_um: float, seeds: SeedTree, bottom_um: float = 0.0) -> float:
     """Distance (um) to move the tip up the axis, so the 32-site array stays at y = 0..620 in the probe frame."""
     top_um = float(linear_probe_um(LINEAR_N_SITES).xyz_um()[:, 1].max())
     max_shift = max(0.0, total_um - (top_um + TISSUE_BEYOND_TOP_UM))
     if max_shift == 0.0:
         return 0.0
-    return float(seeds.rng("probe", "offset").uniform(0.0, max_shift))
+    return float(seeds.rng("probe", "offset").uniform(min(bottom_um, max_shift), max_shift))
 
 
-def _fit_segments(spans: list[tuple[str, float, float]], lo_um: float, hi_um: float) -> tuple[RegionSegment, ...]:
-    """Clip to [lo_um, hi_um]; extend the first segment down to lo_um and the last one up to hi_um."""
+def _fit_segments(spans: list[tuple[str, float, float, float | None]], lo_um: float,
+                  hi_um: float) -> tuple[RegionSegment, ...]:
+    """Clip to [lo_um, hi_um]; extend the first segment down to lo_um and the last one up to hi_um.
+
+    Where the density was measured, the extension is a stretch without units: none were found beyond the outermost ones.
+    """
+    if spans[0][3] is not None:
+        spans = [(spans[0][0], -np.inf, spans[0][1], 0.0), *spans, (spans[-1][0], spans[-1][2], np.inf, 0.0)]
     kept = []
-    for region, y_lo, y_hi in spans:
+    for region, y_lo, y_hi, density in spans:
         a, b = max(y_lo, lo_um), min(y_hi, hi_um)
         if b > a:
-            kept.append([region, a, b])
+            kept.append([region, a, b, density])
     if not kept:
         raise ValueError("no trajectory segment overlaps the recorded probe extent")
     kept[0][1] = lo_um
     kept[-1][2] = hi_um
-    return tuple(RegionSegment(region=str(r), y_lo_um=float(a), y_hi_um=float(b)) for r, a, b in kept)
+    return tuple(RegionSegment(region=str(r), y_lo_um=float(a), y_hi_um=float(b), units_per_mm=d) for r, a, b, d in kept)
 
 
 def place_probe(config: FactoryConfig, priors: PriorSet, seeds: SeedTree) -> ProbePlacement:
@@ -145,17 +154,17 @@ def place_probe(config: FactoryConfig, priors: PriorSet, seeds: SeedTree) -> Pro
     rng = seeds.rng("probe", "jitter")
     tip = np.asarray(trajectory["tip_ccf_um"], dtype=np.float64) + rng.normal(0.0, TIP_JITTER_UM, 3)
     axis = _tilted_axis(trajectory["axis_y_ccf"], rng)
-    spans = [(s["region"], float(s["y_lo_um"]), float(s["y_hi_um"])) for s in trajectory["segments"]]
-    total_um = spans[-1][2]
+    spans = [(s["region"], float(s["y_lo_um"]), float(s["y_hi_um"]), s.get("units_per_mm")) for s in trajectory["segments"]]
+    bottom_um, total_um = spans[0][1], spans[-1][2]
 
     kind = config.probe.kind
     first = config.probe.first_channel
     if kind == "np1_32" and first is None:
-        first = _sample_bank(total_um, seeds)
+        first = _sample_bank(total_um, seeds, bottom_um)
     if kind == "linear32":
-        shift_um = _sample_linear_shift(total_um, seeds)
+        shift_um = _sample_linear_shift(total_um, seeds, bottom_um)
         tip = tip + shift_um * axis
-        spans = [(region, lo - shift_um, hi - shift_um) for region, lo, hi in spans]
+        spans = [(region, lo - shift_um, hi - shift_um, density) for region, lo, hi, density in spans]
 
     array = probe_array(kind, first_channel=first if first is not None else 0)
     ys = array.xyz_um()[:, 1]

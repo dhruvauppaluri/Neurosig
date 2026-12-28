@@ -5,6 +5,7 @@ What changes against ``ibl_v2``, which stays as it is:
 - shared drive depends on distance along the probe and has a fast and a slow part (latent mode ``task_local``);
 - waveform shape, amplitude, footprint length and firing rate come from whole real units (unit_library.py);
 - the share of narrow units per region comes from all these mice;
+- probe paths are those of these mice, with the density of units measured on each stretch;
 - spike history, private fluctuations, shared drive, task gains and the rate level are fitted together on whole
   sessions, by Gauss-Newton steps on one vector of moments (joint.py) with common random numbers;
 - task gains are heavy-tailed over neurons, and task and shared gains grow with the firing rate;
@@ -244,6 +245,18 @@ def install_class_mix(payload: dict[str, Any], window: dict[str, np.ndarray]) ->
     return {"global": payload["global"]["narrow_fraction"], "regions": sum(r in payload["regions"] for r in table["regions"])}
 
 
+def install_trajectories(payload: dict[str, Any]) -> int:
+    """Paths of the calibration mice. Their measured densities replace the random density factor of a session."""
+    items = json.loads(extended.TRAJECTORIES_PATH.read_text())["trajectories"]
+    payload["trajectories"] = [{
+        "name": f"ibl_{t['pid'][:8]}", "source": t["source"], "tip_ccf_um": [round(v, 3) for v in t["tip_ccf_um"]],
+        "axis_y_ccf": [round(v, 9) for v in t["axis_y_ccf"]],
+        "segments": [{k: round(v, 3) if isinstance(v, float) else v for k, v in s.items()} for s in t["segments"]]}
+        for t in items]
+    payload["session"]["ln_density_scale_sd"] = 0.0
+    return len(items)
+
+
 def shapes() -> None:
     """Everything that does not depend on spike trains."""
     window, rows, report = real_side()
@@ -251,6 +264,7 @@ def shapes() -> None:
     payload["name"] = "ibl_v3"
     payload["session"]["log10_rate_session_sd"] = round(between_mice_rate_sd(window), 4)
     payload["session"]["rate_floor_hz"] = RATE_FLOOR_HZ
+    print("trajectories", install_trajectories(payload), flush=True)
     mix = install_class_mix(payload, window)
     payload["unit_library"] = unit_library.build(window, PriorSet(copy.deepcopy(payload), source="shapes"))
     print("library", payload["unit_library"]["detail"], flush=True)
@@ -376,6 +390,9 @@ def write(body: dict[str, Any]) -> None:
     for where, key, *_ in PARAMETERS.values():
         v1._note(body, key if where in ("session", "global", "all") else f"{where}.{key}", "inferred", fitted)
     v1._note(body, "unit_library", "measured", "template parameters that reproduce the features of real calibration units")
+    v1._note(body, "trajectories", "measured", "paths of 74 calibration insertions and the units found per stretch; tip and axis "
+             "from a line fit of CCF position against axial depth")
+    v1._note(body, "ln_density_scale_sd", "measured", "0: the density of every recording is part of its trajectory")
     v1._note(body, "narrow_fraction", "measured", "share of units with trough-to-peak below 0.35 ms per region, shrunk "
              "towards the division, 74 calibration mice")
     v1._note(body, "ln_drift_um_mean", "inferred", "drift RMS of 74 calibration mice, same estimator on both sides")

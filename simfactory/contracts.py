@@ -83,6 +83,7 @@ class RegionSegment:
     region: str
     y_lo_um: float
     y_hi_um: float
+    units_per_mm: float | None = None     # measured on this stretch; None = the density of the region
 
 
 @dataclass(frozen=True)

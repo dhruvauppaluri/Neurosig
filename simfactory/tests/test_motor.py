@@ -7,10 +7,8 @@ tuning-correlation parameter works; movement gain is applied once; nothing is Na
 
 from __future__ import annotations
 
-import json
 import math
 import unittest
-from pathlib import Path
 
 import numpy as np
 
@@ -19,9 +17,9 @@ from simfactory.config import BehaviorConfig, FactoryConfig, ProbeConfig
 from simfactory.generate import generate_session
 from simfactory.motor import motor_columns, motor_drive, prep_move_offset
 from simfactory.seeds import SeedTree
-from simfactory.store import _array_digest, trace_digest, truth_arrays
+from simfactory.store import fingerprint_differences, session_fingerprint
+from simfactory.tests import fingerprints
 
-IDENTITY_FIXTURE = Path(__file__).with_name("fixtures") / "motor_identity_before.json"
 
 
 def _session(mode: str, seed: int = 4, duration_s: float = 20.0, gain: float = 1.0, priors: str = "ibl_v1"):
@@ -43,20 +41,14 @@ def _column_rng(seed: int = 7):
 
 
 class WheelPassiveIdentityTest(unittest.TestCase):
-    """Wheel and passive sessions must reproduce the per-array truth digests and trace digest recorded before."""
+    """Wheel and passive sessions must reproduce the ground truth and trace recorded before the motor modes existed."""
 
-    def test_wheel_and_passive_are_bit_identical_to_the_pre_motor_record(self) -> None:
-        record = json.loads(IDENTITY_FIXTURE.read_text())
-        self.assertGreater(len(record), 0)
-        for key, expected in record.items():
-            priors, mode, seed = key.split("/")
-            cfg = FactoryConfig(duration_s=10.0, probe=ProbeConfig(kind="np1_32"),
-                                behavior=BehaviorConfig(mode=mode), priors=priors)
-            session = generate_session(cfg, int(seed))
-            arrays = {name: _array_digest(values) for name, values in truth_arrays(session).items()}
-            # Same key set (no motor arrays appear) and same value for every array.
-            self.assertEqual(arrays, expected["arrays"], msg=key)
-            self.assertEqual(trace_digest(session), expected["trace"], msg=key)
+    def test_wheel_and_passive_match_the_pre_motor_record(self) -> None:
+        self.assertEqual(set(fingerprints.expected("motor")), set(fingerprints.motor_sessions()))
+        for key, expected in fingerprints.expected("motor").items():
+            got = session_fingerprint(fingerprints.build("motor", key))
+            # Same key set (no motor arrays appear) and same content of every array.
+            self.assertEqual(fingerprint_differences(got, expected), [], msg=key)
 
     def test_wheel_and_passive_have_no_motor_columns_or_series(self) -> None:
         for mode in ("ibl_wheel", "passive"):

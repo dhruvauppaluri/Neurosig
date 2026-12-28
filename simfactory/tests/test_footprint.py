@@ -1,7 +1,7 @@
 """Footprint irregularity: default output unchanged, field normalisation, chunk invariance, width, recorded checksums.
 
-The checksum test compares with values recorded from the committed HEAD of simfactory/ before the footprint change
-(``fixtures/footprint_baseline_checksums.json``). It reads the priors files of the working tree, so it fails when other
+The recorded-session test compares with fingerprints of the sessions recorded from the committed HEAD of simfactory/
+before the footprint change (``fixtures/footprint_baseline_checksums.json``). It reads the priors files of the working tree, so it fails when other
 uncommitted edits change the truth or the trace of those priors.
 """
 
@@ -9,9 +9,7 @@ from __future__ import annotations
 
 import copy
 import dataclasses
-import json
 import unittest
-from pathlib import Path
 
 import numpy as np
 
@@ -25,10 +23,10 @@ from simfactory.prior_set import PriorSet, load_priors
 from simfactory.recording import Recorder
 from simfactory.report import neuron_snr, spike_channels
 from simfactory.seeds import SeedTree
-from simfactory.store import trace_digest, truth_digest
+from simfactory.store import fingerprint_differences, session_fingerprint
+from simfactory.tests import fingerprints
 from simfactory.waveforms import TemplateShape, closest_site_index, decay_gain, reference_gain, template_kernel
 
-CHECKSUMS = Path(__file__).resolve().parent / "fixtures" / "footprint_baseline_checksums.json"
 FIELD_KEYS = ("footprint_field_sd", "footprint_length_um", "footprint_width_per_100um")
 FS = 30_000.0
 
@@ -173,17 +171,11 @@ class WidthTests(unittest.TestCase):
 
 
 class ChecksumTests(unittest.TestCase):
-    def test_default_priors_reproduce_recorded_checksums(self) -> None:
-        recorded = json.loads(CHECKSUMS.read_text())
-        for key, entry in recorded.items():
-            if not isinstance(entry, dict):
-                continue
-            prior, label = key.split("/")
-            config = FactoryConfig(duration_s=entry["duration_s"], priors=prior,
-                                   probe=ProbeConfig(kind=entry["probe"]))
-            session = generate_session(config, entry["seed"], priors=load_priors(prior))
-            self.assertEqual(truth_digest(session), entry["truth_sha256"], key)
-            self.assertEqual(trace_digest(session), entry["trace_sha256"], key)
+    def test_default_priors_reproduce_recorded_sessions(self) -> None:
+        self.assertEqual(set(fingerprints.expected("footprint")), set(fingerprints.footprint_sessions()))
+        for key, expected in fingerprints.expected("footprint").items():
+            got = session_fingerprint(fingerprints.build("footprint", key))
+            self.assertEqual(fingerprint_differences(got, expected), [], key)
 
 
 if __name__ == "__main__":

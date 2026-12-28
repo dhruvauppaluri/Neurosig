@@ -10,7 +10,7 @@ known. It is not a whole brain, not a human model, and not evidence about a reco
 bash scripts/setup.sh                                   # .venv
 .venv/bin/python -m simfactory demo                     # generate, detect, localize, print metrics
 .venv/bin/python -m simfactory generate --help          # save a session with its checksums
-.venv/bin/python -m simfactory verify <session dir>     # regenerate from the manifest and compare checksums
+.venv/bin/python -m simfactory verify <session dir>     # regenerate from the manifest and compare
 
 .venv/bin/pip install -r viz/requirements.txt           # dashboard
 (cd viz/web && npm install && npm run build)
@@ -31,7 +31,9 @@ bash scripts/setup.sh                                   # .venv
 
 Randomness comes from named streams (`seeds.py`), so a change to one stream leaves the others untouched: a new noise
 seed changes the noise and nothing else. A session is a pure function of config, priors digest and seeds. The trace is
-rendered in fixed 1 s blocks and is identical for any chunking.
+rendered in fixed 1 s blocks and is identical for any chunking. Checksums are exact on one processor type. On another,
+spikes, neurons and events are the same, continuous values differ in about the 16th digit, and up to 1 in a million voltage
+samples is one ADC code away (measured with and without AVX-512). `verify` accepts that and nothing more.
 
 ## Frames and units
 

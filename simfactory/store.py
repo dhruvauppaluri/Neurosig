@@ -5,6 +5,11 @@ Layout of a session directory::
     manifest.json   config, seeds, priors provenance, versions, checksums, units
     truth.npz       every ground-truth array
     trace.npy       [samples, channels] int16 ADC codes, or float32 microvolts when ADC is off
+
+A config, priors digest and seed fix every spike, neuron and event. Continuous values can differ in the last digit
+between processor types, because NumPy and OpenBLAS pick different instructions, and a voltage that falls on a rounding
+boundary then moves by one ADC code. Checksums are exact and hold on one processor type; ``session_fingerprint`` and
+``verify_session`` compare across types.
 """
 
 from __future__ import annotations
@@ -77,11 +82,15 @@ def _array_digest(array: np.ndarray) -> str:
     return hashlib.sha256(head + data.tobytes()).hexdigest()
 
 
-def truth_digest(session: VirtualSession) -> str:
+def _arrays_digest(arrays: dict[str, np.ndarray]) -> str:
     total = hashlib.sha256()
-    for name, array in sorted(truth_arrays(session).items()):
+    for name, array in sorted(arrays.items()):
         total.update(f"{name}:{_array_digest(array)}\n".encode())
     return total.hexdigest()
+
+
+def truth_digest(session: VirtualSession) -> str:
+    return _arrays_digest(truth_arrays(session))
 
 
 def trace_digest(session: VirtualSession) -> str:
@@ -90,6 +99,94 @@ def trace_digest(session: VirtualSession) -> str:
     for _, _, block in recorder.iter_chunks():
         total.update(np.ascontiguousarray(block).tobytes())
     return total.hexdigest()
+
+
+FLOAT_TOLERANCE = {"f8": 1e-12, "f4": 1e-7}  # relative; processor types differ by about 3e-16 in float64
+TRACE_MISMATCH_FRACTION = 1e-5               # samples one ADC code apart; measured at most 1e-6 between processor types
+TRACE_GROUPS = 32
+
+
+def _weights(n: int) -> np.ndarray:
+    """Fixed pseudo-random weights in [0.5, 1.5), exact on every machine."""
+    return ((np.arange(n, dtype=np.uint64) * np.uint64(2654435761)) % np.uint64(1 << 32)).astype(np.float64) / 2.0**32 + 0.5
+
+
+def _tolerance(dtype: np.dtype) -> float:
+    return FLOAT_TOLERANCE["f4" if dtype.itemsize <= 4 else "f8"]
+
+
+def session_fingerprint(session: VirtualSession) -> dict[str, Any]:
+    """Compact record of a session to compare across processor types with ``fingerprint_differences``.
+
+    Discrete arrays keep an exact checksum. Float arrays keep [weighted sum, weighted absolute sum]. The trace keeps the
+    integer sum and a weighted sum of the codes in each of ``TRACE_GROUPS`` interleaved groups of channels.
+    """
+    arrays: dict[str, Any] = {}
+    for name, values in sorted(truth_arrays(session).items()):
+        if values.dtype.kind != "f":
+            arrays[name] = _array_digest(values)
+            continue
+        flat = np.nan_to_num(values.astype(np.float64).ravel(), nan=0.0, posinf=0.0, neginf=0.0)
+        w = _weights(flat.size)
+        arrays[name] = {"shape": list(values.shape), "dtype": values.dtype.str, "finite": _array_digest(np.isfinite(values)),
+                        "sums": [float(np.sum(w * flat)), float(np.sum(w * np.abs(flat)))]}
+    recorder, total, n = Recorder(session), np.zeros((2, TRACE_GROUPS)), 0
+    for start, _, block in recorder.iter_chunks():
+        codes = np.asarray(block, dtype=np.float64)
+        groups = np.arange(codes.shape[1]) % TRACE_GROUPS
+        weighted = np.sum(codes * _weights(start + codes.shape[0])[start:, None], axis=0)
+        total += np.stack([np.bincount(groups, codes.sum(axis=0), TRACE_GROUPS), np.bincount(groups, weighted, TRACE_GROUPS)])
+        n += codes.size
+    return {"arrays": arrays, "trace": {"samples": n, "sums": total.tolist()}}
+
+
+def fingerprint_differences(got: dict[str, Any], expected: dict[str, Any]) -> list[str]:
+    """Names of what differs by more than rounding; empty when the sessions are the same."""
+    a, b = got["arrays"], expected["arrays"]
+    out = sorted(set(a) ^ set(b))
+    for name in sorted(set(a) & set(b)):
+        x, y = a[name], b[name]
+        if isinstance(x, str) or isinstance(y, str):
+            same = x == y
+        else:
+            limit = _tolerance(np.dtype(y["dtype"])) * abs(y["sums"][1])
+            same = all(x[k] == y[k] for k in ("shape", "dtype", "finite")) and all(
+                abs(p - q) <= limit for p, q in zip(x["sums"], y["sums"]))
+        if not same:
+            out.append(name)
+    x, y = got["trace"], expected["trace"]
+    limit = 1.5 * max(3.0, TRACE_MISMATCH_FRACTION * y["samples"] / TRACE_GROUPS)
+    if x["samples"] != y["samples"] or np.max(np.abs(np.subtract(x["sums"], y["sums"]))) > limit:
+        out.append("trace")
+    return out
+
+
+def _same_array(a: np.ndarray, b: np.ndarray) -> bool:
+    if a.shape != b.shape or a.dtype != b.dtype:
+        return False
+    if a.dtype.kind != "f":
+        return bool(np.array_equal(a, b))
+    finite = np.isfinite(b)
+    scale = float(np.max(np.abs(b[finite]), initial=0.0))
+    return bool(np.allclose(a, b, rtol=0.0, atol=_tolerance(b.dtype) * scale, equal_nan=True))
+
+
+def _same_trace(session: VirtualSession, stored: np.ndarray) -> bool:
+    """At most one ADC code apart (or float rounding), in at most ``TRACE_MISMATCH_FRACTION`` of the samples."""
+    recorder, differing = Recorder(session), 0
+    for start, stop, block in recorder.iter_chunks():
+        saved = stored[start:stop]
+        if saved.shape != block.shape or saved.dtype != block.dtype:
+            return False
+        if block.dtype.kind == "f":
+            if not np.allclose(block, saved, rtol=1e-5, atol=1e-3):
+                return False
+            continue
+        gap = np.abs(block.astype(np.int32) - saved.astype(np.int32))
+        if gap.max(initial=0) > 1:
+            return False
+        differing += int(np.count_nonzero(gap))
+    return differing <= max(3, TRACE_MISMATCH_FRACTION * stored.size)
 
 
 def manifest(session: VirtualSession, truth_sha256: str, trace_sha256: str | None) -> dict[str, Any]:
@@ -158,8 +255,26 @@ def regenerate(record: dict[str, Any]) -> VirtualSession:
 
 
 def verify_session(directory: str | Path) -> dict[str, bool]:
-    """Regenerate from the manifest and compare ground truth and trace checksums."""
-    record = load_manifest(directory)
+    """Regenerate from the manifest and compare ground truth and trace.
+
+    Equal checksums settle it. Otherwise the session may come from another processor type: the stored files must then be
+    the ones the manifest describes, and agree with the regenerated session up to rounding.
+    """
+    target = Path(directory)
+    record = load_manifest(target)
     session = regenerate(record)
-    return {"truth_matches": truth_digest(session) == record["truth"]["sha256"],
-            "trace_matches": trace_digest(session) == record["trace"]["sha256"]}
+    truth_ok = truth_digest(session) == record["truth"]["sha256"]
+    if not truth_ok:
+        fresh = truth_arrays(session)
+        with np.load(target / record["truth"]["file"], allow_pickle=False) as data:
+            stored = {name: data[name] for name in data.files}
+        truth_ok = (_arrays_digest(stored) == record["truth"]["sha256"] and set(stored) == set(fresh)
+                    and all(_same_array(fresh[name], stored[name]) for name in stored))
+    trace_ok = trace_digest(session) == record["trace"]["sha256"]
+    if not trace_ok:
+        trace = np.load(target / record["trace"]["file"], mmap_mode="r", allow_pickle=False)
+        total = hashlib.sha256()
+        for start in range(0, trace.shape[0], 30_000):
+            total.update(np.ascontiguousarray(trace[start:start + 30_000]).tobytes())
+        trace_ok = total.hexdigest() == record["trace"]["sha256"] and _same_trace(session, trace)
+    return {"truth_matches": truth_ok, "trace_matches": trace_ok}

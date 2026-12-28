@@ -40,7 +40,7 @@ STIM_IPSI_RATIO = 0.3
 SHARED_LOADINGS = ("shared1_loading", "shared2_loading")
 PRIVATE_SCALE_MAX = 2.5
 PRIVATE_RATE_HZ = 3.0                   # rate at which private.scale and the gains apply when a rate_slope is set
-SHAPED_Z_MAX = 3.5                      # beyond this the tail of shaped_normal is held
+HEAVY_Z_MAX = 3.5                       # heavy_tailed holds draws beyond this
 LATENT_LOADINGS = ("global_loading", "region_loading", "osc_loading", "arousal_gain")
 TASK_GAINS = ("stim_gain", "stim_ipsi_gain", "choice_gain", "movement_gain", "movement_dir_gain", "lick_gain",
               "reward_gain")
@@ -203,22 +203,23 @@ def _library_columns(config: FactoryConfig, priors: PriorSet, units: dict[str, n
     return out
 
 
-def shaped_normal(z: np.ndarray, tail: float, skew: float) -> np.ndarray:
-    """Tukey's g-and-h transform of standard-normal draws: ``skew`` stretches the positive side, ``tail`` both ends."""
-    z = np.clip(z, -SHAPED_Z_MAX, SHAPED_Z_MAX)
-    return (np.expm1(skew * z) / skew if skew else z) * np.exp(0.5 * tail * z * z)
+def heavy_tailed(z: np.ndarray, tail: float) -> np.ndarray:
+    """Tukey's h transform of standard-normal draws: 0 leaves them normal, larger values stretch both ends."""
+    z = np.clip(z, -HEAVY_Z_MAX, HEAVY_Z_MAX)
+    return z * np.exp(0.5 * tail * z * z)
 
 
 def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
                      region: str, rate_hz: np.ndarray) -> dict[str, np.ndarray]:
     n, tuning = rate_hz.size, priors.tuning
 
-    def gain(name: str, mean: float, sd: float, skew: float = 0.0) -> np.ndarray:
-        """Normal over neurons, or with the measured shape: few neurons with large gains, more of them among fast ones."""
+    def gain(name: str, mean: float, sd: float, slope: str = "rate_slope") -> np.ndarray:
+        """Normal over neurons, or heavy-tailed and growing with the rate: adaptation shrinks the effect of any input
+        in fast neurons, and real fast neurons do not respond less."""
         if tuning is None:
             return rng(name).normal(mean, sd, n)
-        return (mean + sd * shaped_normal(rng(name).standard_normal(n), tuning["tail"], skew)) \
-            * (rate_hz / PRIVATE_RATE_HZ) ** tuning["rate_slope"]
+        return (mean + sd * heavy_tailed(rng(name).standard_normal(n), tuning["tail"])) \
+            * (rate_hz / PRIVATE_RATE_HZ) ** tuning[slope]
 
     shared = config.dynamics.shared_gain
     move = config.behavior.movement_gain
@@ -236,8 +237,7 @@ def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str
         "stim_ipsi_gain": stim_ipsi,
         "choice_gain": gain("choice_gain", 0.0, priors.region_value(region, "choice_gain_sd")),
         "movement_gain": move * gain("movement_gain", priors.region_value(region, "movement_gain_mean"),
-                                     priors.region_value(region, "movement_gain_sd"),
-                                     0.0 if tuning is None else tuning["movement_skew"]),
+                                     priors.region_value(region, "movement_gain_sd"), "movement_rate_slope"),
         "movement_dir_gain": rng("movement_dir_gain").normal(0.0, priors.dynamics("movement_dir_gain_sd"), n) * move,
         "lick_gain": rng("lick_gain").normal(0.0, priors.dynamics("lick_gain_sd"), n),
         "reward_gain": rng("reward_gain").normal(0.0, priors.dynamics("reward_gain_sd"), n),
@@ -265,16 +265,17 @@ def _shared_columns(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, rn
 
 
 def _field_loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
-                           n: int) -> dict[str, np.ndarray]:
-    """Normal loadings on the fast and the slow field. A minority is negative, as in the data."""
+                           rate_hz: np.ndarray) -> dict[str, np.ndarray]:
+    """Loadings on the fast and the slow field, normal at a given rate. A minority is negative, as in the data."""
     if (config.dynamics.mode or priors.latent_mode) != "task_local" or priors.local is None:
         return {}
-    p = priors.local
-    out = {f"{name}_loading": config.dynamics.shared_gain * p["loading_mean"][k]
+    p, n = priors.local, rate_hz.size
+    scale = config.dynamics.shared_gain * (rate_hz / PRIVATE_RATE_HZ) ** p.get("loading_rate_slope", 0.0)
+    out = {f"{name}_loading": scale * p["loading_mean"][k]
            * (1.0 + p["loading_cv"][k] * rng(f"{name}_loading").standard_normal(n))
            for k, name in enumerate(("fast", "slow"))}
     if p.get("state_loading_sd"):
-        out["state_loading"] = config.dynamics.shared_gain * p["state_loading_sd"] * rng("state_loading").standard_normal(n)
+        out["state_loading"] = scale * p["state_loading_sd"] * rng("state_loading").standard_normal(n)
     return out
 
 
@@ -314,7 +315,7 @@ def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, inde
     block.update(_library_columns(config, priors, units, region, narrow))
     block.update(_loading_columns(config, priors, rng, region, block["base_rate_hz"]))
     block.update(_shared_columns(config, priors, seeds, rng, region, n))
-    block.update(_field_loading_columns(config, priors, rng, n))
+    block.update(_field_loading_columns(config, priors, rng, block["base_rate_hz"]))
     block.update(_private_columns(priors, rng, n, block["base_rate_hz"]))
     block.update(motor_columns(config, rng, n))
     return block

@@ -7,7 +7,7 @@ What changes against ``ibl_v2``, which stays as it is:
 - the share of narrow units per region comes from all these mice;
 - spike history, private fluctuations, shared drive, task gains and the rate level are fitted together on whole
   sessions, by Gauss-Newton steps on one vector of moments (joint.py) with common random numbers;
-- task gains are skewed over neurons, with heavy tails, and grow with the firing rate (``dynamics.tuning``);
+- task gains are heavy-tailed over neurons, and task and shared gains grow with the firing rate;
 - noise, wheel and drift are matched to 74 mice instead of 12.
 
     OPENBLAS_NUM_THREADS=1 .venv/bin/python -m simfactory.calibrate.refine_v3 shapes   # about 10 min
@@ -68,7 +68,7 @@ PARAMETERS: dict[str, tuple[str, str, int | None, float | None, float, float, fl
     "adapt_tau_ln_sd": ("session", "adapt_tau_ln_sd", None, None, 0.3, 0.05, 2.0, "log"),
     "adapt_gamma_shape": ("session", "adapt_gamma_shape", None, None, 0.3, 0.1, 5.0, "log"),
     "adapt_gain_mean": ("global", "adapt_gain_mean", None, None, 0.2, 0.05, 10.0, "log"),
-    "adapt_suppression_max": ("session", "adapt_suppression_max", None, 1.5, 0.3, 0.2, 20.0, "log"),
+    "adapt_suppression_max": ("session", "adapt_suppression_max", None, 1.5, 0.3, 0.2, 2.0, "log"),   # above 2, the fastest units miss their rate
     "private_scale": ("private", "scale", None, 0.8, 0.2, 0.05, 2.5, "log"),
     "private_ln_sd": ("private", "ln_sd", None, 0.7, 0.2, 0.05, 1.5, "log"),
     "private_fast_fraction": ("private", "fast_fraction", None, 0.8, 0.4, 0.02, 0.98, "logit"),
@@ -87,13 +87,14 @@ PARAMETERS: dict[str, tuple[str, str, int | None, float | None, float, float, fl
     "slow_length_um": ("local", "length_um", 1, 400.0, 0.3, 40.0, 4000.0, "log"),
     "state_tau_s": ("local", "state_tau_s", None, 4.0, 0.3, 0.5, 30.0, "log"),
     "state_loading_sd": ("local", "state_loading_sd", None, 0.25, 0.3, 0.01, 2.0, "log"),
+    "loading_rate_slope": ("local", "loading_rate_slope", None, 0.1, 0.1, -0.5, 1.0, "linear"),
     "rate_shift": ("all", "log10_rate_mean", None, 0.0, 0.05, -1.0, 1.0, "linear"),
     "move_mean": ("all", "movement_gain_mean", None, 1.0, 1.0, -20.0, 40.0, "factor"),
     "move_sd": ("all", "movement_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
     "stim_sd": ("all", "stim_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
     "choice_sd": ("all", "choice_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
     "gain_tail": ("tuning", "tail", None, 0.1, 0.07, 0.0, 0.5, "linear"),
-    "move_skew": ("tuning", "movement_skew", None, 0.4, 0.2, 0.01, 1.5, "linear"),
+    "move_rate_slope": ("tuning", "movement_rate_slope", None, 0.4, 0.1, -0.5, 1.0, "linear"),
     "gain_rate_slope": ("tuning", "rate_slope", None, 0.15, 0.1, -0.5, 1.0, "linear"),
 }
 NAMES = tuple(PARAMETERS)
@@ -330,6 +331,7 @@ def fit(iterations: int = ITERATIONS) -> None:
         print("resuming after", len(history), "steps; new parameters", [n for n in NAMES if n not in old], flush=True)
     units, w = {k: unit_counts(rows, len(v)) for k, v in seeds.items()}, moment_weights(known)
     lo, hi = limits()
+    x = np.clip(x, lo, hi)
     now: np.ndarray | None = None
     with ProcessPoolExecutor(4) as pool:
         run = lambda points, kind: [joint.moments(s) for s in joint.simulate_all(  # noqa: E731

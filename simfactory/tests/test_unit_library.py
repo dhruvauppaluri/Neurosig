@@ -10,7 +10,7 @@ import numpy as np
 from simfactory.calibrate import unit_library as L
 from simfactory.config import FactoryConfig
 from simfactory.generate import generate_session
-from simfactory.population import UNIT_LIBRARY_COLUMNS, shaped_normal
+from simfactory.population import UNIT_LIBRARY_COLUMNS, heavy_tailed
 from simfactory.prior_set import PriorSet, load_priors
 
 
@@ -83,12 +83,8 @@ class SamplingTests(unittest.TestCase):
 class GainShapeTests(unittest.TestCase):
     def test_transform(self) -> None:
         z = np.random.default_rng(1).standard_normal(20000)
-        np.testing.assert_allclose(shaped_normal(z, 0.0, 0.0), np.clip(z, -3.5, 3.5))
-        skewed = shaped_normal(z, 0.0, 0.5)
-        low, mid, high = np.percentile(skewed, (10, 50, 90))
-        self.assertLess(abs(mid), 0.03)
-        self.assertGreater(high, 1.5 * -low)
-        self.assertGreater(np.percentile(shaped_normal(z, 0.3, 0.0), 99), 1.5 * np.percentile(z, 99))
+        np.testing.assert_allclose(heavy_tailed(z, 0.0), np.clip(z, -3.5, 3.5))
+        self.assertGreater(np.percentile(heavy_tailed(z, 0.3), 99), 1.5 * np.percentile(z, 99))
 
     def test_gains_grow_with_rate_and_the_default_is_unchanged(self) -> None:
         plain = load_priors("ibl_v2")
@@ -96,10 +92,12 @@ class GainShapeTests(unittest.TestCase):
         config = FactoryConfig(duration_s=0.05).with_updates({"probe.kind": "np1_384"})
         old = generate_session(config, 3, priors=plain).neurons
         for slope in (0.0, 0.5):
-            body["dynamics"]["tuning"] = {"tail": 0.0, "movement_skew": 0.0, "rate_slope": slope}
+            body["dynamics"]["tuning"] = {"tail": 0.0, "rate_slope": slope, "movement_rate_slope": 2 * slope}
             new = generate_session(config, 3, priors=PriorSet(copy.deepcopy(body), source="test")).neurons
             np.testing.assert_allclose(new["choice_gain"], old["choice_gain"]
                                        * (new["base_rate_hz"] / 3.0) ** slope, rtol=1e-9)
+            np.testing.assert_allclose(new["movement_gain"], old["movement_gain"]
+                                       * (new["base_rate_hz"] / 3.0) ** (2 * slope), rtol=1e-9)
 
 
 if __name__ == "__main__":

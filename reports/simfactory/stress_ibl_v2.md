@@ -501,6 +501,6 @@ Degraded trains keep each true spike with the condition's measured recall and ad
 
 ## Files
 
-- `reports/simfactory/stress.json` (all numbers)
-- `reports/simfactory/fig_stress.png`
+- `reports/simfactory/stress_ibl_v2.json` (all numbers)
+- `reports/simfactory/fig_stress_ibl_v2.png`
 - cache: `/home/user/Neurosig/data/simfactory/stress/b29afa664fea9ec8/3c35408755d0f46c`

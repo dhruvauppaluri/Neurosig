@@ -1,7 +1,7 @@
 """Acceptance checks for the generator, with measured runtime and memory.
 
     .venv/bin/python -m simfactory.acceptance --priors ibl_v2
-writes reports/simfactory/acceptance.{json,md}.
+writes reports/simfactory/acceptance_<priors>.{json,md}.
 """
 
 from __future__ import annotations
@@ -140,9 +140,9 @@ def main() -> None:
         "runtime": [runtime(priors, "np1_32", 10.0), runtime(priors, "np1_384", 10.0), runtime(priors, "np1_384", 60.0)],
         "smoke": [smoke(priors, p, s) for p in ("np1_32", "np1_384") for s in EVALUATION_SEEDS],
         "evidence": evidence(priors)})
-    (REPORT_DIR / "acceptance.json").write_text(json.dumps(report, indent=1) + "\n")
+    (REPORT_DIR / f"acceptance_{priors}.json").write_text(json.dumps(report, indent=1) + "\n")
     text = markdown(report)
-    (REPORT_DIR / "acceptance.md").write_text(text)
+    (REPORT_DIR / f"acceptance_{priors}.md").write_text(text)
     print(text)
 
 

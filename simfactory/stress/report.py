@@ -3,7 +3,7 @@
     .venv/bin/python -m simfactory.stress.sweep --priors placeholder
     .venv/bin/python -m simfactory.stress.report --priors placeholder
 
-Writes reports/simfactory/stress.json, reports/simfactory/stress.md and reports/simfactory/fig_stress.png.
+Writes reports/simfactory/stress_<priors>.json, stress_<priors>.md and fig_stress_<priors>.png.
 Every number is accuracy against simulator ground truth. Priors status is stated in every output.
 """
 
@@ -596,8 +596,8 @@ def write_markdown(out: dict[str, Any], path: Path) -> None:
                      f"{fail['updates']}, time {fail['time_s']}, neuron {fail['neuron']}: {fail['error']}. "
                      f"Cause: {cause}. Facts: `{json.dumps(fail['facts'], sort_keys=True)}`. "
                      f"Repro: `{fail['repro']}`")
-    lines += ["", "## Files", "", "- `reports/simfactory/stress.json` (all numbers)",
-              "- `reports/simfactory/fig_stress.png`", f"- cache: `{meta['cache_dir']}`", ""]
+    lines += ["", "## Files", "", f"- `reports/simfactory/stress_{meta['priors']}.json` (all numbers)",
+              f"- `reports/simfactory/fig_stress_{meta['priors']}.png`", f"- cache: `{meta['cache_dir']}`", ""]
     path.write_text("\n".join(lines))
 
 
@@ -621,7 +621,7 @@ def build(priors_name: str, log_path: Path | None) -> dict[str, Any]:
             "code_digest": sweep.code_digest(), "seeds": list(sweep.SEEDS), "probe": sweep.PROBE,
             "baseline_duration_s": sweep.BASE_DURATION_S, "decoder_duration_s": sweep.DECODE_DURATION_S,
             "runtime": runtime, "n_runs_cached": n_cached, "n_missing": len(missing), "missing_keys": missing[:50],
-            "cache_dir": str(sweep.cache_dir(priors_name)), "command": "sweep then report, see stress.md",
+            "cache_dir": str(sweep.cache_dir(priors_name)), "command": "sweep then report, see the markdown file",
             "overlap_rule": f"another true spike within {sweep.OVERLAP_WINDOW_MS} ms and "
                             f"{sweep.OVERLAP_RADIUS_UM:g} um",
         },
@@ -658,12 +658,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     out = build(args.priors, args.log)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    stem = OUT_DIR / "stress"
+    stem = OUT_DIR / f"stress_{args.priors}"
     stem.with_suffix(".json").write_text(json.dumps(out, indent=1, sort_keys=True))
     write_markdown(out, stem.with_suffix(".md"))
     label = f"priors {out['meta']['priors']} ({out['meta']['priors_status']})"
-    draw_figure(out["conditions"], OUT_DIR / "fig_stress.png", label)
-    print(f"wrote {stem.with_suffix('.json')}, {stem.with_suffix('.md')}, {OUT_DIR / 'fig_stress.png'}; "
+    draw_figure(out["conditions"], OUT_DIR / f"fig_stress_{args.priors}.png", label)
+    print(f"wrote {stem.with_suffix('.json')}, {stem.with_suffix('.md')}, {OUT_DIR / f'fig_stress_{args.priors}.png'}; "
           f"{out['meta']['n_runs_cached']} runs cached, {out['meta']['n_missing']} keys missing")
     return 0
 

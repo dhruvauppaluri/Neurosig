@@ -1,6 +1,6 @@
 # Stress test: frozen detector, localizers and decoder (simulator-dependent)
 
-> Kept for reference: this is the sweep on `ibl_v1`. The current sweep is `stress.md`. The merge advice below did not hold on real recordings (`real_merge.md`).
+> Kept for reference: this is the sweep on `ibl_v1`. The current sweep is `stress_ibl_v2.md`. The merge advice below did not hold on real recordings (`real_merge.md`).
 
 **Simulator-dependent.** Every number is accuracy against simulator ground truth of the Brain Factory (`simfactory`, version 0.1.0). It is not a claim about real animals or about any human brain.
 **Priors status: `ibl_v1` = ibl-calibrated.** The calibrated priors were fitted on the calibration split only.
@@ -503,6 +503,6 @@ Degraded trains keep each true spike with the condition's measured recall and ad
 
 ## Files
 
-- `reports/simfactory/stress.json` (all numbers)
+- `reports/simfactory/stress_ibl_v1.json` (all numbers)
 - `reports/simfactory/fig_stress_ibl_v1.png`
 - cache: `/home/user/Neurosig/data/simfactory/stress/c6b68ad00b9d21ce/3c55311a04933f9f`

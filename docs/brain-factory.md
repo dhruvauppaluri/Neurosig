@@ -96,16 +96,16 @@ All numbers are for `ibl_v2` unless stated. Reports are in `reports/simfactory/`
   above it with movement tuning off. Paw gives 0.44, but 0.21 of that remains with tuning off, so it comes from other
   task signals. The correlation between preparatory and movement tuning cannot be judged: the estimator gives similar
   values for shuffled directions.
-* **Detection and localization** (`acceptance.md`). F1 0.56 to 0.80 over 8 sessions. The amplitude localizer has 11 to
+* **Detection and localization** (`acceptance_ibl_v2.md`). F1 0.56 to 0.80 over 8 sessions. The amplitude localizer has 11 to
   17 um median axial error against 59 to 124 um for the spike-free null. Reporting the loudest site does as well (10 to
   15 um; better in 3 of 8 sessions). Baseline subtraction changes almost nothing here.
-* **Stress** (`stress.md`, 440 runs; the `ibl_v1` sweep is `stress_ibl_v1.md`). Signal to noise is what breaks
+* **Stress** (`stress_ibl_v2.md`, 440 runs; the `ibl_v1` sweep is `stress_ibl_v1.md`). Signal to noise is what breaks
   detection: half the amplitude takes F1 from 0.68 to 0.33.
 * **Merging within 100 um does not help on real recordings** (`real_merge.md`). On 6 validation insertions F1 against the
   sorter changes from 0.565 to 0.559 (95 % interval of the difference -0.011 to +0.001) and duplicates rise from 10 to
   18 %. The simulator predicts a gain of about 0.02 at normal load, so it is still too kind to this change. The frozen
   detector stays as it is.
-* **Drift.** Moving the drift RMS from the prior value to 60 um changes F1 by -0.03 to +0.01 over 4 seeds (`stress.md`).
+* **Drift.** Moving the drift RMS from the prior value to 60 um changes F1 by -0.03 to +0.01 over 4 seeds (`stress_ibl_v2.md`).
 
 ## Dashboard cost
 

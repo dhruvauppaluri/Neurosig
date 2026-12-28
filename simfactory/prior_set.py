@@ -53,7 +53,7 @@ DYNAMICS_KEYS = ("global_tau_s", "region_tau_s", "arousal_tau_s", "osc_hz", "osc
                  "movement_lag_s_sd")
 # Optional blocks of "dynamics".
 SHARED_KEYS = ("tau_s", "loading_sd", "loading_mean_ratio", "region_fraction")
-TUNING_KEYS = ("tail", "rate_slope", "movement_rate_slope")
+TUNING_KEYS = ("tail", "rate_slope", "movement_rate_slope", "peak_rate_hz")
 LOCAL_KEYS = ("tau_s", "loading_mean", "loading_cv", "wide_fraction", "length_um")
 PRIVATE_KEYS = ("scale", "ln_sd", "fast_fraction", "fast_tau_s", "slow_tau_s")
 BEHAVIOR_KEYS = ("trial_interval_s", "reaction_time_median_s", "reaction_time_ln_sd", "wheel_speed_peak_rad_s",

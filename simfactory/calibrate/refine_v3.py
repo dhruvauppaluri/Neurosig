@@ -8,7 +8,7 @@ What changes against ``ibl_v2``, which stays as it is:
 - probe paths are those of these mice, with the density of units measured on each stretch;
 - spike history, private fluctuations, shared drive, task gains and the rate level are fitted together on whole
   sessions, by Gauss-Newton steps on one vector of moments (joint.py) with common random numbers;
-- task gains are heavy-tailed over neurons, and task and shared gains grow with the firing rate;
+- task gains are heavy-tailed over neurons and limited by a peak rate, and task and shared gains grow with the firing rate;
 - noise, wheel and drift are matched to 74 mice instead of 12.
 
     OPENBLAS_NUM_THREADS=1 .venv/bin/python -m simfactory.calibrate.refine_v3 shapes   # about 10 min
@@ -96,6 +96,7 @@ PARAMETERS: dict[str, tuple[str, str, int | None, float | None, float, float, fl
     "choice_sd": ("all", "choice_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
     "gain_tail": ("tuning", "tail", None, 0.1, 0.07, 0.0, 0.5, "linear"),
     "move_rate_slope": ("tuning", "movement_rate_slope", None, 0.4, 0.1, -0.5, 1.0, "linear"),
+    "peak_rate_hz": ("tuning", "peak_rate_hz", None, 300.0, 0.3, 100.0, 3000.0, "log"),
     "gain_rate_slope": ("tuning", "rate_slope", None, 0.15, 0.1, -0.5, 1.0, "linear"),
 }
 NAMES = tuple(PARAMETERS)

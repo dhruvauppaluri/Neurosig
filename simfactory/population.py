@@ -218,8 +218,10 @@ def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str
         in fast neurons, and real fast neurons do not respond less."""
         if tuning is None:
             return rng(name).normal(mean, sd, n)
-        return (mean + sd * heavy_tailed(rng(name).standard_normal(n), tuning["tail"])) \
+        value = (mean + sd * heavy_tailed(rng(name).standard_normal(n), tuning["tail"])) \
             * (rate_hz / PRIVATE_RATE_HZ) ** tuning[slope]
+        limit = np.log(np.maximum(tuning["peak_rate_hz"] / rate_hz, 1.0))      # full input takes no neuron beyond this rate
+        return np.clip(value, -limit, limit)
 
     shared = config.dynamics.shared_gain
     move = config.behavior.movement_gain

@@ -92,12 +92,21 @@ class GainShapeTests(unittest.TestCase):
         config = FactoryConfig(duration_s=0.05).with_updates({"probe.kind": "np1_384"})
         old = generate_session(config, 3, priors=plain).neurons
         for slope in (0.0, 0.5):
-            body["dynamics"]["tuning"] = {"tail": 0.0, "rate_slope": slope, "movement_rate_slope": 2 * slope}
+            body["dynamics"]["tuning"] = {"tail": 0.0, "rate_slope": slope, "movement_rate_slope": 2 * slope,
+                                          "peak_rate_hz": 1e300}
             new = generate_session(config, 3, priors=PriorSet(copy.deepcopy(body), source="test")).neurons
             np.testing.assert_allclose(new["choice_gain"], old["choice_gain"]
                                        * (new["base_rate_hz"] / 3.0) ** slope, rtol=1e-9)
             np.testing.assert_allclose(new["movement_gain"], old["movement_gain"]
                                        * (new["base_rate_hz"] / 3.0) ** (2 * slope), rtol=1e-9)
+
+    def test_no_input_drives_a_neuron_beyond_the_peak_rate(self) -> None:
+        body = copy.deepcopy(load_priors("ibl_v2").payload)
+        body["dynamics"]["tuning"] = {"tail": 0.4, "rate_slope": 0.3, "movement_rate_slope": 0.6, "peak_rate_hz": 150.0}
+        config = FactoryConfig(duration_s=0.05).with_updates({"probe.kind": "np1_384"})
+        neurons = generate_session(config, 3, priors=PriorSet(body, source="test")).neurons
+        for name in ("stim_gain", "choice_gain", "movement_gain"):
+            self.assertLessEqual((neurons["base_rate_hz"] * np.exp(np.abs(neurons[name]))).max(), 150.0 * (1 + 1e-9))
 
 
 if __name__ == "__main__":

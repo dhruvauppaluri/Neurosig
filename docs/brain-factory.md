@@ -22,9 +22,9 @@ bash scripts/setup.sh                                   # .venv
 | Step | Module | Model |
 |---|---|---|
 | Probe | `probe.py` | a trajectory from the priors; NP1 384 sites, a 32-site bank, or a linear 32 |
-| Neurons | `population.py` | Poisson count per region from density; region, waveform class, position, rate, amplitude, shape, tuning |
+| Neurons | `population.py` | Poisson count per stretch of probe from density; region, waveform class, position and tuning are drawn; with `ibl_v3`, rate, amplitude and shape come together from one real unit |
 | Behaviour | `behavior.py`, `motor.py` | passive, IBL-like wheel task, reach and paw with 2-D direction tuning and a preparatory signal |
-| Latent state | `latent.py` | two shared OU factors that every region loads on (`task_shared2`), damped oscillation, arousal; the older global-plus-region model can still be selected |
+| Latent state | `latent.py` | a fast and a slow field over depth, so nearby neurons share more than distant ones, plus a slow signed factor (`task_local`, `ibl_v3`); two shared factors (`task_shared2`, `ibl_v2`) and the older global-plus-region model can still be selected |
 | Spikes | `spikes.py` | conditional-intensity point process with refractoriness, burst, adaptation, fast and slow private rate fluctuations, optional coupling |
 | Voltage | `waveforms.py`, `footprint.py`, `recording.py` | templates with spatial decay, an irregular gain field, widening with distance and propagation, unresolved background units, spatially correlated noise, common-mode noise, drift, dead and noisy sites, artifacts, 10-bit ADC |
 | Scores | `evaluate.py`, `report.py` | adapters around the existing detectors, localizers and decoders |
@@ -46,13 +46,16 @@ A priors file is versioned JSON under `simfactory/priors/`. Every group carries 
 `inferred`, `assumed` or `placeholder`, and `evidence_detail` gives the reason per key.
 
 * `placeholder`: round numbers for development. Not calibrated on anything.
-* `ibl_v2` (default in the viewer): starts from `ibl_v1` and replaces what the realism report showed to be wrong. Same
-  calibration mice.
+* `ibl_v3` (default): fitted on 74 calibration mice instead of 12. Probe paths and unit densities are those of these mice.
+  Rate, waveform, amplitude and footprint length come from whole real units. Shared activity falls off with distance along
+  the probe. History, private fluctuations, shared activity and task gains are fitted together on whole sessions.
+* `ibl_v2`: frozen. Starts from `ibl_v1` and replaces what the realism report showed to be wrong. Same calibration mice as
+  `ibl_v1`.
 * `ibl_v1`: frozen, still reproducible. Fitted on calibration mice of the public IBL Brain-Wide Map. Mice are split by a hash of the subject name
   into 97 calibration, 21 validation and 21 locked mice (`reports/simfactory/split_manifest.json`). Ten locked mice
   were used once for the final check. Mice that earlier phases used are forced into calibration.
 
-Pipeline, in order (the first three need `data/calib-venv` with pandas and pyarrow):
+Pipeline of `ibl_v1` and `ibl_v2`, in order (the first three need `data/calib-venv` with pandas and pyarrow):
 
 ```sh
 python -m simfactory.calibrate.splits      # subject split
@@ -69,25 +72,64 @@ python -m simfactory.calibrate.realism     # compare with validation mice
 python -m simfactory.calibrate.final_check --rehearse    # the one-time locked evaluation, on validation mice
 ```
 
+Pipeline of `ibl_v3`, which starts from `ibl_v2`:
+
+```sh
+.venv/bin/python -m simfactory.calibrate.extended select                    # one insertion per mouse, names the test mice
+data/calib-venv/bin/python -m simfactory.calibrate.extended fetch           # about 2 GB
+data/calib-venv/bin/python -m simfactory.calibrate.extended extract
+data/calib-venv/bin/python -m simfactory.calibrate.extended trajectories
+.venv/bin/python -m simfactory.calibrate.refine_v3 shapes                   # about 15 min on 4 cores
+.venv/bin/python -m simfactory.calibrate.refine_v3 fit                      # about 1 h per call; continues from its last state
+data/calib-venv/bin/python -m simfactory.calibrate.realism_v3 --develop     # six validation mice, may be repeated
+data/calib-venv/bin/python -m simfactory.calibrate.realism_v3 --open-test-mice   # done once, refuses a second run
+```
+
+Set `OPENBLAS_NUM_THREADS=1` for all of them. The fit took seven calls while the model was still changing;
+`refine_v3.json` keeps every step.
+
 `refine` exists because an estimator output is not a simulator parameter. A correlation with PC1 is not a log-rate
 loading, and a Kilosort amplitude is not a trough on the peak site. It runs the same estimator on simulated sessions
 and moves the parameter until both agree on calibration mice.
 
 ## What it shows so far
 
-All numbers are for `ibl_v2` unless stated. Reports are in `reports/simfactory/`.
+Reports are in `reports/simfactory/`.
 
 ![Compare mode, 384 channels, seed 7](../reports/simfactory/dashboard-384-compare.png)
 
-* **Final check** (`final_check.md`, 10 locked mice, opened once after everything was committed). Distance of a
-  statistic is the Wasserstein distance over the interquartile range of the real units. The mean over 18 statistics is
+* **Final check of `ibl_v3`** (`final_check_v3.md`, 9 mice never opened before, one run after everything was committed).
+  Distance of a statistic is the Wasserstein distance over the interquartile range of the real units, averaged over 18
+  statistics.
+
+  | | `ibl_v1` | `ibl_v2` | `ibl_v3` | other real mice |
+  |---|---|---|---|---|
+  | mean distance | 0.325 | 0.200 | 0.183 | 0.114 |
+  | error of the covariance between neurons, by distance and lag | not computed | 0.036 | 0.013 | 0.014 |
+
+  * **The overall gain over `ibl_v2` is not established.** The 95 % interval of the difference is -0.041 to +0.018, and
+    `ibl_v3` is closer in 10 of 18 statistics.
+  * Clearly closer: ISI CV (0.11 against 0.30), local variation (0.07 against 0.23), both Fano factors, bursts, and how
+    neurons covary, where `ibl_v3` is as close as other real mice.
+  * **Worse than `ibl_v2`:** the wheel-speed coefficient (0.35 against 0.12) and the stimulus coefficient (0.37 against
+    0.20). Use `ibl_v2` when the size of single-neuron task responses matters.
+  * By the rule fixed in advance 8 statistics are within the range between mice, 6 are close and 4 mismatch: wheel and
+    stimulus coefficient, trough width and repolarisation ratio.
+  * Random groups of nine real mice are farther from the rest than `ibl_v3` is in 9 % of draws. So it can still be told
+    from real mice as a group.
+  * Nothing was changed after this run, and these mice cannot serve as an untouched test again.
+* **Validation mice** (`realism_v3.md`, 6 mice, looked at several times during the work): 0.217 for `ibl_v3`, 0.258
+  for `ibl_v2`, 0.190 for other mice (interval of the difference -0.061 to -0.009). The final check is the fairer number.
+* **Rates of `ibl_v3`.** Realised rates are within 2 % of their targets between 0.05 and 20 Hz (sum per band, seeds 21 to
+  28, 200 neurons each, 300 s). Units below 0.05 Hz fire 12 % and units above 20 Hz 13 % too much.
+* **Final check of `ibl_v2`** (`final_check.md`, 10 locked mice, opened once after everything was committed). The mean distance is
   0.259 for `ibl_v2` and 0.388 for `ibl_v1`; other real mice score 0.197. `ibl_v2` is closer in 14 of 18. By the rule fixed in
   advance, 11 are within the range between mice, 4 are close and 3 mismatch: ISI CV, the 100 ms Fano factor and the
   correlation of a unit with its own region are all too low. The median rate (2.7 against 3.7 Hz) got slightly worse than
   in `ibl_v1`. Nothing was changed after this run, and these mice cannot serve as an untouched test again.
-* **Realism on validation mice** (`realism.md`, 6 mice). 0.232 for `ibl_v2`, 0.379 for `ibl_v1`, 0.222 for other mice.
+* **Earlier table on validation mice** (`realism.md`, 6 mice). 0.232 for `ibl_v2`, 0.379 for `ibl_v1`, 0.222 for other mice.
   What to fix was chosen after looking at this table, so the final check is the fairer number.
-* **Rates.** Realised rates match their targets within 1 to 2 % per rate band over 300 s (seeds 21 to 25, 200 neurons
+* **Rates of `ibl_v2`.** Realised rates match their targets within 1 to 2 % per rate band over 300 s (seeds 21 to 25, 200 neurons
   each).
 * **Dynamics** (`dynamics.md`, `shared_factors.json`). On validation insertions two shared latent factors predict
   held-out neurons better than the task alone in 6 of 6; region factors do not help. `ibl_v2` uses two shared factors. SLDS and LFADS were
@@ -121,9 +163,11 @@ binned data. Smoothness was only checked with software rendering, not on a GPU.
   3-D localization errors depend on this choice. Read axial error first.
 * Footprint irregularity is a random gain field with the measured strength and grain. It is not cell morphology, and it
   is faded out between 120 and 200 um. Length constants come from sorter templates after spatial filtering, which makes footprints look steeper than raw.
+* In `ibl_v3` a session is tied to one of 74 recorded probe paths. Its neurons are redrawn, its anatomy is not new.
 * Resolved units follow the yield of the IBL sorter and its quality filter. Neurons that sorter misses are only
   represented by the unresolved background, whose density, amplitude and rate are placeholders.
-* All regions share the same two factors. Regions that were never recorded together are tied by this assumption.
+* In `ibl_v3` shared activity depends on distance along the probe and not on the region, as in the data. In `ibl_v2` all
+  regions share the same two factors.
 * The time constants and loadings of the factors are matched to what an estimator returns, and several parameters trade
   off. They reproduce the statistics in the report. They are not measurements of a mechanism.
 * The first seconds of a session change when its duration changes, because rates are normalised over the whole session.

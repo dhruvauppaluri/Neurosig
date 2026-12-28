@@ -373,6 +373,10 @@ def recommendation(subsystem: str, factor: str, direction: str) -> str:
     return "more movement-tuned units or longer sessions."
 
 
+def _number(value: Any) -> float:
+    return float(value["median"] if isinstance(value, dict) else value)
+
+
 def _median(conditions: dict[str, Any], factor: str, label: str, metric: str) -> float:
     row = next(r for r in conditions[factor] if r["label"] == label)
     return float((row["metrics"][metric] or {}).get("median", float("nan")))
@@ -385,6 +389,8 @@ def reading(out: dict[str, Any]) -> list[str]:
     loaded = "high density + high rate (overlap)"
     merge = out["merge"]["by_condition"][f"combination:{loaded}"]
     pooled = out["merge"]["pooled_share_missed_in_merge_window"]
+    normal = out["merge"]["by_condition"]["adc_bits:10 baseline"]
+    speed = {(r["factor"], r["label"]): _number(r.get("true_r2_speed")) for r in out["decoder"]}
     values = {r["label"]: r["metrics"]["f1"]["values"] for r in out["conditions"]["drift"]}
     diffs = [b - a for a, b in zip(values["priors baseline"], values["60"])]
     drift = (min(diffs), max(diffs))
@@ -396,13 +402,14 @@ def reading(out: dict[str, Any]) -> list[str]:
         "with SNR of 7 or more had another detection inside the merge window. With four times the density and four times "
         f"the rate, merging only within 100 um raises recall at SNR 7 from {merge['recall_snr_ge_7']['median']:.2f} to "
         f"{merge['nms_recall_snr_ge_7']['median']:.2f} and F1 from {merge['f1']['median']:.2f} to "
-        f"{merge['nms_f1']['median']:.2f}. At normal load the gain is about 0.02. **Real recordings do not confirm "
+        f"{merge['nms_f1']['median']:.2f}. At normal load F1 goes from {normal['f1']['median']:.2f} to "
+        f"{normal['nms_f1']['median']:.2f}. **Real recordings do not confirm "
         "it:** on six validation mice the same change moved F1 by -0.006 (95% interval -0.011 to +0.001) and nearly "
         "doubled duplicate detections (real_merge.md). The frozen detector stays as it is.",
         f"* **Noisy sites hurt localization more than dead ones.** Median axial error is "
         f"{get('noisy', 'priors baseline', axial):.0f} um at baseline, {get('noisy', '0.2', axial):.0f} um with 20% noisy "
         f"sites and {get('dead', '0.2', axial):.0f} um with 20% dead sites.",
-        f"* **A 6-bit range breaks detection** (F1 {get('adc_bits', '6', 'f1'):.2f}); 12 bits gain nothing over 10. A "
+        f"* **A 6-bit range costs detection** (F1 {get('adc_bits', '6', 'f1'):.2f}); 12 bits gain nothing over 10. A "
         f"coarser step up to 16 uV barely matters (F1 {get('adc_lsb', '16', 'f1'):.2f}).",
         f"* **Drift is session-dependent.** Changing the drift RMS from the prior value to 60 um moves F1 by "
         f"{drift[0]:+.2f} to {drift[1]:+.2f} depending on the seed. Four seeds are too few to call that nothing; "
@@ -412,8 +419,8 @@ def reading(out: dict[str, Any]) -> list[str]:
         "* **Unresolved background units have no effect here, and that is weak evidence.** Their number, rate and 15 uV "
         "amplitude are placeholders, and with the short measured footprints they stay below the noise.",
         "* **Choice and stimulus side are not decodable** from 32 channels in 120 s: accuracy stays near the shuffle. "
-        "Movement speed is, until shared fluctuations are four times larger or movement gain is large enough for a few "
-        "extreme counts to break the linear fit.", ""]
+        f"Movement speed is (R2 {speed['movement', '1 baseline']:.2f}); with shared fluctuations four times larger it falls to "
+        f"{speed['shared_gain', '4']:.2f}, and with movement tuning removed to {speed['movement', '0']:.2f}.", ""]
 
 
 # ------------------------------------------------------------------------------------------- figure

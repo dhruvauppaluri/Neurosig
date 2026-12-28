@@ -57,6 +57,7 @@ OPTIONAL_COLUMNS: dict[str, str] = {
     "fast_loading": "log-rate per unit of the fast field at the neuron's depth (mode task_local)",
     "slow_loading": "log-rate per unit of the slow field at the neuron's depth (mode task_local)",
     "state_loading": "log-rate per unit of the slow probe-wide state, either sign (mode task_local)",
+    "multiunit": "1 for a poorly isolated cluster, 0 for a well isolated neuron",
     "private_fast_loading": "log-rate SD of a fast fluctuation private to the neuron (>= 0)",
     "private_fast_tau_s": "time constant of the fast private fluctuation",
     "private_slow_tau_s": "time constant of the slow private fluctuation",
@@ -84,6 +85,7 @@ class RegionSegment:
     y_lo_um: float
     y_hi_um: float
     units_per_mm: float | None = None     # measured on this stretch; None = the density of the region
+    multiunit_per_mm: float = 0.0         # poorly isolated clusters measured on this stretch
 
 
 @dataclass(frozen=True)

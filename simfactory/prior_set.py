@@ -54,6 +54,8 @@ DYNAMICS_KEYS = ("global_tau_s", "region_tau_s", "arousal_tau_s", "osc_hz", "osc
 # Optional blocks of "dynamics".
 SHARED_KEYS = ("tau_s", "loading_sd", "loading_mean_ratio", "region_fraction")
 TUNING_KEYS = ("tail", "rate_slope", "movement_rate_slope", "peak_rate_hz")
+TUNING_SHAPE_KEYS = ("movement_tail", "movement_skew", "stim_tail", "choice_tail")   # optional; absent = "tail", no skew
+MULTIUNIT_COLUMNS = ("log10_rate", "ln_amplitude")
 LOCAL_KEYS = ("tau_s", "loading_mean", "loading_cv", "wide_fraction", "length_um")
 PRIVATE_KEYS = ("scale", "ln_sd", "fast_fraction", "fast_tau_s", "slow_tau_s")
 BEHAVIOR_KEYS = ("trial_interval_s", "reaction_time_median_s", "reaction_time_ln_sd", "wheel_speed_peak_rad_s",
@@ -149,6 +151,12 @@ class PriorSet:
         block = self.payload.get("unit_library")
         return None if block is None else np.asarray(block["rows"], dtype=np.float64)
 
+    @cached_property
+    def multiunit(self) -> np.ndarray | None:
+        """Rows of real poorly isolated clusters, columns MULTIUNIT_COLUMNS, or None when the priors have none."""
+        block = self.payload.get("multiunit")
+        return None if block is None else np.asarray(block["rows"], dtype=np.float64)
+
     @property
     def private(self) -> dict[str, float] | None:
         """Neuron-private fluctuations with a lognormal spread over neurons and a fast and a slow part."""
@@ -213,6 +221,13 @@ def validate_priors(payload: dict[str, Any]) -> None:
     tuning = payload["dynamics"].get("tuning")
     if tuning is not None and any(tuning.get(k) is None for k in TUNING_KEYS):
         raise ValueError(f"dynamics.tuning needs {TUNING_KEYS}")
+    if tuning is not None and set(tuning) - set(TUNING_KEYS) - set(TUNING_SHAPE_KEYS):
+        raise ValueError(f"unknown keys in dynamics.tuning: {sorted(set(tuning) - set(TUNING_KEYS) - set(TUNING_SHAPE_KEYS))}")
+    multiunit = payload.get("multiunit")
+    if multiunit is not None:
+        rows = np.asarray(multiunit["rows"], dtype=float)
+        if rows.ndim != 2 or rows.shape[1] != len(MULTIUNIT_COLUMNS) or not np.isfinite(rows).all():
+            raise ValueError(f"multiunit.rows needs finite columns {MULTIUNIT_COLUMNS}")
     if private is not None and any(private.get(k) is None for k in PRIVATE_KEYS):
         raise ValueError(f"dynamics.private needs {PRIVATE_KEYS}")
     for name in ("broad", "narrow"):

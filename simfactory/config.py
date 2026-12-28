@@ -42,6 +42,7 @@ class ProbeConfig:
 class PopulationConfig:
     neurons_per_mm: float | None = None   # resolvable units per mm of recorded shank
     density_scale: float = 1.0
+    multiunit_scale: float = 1.0          # density of poorly isolated clusters, for priors that describe them
     rate_scale: float = 1.0
     amplitude_scale: float = 1.0          # scales resolved-unit amplitudes (the SNR knob)
     amplitude_jitter_cv: float = 0.08     # per-spike amplitude variability
@@ -51,6 +52,7 @@ class PopulationConfig:
     def __post_init__(self) -> None:
         _require(self.density_scale > 0 and self.rate_scale > 0 and self.amplitude_scale > 0,
                  "population scales must be positive")
+        _require(self.multiunit_scale >= 0, "multiunit_scale cannot be negative")
         _require(0 <= self.template_similarity <= 1, "template_similarity must be in [0, 1]")
 
 

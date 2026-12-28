@@ -104,7 +104,8 @@ def real_against_real(units: dict[str, np.ndarray], n_mice: int, seed: int = 21)
 def _sim_cov(args: tuple[str, int, int]) -> dict[str, np.ndarray]:
     priors, seed, n = args
     session = generate_session(FactoryConfig(duration_s=joint.DURATION_S, priors=priors).with_updates(
-        {"population.max_neurons": n, "population.neurons_per_mm": 60.0, "recording.hash_scale": 0.0}), seed,
+        {"population.max_neurons": n, "population.neurons_per_mm": 60.0, "recording.hash_scale": 0.0,
+             "population.multiunit_scale": 0.0}), seed,
         priors=load_priors(priors))
     order = np.argsort(session.spikes.neuron_id, kind="stable")
     counts = np.bincount(session.spikes.neuron_id, minlength=len(session.neurons))

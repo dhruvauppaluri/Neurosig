@@ -95,7 +95,8 @@ def train_statistics(trains: list[np.ndarray], regions: np.ndarray, neurons: Neu
 def _one(args: tuple[str, int, float, int]) -> dict[str, Any]:
     priors_path, seed, duration_s, n_units = args
     config = FactoryConfig(duration_s=duration_s, priors=priors_path).with_updates(
-        {"population.max_neurons": n_units, "population.neurons_per_mm": 60.0, "recording.hash_scale": 0.0})
+        {"population.max_neurons": n_units, "population.neurons_per_mm": 60.0, "recording.hash_scale": 0.0,
+             "population.multiunit_scale": 0.0})
     session = generate_session(config, seed, priors=load_priors(priors_path))
     return session_statistics(session, n_units, np.random.default_rng(seed))
 

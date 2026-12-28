@@ -57,7 +57,8 @@ HASH_Z_RANGE_UM = (40.0, 200.0)
 HASH_DECAY_RANGE_UM = (45.0, 70.0)
 HASH_TROUGH_MS = (0.15, 0.03, 0.07, 0.25)   # mean, sd, lower and upper clip
 HASH_RATE_LN_SD = 0.7
-HASH_AMPLITUDE_CLIP_UV = (2.0, 24.9)        # below the 25 uV resolved-unit floor
+HASH_AMPLITUDE_CLIP_UV = (2.0, 24.9)        # below the 25 uV resolved-unit floor; priors can raise the upper end
+MULTIUNIT_AMPLITUDE_CLIP_UV = (15.0, 800.0)
 
 
 def recorded_span_um(placement: ProbePlacement) -> tuple[float, float]:
@@ -111,7 +112,8 @@ def burst_gain_ceiling(rate_hz: np.ndarray, tau_ms: np.ndarray, limit: float) ->
 
 def _firing_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
                     region: str, narrow: np.ndarray, session_shift: float = 0.0,
-                    rate_offset: np.ndarray | None = None) -> dict[str, np.ndarray]:
+                    rate_offset: np.ndarray | None = None,
+                    measured_log10_rate: np.ndarray | None = None) -> dict[str, np.ndarray]:
     n = narrow.size
     narrow_fraction = priors.region_value(region, "narrow_fraction")
     shift = np.where(narrow, np.log10(NARROW_RATE_FACTOR), broad_log10_shift(narrow_fraction))
@@ -122,6 +124,8 @@ def _firing_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str]
                           * (log10_rate - centre), log10_rate)     # real rates have a longer tail towards silence
     if rate_offset is not None:
         log10_rate = centre + rate_offset
+    if measured_log10_rate is not None:                              # the rate of a real cluster, taken as it is
+        log10_rate, shift, session_shift = measured_log10_rate, np.zeros(n), 0.0
     amplitude = np.clip(np.exp(rng("amplitude_uv").normal(priors.region_value(region, "ln_amplitude_mean"),
                                                           priors.region_value(region, "ln_amplitude_sd"), n)),
                         *AMPLITUDE_CLIP_UV) * config.population.amplitude_scale
@@ -203,23 +207,24 @@ def _library_columns(config: FactoryConfig, priors: PriorSet, units: dict[str, n
     return out
 
 
-def heavy_tailed(z: np.ndarray, tail: float) -> np.ndarray:
-    """Tukey's h transform of standard-normal draws: 0 leaves them normal, larger values stretch both ends."""
+def heavy_tailed(z: np.ndarray, tail: float, skew: float = 0.0) -> np.ndarray:
+    """Tukey's g-and-h transform of standard-normal draws. ``tail`` stretches both ends, ``skew`` the upper one."""
     z = np.clip(z, -HEAVY_Z_MAX, HEAVY_Z_MAX)
-    return z * np.exp(0.5 * tail * z * z)
+    core = z if skew == 0.0 else np.expm1(skew * z) / skew
+    return core * np.exp(0.5 * tail * z * z)
 
 
 def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
                      region: str, rate_hz: np.ndarray) -> dict[str, np.ndarray]:
     n, tuning = rate_hz.size, priors.tuning
 
-    def gain(name: str, mean: float, sd: float, slope: str = "rate_slope") -> np.ndarray:
+    def gain(name: str, mean: float, sd: float, kind: str, slope: str = "rate_slope") -> np.ndarray:
         """Normal over neurons, or heavy-tailed and growing with the rate: adaptation shrinks the effect of any input
         in fast neurons, and real fast neurons do not respond less."""
         if tuning is None:
             return rng(name).normal(mean, sd, n)
-        value = (mean + sd * heavy_tailed(rng(name).standard_normal(n), tuning["tail"])) \
-            * (rate_hz / PRIVATE_RATE_HZ) ** tuning[slope]
+        value = (mean + sd * heavy_tailed(rng(name).standard_normal(n), tuning.get(f"{kind}_tail", tuning["tail"]),
+                                          tuning.get(f"{kind}_skew", 0.0))) * (rate_hz / PRIVATE_RATE_HZ) ** tuning[slope]
         limit = np.log(np.maximum(tuning["peak_rate_hz"] / rate_hz, 1.0))      # full input takes no neuron beyond this rate
         return np.clip(value, -limit, limit)
 
@@ -227,7 +232,7 @@ def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str
     move = config.behavior.movement_gain
     stim_sd = priors.region_value(region, "stim_gain_sd")
     region_sd = priors.region_value(region, "region_loading_sd")
-    stim = gain("stim_gain", 0.0, stim_sd)
+    stim = gain("stim_gain", 0.0, stim_sd, "stim")
     stim_ipsi = STIM_IPSI_RATIO * stim + rng("stim_ipsi_gain").normal(0.0, STIM_IPSI_RATIO * stim_sd, n)
     return {
         "global_loading": rng("global_loading").normal(0.0, priors.region_value(region, "global_loading_sd"), n)
@@ -237,9 +242,10 @@ def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str
         "private_loading": np.abs(rng("private_loading").normal(0.0, priors.private_loading_sd, n)),
         "stim_gain": stim,
         "stim_ipsi_gain": stim_ipsi,
-        "choice_gain": gain("choice_gain", 0.0, priors.region_value(region, "choice_gain_sd")),
+        "choice_gain": gain("choice_gain", 0.0, priors.region_value(region, "choice_gain_sd"), "choice"),
         "movement_gain": move * gain("movement_gain", priors.region_value(region, "movement_gain_mean"),
-                                     priors.region_value(region, "movement_gain_sd"), "movement_rate_slope"),
+                                     priors.region_value(region, "movement_gain_sd"), "movement",
+                                     "movement_rate_slope"),
         "movement_dir_gain": rng("movement_dir_gain").normal(0.0, priors.dynamics("movement_dir_gain_sd"), n) * move,
         "lick_gain": rng("lick_gain").normal(0.0, priors.dynamics("lick_gain_sd"), n),
         "reward_gain": rng("reward_gain").normal(0.0, priors.dynamics("reward_gain_sd"), n),
@@ -297,9 +303,11 @@ def _private_columns(priors: PriorSet, rng: Callable[[str], np.random.Generator]
 
 
 def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, index: int, region: str,
-                  y_lo_um: float, y_hi_um: float, n: int) -> dict[str, np.ndarray]:
+                  y_lo_um: float, y_hi_um: float, n: int, isolated: bool = True) -> dict[str, np.ndarray]:
+    """Neurons of one stretch. Poorly isolated clusters take rate and amplitude together from one real cluster; the rest
+    of their parameters follow the same rules as well isolated neurons, for lack of measurements."""
     def rng(column: str) -> np.random.Generator:
-        return seeds.rng("neurons", index, column)
+        return seeds.rng("neurons", *(() if isolated else ("multiunit",)), index, column)
 
     narrow = rng("cell_class").uniform(size=n) < priors.region_value(region, "narrow_fraction")
     x = rng("x").uniform(-X_HALF_WIDTH_UM, X_HALF_WIDTH_UM, n)
@@ -311,10 +319,16 @@ def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, inde
         "xyz": np.column_stack([x, y, z]),
     }
     units = _library_units(priors, rng, narrow)
+    cluster = None if isolated else priors.multiunit[rng("cluster").integers(len(priors.multiunit), size=n)]
     block.update(_firing_columns(config, priors, rng, region, narrow, session_log10_rate_shift(priors, seeds),
-                                 None if units is None else units["log10_rate_offset"]))
+                                 None if units is None else units["log10_rate_offset"],
+                                 None if cluster is None else cluster[:, 0]))
     block.update(_shape_columns(priors, rng, narrow))
     block.update(_library_columns(config, priors, units, region, narrow))
+    if cluster is not None:
+        block["amplitude_uv"] = config.population.amplitude_scale * np.clip(np.exp(cluster[:, 1]), *MULTIUNIT_AMPLITUDE_CLIP_UV)
+    if priors.multiunit is not None:
+        block["multiunit"] = np.full(n, float(not isolated))
     block.update(_loading_columns(config, priors, rng, region, block["base_rate_hz"]))
     block.update(_shared_columns(config, priors, seeds, rng, region, n))
     block.update(_field_loading_columns(config, priors, rng, block["base_rate_hz"]))
@@ -371,6 +385,13 @@ def sample_neurons(config: FactoryConfig, priors: PriorSet, placement: ProbePlac
                              [placement.segments[index].units_per_mm for index, *_ in overlaps])
     blocks = [_draw_segment(config, priors, seeds, index, region, a, b, int(n))
               for (index, region, a, b), n in zip(overlaps, counts) if n > 0]
+    if priors.multiunit is not None and config.population.multiunit_scale > 0:
+        scale = config.population.multiunit_scale * config.population.density_scale * session_density_factor(priors, seeds)
+        for index, region, a, b in overlaps:
+            expected = scale * placement.segments[index].multiunit_per_mm * (b - a) / 1000.0
+            n = int(seeds.rng("neurons", "multiunit", index, "count").poisson(expected))
+            if n > 0:
+                blocks.append(_draw_segment(config, priors, seeds, index, region, a, b, n, isolated=False))
     merged = {key: np.concatenate([block[key] for block in blocks]) for key in blocks[0]}
 
     total = merged["narrow"].size
@@ -419,8 +440,9 @@ def sample_hash_units(config: FactoryConfig, priors: PriorSet, placement: ProbeP
         seeds.rng("hash", "y").uniform(lo, hi, n_units),
         seeds.rng("hash", "z").uniform(*HASH_Z_RANGE_UM, n_units),
     ])
-    amplitude = np.clip(seeds.rng("hash", "amplitude").exponential(priors.session("hash_amplitude_uv"), n_units),
-                        *HASH_AMPLITUDE_CLIP_UV)
+    amplitude = np.clip(priors.history_spread("hash_amplitude_min_uv", 0.0)
+                        + seeds.rng("hash", "amplitude").exponential(priors.session("hash_amplitude_uv"), n_units),
+                        HASH_AMPLITUDE_CLIP_UV[0], priors.history_spread("hash_amplitude_max_uv", HASH_AMPLITUDE_CLIP_UV[1]))
     decay = seeds.rng("hash", "decay").uniform(*HASH_DECAY_RANGE_UM, n_units)
     trough_mean, trough_sd, trough_lo, trough_hi = HASH_TROUGH_MS
     trough = np.clip(seeds.rng("hash", "trough").normal(trough_mean, trough_sd, n_units), trough_lo, trough_hi)

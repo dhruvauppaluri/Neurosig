@@ -132,6 +132,7 @@ def simulate(bodies: list[dict[str, Any]], seed: int, n_units: int, duration_s: 
         priors = PriorSet(body, source="fit")
         config = FactoryConfig(duration_s=duration_s).with_updates(
             {"population.max_neurons": n_units, "population.neurons_per_mm": 60.0, "recording.hash_scale": 0.0,
+             "population.multiunit_scale": 0.0,
              "dynamics.mode": priors.latent_mode})
         placement = place_probe(config, priors, seeds)
         neurons = sample_neurons(config, priors, placement, seeds)

@@ -129,24 +129,26 @@ def _sample_linear_shift(total_um: float, seeds: SeedTree, bottom_um: float = 0.
     return float(seeds.rng("probe", "offset").uniform(min(bottom_um, max_shift), max_shift))
 
 
-def _fit_segments(spans: list[tuple[str, float, float, float | None]], lo_um: float,
+def _fit_segments(spans: list[tuple[str, float, float, float | None, float]], lo_um: float,
                   hi_um: float) -> tuple[RegionSegment, ...]:
     """Clip to [lo_um, hi_um]; extend the first segment down to lo_um and the last one up to hi_um.
 
     Where the density was measured, the extension is a stretch without units: none were found beyond the outermost ones.
     """
     if spans[0][3] is not None:
-        spans = [(spans[0][0], -np.inf, spans[0][1], 0.0), *spans, (spans[-1][0], spans[-1][2], np.inf, 0.0)]
+        spans = [(spans[0][0], -np.inf, spans[0][1], 0.0, 0.0), *spans,
+                 (spans[-1][0], spans[-1][2], np.inf, 0.0, 0.0)]
     kept = []
-    for region, y_lo, y_hi, density in spans:
+    for region, y_lo, y_hi, density, multiunit in spans:
         a, b = max(y_lo, lo_um), min(y_hi, hi_um)
         if b > a:
-            kept.append([region, a, b, density])
+            kept.append([region, a, b, density, multiunit])
     if not kept:
         raise ValueError("no trajectory segment overlaps the recorded probe extent")
     kept[0][1] = lo_um
     kept[-1][2] = hi_um
-    return tuple(RegionSegment(region=str(r), y_lo_um=float(a), y_hi_um=float(b), units_per_mm=d) for r, a, b, d in kept)
+    return tuple(RegionSegment(region=str(r), y_lo_um=float(a), y_hi_um=float(b), units_per_mm=d, multiunit_per_mm=m)
+                 for r, a, b, d, m in kept)
 
 
 def place_probe(config: FactoryConfig, priors: PriorSet, seeds: SeedTree) -> ProbePlacement:
@@ -154,7 +156,8 @@ def place_probe(config: FactoryConfig, priors: PriorSet, seeds: SeedTree) -> Pro
     rng = seeds.rng("probe", "jitter")
     tip = np.asarray(trajectory["tip_ccf_um"], dtype=np.float64) + rng.normal(0.0, TIP_JITTER_UM, 3)
     axis = _tilted_axis(trajectory["axis_y_ccf"], rng)
-    spans = [(s["region"], float(s["y_lo_um"]), float(s["y_hi_um"]), s.get("units_per_mm")) for s in trajectory["segments"]]
+    spans = [(s["region"], float(s["y_lo_um"]), float(s["y_hi_um"]), s.get("units_per_mm"),
+              float(s.get("multiunit_per_mm", 0.0))) for s in trajectory["segments"]]
     bottom_um, total_um = spans[0][1], spans[-1][2]
 
     kind = config.probe.kind
@@ -164,7 +167,7 @@ def place_probe(config: FactoryConfig, priors: PriorSet, seeds: SeedTree) -> Pro
     if kind == "linear32":
         shift_um = _sample_linear_shift(total_um, seeds, bottom_um)
         tip = tip + shift_um * axis
-        spans = [(region, lo - shift_um, hi - shift_um, density) for region, lo, hi, density in spans]
+        spans = [(region, lo - shift_um, hi - shift_um, *rest) for region, lo, hi, *rest in spans]
 
     array = probe_array(kind, first_channel=first if first is not None else 0)
     ys = array.xyz_um()[:, 1]

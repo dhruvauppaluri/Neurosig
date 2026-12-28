@@ -53,6 +53,7 @@ DYNAMICS_KEYS = ("global_tau_s", "region_tau_s", "arousal_tau_s", "osc_hz", "osc
                  "movement_lag_s_sd")
 # Optional blocks of "dynamics".
 SHARED_KEYS = ("tau_s", "loading_sd", "loading_mean_ratio", "region_fraction")
+TUNING_KEYS = ("tail", "movement_skew", "rate_slope")
 LOCAL_KEYS = ("tau_s", "loading_mean", "loading_cv", "wide_fraction", "length_um")
 PRIVATE_KEYS = ("scale", "ln_sd", "fast_fraction", "fast_tau_s", "slow_tau_s")
 BEHAVIOR_KEYS = ("trial_interval_s", "reaction_time_median_s", "reaction_time_ln_sd", "wheel_speed_peak_rad_s",
@@ -153,6 +154,11 @@ class PriorSet:
         """Neuron-private fluctuations with a lognormal spread over neurons and a fast and a slow part."""
         return self.payload["dynamics"].get("private")
 
+    @property
+    def tuning(self) -> dict[str, float] | None:
+        """Shape of the task gains over neurons: TUNING_KEYS. None means normal and independent of the rate."""
+        return self.payload["dynamics"].get("tuning")
+
     def history_spread(self, key: str, default: float) -> float:
         """Optional spread parameters of the spike-history columns (session block)."""
         return float(self.payload["session"].get(key, default))
@@ -204,6 +210,9 @@ def validate_priors(payload: dict[str, Any]) -> None:
         raise ValueError(f"dynamics.local needs two values for each of {LOCAL_KEYS}")
     if shared is not None and any(len(shared.get(k, ())) != 2 for k in SHARED_KEYS):
         raise ValueError(f"dynamics.shared needs two values for each of {SHARED_KEYS}")
+    tuning = payload["dynamics"].get("tuning")
+    if tuning is not None and any(tuning.get(k) is None for k in TUNING_KEYS):
+        raise ValueError(f"dynamics.tuning needs {TUNING_KEYS}")
     if private is not None and any(private.get(k) is None for k in PRIVATE_KEYS):
         raise ValueError(f"dynamics.private needs {PRIVATE_KEYS}")
     for name in ("broad", "narrow"):

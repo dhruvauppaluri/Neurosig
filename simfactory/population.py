@@ -39,7 +39,8 @@ SHAPE_NOT_SHRUNK = ("decay_um",)        # template_similarity leaves the length 
 STIM_IPSI_RATIO = 0.3
 SHARED_LOADINGS = ("shared1_loading", "shared2_loading")
 PRIVATE_SCALE_MAX = 2.5
-PRIVATE_RATE_HZ = 3.0                   # rate at which private.scale applies when private.rate_slope is set
+PRIVATE_RATE_HZ = 3.0                   # rate at which private.scale and the gains apply when a rate_slope is set
+SHAPED_Z_MAX = 3.5                      # beyond this the tail of shaped_normal is held
 LATENT_LOADINGS = ("global_loading", "region_loading", "osc_loading", "arousal_gain")
 TASK_GAINS = ("stim_gain", "stim_ipsi_gain", "choice_gain", "movement_gain", "movement_dir_gain", "lick_gain",
               "reward_gain")
@@ -202,13 +203,28 @@ def _library_columns(config: FactoryConfig, priors: PriorSet, units: dict[str, n
     return out
 
 
+def shaped_normal(z: np.ndarray, tail: float, skew: float) -> np.ndarray:
+    """Tukey's g-and-h transform of standard-normal draws: ``skew`` stretches the positive side, ``tail`` both ends."""
+    z = np.clip(z, -SHAPED_Z_MAX, SHAPED_Z_MAX)
+    return (np.expm1(skew * z) / skew if skew else z) * np.exp(0.5 * tail * z * z)
+
+
 def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str], np.random.Generator],
-                     region: str, n: int) -> dict[str, np.ndarray]:
+                     region: str, rate_hz: np.ndarray) -> dict[str, np.ndarray]:
+    n, tuning = rate_hz.size, priors.tuning
+
+    def gain(name: str, mean: float, sd: float, skew: float = 0.0) -> np.ndarray:
+        """Normal over neurons, or with the measured shape: few neurons with large gains, more of them among fast ones."""
+        if tuning is None:
+            return rng(name).normal(mean, sd, n)
+        return (mean + sd * shaped_normal(rng(name).standard_normal(n), tuning["tail"], skew)) \
+            * (rate_hz / PRIVATE_RATE_HZ) ** tuning["rate_slope"]
+
     shared = config.dynamics.shared_gain
     move = config.behavior.movement_gain
     stim_sd = priors.region_value(region, "stim_gain_sd")
     region_sd = priors.region_value(region, "region_loading_sd")
-    stim = rng("stim_gain").normal(0.0, stim_sd, n)
+    stim = gain("stim_gain", 0.0, stim_sd)
     stim_ipsi = STIM_IPSI_RATIO * stim + rng("stim_ipsi_gain").normal(0.0, STIM_IPSI_RATIO * stim_sd, n)
     return {
         "global_loading": rng("global_loading").normal(0.0, priors.region_value(region, "global_loading_sd"), n)
@@ -218,9 +234,10 @@ def _loading_columns(config: FactoryConfig, priors: PriorSet, rng: Callable[[str
         "private_loading": np.abs(rng("private_loading").normal(0.0, priors.private_loading_sd, n)),
         "stim_gain": stim,
         "stim_ipsi_gain": stim_ipsi,
-        "choice_gain": rng("choice_gain").normal(0.0, priors.region_value(region, "choice_gain_sd"), n),
-        "movement_gain": rng("movement_gain").normal(priors.region_value(region, "movement_gain_mean"),
-                                                     priors.region_value(region, "movement_gain_sd"), n) * move,
+        "choice_gain": gain("choice_gain", 0.0, priors.region_value(region, "choice_gain_sd")),
+        "movement_gain": move * gain("movement_gain", priors.region_value(region, "movement_gain_mean"),
+                                     priors.region_value(region, "movement_gain_sd"),
+                                     0.0 if tuning is None else tuning["movement_skew"]),
         "movement_dir_gain": rng("movement_dir_gain").normal(0.0, priors.dynamics("movement_dir_gain_sd"), n) * move,
         "lick_gain": rng("lick_gain").normal(0.0, priors.dynamics("lick_gain_sd"), n),
         "reward_gain": rng("reward_gain").normal(0.0, priors.dynamics("reward_gain_sd"), n),
@@ -295,7 +312,7 @@ def _draw_segment(config: FactoryConfig, priors: PriorSet, seeds: SeedTree, inde
                                  None if units is None else units["log10_rate_offset"]))
     block.update(_shape_columns(priors, rng, narrow))
     block.update(_library_columns(config, priors, units, region, narrow))
-    block.update(_loading_columns(config, priors, rng, region, n))
+    block.update(_loading_columns(config, priors, rng, region, block["base_rate_hz"]))
     block.update(_shared_columns(config, priors, seeds, rng, region, n))
     block.update(_field_loading_columns(config, priors, rng, n))
     block.update(_private_columns(priors, rng, n, block["base_rate_hz"]))

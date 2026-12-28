@@ -7,6 +7,7 @@ What changes against ``ibl_v2``, which stays as it is:
 - the share of narrow units per region comes from all these mice;
 - spike history, private fluctuations, shared drive, task gains and the rate level are fitted together on whole
   sessions, by Gauss-Newton steps on one vector of moments (joint.py) with common random numbers;
+- task gains are skewed over neurons, with heavy tails, and grow with the firing rate (``dynamics.tuning``);
 - noise, wheel and drift are matched to 74 mice instead of 12.
 
     OPENBLAS_NUM_THREADS=1 .venv/bin/python -m simfactory.calibrate.refine_v3 shapes   # about 10 min
@@ -91,6 +92,9 @@ PARAMETERS: dict[str, tuple[str, str, int | None, float | None, float, float, fl
     "move_sd": ("all", "movement_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
     "stim_sd": ("all", "stim_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
     "choice_sd": ("all", "choice_gain_sd", None, 1.0, 0.2, 0.05, 5.0, "log"),
+    "gain_tail": ("tuning", "tail", None, 0.1, 0.07, 0.0, 0.5, "linear"),
+    "move_skew": ("tuning", "movement_skew", None, 0.4, 0.2, 0.01, 1.5, "linear"),
+    "gain_rate_slope": ("tuning", "rate_slope", None, 0.15, 0.1, -0.5, 1.0, "linear"),
 }
 NAMES = tuple(PARAMETERS)
 
@@ -104,7 +108,7 @@ def _inverse(value: float, scale: str) -> float:
 
 
 def _block(body: dict[str, Any], where: str) -> dict[str, Any]:
-    return body["dynamics"][where] if where in ("private", "local") else body[where]
+    return body["dynamics"][where] if where in ("private", "local", "tuning") else body[where]
 
 
 def start_values(base: dict[str, Any]) -> np.ndarray:
@@ -131,6 +135,7 @@ def install(base: dict[str, Any], x: np.ndarray) -> dict[str, Any]:
     body = copy.deepcopy(base)
     body["latent_mode"] = "task_local"
     body["dynamics"]["local"] = {k: [0.0, 0.0] for k in ("tau_s", "loading_mean", "loading_cv", "wide_fraction", "length_um")}
+    body["dynamics"]["tuning"] = {}
     for name, value in values_of(x).items():
         where, key, index, *_, scale = PARAMETERS[name]
         if where == "all":

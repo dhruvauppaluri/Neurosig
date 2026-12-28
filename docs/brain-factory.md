@@ -96,7 +96,7 @@ and moves the parameter until both agree on calibration mice.
 
 Reports are in `reports/simfactory/`.
 
-![Compare mode, 384 channels, seed 7](../reports/simfactory/dashboard-384-compare.png)
+![Compare mode, 384 channels, seed 7](../reports/simfactory/dashboard-384-compare-ibl_v3.png)
 
 * **Final check of `ibl_v3`** (`final_check_v3.md`, 9 mice never opened before, one run after everything was committed).
   Distance of a statistic is the Wasserstein distance over the interquartile range of the real units, averaged over 18
@@ -134,25 +134,32 @@ Reports are in `reports/simfactory/`.
 * **Dynamics** (`dynamics.md`, `shared_factors.json`). On validation insertions two shared latent factors predict
   held-out neurons better than the task alone in 6 of 6; region factors do not help. `ibl_v2` uses two shared factors. SLDS and LFADS were
   not evaluated, because the simpler model met the requirement.
-* **Movement** (`kinematics.md`, `reach.md`, `reach_rows_ibl_v2.json`). Reach decodes 0.25 above its shift null, and 0.00
-  above it with movement tuning off. Paw gives 0.44, but 0.21 of that remains with tuning off, so it comes from other
-  task signals. The correlation between preparatory and movement tuning cannot be judged: the estimator gives similar
-  values for shuffled directions.
-* **Detection and localization** (`acceptance_ibl_v2.md`). F1 0.56 to 0.80 over 8 sessions. The amplitude localizer has 11 to
-  17 um median axial error against 59 to 124 um for the spike-free null. Reporting the loudest site does as well (10 to
-  15 um; better in 3 of 8 sessions). Baseline subtraction changes almost nothing here.
-* **Stress** (`stress_ibl_v2.md`, 440 runs; the `ibl_v1` sweep is `stress_ibl_v1.md`). Signal to noise is what breaks
-  detection: half the amplitude takes F1 from 0.68 to 0.33.
+* **Movement** (`kinematics.md`, `reach.md`, `reach_rows_ibl_v3.json`, `reach_rows_ibl_v2*.json`; seeds 1 to 10 without 9,
+  whose recording has fewer than the 60 units the evaluation needs). R2 above the shift null:
+
+  | | `ibl_v2` | `ibl_v2`, tuning off | `ibl_v3` | `ibl_v3`, tuning off |
+  |---|---|---|---|---|
+  | reach | 0.29 | 0.02 | 0.24 | 0.03 |
+  | paw | 0.52 | 0.25 | 0.58 | 0.38 |
+
+  What remains with tuning off comes from other task signals; for the paw that is most of it. The correlation between
+  preparatory and movement tuning cannot be judged: the estimator gives similar values for shuffled directions.
+* **Detection and localization of `ibl_v3`** (`acceptance_ibl_v3.md`; `ibl_v2` in `acceptance_ibl_v2.md`). F1 0.74 to 0.88 in
+  7 of 8 sessions and 0.40 in one 32-channel session with few spikes and many false positives. The amplitude localizer has 10 to 15 um median
+  axial error against 72 to 105 um for the spike-free null. Reporting the loudest site does as well or better in 7 of 8
+  sessions (5 to 14 um). Baseline subtraction changes almost nothing here.
+* **Stress** (`stress_ibl_v3.md`, 440 runs; also `stress_ibl_v2.md`, `stress_ibl_v1.md`). Signal to noise is what breaks
+  detection: half the amplitude takes F1 from 0.77 to 0.58. Moving the drift RMS from the prior value to 60 um changes F1
+  by -0.02 to +0.01 over 4 seeds.
 * **Merging within 100 um does not help on real recordings** (`real_merge.md`). On 6 validation insertions F1 against the
   sorter changes from 0.565 to 0.559 (95 % interval of the difference -0.011 to +0.001) and duplicates rise from 10 to
-  18 %. The simulator predicts a gain of about 0.02 at normal load, so it is still too kind to this change. The frozen
-  detector stays as it is.
-* **Drift.** Moving the drift RMS from the prior value to 60 um changes F1 by -0.03 to +0.01 over 4 seeds (`stress_ibl_v2.md`).
+  18 %. **`ibl_v3` predicts a gain of 0.07 at normal load, `ibl_v2` one of 0.03**, so the simulator is too kind to this
+  change, and `ibl_v3` more so. Do not choose merge rules on it. The frozen detector stays as it is.
 
 ## Dashboard cost
 
 At 384 channels, rendering plus detection takes about 4.3 s per simulated second (measured with `ibl_v1`) in one process with the machine to
-itself, and longer with a browser rendering in software on the same cores (10 s took 60 to 85 s). At 32 channels 10 s
+itself, and longer with a browser rendering in software on the same cores (10 s took 60 to 120 s). At 32 channels 10 s
 takes about 12 s in total. The brain, neurons, raster and metrics fill in as chunks finish. Sessions are limited to
 60 s and three are kept. Traces are rendered on demand in 1 s blocks and never sent whole; the browser gets events and
 binned data. Smoothness was only checked with software rendering, not on a GPU.

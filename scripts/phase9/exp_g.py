@@ -1,5 +1,6 @@
 """G-series: combine retained conditioners; robust_scan v2 overlap rule. Dev windows (real+null) and dev synthetic."""
 import json, sys, time
+from pathlib import Path
 import numpy as np
 sys.path.insert(0, ".")
 from edge.localize import get_localizer
@@ -8,7 +9,8 @@ from edge.phase9 import harness as H
 from edge.phase9.evalset import build_events_shift, evaluate, table
 from edge.phase9.factories import baseline_factory
 from edge.phase9.improved import RobustScanV2, conditioned_factory
-S="/private/tmp/claude-501/-Users-dhruvauppaluri--claude-spares-spare-zfwvDI/ab536295-60fa-4914-8ddc-e384323aba86/scratchpad/"
+OUT = Path(".cache/phase9")
+OUT.mkdir(parents=True, exist_ok=True)
 wins = H.manifest_windows("dev")
 real, null = build_events_shift(wins, 0.0), build_events_shift(wins, 0.020)
 C = dict(baseline=True, car=True, interp_dead=True)
@@ -25,5 +27,5 @@ def cond(f): return conditioned_factory(f, **C)
 variants = {"B": conditioned_factory(baseline_factory, baseline=True), "C=B+car+interp": cond(baseline_factory),
             "C+robust_v2(snr4)": cond(v2_factory(4.0)), "C+robust_v2(snr6)": cond(v2_factory(6.0))}
 res = {k: evaluate(f, real, null) for k, f in variants.items()}
-json.dump(res, open(S+"gseries.json","w"), default=float)
+json.dump(res, open(OUT / "gseries.json","w"), default=float)
 print(table(res))

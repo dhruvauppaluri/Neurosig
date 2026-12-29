@@ -1,11 +1,13 @@
 """E2-E7: conditioner ablations on development windows, raw path, all five engines. One option per run."""
 import json, sys, time
+from pathlib import Path
 import numpy as np
 sys.path.insert(0, ".")
 from edge.phase9 import harness as H
 from edge.phase9.factories import baseline_factory
 from edge.phase9.improved import conditioned_factory
-S="/private/tmp/claude-501/-Users-dhruvauppaluri--claude-spares-spare-zfwvDI/ab536295-60fa-4914-8ddc-e384323aba86/scratchpad/"
+OUT = Path(".cache/phase9")
+OUT.mkdir(parents=True, exist_ok=True)
 ev = H.build_events(H.manifest_windows("dev"), conditioning="raw")
 variants = {"baseline": baseline_factory,
             "E2_baseline_sub": conditioned_factory(baseline_factory, baseline=True),
@@ -16,7 +18,7 @@ variants = {"baseline": baseline_factory,
 res = {}
 for name, f in variants.items():
     t=time.time(); res[name] = H.run(ev, f); print(name, round(time.time()-t), "s", flush=True)
-json.dump(res, open(S+"cond.json","w"), default=float)
+json.dump(res, open(OUT / "cond.json","w"), default=float)
 def g(r, k, f="median"):
     return r.get(k, {}).get(f)
 cols = ["drop_clustered_0.75","dropU_random_0.5","dropU_clustered_0.75","noise_independent","noise_impulsive","noise_gain","noise_drift"]

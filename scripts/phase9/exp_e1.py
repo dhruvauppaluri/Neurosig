@@ -1,5 +1,6 @@
 """E1: snippet conditioning/alignment across all five existing methods on development windows (A-D)."""
 import json, sys, time
+from pathlib import Path
 import numpy as np
 sys.path.insert(0, ".")
 from edge.phase9 import harness as H
@@ -18,4 +19,6 @@ for name, kw in variants.items():
     for m, r in out[name].items():
         a = r["axial_disagreement_um"]
         print(f"   {m:13s} valid={r['valid_fraction']:.3f} axial med/p90={a['median']:.1f}/{a['p90']:.1f} spread={r['within_unit_spread_um']['median']:.1f} (n={r['within_unit_spread_um']['n_units']}) rho={r['unit_depth_rank_corr_median']:.2f} w/b={r['within_over_between_unit_spread']:.2f}")
-json.dump(out, open("/private/tmp/claude-501/-Users-dhruvauppaluri--claude-spares-spare-zfwvDI/ab536295-60fa-4914-8ddc-e384323aba86/scratchpad/e1.json", "w"), default=float)
+OUT = Path(".cache/phase9")
+OUT.mkdir(parents=True, exist_ok=True)
+json.dump(out, open(OUT / "e1.json", "w"), default=float)

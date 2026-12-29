@@ -17,3 +17,7 @@ fpga/*.qws
 viz/web/node_modules/
 viz/web/dist/
 viz/web/tsconfig.tsbuildinfo
+
+# Private local agent instruction files
+AGENTS.md
+CLAUDE.md

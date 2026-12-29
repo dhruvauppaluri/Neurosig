@@ -7,7 +7,8 @@ Groups (each a pytest invocation or a command), summarised in one machine-readab
   passed / failed / skipped / error      per test
   missing_data (group)                   every test in the group skipped for a missing dataset
   missing_dataset                        a skip whose reason starts with 'missing dataset' (never counted as a pass)
-A group is 'pass' only when it ran at least one test and had no failure or error. Overall exit code is non-zero on any
+A group is 'pass' only when it ran at least one test, pytest exited 0, and it had no failure or error.
+A pytest group that produced no test cases in this run is 'not_run', which fails the run. Overall exit code is non-zero on any
 failure or error; skipped/missing-dataset tests do not fail the run but are listed so they cannot be mistaken for passes.
 No FPGA hardware or network access is needed; large real-recording windows are optional.
 """
@@ -33,6 +34,7 @@ COMMANDS = {"vector_manifest_check": [PY, "scripts/phase6/generate_rtl_vectors.p
 def run_pytest(name, paths):
     xml = ROOT / ".cache" / f"junit_{name}.xml"
     xml.parent.mkdir(parents=True, exist_ok=True)
+    xml.unlink(missing_ok=True)  # never reuse a junit file left by an earlier run
     t = time.time()
     p = subprocess.run([PY, "-m", "pytest", *paths, "-q", "-rs", f"--junitxml={xml}", "-p", "no:cacheprovider"], cwd=ROOT, capture_output=True, text=True)
     tests, skipped = [], []
@@ -49,9 +51,9 @@ def run_pytest(name, paths):
                 status = "missing_dataset"
             tests.append({"id": ident, "status": status, **({"reason": reason} if reason else {})})
     counts = {k: sum(t["status"] == k for t in tests) for k in ("passed", "failed", "error", "skipped", "missing_dataset")}
-    ok = p.returncode in (0, 5) and counts["failed"] == 0 and counts["error"] == 0 and counts["passed"] > 0
+    ok = p.returncode == 0 and counts["failed"] == 0 and counts["error"] == 0 and counts["passed"] > 0
     return {"kind": "pytest", "paths": paths, "returncode": p.returncode, "seconds": round(time.time() - t, 1), "counts": counts,
-            "status": "pass" if ok else ("not_run" if not tests else ("missing_data" if counts["passed"] == 0 and counts["failed"] == 0 and counts["error"] == 0 and counts["missing_dataset"] > 0 else "fail")), "not_passing": [t for t in tests if t["status"] != "passed"],
+            "status": "pass" if ok else ("not_run" if not tests else ("missing_data" if p.returncode == 0 and counts["passed"] == 0 and counts["failed"] == 0 and counts["error"] == 0 and counts["missing_dataset"] > 0 else "fail")), "not_passing": [t for t in tests if t["status"] != "passed"],
             "stdout_tail": "" if ok else p.stdout[-1500:]}
 
 
@@ -71,7 +73,7 @@ def main() -> int:
                             "status": "pass" if p.returncode == 0 else "fail", "stdout_tail": p.stdout[-300:]}
     tot = {k: sum(g.get("counts", {}).get(k, 0) for g in res["groups"].values()) for k in ("passed", "failed", "error", "skipped", "missing_dataset")}
     res["totals"] = tot
-    res["overall"] = "fail" if (tot["failed"] or tot["error"] or any(g["status"] == "fail" for g in res["groups"].values())) else \
+    res["overall"] = "fail" if (tot["failed"] or tot["error"] or any(g["status"] in ("fail", "not_run") for g in res["groups"].values())) else \
                      ("pass_with_missing_data" if tot["missing_dataset"] or tot["skipped"] else "pass")
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(res, indent=1) + "\n")
